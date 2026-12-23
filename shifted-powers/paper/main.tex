@@ -1,0 +1,3266 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[
+    unicode,
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=red,
+    urlcolor=purple,
+    filecolor=purple
+]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\safe}{\mathcal A}
+\newcommand{\high}{\mathcal H}
+\newcommand{\scl}{\mathcal S}
+\newcommand{\B}{\mathcal B}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\word}{\mathcal W}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Ztwo}{\mathbb Z_2}
+\newcommand{\ph}{\delta_t}
+\newcommand{\mass}{\mathcal M}
+\newcommand{\osc}{\mathcal F}
+\newcommand{\Htwo}{H_d^{[-2]}}
+\newcommand{\Ptwo}{P_d^{[-2]}}
+\hypersetup{pdftitle={First Descent from Shifted Powers under the Collatz Map},
+  pdfauthor={Yakun Wang},
+  pdfkeywords={Collatz map, first descent, shifted powers, positive random walks, natural boundaries, 2-adic critical points}}
+\title{\Large\bfseries\MakeUppercase{First Descent from Shifted Powers}\\
+  \MakeUppercase{under the Collatz Map}}
+\author{Yakun Wang\\[-2pt]\small\href{mailto:yakunw19@gmail.com}{\texttt{yakunw19@gmail.com}}}
+\date{\small 23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An orbit of the shortcut Collatz map lies above its start at time
+$t$. How likely is it to have stayed above its start throughout?
+For $m$ uniform on the integers in $[2^t,2^{t+1})$, this conditional
+probability has order $1/t$ for $m^2-1$ and stays bounded away
+from zero and one for $m^d-1$ in every fixed degree $d\ge3$.
+A finite injection produces paths that descend and recover
+at the lowest possible endpoint. We determine the joint laws
+of the parameter valuation and the excess number of odd steps
+under both conditionings. The valuation has a discrete limit
+for squares and Gaussian fluctuations about a linear center in
+higher degrees. The conditional probabilities, scaled by $t$
+for squares, have singular continuous limiting empirical laws.
+We compute radial limits for the survival and conditional
+probability series and prove natural boundaries for both.
+For $m^d-2$ the conditional probability decays exponentially
+when $d\ge3$. In odd degree the survival probability equals that
+of a fair parity word at every positive time.
+For polynomial starts with an admissible regular parameter,
+we determine the survival rate in terms of local degrees and
+odd frequencies at admissible $2$-adic critical values, assuming
+these frequencies exist.
+Lean~4 proofs cover all numbered mathematical statements.%
+\footnote{See \texttt{shifted-powers} in \url{https://github.com/wyakun/collatz-papers}.}
+
+\medskip
+\noindent\textit{2020 Mathematics Subject Classification.}
+Primary 11B37. Secondary 60G50, 37P20.\\
+\textit{Keywords.} Collatz map, first descent, shifted powers,
+positive random walks, natural boundaries, $2$-adic critical points.
+\end{abstract}
+
+\section{Introduction}
+
+Suppose that after $t$ steps the orbit of $m^2-1$ lies above
+$m^2-1$. How often has it already dipped below its starting
+value and recovered? Changing the square to a cube changes the
+answer even though the parameter is sampled in exactly the
+same way.
+
+We use the shortcut Collatz map
+\[
+ T(2u)=u,\qquad T(2u+1)=3u+2.
+\]
+Write $\N=\{0,1,\ldots\}$. For $y\in\N$ let $\sigma(y)$ be the
+least $j\ge1$ with $T^j y<y$, or $\infty$ if none exists.
+In particular $T(0)=0$ and $\sigma(0)=\infty$.
+Choose $m$ uniformly from $\B_t=[2^t,2^{t+1})\cap\N$.
+Thus $t=\lfloor\log_2 m\rfloor$ measures the size of the
+parameter. For integers $d\ge2$, $t\ge1$ and $y=m^d-1$ put
+\[
+ P_d(t)=\Prob\{\sigma(y)>t\},\qquad H_d(t)=\Prob\{T^t y>y\}.
+\]
+These are the survival and endpoint probabilities. There is no
+return to $y$ in this window (Corollary~\ref{cor:actual}), so
+survival implies the endpoint event. The conditional probability
+is therefore $P_d(t)/H_d(t)$. Write $\Ptwo(t),\Htwo(t)$ for
+the corresponding probabilities for $y=m^d-2$.
+
+The same argument excludes returns for the second shift. Both
+endpoint probabilities are positive at every $t\ge1$.
+The horizon is the bit scale of $m$, about $1/d$ of the bit
+scale of $y$. We study first descent, leaving open whether an
+individual orbit ever reaches one.
+
+Set
+\[
+ \alpha=\frac{\log 2}{\log 3},\qquad
+ q_d=2^{1/d-1},\qquad z_d=\frac{q_d}{1-q_d}.
+\]
+Unmarked logarithms are natural. Define
+\[
+ I_2=\alpha\log(2\alpha)+(1-\alpha)\log(2(1-\alpha)),\qquad
+ I_d=\frac{\log 2}{d}-(1-\alpha)\log z_d\quad(d\ge3).
+\]
+We write $f\asymp_d g$ when there are constants $c,C>0$ depending
+only on $d$ with $g(t)>0$ and $cg(t)\le f(t)\le Cg(t)$ for all
+sufficiently large integers $t$.
+
+\begin{theorem}[Main Theorem I, survival and recovery]\label{thm:rates}
+For fixed degree the following estimates hold as $t\to\infty$.
+\[
+ \begin{array}{lll}
+ d=2&
+ P_2(t)\asymp t^{-3/2}e^{-I_2t},&
+ H_2(t)\asymp t^{-1/2}e^{-I_2t},\\[2pt]
+ d\ge3&
+ P_d(t)\asymp_d e^{-I_dt},&
+ H_d(t)\asymp_d e^{-I_dt}.
+ \end{array}
+\]
+For every $d\ge3$ we have $0<I_d<I_2$, with
+\[
+ I_2-I_d=\alpha\log\frac{\alpha}{q_d}
+     +(1-\alpha)\log\frac{1-\alpha}{1-q_d}.
+\]
+The endpoint event has positive probability for every $t\ge1$.
+For squares $P_2(t)/H_2(t)\asymp 1/t$. For each $d\ge3$
+there is $\epsilon_d>0$ such that for all sufficiently large $t$,
+\[
+ \epsilon_d\le P_d(t)/H_d(t)\le1-\epsilon_d .
+\]
+\end{theorem}
+
+The table compares the conditional probabilities $P/H$ for the
+two starts at the same horizon. Theorem~\ref{thm:minus} proves
+the second row.
+\[
+\begin{array}{lcc}
+\toprule
+ \text{Starting value}&d=2&d\ge3\text{ fixed}\\
+\midrule
+ m^d-1 & \asymp t^{-1} & \in[\epsilon_d,1-\epsilon_d]\\
+ m^d-2 & \asymp t^{-1} & \asymp_d t^{-3/2}e^{-(I_2-I_d)t}\\
+\bottomrule
+\end{array}
+\]
+A third cubic, $2m^3-3m^2$, has conditional probability of
+order $1/t$. Section~\ref{sec:polynomials} explains the three
+different outcomes using the local degree at a critical point.
+
+The survival orders for the first shift also appear in
+\cite[Theorem~5]{Ram}. To answer the conditional question we
+must account for paths that descend and recover. In higher
+degrees even the lowest allowed endpoint carries a positive
+fraction of such paths. Corollary~\ref{cor:recovery} constructs
+them by decreasing the valuation by one and appending $d$ odd
+steps, at a net probability factor of $2^{1-d}$.
+
+The reason for the transition is the cost of an initial run.
+Divisibility by $2^k$ supplies $dk$ initial odd steps at a cost of
+only $k$ binary digits. On the layer $v_2(m)=k$ these are followed
+by a prescribed block of even steps and a uniformly random suffix,
+with both runs truncated at the observation time. In degree two the contributions
+after a change of measure still decrease geometrically with $k$.
+A single fixed $k$ gives both lower bounds. From degree three
+onward a different bias equalizes the weights of the relevant
+layers. The crossing occurs because
+\[
+      q_3<63/100<\alpha<2/3<q_2.
+\]
+For cubes,
+$2.015\cdot10^{-6}<I_2-I_3<2.016\cdot10^{-6}$.
+The polynomial factors can therefore matter even at long horizons.
+
+\paragraph{Main Theorem II.}
+Write $b_t=\lfloor\alpha t\rfloor+1$ and $\ph=b_t-\alpha t$.
+The number $\alpha$ is irrational since $2^j$ cannot be a power
+of three for $j>0$. Define
+\[
+ \lambda_d=\frac{\alpha-q_d}{1-q_d},\qquad
+ \sigma_d^2=\frac{(1-\alpha)q_d}{(1-q_d)^2}\qquad(d\ge3).
+\]
+For example, $\lambda_3\simeq0.0026193$ and
+$\sigma_3\simeq1.3031$. The center $\lambda_3t$ equals the
+fluctuation scale $\sigma_3\sqrt t$ at
+$t=(\sigma_3/\lambda_3)^2\simeq2.47\cdot10^5$. This comparison
+of scales explains why the small sample in
+Proposition~\ref{prop:sample} tests only the finite formulas.
+
+Theorems~\ref{thm:squareprofile} and~\ref{thm:profile} give the
+leading factors as functions of $\ph$. In particular, the quantities
+\[
+      t\,P_2(t)/H_2(t),\qquad P_d(t)/H_d(t)\quad(d\ge3)
+\]
+track bounded positive increasing functions of this phase, with a
+jump at every $\lceil\alpha j\rceil-\alpha j$, $j\ge1$.
+The limits along subsequences depend on the side of approach.
+
+The parameter behaves differently in the two regimes as well.
+Conditioned on survival, $v_2(m)$ converges in total variation to an
+explicit distribution on $3,4,\ldots$ for squares. In higher degrees
+\[
+      \frac{d\,v_2(m)-\lambda_dt}{\sigma_d\sqrt t}
+                  \ \Longrightarrow\ \mathcal N(0,1).
+\]
+The same normal limit holds conditioned only on the endpoint.
+Under each conditioning the valuation and the excess
+number of odd steps are asymptotically independent in total
+variation (Corollary~\ref{cor:valuation}). For squares, conditioning
+only on the endpoint gives a geometric limit starting at zero.
+The jump sizes and the sets of subsequential limits are described
+separately in Proposition~\ref{prop:atoms} and Corollary~\ref{cor:gaps}.
+For each $d\ge2$ every Fourier coefficient of each profile in
+\eqref{eq:phaseapprox} is nonzero. The two generating functions
+\[
+ \sum_{t\ge1}P_d(t)z^t,\qquad
+ \sum_{t\ge1}\frac{P_d(t)}{H_d(t)}z^t
+\]
+have natural boundaries on $|z|=e^{I_d}$ and $|z|=1$, respectively.
+For squares the first series converges even on its circle.
+Its derivative detects the obstruction to continuation
+(Theorem~\ref{thm:boundary} and
+Corollaries~\ref{cor:holder}--\ref{cor:conditional-boundary}).
+
+\paragraph{Main Theorem III.}
+Let $f\in\Z[X]$ have degree at least two and positive leading
+coefficient. A $2$-adic value is admissible if every positive
+prefix of its Collatz parity sequence has a fraction of ones
+greater than $\alpha$. Assume that some regular parameter has
+admissible image and that the limiting odd frequency $\beta_a$
+exists at each admissible critical value $f(a)$.
+The sampled values are positive for all sufficiently large $t$.
+Then $-\log\Prob\{\sigma(f(m))>t\}/t$ has a limit. The limit
+is strictly less than $I_2$ exactly when some such critical
+point of local degree $\nu_a$ satisfies
+\[
+ \frac{\log 2}{\nu_a}
+    < I_2+(\beta_a-\alpha)\log\frac{\alpha}{1-\alpha}.
+\]
+Theorem~\ref{thm:general} gives the rate, a stronger comparison
+under the strict reverse inequalities, and the alternatives when
+no regular parameter has admissible image.
+
+\paragraph{Related work.}
+Terras~\cite{Terras} proved that almost all positive integers
+have finite stopping time. Inselmann~\cite[Theorem~1.1]{Inselmann}
+estimates typical heights on logarithmic time intervals.
+Related preprints study first passage on translated intervals
+\cite{Weaver}, conditioned parity paths in long excursions
+\cite{WW} and stopping on binary Hamming strata \cite{Mahler}.
+For polynomial inputs, \cite{Past} studies orbit statistics
+beyond the bit length of the parameter.
+
+The valuation decomposition and survival orders for $m^d-1$
+occur in \cite[Theorem~5 and Lemmas~6.1--6.2]{Ram}. Complete
+residue sampling and Corollary~\ref{cor:actual} identify the
+coefficient survival event there with the integer event here.
+The proof of Lemma~6.2 in that paper already centers a window
+of width of order $\sqrt t$ at $(\alpha-p)t/(\theta-p)$,
+takes the lowest admissible endpoint and reads the suffix
+backwards. For $\theta=1$ and $p=q_d$ this center is
+$\lambda_dt$ in our notation. Section~\ref{sec:profile}
+computes the variance and proves a discrete Gaussian
+approximation whose total absolute error over the layers
+tends to zero.
+It retains the strict reverse barrier at each endpoint.
+Our unpublished notes of 24 November 2026 contain the valuation
+decomposition, the survival orders and the higher-degree survival
+phase formula. The proofs below are self-contained on these points.
+
+For periodic surviving centers away from the threshold,
+our rate criterion agrees with the comparison in \cite{Ram}. Section~\ref{sec:polynomials}
+allows $o(n)$ errors in the prefix counts and treats equality
+in the rate criterion. The uniform large-degree result in
+\cite[Theorem~5]{Ram} for centers without a limiting frequency
+lies outside that criterion.
+
+Our starting question also involves the paths that descend
+and then recover. We separate their mass from survival by a
+finite argument and resolve both events jointly by valuation
+and endpoint. This distinction persists in the limiting laws.
+For ordinary fair words, the discussion~\cite[(P3)--(P12)]{Phase}
+already gives a rotating survival profile with dense jumps
+and considers survival at two different times. The same profile
+occurs up to a constant for squares, as we detail after
+Proposition~\ref{prop:atoms}.
+Our ratios compare two events at the same time. The cancellation
+in these ratios gives the covering numbers and empirical laws
+of Corollary~\ref{cor:gaps}.
+
+For the ordinary fair-word survival series $\Pi$,
+\cite[Section~2]{Fair} gives a natural boundary and radial
+derivative limits by differentiating Spitzer's identity.
+Proposition~\ref{prop:atoms} identifies the asymptotic ratio
+of square survival to fair survival. Thus the two derivative
+laws are related by an explicit constant. We derive the limits
+directly from the shifted-power profiles, including all
+nonresonant directions. For the conditional probabilities the
+Fourier coefficients come from the positive jumps alone.
+Corollaries~\ref{cor:transfer} and~\ref{cor:poly-boundary}
+extend the square result to the second shift and to a class
+of polynomial starts.
+
+For positive walks on a translated lattice, Vatutin and
+Wachtel~\cite[Theorem~5 and Lemma~16]{VW} give the one-ended
+local estimate and the recurrence used in Section~\ref{sec:bridge}.
+The lattice bridge estimate in Caravenna and Chaumont
+\cite[Hypothesis~2.2 and Proposition~4.1]{CC} assumes an aperiodic
+integer-valued increment. Here the centered sums lie in
+$\Z-n\alpha$. For this walk, \cite[Lemma~5]{Fourier} gives the
+product form for a fixed positive start on the appropriate
+lattice and a limiting endpoint away from the ladder atoms.
+For a fixed surviving prefix, including the empty one,
+\cite[eq.~(15)]{Saved} evaluates the renewal factor at the
+actual bounded endpoint, even on approach to an atom. This is
+the range needed for each fixed valuation in the square case.
+Theorem~\ref{thm:bridge} allows both
+positive heights to vary over all bounded compatible pairs,
+including pairs arbitrarily close to the barrier. We prove
+this estimate directly. A finite split at
+the minimum gives the constant explicitly and resolves the
+strict inequalities.
+
+\paragraph{Reading guide.}
+Sections~\ref{sec:finite} and~\ref{sec:transition} give an
+elementary proof of Main Theorem I. For the leading factors,
+Sections~\ref{sec:bridge} and~\ref{sec:profile} treat the two
+regimes independently before the conditional laws in
+Section~\ref{sec:oscillations}. For the polynomial criterion,
+the key inputs are the parity correspondence, the finite path
+bounds, the positive bridge and the fixed-prefix estimate in
+Section~\ref{sec:shift}. Section~\ref{sec:polynomials} returns
+to the three cubics and explains why the third one behaves
+like a square.
+
+\section{Parity Words and Arithmetic Sampling}\label{sec:finite}
+
+Let $t\ge0$ and $d\ge1$. We count parity words for $m^d-1$
+using the complete residue system $\B_t$ modulo $2^t$.
+
+The word $\bits_t(y)\in\word_t=\{0,1\}^t$ records the parities of
+$T^i y$ for $0\le i<t$ in that order. The set $\word_0$ consists
+of the empty word.
+Write $v_2(u)$ for the exponent of two in a positive integer $u$.
+
+For $d\ge1$ define
+\[
+ r=r_d=\begin{cases}
+ 1,& d\ \text{odd},\\
+ 2+v_2(d),& d\ \text{even},
+ \end{cases}\qquad
+ L=\lceil t/d\rceil,\qquad n_k=\max\{t-dk-r,0\}.
+\]
+For $b\in\word_{n_k}$ let $W_k(b)$ be the first $t$ letters
+of $1^{dk}0^r b$. Put $w(m)=\bits_t(m^d-1)$.
+
+\begin{theorem}[Finite parity law]\label{thm:law}
+For $d\ge1$, $t\ge0$ and any $g\colon\word_t\to\N$,
+\begin{equation}\label{eq:law}
+ \sum_{m\in\B_t}g(w(m))=
+ \sum_{k=0}^{L-1}2^{t-k-1-n_k}
+       \sum_{b\in\word_{n_k}}g(W_k(b))
+ +2^{t-L}g(1^t).
+\end{equation}
+\end{theorem}
+
+Equivalently, put mass $2^{-k-1}$ on each $k<L$ and mass
+$2^{-L}$ on the all-odd word. Given $k<L$, choose the suffix
+uniformly from $\word_{n_k}$ and use $W_k(b)$. These are the probabilities
+of a geometric variable of parameter $1/2$ with all choices $k\ge L$
+combined. The convention includes $dk<t<dk+r$, when the word ends
+during the zero run. This is the finite form of the shell law
+in \cite[Lemma~6.1]{Ram}. We prove the integer multiplicities
+in Subsection~\ref{sec:law}.
+
+\subsection{Reading actual descent from a word}
+
+For a word $w$ write $s_j(w)$
+for the number of ones in its first $j$ letters, and abbreviate the
+corresponding count for the orbit by $s_j(y)$. Our two tests are
+\begin{align*}
+ A(w)&:\quad 3^{s_j(w)}>2^j\quad(1\le j\le t),\\
+ E(w)&:\quad 3^{s_t(w)}>2^t .
+\end{align*}
+
+\begin{lemma}[The affine offset]\label{lem:offset}
+For $y,j\in\N$,
+\[
+ 2^j T^j y=3^{s_j(y)}y+C_j,\qquad 0\le C_j\le 3^j-2^j.
+\]
+If $y>3^t-2^t$, the sign of $T^j y-y$ equals the nonzero sign
+of $3^{s_j(y)}-2^j$ for $1\le j\le t$.
+\end{lemma}
+\begin{proof}
+Start with $C_0=0$. At an even input the offset is unchanged and
+at an odd input it becomes $3C_j+2^j$. These rules prove the
+formula and its bound by induction. The upper bound increases with
+$j$, so $C_j<y$ throughout the stated interval. If the multiplier
+exceeds one, nonnegativity of $C_j$ gives the sign. In the other
+case the deficit $2^j-3^{s_j(y)}$ is at least one, so the offset
+cannot compensate for the loss of $y$. Equality between the two
+powers is excluded by parity.
+\end{proof}
+
+\begin{corollary}[The two events]\label{cor:actual}
+For $d\ge2$, $t\ge1$, $m\in\B_t$ and $y=m^d-1$,
+\[
+ \sigma(y)>t\ \Longleftrightarrow\ A(w(m)),\qquad
+ T^t y>y\ \Longleftrightarrow\ E(w(m)).
+\]
+The first event implies the second.
+\end{corollary}
+\begin{proof}
+Here $y\ge4^t-1>3^t-2^t$. Apply Lemma~\ref{lem:offset} at
+every positive prefix. It excludes returns to $y$ within the
+window, so weak survival of the actual orbit becomes strict in
+the word test.
+\end{proof}
+
+We shall use the same reduction for $y=f(m)$, where $f\in\Z[X]$
+has degree at least two and positive leading coefficient. Uniformly
+on $\B_t$, $f(m)\gg_f 4^t$, so the reduction holds for all
+sufficiently large $t$. In particular no expansion rate for an
+infinite Collatz orbit is assumed.
+
+\subsection{From progressions to fair suffixes}\label{sec:law}
+
+We recall the finite parity correspondence \cite{Terras} and
+its interpretation on $\Ztwo$ \cite{BL}.
+
+\begin{lemma}[Parity correspondence]\label{lem:parity}
+The words $\bits_n(x)$ and $\bits_n(y)$ agree exactly when
+$x\equiv y\pmod{2^n}$. Thus the residues modulo $2^n$ and the
+words in $\word_n$ are in bijection.
+\end{lemma}
+\begin{proof}
+At length zero both statements hold trivially. At length $n+1$
+we need the same initial bit and equality of the next $n$ bits.
+For inputs of equal parity the relation $Tx\equiv Ty\pmod{2^n}$
+is equivalent to $x\equiv y\pmod{2^{n+1}}$. Indeed, double the
+two iterates and cancel the odd factor three in the odd branch.
+This proves the equivalence by induction. Both sets have $2^n$
+elements, so the induced injection is bijective.
+\end{proof}
+
+The bijections are compatible with deleting the last bit and
+reducing the modulus. They therefore identify $\Z_2$ with the
+space of infinite parity sequences. A uniform residue ball of
+depth $n$ fixes the first $n$ parities and leaves every finite
+suffix fair. Here a ball of depth $n$ consists of all points in
+one residue class modulo $2^n$, and fair means that the bits
+are independent with probability $1/2$ of a one. We use this
+description in Section~\ref{sec:polynomials}.
+
+Write $e=v_2(d)$ and put $a=1$ for odd $d$ and $a=2$ for even $d$.
+Thus $r=a+e$. For odd positive $u$ put
+\[
+ V(u)=(u^d-1)/2^r .
+\]
+
+\begin{lemma}[Precision on one progression]\label{lem:power}
+The number $V(u)$ is an integer. For odd $u,v$ congruent modulo
+$2^a$ and $n\ge0$,
+\[
+ V(u)\equiv V(v)\pmod{2^n}
+ \quad\Longleftrightarrow\quad u\equiv v\pmod{2^{a+n}}.
+\]
+In particular for odd positive $c,b$, the map
+$i\mapsto V(c(b+2^ai))$ preserves and reflects congruence
+modulo $2^n$.
+\end{lemma}
+\begin{proof}
+Write $d=2^e D$ with $D$ odd. For $v>u$ odd, factoring
+$v^D-u^D$ leaves an odd cofactor of $v-u$. Likewise the
+cofactor of $v+u$ in $v^D+u^D$ is odd. For $e\ge1$ factor
+the difference of squares $e$ times. After the first sum
+$v^D+u^D$, each further sum of two odd squares is $2$ modulo
+four. Thus
+\[
+ v_2(v^d-u^d)=v_2(v-u)+v_2(v+u)+e-1 \quad(e\ge1).
+\]
+With $u=1$ this gives at least $e+2$, since one of $v-1,v+1$
+is divisible by four. For two distinct inputs in one odd class
+modulo four, $v_2(v+u)=1$. In both parities of $d$, dividing
+by $2^r$ now gives the asserted congruence. Equal inputs are
+immediate, and multiplication by $c$ preserves each precision.
+\end{proof}
+
+\begin{lemma}[The forced prefix]\label{lem:prefix}
+Let $m=2^k u$ with $u$ odd. The first $dk$ inputs are odd and
+\[
+ T^{dk}(m^d-1)=(3^k u)^d-1,\qquad
+ T^{dk+r}(m^d-1)=V(3^k u).
+\]
+The $r$ inputs between these two states are even. Thus
+$w(m)=W_k(\bits_{n_k}(V(3^k u)))$.
+\end{lemma}
+\begin{proof}
+Starting from $2^q M-1$ with $M>0$, induction gives
+\[
+ T^j(2^q M-1)+1=2^{q-j}3^j M\qquad(0\le j\le q).
+\]
+The right side is even for $j<q$, so the next input is odd
+and $T(x)+1=3(x+1)/2$ applies. Set $q=dk$, $M=u^d$.
+Lemma~\ref{lem:power} gives divisibility by $2^r$ at the end
+of this run. The next $r$ steps are therefore halvings.
+Reading only the first $t$ inputs gives the asserted word,
+even if one of the runs is cut short.
+\end{proof}
+
+\begin{lemma}[Uniformity on a block of odd inputs]\label{lem:uniform}
+Let $b,c$ be odd positive integers and let $i$ run from $0$ to
+$2^R-1$. Suppose $n=0$ or $n+a\le R+1$. Then each word in
+$\word_n$ occurs $2^{R-n}$ times as
+$\bits_n(V(c(b+2i)))$.
+\end{lemma}
+\begin{proof}
+There is only one empty word. Otherwise first consider the progression
+$b+2^ai$. By Lemmas~\ref{lem:power} and~\ref{lem:parity}, equal
+words are equivalent to equal indices modulo $2^n$. The first
+$2^n$ indices give a bijection, repeated on each block of that
+length. If $a=1$ this already proves the result. If $a=2$, split
+the indices by parity. This gives two progressions of step four
+starting at $b$ and $b+2$, each of length $2^{R-1}$. Here $R-1\ge n$
+and the two equal multiplicities add to $2^{R-n}$.
+\end{proof}
+
+\begin{lemma}[Partition of the parameter block]\label{lem:sum}
+For each $k<L$ there are $2^{t-k-1}$ parameters with $v_2(m)=k$,
+and their suffixes in Lemma~\ref{lem:prefix} are uniform on
+$\word_{n_k}$. The other $2^{t-L}$ parameters all give $1^t$.
+\end{lemma}
+\begin{proof}
+The multiples of $2^k$ in $\B_t$ are $2^t+2^ki$ for
+$0\le i<2^{t-k}$, when $k\le t$. Splitting the offsets $i$ into
+even and odd leaves the multiples of $2^{k+1}$ and, for $k<L$,
+the exact shell
+\[
+ m=2^k(2^{t-k}+1+2i),\qquad 0\le i<2^{t-k-1}.
+\]
+Use Lemma~\ref{lem:uniform} with $c=3^k$, $b=2^{t-k}+1$,
+$R=t-k-1$, $n=n_k$. If $n_k>0$ then
+$n_k+a=t-dk-r+a\le t-k$ as required. The remaining multiples
+of $2^L$ have at least $dL\ge t$ initial odd steps by the first
+formula in the proof of Lemma~\ref{lem:prefix}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:law}]
+Sum the statistic over the partition in Lemma~\ref{lem:sum}.
+The suffixes in each shell have equal multiplicities, and the
+remaining parameters all contribute the same value.
+\end{proof}
+
+\subsection{Event counts and an exact recursion}
+
+For any event $D\subseteq\word_t$ let $N(D)$ count the parameters
+with $w(m)\in D$ and put $N_k(D)=\#\{b:W_k(b)\in D\}$.
+
+\begin{corollary}[Counts]\label{cor:probability}
+The event count is
+\[
+ N(D)=\sum_{k<L}2^{t-k-1-n_k}N_k(D)
+        +2^{t-L}\ind_{\{1^t\in D\}}.
+\]
+In particular $N(\{1^t\})=2^{t-L}$. For $d\ge2$, $t\ge1$ the
+actual survival and endpoint counts are $N(A)$ and $N(E)$
+respectively, and $2^{t-L}\le N(A)\le N(E)$.
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:law} to an indicator. The suffix is recoverable
+from $W_k(b)$ by deleting the forced part. Each $k<L$ gives a
+zero at index $dk<t$, so the all-odd word occurs only in the
+combined last term. It passes both tests since $3^j>2^j$ at
+positive times. Use Corollary~\ref{cor:actual}.
+\end{proof}
+
+\begin{corollary}[Probabilities]\label{cor:probabilities}
+For $m$ uniform in $\B_t$,
+\[
+ \Prob(w(m)\in D)=
+ \sum_{k<L}2^{-k-1}\frac{N_k(D)}{2^{n_k}}
+ +2^{-L}\ind_{\{1^t\in D\}} .
+\]
+For $d\ge2$, $t\ge1$, we have $P_d(t)=\Prob(\sigma(m^d-1)>t)$ and
+$0<P_d(t)\le H_d(t)\le1$. Conditional on an endpoint above
+the start, the survival probability is $P_d(t)/H_d(t)=N(A)/N(E)$.
+\end{corollary}
+\begin{proof}
+Divide the counts by $|\B_t|=2^t$, using $n_k\le t-k-1$ for
+$k<L$. The events are nested and both include the all-odd word.
+\end{proof}
+
+A test $G(j,s)$ returns true or false at time $j$ and odd count $s$.
+With $n$ free bits left define
+\[
+ D_G(n,j,s)=
+ \begin{cases}
+ 0,&G(j,s)\text{ fails},\\
+ 1,&G(j,s)\text{ passes and }n=0,\\
+ D_G(n-1,j+1,s+1)+D_G(n-1,j+1,s),
+   &G(j,s)\text{ passes and }n>0 .
+ \end{cases}
+\]
+
+\begin{proposition}[Free suffix recursion]\label{prop:recursion}
+Given $q$ ones and $r$ zeros followed by free bits, all cut off at
+$t$, put $j_0=\min(t,q+r)$, $s_0=\min(t,q)$. The number of suffixes
+passing $G$ at all times from zero to $t$ is zero if
+$G(i,\min(i,q))$ fails for some $0\le i\le j_0$. Otherwise it is
+$D_G(t-j_0,j_0,s_0)$.
+\end{proposition}
+\begin{proof}
+Through any prefix of length $i$ the count is
+$\min(i,q)+s_{\max(i-q-r,0)}(b)$. This follows by adding each
+successive bit, with the two changes of rule at $q$ and $q+r$.
+Test the forced part directly. For the remaining choices, the test
+at the current state must pass and the empty suffix then contributes
+one. Every nonempty suffix splits uniquely into its first bit and
+the rest. The next count increases by that bit, giving the recursion.
+\end{proof}
+
+\begin{corollary}[Computing both numerators]\label{cor:tally}
+Let $d\ge2$ and $t\ge1$. Take $G_A(j,s)$ to mean $j=0$ or $3^s>2^j$, and $G_E(j,s)$ to
+mean $j\ne t$ or $3^s>2^j$. With $q=dk$ in
+Proposition~\ref{prop:recursion} the two outputs are $N_k(A)$ and
+$N_k(E)$. Substituting them in Corollary~\ref{cor:probability}
+computes both counts with the same last term $2^{t-L}$.
+\end{corollary}
+\begin{proof}
+The tests impose the inequalities at exactly the requested times.
+Both tests pass on $1^t$ for $t>0$.
+\end{proof}
+
+\begin{proposition}[A finite sample]\label{prop:sample}
+For $t=14$ the block has $16\,384$ parameters. The two counts are
+\[
+\begin{array}{c|rrr}
+ d&2&3&4\\ \hline
+ N(E)&2572&6269&4120\\
+ N(A)&1152&3928&3072
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+Use $r_2=3$, $r_3=1$ and $r_4=4$ in the recursion just proved.
+For squares, list the contributions for $k=0,\ldots,6$ followed
+by the combined tail. For the endpoint and survival they are,
+respectively,
+\[
+ (268,368,464,512,448,256,128,128),\qquad
+ (0,0,0,256,384,256,128,128).
+\]
+Thus $1152$ of the $2572$ parameters ending above their start
+have survived.
+\end{proof}
+
+\section{The Square--Cube Transition}\label{sec:transition}
+
+The change of measure and the join test are in
+Lemmas~\ref{lem:tilt}--\ref{lem:join}. Readers interested in
+the joint laws can then use the local and constrained bounds
+in Lemmas~\ref{lem:atom} and~\ref{lem:ballot}, and the waiting
+time identity in Lemma~\ref{lem:waiting}, before turning to
+Sections~\ref{sec:bridge} and~\ref{sec:profile}. The lower
+bounds here give a separate elementary proof of the orders and
+lead to the recovery construction.
+
+\subsection{Choosing the bias of the suffix}
+
+We return to $d\ge2$ and $t\ge1$. Write $S_j$ for the number
+of ones in the first $j$ letters of a word. Taking logarithms
+in the two tests of Corollary~\ref{cor:actual} gives
+\[
+ \safe=\{S_j>\alpha j,\ 1\le j\le t\},\qquad
+ \high=\{S_t\ge b_t\}.
+\]
+Thus $\Prob(\safe)=P_d(t)$ and $\Prob(\high)=H_d(t)$.
+We use the distribution of Theorem~\ref{thm:law}.
+For comparison with \cite[Section~6]{Ram}, the base-two survival
+rates there are $I_2/\log 2$ and $I_d/\log 2$. We treat the
+two tests together, retaining the lowest possible endpoint in
+the lower bound for higher degrees.
+
+For $1/2<q<1$ put
+\[
+ B=\frac{1}{2(1-q)},\qquad Z=\frac{1-q}{q},\qquad
+ \rho=\frac{(2q)^d}{2},\qquad J(q)=-\log B-\alpha\log Z .
+\]
+We sometimes write $B(q)$ to display the bias. The value
+$q_2=2^{-1/2}$ locates the transition, whereas the bias used
+for squares is $\alpha$. The inverse odds satisfy $0<Z<1$.
+Our normalization is
+$\scl_t=B^t Z^{b_t}$. The dependence on $q$ will be understood.
+
+\begin{lemma}[Two choices of bias]\label{lem:tilt}
+We have $Z e^{-tJ(q)}\le\scl_t\le e^{-tJ(q)}$.
+For $d=2$ choose $q=\alpha$. Then $J(q)=I_2$ and $0<\rho<1$.
+For $d\ge3$ choose $q=q_d$. Then $1/2<q<\alpha$,
+$J(q)=I_d$ and $\rho=1$. For $d\ge3$ we have $0<I_d<I_2$
+and the identity for $I_2-I_d$ in Theorem~\ref{thm:rates}.
+\end{lemma}
+\begin{proof}
+The scale bounds follow from $0<b_t-\alpha t\le1$.
+The comparisons $3^{63}<2^{100}$ and $8<9$ give
+$63/100<\alpha<2/3$. Since $(2q_d)^d=2$ and
+$(2\cdot63/100)^3>2$, we have $q_d<63/100$ for $d\ge3$.
+Also $2\alpha^2<1$. For $0<u,q<1$ write
+\[
+ D(u,q)=u\log(2q)+(1-u)\log(2(1-q)).
+\]
+Expansion gives $J(q)=D(\alpha,q)$. In higher degree use
+$\log(2q_d)=(\log2)/d$ to obtain $I_d$.
+For $q\ne u$, the strict inequality $\log x<x-1$ at $q/u$
+and $(1-q)/(1-u)$ gives $D(u,q)<D(u,u)$. In particular,
+$D(q,q)>D(q,1/2)=0$ for $q>1/2$. When $1/2<q\le\alpha$,
+\[
+ J(q)-D(q,q)=(\alpha-q)\log(q/(1-q))\ge0 .
+\]
+Taking $u=\alpha$ proves the strict upper comparison, and
+subtraction gives the stated entropy identity.
+
+For the numerical comparison in the introduction, cubing and
+the logarithm series give
+$0.629960524<q_3<0.629960526$ and
+$0.630929753<\alpha<0.630929755$.
+For example, bound $\log y$ for $y=2,3$ by
+$2\sum_{i=0}^{19}x^{2i+1}/(2i+1)$ with $x=(y-1)/(y+1)$,
+adding at most $2x^{41}/(41(1-x^2))$ for the tail.
+In the entropy identity write each term $a\log(a/b)$ as
+$a-b+b(x^2/2-x^3/6+E)$ with $x=(a-b)/b$.
+The linear terms cancel, and $|E|\le |x|^4/(1-|x|)$.
+Substitution of the indicated intervals gives the bounds on
+$I_2-I_3$.
+\end{proof}
+
+Assume henceforth that $b_t+r\le t$, as holds for all sufficiently
+large $t$ at fixed $d$. Let
+\[
+ K=\lceil b_t/d\rceil,\qquad L_k=t-dk-r\quad(0\le k<K).
+\]
+All these lengths are positive. For such $k$ and any word event
+$U$ let $p_k(U)$ denote the contribution of the layer $k$ to
+$\Prob(U)$, including its factor $2^{-k-1}$.
+
+\begin{lemma}[Cutoff]\label{lem:cut}
+For either event and in fact for any $U$,
+\[
+ 0\le\Prob(U)-\sum_{k<K}p_k(U)\le 2^{-K}\le\scl_t\rho^K .
+\]
+\end{lemma}
+\begin{proof}
+Since $K\le\lceil t/d\rceil$, the sum of all omitted layer masses
+is $2^{-K}$, including the all-ones term. The last inequality is
+equivalent to $1\le B^t Z^{b_t}(2q)^{dK}$. It follows from
+$BZ(2q)=1$, $B,2q>1$ and $b_t\le\min(t,dK)$.
+\end{proof}
+
+Under $\Prob_q$ the suffix bits are independent with probability
+$q$ of a one. Let $S_i$ now count ones in the first $i$ letters of
+this suffix. For $L=L_k$ put
+\[
+ M_{k,h}(U)=
+ \Prob_q\{dk+S_L=b_t+h,\quad 1^{dk}0^r\,w\in U\},
+ \qquad C_d(q)=\frac{1}{2B^r}.
+\]
+Here $w$ is the random suffix. The symbol $U$ always refers to
+the full word.
+
+\begin{lemma}[Layer identity]\label{lem:measure}
+For $U\subseteq\high$ and $0\le k<K$,
+\[
+ p_k(U)=\scl_t C_d(q)\rho^k\sum_{h=0}^t Z^h M_{k,h}(U).
+\]
+\end{lemma}
+\begin{proof}
+The suffix has probability $\wt_q(w)=q^{S_L}(1-q)^{L-S_L}$.
+Direct cancellation yields $B^L Z^{S_L}\wt_q(w)=2^{-L}$.
+Substitute $dk+S_L=b_t+h$ and $dk+r+L=t$, then use
+$BZ(2q)=1$. The probability $2^{-k-1-L}$ of this word in its
+layer becomes $\scl_t C_d(q)\rho^k Z^h\wt_q(w)$. Every word
+in this layer belonging to $U$ occurs at exactly one $h$ in the displayed sum.
+\end{proof}
+
+\begin{lemma}[The join]\label{lem:join}
+Put $a_k=dk-\alpha(dk+r)$, $b=b_t+h-\alpha t$ and
+$W_i=S_i-\alpha i$. Then $0<b\le h+1$ and on the event
+$dk+S_L=b_t+h$ we have $a_k+W_L=b$.
+The full word belongs to $\safe$ precisely when
+$a_k+W_i>0$ for $0\le i\le L$.
+At the specified endpoint, either of the following suffices
+for survival.
+\begin{enumerate}
+\item $a_k>0$ and $W_i\ge0$ for all $i$,
+\item $W_{L-i}-W_L\ge0$ for all $0\le i\le L$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+During the ones the excess increases. During the prescribed
+zeros it decreases to $a_k$, so the test at the join is necessary
+and covers the entire forced prefix. Every later height has the
+stated form. In the reverse direction it can be written as
+$b+W_{L-i}-W_L$.
+\end{proof}
+
+\subsection{Finite estimates for binary paths}
+
+In this subsection $0<\theta<1$ is fixed. Write $v=\theta(1-\theta)$,
+$X_n=S_n-n\theta$ and $R_n=\sqrt{n+1}$ under $\Prob_\theta$.
+We derive the estimates with constants to make their uniformity
+in the starting and ending heights explicit.
+
+\paragraph{A point mass from a tail.}
+
+\begin{lemma}[Discrete integration by parts]\label{lem:moments}
+For any $f\colon\N\to\R$ and $n\ge0$,
+\[
+ \E_\theta[X_{n+1} f(S_{n+1})]
+  =(n+1)v\,\E_\theta[f(S_n+1)-f(S_n)] .
+\]
+For $m\ge0$,
+\[
+ \E_\theta X_m=0,\qquad
+ \E_\theta X_m^2=mv,\qquad \E_\theta X_m^4\le3m^2v,
+ \qquad
+ \frac{v\sqrt m}{8}\le\E_\theta|X_m|\le\sqrt m .
+\]
+\end{lemma}
+\begin{proof}
+Condition on the first bit. Its centered contribution to the
+left side is $v\,\E_\theta[f(S_n+1)-f(S_n)]$. For the remaining
+$n$ centered bits apply induction with $f(\cdot+1)$ and $f$,
+averaging with weights $\theta,1-\theta$. This adds $n$ copies
+of the same contribution. At $n=0$ the first bit is the entire
+word.
+
+Test with $1$, $j-(n+1)\theta$ and $(j-(n+1)\theta)^3$ in turn.
+The first two choices give the mean and variance. In the last
+case the difference is
+$3X_n^2+(3-6\theta)X_n+3\theta^2-3\theta+1$, so
+\[
+ \E_\theta X_{n+1}^4=(n+1)v(3nv+3\theta^2-3\theta+1)
+   \le 3(n+1)^2v .
+\]
+For $m>0$ set $s=\sqrt m$. The upper bound for the absolute moment
+follows from $2s|x|\le x^2+s^2$. For the lower bound use
+$4s^2x^2\le 8s^3|x|+x^4$, considering $|x|\le2s$ and $|x|\ge2s$
+separately. Taking expectations gives $m^2v\le8s^3\E_\theta|X_m|$.
+The assertions for $m=0$ are immediate.
+\end{proof}
+
+\begin{lemma}[Local mass]\label{lem:atom}
+Let $p_n(j)=\Prob_\theta(S_n=j)$ for $j\ge0$. Then
+\[
+ p_n(j)R_n\le 1/v .
+\]
+If $|j-(n+1)\theta|\le C$ and $32C\le vR_n$, then
+$p_n(j)R_n\ge1/32$.
+\end{lemma}
+\begin{proof}
+With $f(s)=\ind_{\{s>j\}}$, Lemma~\ref{lem:moments} gives
+\[
+ (n+1)v p_n(j)=\E_\theta[X_{n+1}\ind_{\{S_{n+1}>j\}}].
+\]
+Bound the right side by $\E_\theta|X_{n+1}|$ for the upper bound.
+For $|y|\le C$ the inequality
+$|x|\le2x\ind_{\{x>y\}}-x+2C$ holds on both sides of the
+threshold. Use $x=X_{n+1}$ and $y=j-(n+1)\theta$.
+Then $vR_n/8\le2(n+1)vp_n(j)+2C$. The hypothesis on $C$
+gives the stated lower bound.
+\end{proof}
+
+\paragraph{One barrier and two ends.}
+
+\begin{lemma}[One barrier]\label{lem:one}
+For $\epsilon=1$ or $-1$ let
+$F_n(a)=\Prob_\theta\{a+\epsilon X_i\ge0,\ 0\le i\le n\}$.
+For $a\ge0$,
+\[
+ R_n F_n(a)\le 3(a+1)/v .
+\]
+\end{lemma}
+\begin{proof}
+Fix $R\ge1$. For all $-1\le a\le R+1$ we prove by induction
+\[
+ (n+1)RvF_n(a)\le G_n(a),\qquad
+ G_n(a)=(n+1)(a+1)v+(a+1)(R+1-a)R .
+\]
+For $a<0$ the probability is zero. For $a+1\ge R$ the first
+term suffices. On the remaining interval $0\le a<R-1$, the
+quadratic term alone is at least $Rv$ when $n=0$.
+After one bit the new height $a'$ belongs to $[-1,R+1]$.
+Its mean is $a$ and its variance is $v$, so
+$\E_\theta G_n(a')=G_n(a)-Rv$. Using
+$F_{n+1}(a)=\E_\theta F_n(a')$ and bounding one extra copy
+of $F_{n+1}(a)$ by one gives
+\[
+ (n+2)RvF_{n+1}(a)\le \E_\theta G_n(a')+Rv
+   =G_n(a)\le G_{n+1}(a).
+\]
+Set $R=R_n$ and divide by $R^2$. For $0\le a\le R+1$, use
+$R+1-a\le2R$ and $v\le1$. For larger $a$ use $F_n(a)\le1$.
+\end{proof}
+
+\begin{lemma}[Constrained endpoint]\label{lem:ballot}
+For $a,b\ge0$ and $n\ge0$,
+\[
+ \Prob_\theta\{a+X_i\ge0\ (0\le i\le n),\ a+X_n=b\}
+ \le \frac{72(a+1)(b+1)}{v^3 R_n^3}.
+\]
+\end{lemma}
+\begin{proof}
+Take two edge blocks of length $m=\lfloor n/3\rfloor$ and a
+middle block of length $\ell=n-2m\ge m$. The first block survives
+from $a$. Reading the last block backwards with negated increments
+requires survival from $b$. Reversing a word preserves its weight.
+By Lemma~\ref{lem:one} these two independent tests cost at most
+$3(a+1)/(vR_m)$ and $3(b+1)/(vR_m)$.
+For fixed edge words at most one count in the middle can give
+the prescribed endpoint. By Lemma~\ref{lem:atom} its probability
+is at most $1/(vR_\ell)$, including the case of an impossible
+endpoint. Multiplication is justified by the product of the three
+word weights. Since $R_n\le2R_m$, the bound follows.
+\end{proof}
+
+\paragraph{A lower bound from cyclic readings.}
+
+\begin{lemma}[Number of good starting indices]\label{lem:rot}
+Let $Y_0=0,\ldots,Y_n$ be partial sums of increments each at
+most one. At least $Y_n$ of the $n$ choices of a cyclic starting
+index give nonnegative partial sums throughout, counting indices
+even for periodic words.
+
+In particular, consider $Y_i=\epsilon(S_i-\theta i)$ with either
+sign. Let $A$ depend only on $S_n$, and suppose $Y_n\ge D$ on
+$A$. For any $0<q<1$,
+\[
+ D\Prob_q(A)\le
+ n\Prob_q\{A,\ Y_i\ge0\ (0\le i\le n)\}.
+\]
+\end{lemma}
+\begin{proof}
+Let $m=\min_{0\le j\le n}Y_j$ and set $V_n=Y_n+m$.
+Scan backwards by $V_i=\min(Y_i,V_{i+1})$. Then $V_0\le m$,
+$V_i\le Y_j$ for $i\le j\le n$, and $V_i\le Y_n+m$.
+If $V_{i+1}>V_i$ we have $V_i=Y_i$. Starting after the first
+$i$ increments, all sums before wrapping are nonnegative since
+$Y_j\ge Y_i$ for $j\ge i$. After wrapping, the sums are
+$Y_n+Y_j-Y_i\ge0$. Also $V_{i+1}-V_i\le Y_{i+1}-Y_i\le1$
+in this case. Hence the number of good starts is at least
+$V_n-V_0\ge Y_n$.
+
+On $A$ apply this deterministic bound and sum over words with
+weights $\wt_q$. Each rotation permutes the words preserving both
+$A$ and their weights. Each starting index therefore gives the
+same total mass of good readings.
+\end{proof}
+
+\subsection{Squares}
+
+Take $d=2$, $r=3$ and $q=\alpha$ in the layer identity. We
+use $v=\alpha(1-\alpha)$ and the notation $R_n=\sqrt{n+1}$.
+
+\begin{lemma}[Geometric weights]\label{lem:geom}
+For $0<x<1$, $N\ge0$, let $Q(j)=(j+1)^2$ and
+$G(x)=(1+x)/(1-x)^3$. Then
+$\sum_{j<N}x^j Q(j)\le G(x)$ and $x^NQ(N)\le G(x)$.
+\end{lemma}
+\begin{proof}
+Put $U_j=x^j((1-x)^2j^2+2(1-x)j+1+x)$. Expansion gives
+$U_j-U_{j+1}=(1-x)^3x^jQ(j)$. Telescope and use $U_N\ge0$.
+The second claim follows from the first with cutoff $N+1$.
+\end{proof}
+
+\begin{proposition}[Square upper bounds]\label{prop:squp}
+For $t\ge24$ we have $P_2(t)R_t^3\ll\scl_t$ and
+$H_2(t)R_t\ll\scl_t$ with absolute constants.
+\end{proposition}
+\begin{proof}
+The bound $\alpha<2/3$ gives $b_t+3\le t$ and, for $k<K$,
+$2k<b_t\le\alpha t+1$. Hence $t+1\le9(L_k+1)$.
+For $U=\high$ take $p=1$ and $A=1/v$.
+For $U=\safe$ take $p=3$ and $A=288/v^3$. We claim
+\[
+ M_{k,h}(U)R_{L_k}^p\le A Q(k)Q(h).
+\]
+For the endpoint the count is prescribed, so
+Lemma~\ref{lem:atom} suffices. For survival the mass vanishes
+if $a_k\le0$. Otherwise Lemmas~\ref{lem:join} and
+\ref{lem:ballot} bound the left side by
+$72(2k+1)(h+2)/v^3$. Each linear factor is bounded by twice
+the corresponding $Q$.
+
+Replacing $R_{L_k}$ by $R_t$ costs at most $27$. Apply
+Lemma~\ref{lem:measure} and sum first over $h$ and then over $k$.
+Lemma~\ref{lem:geom} gives the upper bound
+\[
+ R_t^p\sum_{k<K}p_k(U)
+ \le \scl_t\,27 A C_2(q)G(Z)G(\rho).
+\]
+For the rest, $t<2b_t\le4K$, so
+$R_t^p\le(t+1)^2\le16Q(K)$. Lemmas~\ref{lem:cut} and
+\ref{lem:geom} give a further $16\scl_tG(\rho)$ at most.
+\end{proof}
+
+\begin{proposition}[A common lower layer]\label{prop:sqlo}
+For $t\ge24$, $L=t-9$ and $96\le vR_L$ we have
+\[
+ \min\{P_2(t)R_t^3,H_2(t)R_t\}
+ \ \ge\ \scl_t C_2(q)\rho^3 Z^2/32 .
+\]
+\end{proposition}
+\begin{proof}
+Take $k=3<K$ and $h=2$. The prefix $1^6 0^3$ ends at height
+$6-9\alpha>0$. We need $s=b_t-4$ ones in the suffix.
+The bounds $63/100<\alpha<2/3$ give
+\[
+ s-\alpha L\ge1,\qquad |s-(L+1)\alpha|\le3.
+\]
+Lemma~\ref{lem:atom} gives $\Prob_q(S_L=s)R_t\ge1/32$,
+since $R_t\ge R_L$. Every such suffix has the desired endpoint.
+Apply Lemma~\ref{lem:rot} with $D=1$ to $S_i-\alpha i$.
+At least a fraction $1/L$ of the mass also has nonnegative
+centered sums. With the positive height at the join these words
+survive by Lemma~\ref{lem:join}. Use $L\le R_t^2$ and take this
+single term in Lemma~\ref{lem:measure}. The size condition holds
+eventually since $v>0$ and $L=t-9$.
+\end{proof}
+
+\subsection{Higher powers}\label{sec:high}
+
+Take $d\ge3$ and $q=q_d$. We now have $\rho=1$. At fixed
+$h$ the required number of zeros in a suffix of length $L_k$ is
+$t-r-b_t-h$, independent of $k$. The next identity lets us add
+probabilities from these different lengths.
+
+\begin{lemma}[Waiting for a zero]\label{lem:waiting}
+Let $0<q<1$, $p=1-q$ and $A_s(n)=\Prob_q(n-S_n=s)$ for
+$s,n\ge0$. Then
+\[
+ p\sum_{n<N}A_s(n)=\Prob_q(N-S_N>s)\le1.
+\]
+If $N>0$, $c\ge0$ and $s+Nc\le Np$ then
+$\sum_{n<N} A_s(n)\ge c$. Also $q^d A_s(n)\le A_s(L)$ for
+$n\le L\le n+d$.
+\end{lemma}
+\begin{proof}
+The probability of more than $s$ zeros increases by $pA_s(n)$
+when the length changes from $n$ to $n+1$. For the lower bound use
+$Np=\E_q(N-S_N)\le s+N\Prob_q(N-S_N>s)$. For the last inequality,
+each extra bit can be prescribed to be one at a cost of $q$.
+\end{proof}
+
+\begin{proposition}[Higher-degree upper bound]\label{prop:hiup}
+If $b_t+r\le t$, then
+\[
+ H_d(t)\le\scl_t\big(1+C_d(q)G(Z)/(1-q)\big).
+\]
+\end{proposition}
+\begin{proof}
+For fixed $h$ sum $M_{k,h}(\high)$ over $k<K$. If $t-r-b_t-h<0$
+all terms vanish. Otherwise, since all $L_k$ are distinct,
+Lemma~\ref{lem:waiting} bounds the sum by $1/(1-q)$.
+Apply the layer identity,
+$\sum_{h=0}^t Z^h\le G(Z)$ and the cutoff bound with $\rho=1$.
+\end{proof}
+
+For a lower bound on survival we fix $h=0$ and put
+$s=t-r-b_t$. We need simultaneously many suffix lengths carrying
+the count $s$ and a positive fraction of good reverse readings at
+those lengths.
+
+\begin{lemma}[A window of lengths]\label{lem:window}
+Put $c=(\alpha-q)/40>0$. If $tc\ge d+r+2$ then $s\ge0$ and
+there exists an integer $N>0$ with
+\[
+ N+d+r\le t,\qquad s+Nc\le N(1-q),\qquad
+ (1-\alpha+c)(N+d)\le s .
+\]
+\end{lemma}
+\begin{proof}
+Take $N=\lfloor t-10tc\rfloor$. Since $10c\le1/2$ and
+$tc\ge2$, this is positive. The first inequality follows from
+$10tc\ge d+r$. The bounds on $b_t$ give
+\[
+ (1-\alpha)t-r-1\le s\le(1-\alpha)t ,
+\]
+with positive lower bound by $1-\alpha>1/3$ and $tc\ge d+r+2$.
+As $t-N<10tc+1$ and $(\alpha-q)t=40tc$, we get
+\[
+ N(1-q)-s-Nc\ge 40tc-(t-N)-tc>0.
+\]
+Finally
+\[
+ s-(1-\alpha+c)(N+d)
+ \ge (10tc-d)/3-r-1-tc\ge0 .
+\]
+\end{proof}
+
+\begin{lemma}[Rounding the lengths]\label{lem:padding}
+With the window of Lemma~\ref{lem:window},
+\[
+ \sum_{k<K}M_{k,0}(\safe)\ge c^2 q^d/d .
+\]
+\end{lemma}
+\begin{proof}
+First take a layer with $L=L_k\le N+d$. On the event of exactly
+$s$ suffix zeros we have
+\[
+ \alpha L-S_L=s-(1-\alpha)L\ge cL.
+\]
+Apply Lemma~\ref{lem:rot} to the increments of
+$\alpha i-S_i$ on this event. Reversal preserves the count and
+the weight. Thus at least a fraction $c$ of its probability
+satisfies the reverse condition of Lemma~\ref{lem:join}.
+Every such word has $dk+S_L=b_t$ and survives, so
+$M_{k,0}(\safe)\ge c A_s(L)$.
+
+Next consider $s\le n<N$. The integer
+\[
+ k=\left\lfloor\frac{t-r-n-1}{d}\right\rfloor
+\]
+satisfies $0\le k<K$ and $n<L_k\le n+d\le N+d$. Indeed the
+numerator is nonnegative and $dk<t-r-n\le b_t$.
+The strict increase in length avoids landing on the omitted
+layer when $n=s$. Fill the difference with ones for the count
+estimate, then apply the preceding rotation bound at length $L_k$.
+Lemma~\ref{lem:waiting} gives
+\[
+ c q^d A_s(n)
+ \le\sum_{\substack{k<K\\ n<L_k\le n+d}}M_{k,0}(\safe) .
+\]
+This also holds when $n<s$, since the left side vanishes.
+Each fixed $L_k$ occurs for at most $d$ integers $n$. Summing the
+inequality over $n<N$ and using $\sum_{n<N}A_s(n)\ge c$ proves
+the result.
+\end{proof}
+
+\begin{proposition}[Higher-degree lower bound]\label{prop:hilo}
+Under the size condition of Lemma~\ref{lem:window},
+\[
+ P_d(t)\ge \scl_t C_d(q)c^2 q^d/d.
+\]
+\end{proposition}
+\begin{proof}
+Keep $h=0$ in every retained layer of Lemma~\ref{lem:measure},
+use $\rho=1$, and apply Lemma~\ref{lem:padding}.
+\end{proof}
+
+\subsection{Paths that return above the start}
+
+There is extra information in the lower bound just obtained. We
+can keep the terminal count unchanged while forcing a descent.
+
+\begin{corollary}[Recovery at the lowest endpoint]\label{cor:recovery}
+For fixed $d\ge3$ and all sufficiently large $t$,
+\[
+ \Prob(\high\setminus\safe,\ S_t=b_t)
+ \ \ge\ 2^{1-d}\scl_t C_d(q)c^2 q^d/d ,
+\]
+where $S_t$ counts ones in the full word.
+\end{corollary}
+\begin{proof}
+Let $E_t$ consist of the surviving pairs $(k,w)$ with $k<K$
+and $dk+S_{L_k}(w)=b_t$. The proof of
+Proposition~\ref{prop:hilo} gives
+$\Prob(E_t)\ge\scl_t C_d(q)c^2 q^d/d$. Every such $k$ is
+positive, since $k=0$ forces an even first step. Send
+\[
+ (k,w)\longmapsto(k-1,w1^d).
+\]
+The new suffix has length $L_{k-1}=L_k+d$. This map is injective
+and the probability of each pair changes from $2^{-k-1-L_k}$
+to $2^{-k-L_k-d}$. The terminal excess is still $\ph$. At the
+positive time $t-d$, just before the last $d$ ones, the excess is
+$\ph-d(1-\alpha)<0$, since $\alpha<2/3$. Thus every image
+has descended and then finished above its start. Summing the
+new probabilities proves the claim.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:rates}]
+For squares combine Propositions~\ref{prop:squp} and
+\ref{prop:sqlo}. The inequalities
+$\sqrt t\le R_t\le2\sqrt t$ hold for $t\ge1$. For higher degrees
+we have $P_d(t)\le H_d(t)$, so Propositions~\ref{prop:hiup}
+and~\ref{prop:hilo} bound both probabilities above and below.
+All size conditions hold eventually for each fixed degree.
+Lemma~\ref{lem:tilt} converts $\scl_t$ to $e^{-I_dt}$ with
+constant factors. Dividing by the endpoint probability gives the
+claimed orders. Finally Corollary~\ref{cor:recovery} and
+Proposition~\ref{prop:hiup} give a positive lower bound, depending
+only on $d$, for $1-P_d(t)/H_d(t)$ in higher degrees.
+\end{proof}
+
+\section{Positive Bridges and the Square Case}\label{sec:bridge}
+
+To find the leading factor for squares, we need the probability
+of a positive path between two bounded heights. The endpoint
+can approach an atom of a ladder height distribution arbitrarily
+closely. For instance, when the endpoint is $\ph$, the value
+$\ph=\lceil t\alpha\rceil-t\alpha$ is itself a possible positive
+height at time $t$. A local estimate must retain the strict
+boundary even there.
+
+\subsection{A positive path with one prescribed end}
+
+Under $\Prob_\alpha$ let $X_j=S_j-\alpha j$ and
+$c_\alpha=(2\pi\alpha(1-\alpha))^{-1/2}$. For either sign define
+the masses
+\[
+ Q_n^\pm(x)=\Prob_\alpha\{\pm X_j>0\ (1\le j\le n),\
+                                      \pm X_n=x\},\qquad
+ U^\pm(a)=\sum_{n\ge0}\sum_{0\le x<a}Q_n^\pm(x).
+\]
+Sums over heights run over the support of the indicated masses.
+Thus $Q_0^\pm$ has unit mass at zero and $U^\pm(0)=0$.
+For $a>0$,
+\begin{equation}\label{eq:renewalbound}
+                    1\le U^\pm(a)\ll(1+a)^2 .
+\end{equation}
+Indeed Lemma~\ref{lem:ballot} applies to each mass with initial
+height zero, using $1-\alpha$ on the negative side by exchanging
+the bits. At each time the possible heights have spacing one.
+
+Write $p_n^\pm$ for the unrestricted mass function of $\pm X_n$.
+In the next argument positive means strictly positive at every
+nonempty prefix. Write $s(w)$ for the final height of a word,
+with the chosen sign.
+
+\begin{lemma}[A marked step]\label{lem:marked}
+For either sign, $n\ge1$ and $x>0$,
+\begin{equation}\label{eq:wh}
+      n Q_n^\pm(x)=\sum_{j=0}^{n-1}\sum_{0\le u<x}
+                              Q_j^\pm(u)p_{n-j}^\pm(x-u).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every word splits uniquely as $dp$ at its minimum, including
+time zero as a possible minimum. Every nonempty suffix of $d$
+has negative height and $p$ is positive. These two properties
+also characterize the split. Uniqueness holds because no
+nonempty interval of increments can sum to zero.
+
+Mark one of the $n$ steps of a positive word of height $x$.
+Let $a$ end with the marked step and split the remainder as $dp$.
+Send the marked word to the ordered pair
+\[
+                   (a,dp)\longmapsto(da,p).
+\]
+The first word has $s(da)=s(ad)>0$, and the second is positive.
+Conversely, given any word of positive final height and a
+positive second word $p$, split the first at its minimum as $da$.
+Here $a$ is positive and nonempty since $s(d)\le0$.
+The word $adp$ is positive. Indeed it is positive up to the mark
+at the end of $a$, and its minimum from the mark onwards is
+$s(ad)>0$. Both constructions recover the indicated minimum
+splits, so they are inverse even for empty $d$ or $p$.
+
+This permutation of letters preserves the Bernoulli weight.
+Grouping the pairs by the length $j$ and height $u$ of $p$ proves
+the recurrence. This is the shifted-lattice recurrence in
+\cite[eqs.~(42)--(43)]{VW}. See also Denisov, Tarasov and
+Wachtel~\cite[eq.~(44)]{DTW} for the integer lattice.
+A related weighted survival identity is used in
+\cite[Lemma~6]{WW} to control the endpoint of a long excursion.
+\end{proof}
+
+\begin{lemma}[Local mass at a bounded displacement]\label{lem:stirling}
+For fixed $A>0$ and $N\to\infty$,
+$\sqrt{N+1}\,p_N^\pm(w)=c_\alpha+o_A(1)$ uniformly for
+$|w|\le A$ in the corresponding lattice $\Z\mp N\alpha$.
+\end{lemma}
+\begin{proof}
+Put $q=\alpha$, $k=Nq\pm w$ and $l=N-k$. For large $N$ both $k$ and $l$
+are positive integers. Stirling's formula applied to the three
+factorials gives, uniformly since $k/N\to q$ and $l/N\to1-q$,
+\[
+ \binom Nk q^k(1-q)^l=(1+o(1))
+          \sqrt{\frac{N}{2\pi k l}}\,R,\qquad
+ R=\left(\frac{Nq}k\right)^k\left(\frac{N(1-q)}l\right)^l.
+\]
+The bounds $1-1/u\le\log u\le u-1$ for $u>0$ give
+\[
+          -\frac{(k-Nq)^2}{Nq(1-q)}\le\log R\le0.
+\]
+This proves the estimate.
+\end{proof}
+
+We include a proof of the bounded-height case of
+\cite[Theorem~5]{VW}. Their strict ladder renewal function
+agrees with $U^\pm$ for the corresponding sign, since reversing
+a word turns positivity into a strict record at its last step.
+
+\begin{lemma}[One positive end]\label{lem:positive}
+As $n\to\infty$, for either sign and each fixed $A>0$,
+\[
+ n^{3/2}Q_n^\pm(x)=c_\alpha U^\pm(x)+o_A(1)
+\]
+uniformly for $0<x\le A$ with $x\in\Z\mp n\alpha$.
+\end{lemma}
+\begin{proof}
+We give the positive case and write $p_n=p_n^+$. Multiply~\eqref{eq:wh} by $R_n$.
+We may include $j=n$ since $p_0(x-u)=0$ for $u<x$.
+
+For $2j\le n$ and each fixed $j$, we have $u+\alpha j$ integral,
+so $x-u$ is compatible at time $n-j$. Lemma~\ref{lem:stirling}
+and $R_n/R_{n-j}\to1$ give $R_np_{n-j}(x-u)=c_\alpha+o_A(1)$
+uniformly for the retained heights. There are at most $1+A$
+such heights at each time. By Lemmas~\ref{lem:atom}
+and~\ref{lem:ballot}, the total at each $j$, and also the
+corresponding contribution to $c_\alpha U^+(x)$, are
+$O_A(R_j^{-3})$. This summable majorant allows us to sum the
+errors, by truncating at a fixed $j$ and then removing the
+truncation.
+
+For the other half put $\ell=n-j$, so $2\ell<n$. At each
+$\ell$ the scaled contribution is
+\[
+       \ll_A\frac{R_n}{R_{n-\ell}^3R_\ell}
+       \ll_A\frac{1}{(n-\ell+1)R_\ell}\ll_A R_\ell^{-3}.
+\]
+It tends to zero for each fixed $\ell$, uniformly in $x$.
+Again sum by domination. This proves the claim with $nR_n$ on
+the left. Since $U^+$ is bounded on the interval, replacing
+$nR_n$ by $n^{3/2}$ or $R_n^3$ makes a uniform $o_A(1)$ change.
+The same proof works with signs reversed.
+\end{proof}
+
+\subsection{Two moving ends}
+
+\begin{theorem}[A bounded bridge]\label{thm:bridge}
+Let
+\[
+ K_n(a,b)=\Prob_\alpha\{a+X_j>0\ (0\le j\le n),\ a+X_n=b\}.
+\]
+For fixed $A>0$, uniformly over $0<a,b\le A$ with
+$b-a\in\Z-n\alpha$,
+\begin{equation}\label{eq:bridge}
+            n^{3/2}K_n(a,b)=c_\alpha U^-(a)U^+(b)+o_A(1).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Split at the minimum of height $y$. Read the initial segment
+backwards and reverse the sign of its increments. This gives
+a positive path ending at $a-y$, while the remaining positive
+path ends at $b-y$. The correspondence preserves weights, so
+\[
+ K_n(a,b)=\sum_{j=0}^n\sum_{0<y\le\min(a,b)}
+                       Q_j^-(a-y)Q_{n-j}^+(b-y).
+\]
+Multiply by $R_n^3=(n+1)^{3/2}$ and split the sum into
+$2j\le n$ and $2\ell<n$ with $\ell=n-j$. Write $U_{<k}^\pm$
+for the renewal functions restricted to times below $k$.
+Truncation gives an error $O_A(k^{-1/2})$ uniformly on $[0,A]$
+by Lemma~\ref{lem:ballot}, since there are at most $1+A$ heights
+per time in this range and $\sum_{j\ge k}R_j^{-3}\ll k^{-1/2}$.
+Extend all renewal functions by zero at nonpositive arguments.
+
+For the first half write $u=a-y$. The other height $b-a+u$ is
+compatible at time $n-j$. When this height is nonpositive its
+mass is zero for $n-j>0$. For fixed $j$, Lemma~\ref{lem:positive}
+and $R_n/R_{n-j}\to1$ allow us to replace the scaled second factor
+by $c_\alpha U^+_{<\lceil n/2\rceil}(b-a+u)$ with uniform
+$o_A(1)$ error. Both before and after replacement the sum at $j$
+is $O_A(R_j^{-3})$, by the ballot bound and~\eqref{eq:renewalbound}.
+As above, this summable bound allows the replacement in the
+whole half. Its contribution is therefore, up to $o_A(1)$,
+\[
+ c_\alpha\sum_{2j\le n}\sum_{0\le u<a}Q_j^-(u)
+               \sum_{2\ell<n}\ \sum_{\substack{0\le v<b\\b-v>a-u}}
+                                     Q_\ell^+(v).
+\]
+Applying the same argument to the other half reverses the
+strict inequality to $b-v<a-u$. In both sums the common
+index set before imposing either inequality is
+\[
+ \{(j,u):2j\le n,\ 0\le u<a\}
+ \ \times\ \{(\ell,v):2\ell<n,\ 0\le v<b\},
+\]
+with $u,v$ on their respective lattices. Equality would imply
+\[
+ b-a=v-u\in\Z-(j+\ell)\alpha,
+\]
+forcing $j+\ell=n$ by irrationality, whereas $j+\ell<n$ here.
+The two sums thus give the product
+$c_\alpha U^-_{<\lfloor n/2\rfloor+1}(a)
+U^+_{<\lceil n/2\rceil}(b)$ exactly. Remove the truncations
+and replace $R_n^3$ by $n^{3/2}$. The exclusion of equality
+uses no lower bound on the distance between the two heights.
+\end{proof}
+
+\subsection{The two profiles for squares}\label{sec:squareprofile}
+
+For $U=\safe,\high$, define a joint mass on $\N^2$ by
+\[
+ \mass_{U,t}(k,h)=\Prob\{U,\ v_2(m)=k,\ s_t(m^d-1)=b_t+h\}.
+\]
+Its total is $P_d(t)$ or $H_d(t)$ respectively. In this and the
+next section $o_{\ell^1}(1)$ means an array whose sum of absolute
+values over all $k,h\ge0$ tends to zero. Thus we can sum the
+formulas or condition on either event. We keep $Z,\rho,B$ from
+Lemma~\ref{lem:tilt} and write
+\[
+       \scl_t=e^{-I_dt} Z^{\ph},\qquad 0<\ph<1
+\]
+at the bias appropriate to $d$.
+
+\begin{lemma}[Large valuations for squares]\label{lem:squaretail}
+Let $d=2$, $q=\alpha$, $t\ge24$, $k\ge K$. Set $p=1$ for
+$U=\high$ and $p=3$ for $U=\safe$. For both events we have
+\[
+ t^{p/2}e^{I_2t}\mass_{U,t}(k,h)
+ \le 256\,\rho^k\frac{(k+1)^4}{(h+1)^2}.
+\]
+\end{lemma}
+\begin{proof}
+The probability of a single valuation is $2^{-k-1}$ for $k<t$,
+$2^{-t}$ for $k=t$ and zero thereafter. This counts $m=2^t$
+at its actual valuation, even when its word coincides with the
+words of other layers. By the proof of Lemma~\ref{lem:cut},
+$2^{-k}\le\scl_t\rho^k$ since $b_t\le2k$. In a nonempty cell
+$h\le t$ and $\alpha t<b_t\le2k$, so $t+1\le4(k+1)$.
+Now $t^{p/2}\le16(k+1)^2$ and
+$(h+1)^2\le16(k+1)^2$. Use $Z^{\ph}\le1$.
+\end{proof}
+
+\begin{theorem}[Square profiles, Main Theorem II(a)]\label{thm:squareprofile}
+Take $d=2$, $q=\alpha$, $a_k=2k-\alpha(2k+3)$ and
+$D_2=c_\alpha C_2(\alpha)$. Put $U^-(a)=0$ for $a\le0$. Then
+\begin{align}
+ t^{1/2}e^{I_2t}\mass_{\high,t}(k,h)
+   &=D_2\rho^k Z^{h+\ph}+o_{\ell^1}(1),\label{eq:sqh}\\
+ t^{3/2}e^{I_2t}\mass_{\safe,t}(k,h)
+   &=D_2\rho^k U^-(a_k) Z^{h+\ph} U^+(h+\ph)
+                                      +o_{\ell^1}(1).\label{eq:sqp}
+\end{align}
+In particular, with $A_2=\sum_{k\ge3}\rho^k U^-(a_k)$,
+\begin{align}
+ t^{1/2}e^{I_2t}H_2(t)
+      &=\frac{D_2 Z^{\ph}}{(1-\rho)(1-Z)}+o(1),\label{eq:sh}\\
+ t^{3/2}e^{I_2t}P_2(t)
+      &=D_2 A_2\sum_{h\ge0} Z^{h+\ph} U^+(h+\ph)+o(1).\label{eq:sp}
+\end{align}
+\end{theorem}
+\begin{proof}
+For fixed $k,h$ use Lemma~\ref{lem:measure} term by term.
+For large $t$ the suffix has length $L=t-2k-3$ and must go from
+$a_k$ to $b=h+\ph$. The required displacement
+$b-a_k=b_t+h-2k-\alpha L$ is compatible. For the endpoint, the
+unrestricted mass times $\sqrt L$ is $c_\alpha+o(1)$ by the
+binomial estimate in Lemma~\ref{lem:stirling}. By
+Lemma~\ref{lem:join} survival requires $a_k>0$, equivalently
+$k\ge3$, since $4/7<\alpha<2/3$. For these $k$ its tilted
+mass at the prescribed endpoint is exactly $K_L(a_k,b)$.
+For $k<3$ both the survival mass and $U^-(a_k)$ vanish.
+Apply Theorem~\ref{thm:bridge} and $L/t\to1$.
+
+For all retained indices $k<K$, the estimates in the proof of
+Proposition~\ref{prop:squp} bound both scaled arrays by
+a constant times $\rho^k Z^h(k+1)^2(h+1)^2$. The proposed main
+terms satisfy the same bound by~\eqref{eq:renewalbound}. For
+$k\ge K$ use Lemma~\ref{lem:squaretail}. Both majorants are
+summable over the full quadrant. Dominated convergence applied to
+the absolute cell errors proves the two joint estimates. Summing
+the products, using $U^-(a_k)=0$ for $k<3$, gives the last two
+formulas.
+\end{proof}
+
+The factor $U^+(h+\ph)$ records the cost of the last part of
+the path. The other factor $U^-(a_k)$ gives a bias on the
+initial valuation which remains after summing over endpoints.
+
+\section{Reversed Walks and Higher Powers}\label{sec:profile}
+
+For a fixed excess $h$ the suffix must contain exactly
+$s=t-r-b_t-h$ zeros, independently of $k$. This allows us to
+study the distribution of its length before testing survival.
+We shall then read the suffix backwards, starting at its specified
+terminal height.
+
+Fix $d\ge3$ and write $q=q_d$, $p=1-q$, $Z=p/q$, $\rho=1$,
+$\lambda=\lambda_d$ and $\sigma=\sigma_d$. Let
+\[
+ \phi(x)=\frac{e^{-x^2/2}}{\sqrt{2\pi}},\quad
+ G_t(k)=\frac{d}{\sigma\sqrt{t}}\,
+          \phi\left(\frac{dk-\lambda t}{\sigma\sqrt t}\right)
+             \quad(k\ge0),\qquad K_d=\frac{(2p)^{r-1}}d .
+\]
+
+\subsection{A local estimate and an absolute error}
+
+\begin{lemma}[Moving binomial mass]\label{lem:movingbin}
+Let $0<\theta<1$, $v=\theta(1-\theta)$ and $N\to\infty$.
+If $(j-N\theta)/\sqrt N\to x$ for integer counts $j$, then
+\[
+       \sqrt{N+1}\Prob_\theta(S_N=j)\longrightarrow
+                            \frac{1}{\sqrt v}\phi(x/\sqrt v).
+\]
+\end{lemma}
+\begin{proof}
+Use the Stirling factors of Lemma~\ref{lem:stirling} with
+$k=j$, $l=N-j$ and bias $\theta$. We have $k/N\to\theta$ and
+$l/N\to1-\theta$, so it remains to evaluate $R$.
+Put $a=(k-N\theta)/(N\theta)$. The first logarithmic term, after
+adding $k-N\theta$, is
+\[
+ k\log(N\theta/k)+k-N\theta
+      =N\theta\{a-(1+a)\log(1+a)\}.
+\]
+The braces are $a^2(-1/2+o(1))$ at zero, by the series for
+$\log(1+a)$ with error at most $|a|^3/(1-|a|)$ after two terms.
+This identity includes $a=0$. The modified term therefore tends
+to $-x^2/(2\theta)$. Apply the same calculation to the other
+count. The added terms cancel, giving $\log R\to-x^2/(2v)$.
+\end{proof}
+
+We will pass from a local limit to an estimate summed over
+all positions. For a nonnegative summable array $a_t(j)$, $j\ge0$, and
+numbers $c=c_t$, $w=w_t>0$, put
+\[
+  H_t[a](x)=
+  \begin{cases}
+   w a_t(\lfloor c+wx\rfloor),& c+wx\ge0,\\
+   0,& c+wx<0 .
+  \end{cases}
+\]
+The integral of this function is $\sum_j a_t(j)$, since each
+bin has length $1/w$. The same identity holds for the absolute
+difference of two arrays.
+
+\begin{lemma}[Normal approximation on a lattice]\label{lem:mesh}
+Let $w\to\infty$, $c/w\to\infty$ and $g_t(j)=w^{-1}\phi((j-c)/w)$.
+For every bounded continuous $f$,
+\[
+ \sum_{j\ge0}g_t(j)f((j-c)/w)\longrightarrow\int_{\R}\phi(x)f(x)\,dx .
+\]
+The mass outside any ranges $|j-c|\le wM_t$ with $M_t\to\infty$
+tends to zero. If $a_t\ge0$ has sum at most one and
+$H_t[a](x)\to\phi(x)$ for each fixed $x$, then
+$\sum_j|a_t(j)-g_t(j)|\to0$.
+\end{lemma}
+\begin{proof}
+For fixed $x$, eventually the sampled point
+$y=(\lfloor c+wx\rfloor-c)/w$ satisfies $|x-y|\le1/w$.
+Once $w\ge1$, $H_t[g]$ is bounded by
+$(2\pi)^{-1/2}\exp(1/2-x^2/4)$, using $2y^2\ge x^2-2$ in
+each occupied bin. Dominated convergence gives the first
+assertion, the total mass $1+o(1)$, and the tail assertion by
+using the indicator of $|y|>M_t$. Finally
+$\min(H_t[a],H_t[g])$ has the same majorant and tends to $\phi$.
+Its integral tends to one. Subtracting twice the overlap from
+the sum of the masses proves the last assertion.
+\end{proof}
+
+For each fixed integer $b\ge0$ let $L_k(b)=t-dk-b$ for $k<K$. The
+length is positive for all sufficiently large $t$.
+Extend all arrays of probabilities indexed by these lengths
+by zero for $k\ge K$. With $A_s$ as in Lemma~\ref{lem:waiting},
+write
+\[
+                   g_t^*(k)=G_t(k)/(dp).
+\]
+
+\begin{lemma}[Lengths at a given endpoint]\label{lem:lengths}
+If $s=(1-\alpha)t+o(\sqrt t)$ is integral, then
+\begin{equation}\label{eq:masslength}
+       A_s(L_k(b))=g_t^*(k)+o_{\ell^1(k)}(1).
+\end{equation}
+The total with $|dk-\lambda t|>\sqrt t\log t$ is $o(1)$.
+In particular the estimate applies to $b=r$, $s=t-r-b_t-h$
+and any fixed integer change of that count.
+\end{lemma}
+\begin{proof}
+First use \emph{all} integer run lengths $0\le m<b_t$.
+At $L=t-m-b$ put $a_t(m)=pA_s(L)$, taking zero elsewhere.
+These lengths are distinct. By Lemma~\ref{lem:waiting},
+$\sum_m a_t(m)\le1$. For fixed $x$, take
+$m=\lfloor\lambda t+\sigma\sqrt t\,x\rfloor$. Since
+$0<\lambda<\alpha$, this index is retained for large $t$.
+The identities
+\[
+ (1-\lambda)p=1-\alpha,\qquad p\sigma=\sqrt{(1-\lambda)pq}
+\]
+give
+\[
+ L/t\to1-\lambda,\qquad (s-pL)/\sqrt L\to\sqrt{pq}\,x.
+\]
+Apply Lemma~\ref{lem:movingbin} to the zero count at bias $p$.
+We obtain $\sigma\sqrt t\,a_t(m)\to\phi(x)$.
+Lemma~\ref{lem:mesh} with $c=\lambda t$, $w=\sigma\sqrt t$
+now gives convergence in the sum of absolute errors. Retain
+only $m=dk$, which cannot increase this error, and divide by $p$.
+For the last assertion use the same grid lemma at
+$c=\lambda t/d$, $w=\sigma\sqrt t/d$ and $M_t=(\log t)/\sigma$.
+\end{proof}
+
+\subsection{A strict barrier from the far end}
+
+For independent $q$-bits define
+\[
+ \psi_q(u)=\lim_{N\to\infty}
+ \Prob_q\{S_\ell-\alpha\ell<u\text{ for }0\le\ell\le N\}.
+\]
+The probabilities decrease with $N$. To interpret the limit in
+terms of the maximum, put
+\[
+ \gamma=\alpha-q,\qquad
+ \eta=e^{-\gamma\alpha}(q e^\gamma+p),\qquad R(u)=e^{-\gamma u}.
+\]
+We have $0<\eta<1$. Indeed the terms of the exponential series
+of degree at least two sum to at most $(e-2)\gamma^2<\gamma^2$
+for $0<\gamma<1$. Thus $q\gamma^2<\gamma^2$ gives
+$q e^\gamma+p<1+\alpha\gamma\le e^{\alpha\gamma}$.
+Now $\E_q e^{\gamma(S_\ell-\alpha\ell)}=\eta^\ell$, so
+the probability of reaching level zero at any time after $N$
+is bounded by $\eta^{N+1}/(1-\eta)$. The walk starts at zero,
+so the supremum
+$V_q=\sup_{\ell\ge0}(S_\ell-\alpha\ell)$ is attained almost
+surely. Consequently $\psi_q(u)=\Prob_q(V_q<u)$, with the same
+strict inequality even at atoms. The proof below uses only
+finite words and their limits.
+
+Let $C_s(L,u)$ be the probability of exactly $s$ zeros in $L$
+letters and $S_\ell-\alpha\ell<u$ for all $0\le\ell\le L$.
+As before, set $C_s(L_k(b),u)=0$ when $k\ge K$.
+We estimate the sum of the absolute errors in these joint
+probabilities, uniformly in the barrier. This permits the
+moving choice $u=h+\ph$ without dividing by the probability
+of a rare endpoint on any individual layer.
+
+\begin{lemma}[A uniform reverse estimate]\label{lem:reverse}
+For fixed nonnegative integers $b,z$ and $t$ sufficiently large,
+set $s=t-b_t-z$.
+Then
+\begin{equation}\label{eq:rev}
+ \sup_{u\ge0}\sum_{k\ge0}
+     |C_s(L_k(b),u)-g_t^*(k)\psi_q(u)|\longrightarrow0 .
+\end{equation}
+For the actual suffix at $b=r$, $z=r+h$, the tilted probability
+$M_{k,h}(\safe)$ for $k<K$ equals $C_s(L_k(r),h+\ph)$.
+\end{lemma}
+\begin{proof}
+First expose one bit. Write $u_1=u+\alpha-1$, $u_0=u+\alpha$.
+For $u>0$ the recursions are
+\[
+ \begin{aligned}
+ C_s(L+1,u)&=qC_s(L,u_1)+pC_{s-1}(L,u_0),\\
+ \psi_q(u)&=q\psi_q(u_1)+p\psi_q(u_0).
+ \end{aligned}
+\]
+A subscript $-1$ gives zero. For $u\le0$ both probabilities
+vanish. The second identity also follows by taking the limit
+in the finite avoidance recursion. The weight satisfies
+$qR(u_1)+pR(u_0)=\eta R(u)$.
+
+For every $u\in\R$ and $N,s\ge0$,
+\[
+  1-\psi_q(u)\le R(u),\qquad
+  \sum_{L<N}(A_s(L)-C_s(L,u))\le R(u)/p .
+\]
+For the first bound, prove the finite version by induction on
+length. Use $R(u)\ge1$ for $u\le0$ and the recursion otherwise,
+then pass to the limit. For the second bound use induction on
+$N$, uniformly in $s,u$. When $u\le0$ use Lemma~\ref{lem:waiting}.
+For $u>0$ the summand at $L=0$ is zero. Later differences obey
+the same recursion as $C_s$, and the induction hypothesis gives
+the bound $\eta R(u)/p$ for their sum.
+
+Denote the sum inside~\eqref{eq:rev} by $D_t(b,z,u)$. The
+induction assertion at level $j\ge0$ is that for every fixed
+pair $b,z$ and every $\epsilon>0$ there is a time
+$T(j,b,z,\epsilon)$ such that for $t\ge T(j,b,z,\epsilon)$
+and all real $u$,
+\[
+          D_t(b,z,u)\le\epsilon+2\eta^j R(u)/p .
+\]
+For $j=0$, insert $A_s(L_k(b))\psi_q(u)$ between the two
+terms. Lemma~\ref{lem:lengths} bounds the total cost of replacing
+$g_t^*$ by $A_s$ by $\epsilon$. The remaining cost is at most
+the sum of $A_s-C_s$ over the distinct lengths plus
+$(1-\psi_q(u))\sum_k A_s(L_k(b))$, bounded by $2R(u)/p$.
+
+For the induction step consider $u>0$, since at $u\le0$ the
+error is zero. All retained lengths and $s$ are positive for
+large $t$, so the two recursions give
+\[
+ D_t(b,z,u)\le qD_t(b+1,z,u_1)+pD_t(b+1,z+1,u_0).
+\]
+The common comparison array $g_t^*$ is independent of $b,z$.
+Take the larger of the two time thresholds in the induction
+hypothesis and use the identity for $R$. This proves the
+estimate at level $j+1$. Given $\epsilon$, first choose $j$
+with $2\eta^j/p\le\epsilon$, then take $t\ge T(j,b,z,\epsilon)$.
+Since $R(u)\le1$ for $u\ge0$, the supremum in~\eqref{eq:rev}
+is at most $2\epsilon$.
+
+Finally let $W_\ell$ count ones in the last $\ell$ letters of
+the actual suffix. At the given endpoint, the excess at time
+$t-\ell$ equals $h+\ph-(W_\ell-\alpha\ell)$. Thus by
+Lemma~\ref{lem:join} survival is equivalent to
+\begin{equation}\label{eq:reversed}
+             W_\ell-\alpha\ell<h+\ph\quad(0\le\ell\le L_k(r)).
+\end{equation}
+Reversal preserves the zero count and the Bernoulli weight.
+This proves the last assertion and explains the use of a strict
+threshold, even arbitrarily close to an atom.
+\end{proof}
+
+\subsection{The two profiles for higher powers}
+
+\begin{theorem}[Higher-degree profiles, Main Theorem II(b)]\label{thm:profile}
+For every fixed $d\ge3$ we have
+\begin{align}
+ e^{I_dt}\mass_{\high,t}(k,h)
+   &=K_d G_t(k) Z^{h+\ph}+o_{\ell^1}(1),\label{eq:hgh}\\
+ e^{I_dt}\mass_{\safe,t}(k,h)
+   &=K_d G_t(k) Z^{h+\ph}\psi_q(h+\ph)+o_{\ell^1}(1).
+                                                  \label{eq:hgp}
+\end{align}
+In particular,
+\begin{align}
+ e^{I_dt}H_d(t)&=K_d\,\frac{Z^{\ph}}{1-Z}+o(1),\label{eq:hh}\\
+ e^{I_dt}P_d(t)&=K_d\sum_{h\ge0}Z^{h+\ph}\psi_q(h+\ph)+o(1).
+                                                       \label{eq:hp}
+\end{align}
+\end{theorem}
+\begin{proof}
+At each fixed $h$, apply Lemma~\ref{lem:lengths} to the endpoint
+event and Lemma~\ref{lem:reverse} at $u=h+\ph$ to survival.
+The factor from Lemma~\ref{lem:measure} is $C_d(q)Z^{h+\ph}$ after
+normalization, and $C_d(q)/(dp)=K_d$. For each $h$ the sum
+of the tilted masses over $k<K$ is at most $1/p$ by
+Lemma~\ref{lem:waiting}, so $h\ge H$ costs $O_d(Z^H)$.
+The omitted layers $k\ge K$ have actual mass at most $2^{-K}$.
+Retaining the unused factor of $B$ from Lemma~\ref{lem:cut} gives
+\[
+ B^{t-b_t}2^{-K}\le \scl_t\rho^K=\scl_t,\qquad
+        e^{tI_d}2^{-K}\le B^{-(t-b_t)} .
+\]
+Indeed $B^{b_t}Z^{b_t}(2q)^{dK}\ge1$. The last bound decreases
+exponentially since $B>1$ and $b_t=\alpha t+O(1)$.
+In the proposed main terms, the tail $h\ge H$ is $O_d(Z^H)$
+because $\sum_kG_t(k)\to1$. For $k\ge K$, the standardized
+distance from $\lambda t$ is at least
+$(\alpha-\lambda)\sqrt t/\sigma\to\infty$ since $\lambda<\alpha$.
+Lemma~\ref{lem:mesh} therefore controls the other tail. This proves the two joint
+estimates, and summation gives the profiles.
+\end{proof}
+
+\section{Conditional Laws, Oscillations and Natural Boundaries}\label{sec:oscillations}
+
+We first normalize the two joint laws and describe the jumps
+that remain in their ratio. The same jump locations govern
+the radial limits in the second half of the section. There the
+two series behave differently because the survival profile
+retains a continuous factor that cancels in the ratio.
+
+\subsection{Valuations and endpoint excesses}
+
+On a countable space total variation distance is half the
+$\ell^1$ distance. We use the following facts about nonnegative arrays. Write
+$\|f\|_1$ for the sum of absolute values and
+$\bar f=f/\|f\|_1$ when $0<\|f\|_1<\infty$.
+
+\begin{lemma}[Conditioning and marginals]\label{lem:condition}
+If $f,g$ have finite positive mass and $\|g\|_1\ge b>0$, then
+$\|\bar f-\bar g\|_1\le 2\|f-g\|_1/b$.
+If a joint probability $w$ with marginals $w_1,w_2$ is within
+$\epsilon$ in this norm of a product of probabilities $a\otimes b'$,
+then $\|w-w_1\otimes w_2\|_1\le3\epsilon$.
+\end{lemma}
+\begin{proof}
+Multiply the first difference by $\|g\|_1$ to obtain
+$f-g+\bar f(\|g\|_1-\|f\|_1)$ and apply the triangle inequality.
+Summing over one index contracts the norm, so the two marginal
+distances are at most $\epsilon$ each. In the product, changing one
+marginal at a time costs exactly the corresponding distance. This
+gives the second bound.
+\end{proof}
+
+\begin{corollary}[Conditional laws, Main Theorem II(c)]\label{cor:valuation}
+For squares, $v_2(m)$ given the endpoint event has limiting
+probabilities $(1-\rho)\rho^k$, $k\ge0$. Given survival, its
+limiting probabilities are $\rho^k U^-(a_k)/A_2$, $k\ge3$.
+Both limits are in total variation.
+
+For each $d\ge3$ and either conditioning, the distribution of
+$v_2(m)$ differs by $o(1)$ in total variation from $G_t$ normalized
+to have mass one. In particular
+\[
+ \frac{d\,v_2(m)-\lambda_dt}{\sigma_d\sqrt t}
+          \ \Longrightarrow\ \mathcal N(0,1),
+ \qquad \frac{d\,v_2(m)}t\ \longrightarrow\ \lambda_d
+                              \quad\text{in probability}.
+\]
+In every case the pair consisting of the valuation and
+$s_t(m^d-1)-b_t$ has conditional law within $o(1)$ in total
+variation of the product of its conditional marginals.
+
+More explicitly, let $q=\alpha$ for squares and $q=q_d$ in
+higher degrees, and put $Z=(1-q)/q$. The conditional law of
+the excess differs by $o(1)$ in total variation from
+\[
+ \begin{cases}
+ (1-Z)Z^h &\text{given the endpoint},\\[3pt]
+ \displaystyle\frac{Z^h W_d(h+\ph)}
+   {\sum_{i\ge0}Z^i W_d(i+\ph)} &\text{given survival},
+ \end{cases}
+ \qquad h\ge0,
+\]
+where $W_2=U^+$ and $W_d=\psi_q$ for $d\ge3$.
+The second approximation varies with the phase.
+\end{corollary}
+\begin{proof}
+The main terms in Theorems~\ref{thm:squareprofile}
+and~\ref{thm:profile} factor in $k,h$ and have total masses
+bounded below, by Theorem~\ref{thm:rates}. Apply Lemma~\ref{lem:condition}.
+Summing over $k$ and normalizing cancels the common factor
+$Z^{\ph}$ in the excess weights. For the endpoint the remaining
+weights sum to $1/(1-Z)$. For survival they include $W_d(h+\ph)$.
+For squares one can also bound both main terms below using
+the single cell $(3,0)$, since $Z^{\ph}\ge Z$ and the two
+renewal functions there are at least one. For higher degrees the
+term $h=1$ alone contributes at least $K_d Z^2\psi_q(1)$ times
+$\sum_k G_t(k)\to1$, with $\psi_q(1)\ge1-e^{-\gamma}>0$
+by the proof of Lemma~\ref{lem:reverse}. The conditional
+valuation law thus differs from $G_t$ in absolute sum by $o(1)$
+even without normalizing $G_t$. Apply Lemma~\ref{lem:mesh} with
+$c=\lambda_dt/d$, $w=\sigma_d\sqrt t/d$ to bounded continuous
+functions of the standardized variable. For every $\epsilon>0$,
+its tail beyond $\epsilon\sqrt t/\sigma_d$ tends to zero, giving
+the convergence in probability.
+\end{proof}
+
+\subsection{Removing the continuous factor}
+
+Let $q=\alpha$ in degree two and $q=q_d$ otherwise, with $Z=(1-q)/q$.
+We use the following constants and measures.
+\[
+\begin{array}{c|cccc}
+ &\gamma_d &\Lambda_d &\chi_d &\mu_d\\ \hline
+ d=2 & 3/2 & D_2 A_2 &(1-Z)(1-\rho)A_2 &\sum_{n\ge0}Q_n^+\\[2pt]
+ d\ge3 &0 &K_d&1-Z&\operatorname{Law}(V_q)
+\end{array}
+\]
+For $0<v<1$ set
+\begin{align}
+ F_d(v)&=\chi_d\sum_{h\ge0}Z^h\mu_d([0,h+v)),&
+ \osc_d(v)&=(\Lambda_d/\chi_d)Z^v F_d(v),\label{eq:phasefunc}\\
+ R_d(t)&=\begin{cases}tP_2(t)/H_2(t),&d=2,\\
+                  P_d(t)/H_d(t),&d\ge3.\end{cases}\notag
+\end{align}
+The main terms of the scaled endpoint probabilities
+in~\eqref{eq:sh} and~\eqref{eq:hh} have a uniform positive lower
+bound. Thus division gives
+\begin{equation}\label{eq:phaseapprox}
+ t^{\gamma_d} e^{I_dt}P_d(t)=\osc_d(\ph)+o(1),\qquad
+ R_d(t)=F_d(\ph)+o(1).
+\end{equation}
+Only the first expression retains the factor $Z^{\ph}$.
+
+For any bias $q$ let $Q_{n,q}^+$ be the subprobability measure
+of $S_n-\alpha n$ on paths satisfying $S_j>\alpha j$ for
+$1\le j\le n$, including the unit atom at zero for $n=0$.
+Thus $Q^+_{n,\alpha}=Q_n^+$. Write $\pi_n$ for the total mass of
+$Q^+_{n,1/2}$, the probability of a positive fair word. For $n\ge1$
+write $u_n=\lceil\alpha n\rceil-\alpha n$.
+
+\begin{proposition}[Atoms and jump sizes]\label{prop:atoms}
+With $b_2^*=1$ and $b_d^*=\Prob_q(V_q=0)>0$ in higher degrees,
+\[
+ \mu_d=b_d^*\sum_{n\ge0}Q_{n,q}^+.
+\]
+The function $F_d$ is strictly increasing and left continuous.
+It has the representation
+\begin{equation}\label{eq:jumps}
+ F_d(v)=F_d(0+)+\sum_{u_n<v}J_{d,n},\quad
+ J_{d,n}=\chi_d b_d^* e^{I_dn} Z^{-u_n}\pi_n
+        \asymp_d n^{-3/2}e^{-(I_2-I_d)n}.
+\end{equation}
+Here $J_{d,n}=F_d(u_n+)-F_d(u_n)$. The precise comparison
+with fair words in degree two is
+\[
+             \frac{P_2(t)}{\pi_t}\longrightarrow
+                       \frac{D_2A_2}{c_\alpha}.
+\]
+\end{proposition}
+\begin{proof}
+For $d\ge3$ the maximum is almost surely attained at a unique time, by
+Section~\ref{sec:profile} and irrationality. If this time is $n$,
+the first $n$ increments read backwards have all partial sums
+strictly positive. They end at the maximum. The subsequent walk,
+relative to its starting point, never exceeds zero. Conversely
+these two conditions give a maximum at $n$. Independence proves
+the formula, including $n=0$. The probability of an initial zero
+and a subsequent maximum below $\alpha$ is at least
+$(1-q)(1-e^{-\gamma\alpha})>0$ by Lemma~\ref{lem:reverse}.
+This proves positivity of $b_d^*$. In degree two the decomposition
+is the definition.
+
+The series in~\eqref{eq:phasefunc} is bounded by
+\eqref{eq:renewalbound} in degree two and by a geometric sum
+otherwise. The atom at zero gives a uniform positive lower bound.
+All other atoms occur at $h+u_n$ with $h\in\N$. For each such
+atom the summands indexed above $h$ are constant, those below $h$
+vanish, and the summand at $h$ switches on precisely for $v>u_n$.
+By nonnegativity we may collect the constant and the jumps
+separately. In particular
+\[
+ F_d(1-)-F_d(0+)=\sum_{n\ge1}J_{d,n},\qquad
+ J_{d,n}=\chi_d b_d^*\sum_{h\ge0}Z^h Q^+_{n,q}(\{h+u_n\}).
+\]
+The phases are distinct by irrationality and dense by the
+following elementary argument. Among sufficiently many of them
+two are less than $\epsilon$ apart. Taking their index difference
+gives a positive index with phase less than $\epsilon$ from zero
+or one. Successive multiples of that index, up to the first wrap
+around the circle, give a mesh of size at most $\epsilon$. The word
+$1^{b_n}0^{n-b_n}$ contributes at $u_n$, so every jump is positive.
+The summability of the jumps gives left continuity and the stated
+right limits.
+
+A word with $s=b_n+h$ ones has weighted mass
+$Z^h q^s(1-q)^{n-s}=(1-q)^n Z^{-b_n}$. There are $2^n \pi_n$
+positive words in all. This gives the equality in~\eqref{eq:jumps}.
+To estimate $\pi_n$, use the same identity at bias $\alpha$,
+with $Z_*=(1-\alpha)/\alpha$. It gives
+\[
+ \pi_n=e^{-I_2 n} Z_*^{u_n}
+       \sum_{h\ge0} Z_*^h Q^+_{n,\alpha}(\{h+u_n\}).
+\]
+Multiply by $n^{3/2}e^{I_2n}$. For each fixed $h$ apply
+Lemma~\ref{lem:positive} at the moving height $h+u_n$.
+Lemma~\ref{lem:ballot} and the renewal bound majorize both
+scaled summands by a constant times $(1+h)^2 Z_*^h$.
+Summing the errors gives
+\[
+ n^{3/2}e^{I_2n}\pi_n
+   =c_\alpha\sum_{h\ge0} Z_*^{h+u_n}U^+(h+u_n)+o(1).
+\]
+The sum is bounded above and is at least $Z_*$ from $h=0$.
+This proves the order in~\eqref{eq:jumps}. Comparison with
+\eqref{eq:sp} proves the ratio.
+\end{proof}
+
+For comparison with \cite[(P3), (P11)]{Phase}, let $r^*$ be
+the representative of $r$ modulo one in $(0,1]$. In the square
+case a height $x$ contributes the factor
+\[
+ \sum_{h\ge0} Z^{h+v}\ind_{\{x<h+v\}}
+       =Z^x\,\frac{Z^{(v-x)^*}}{1-Z}.
+\]
+On $Q_n^+$ we have $x\equiv-\alpha n\bmod 1$.
+In the notation of that discussion, $e^{-\kappa\lambda}=Z$
+and $Z_n(\kappa)=\int Z^x\,dQ_n^+(x)$. Thus our $\osc_2$
+equals their fair-word profile $F_\kappa$ multiplied by
+$D_2 A_2/c_\alpha$. The choice $0^*=1$ implements the strict
+inequality even when $v$ is a jump point.
+
+\begin{corollary}[Jumps and the mean]\label{cor:jumps}
+Both $\osc_d(v)$ and $Z^{-v}\osc_d(v)$ are bounded above and
+away from zero and have positive right jumps at every $u_n$.
+In particular the two sequences in~\eqref{eq:phaseapprox}
+each have distinct subsequential limits. Moreover
+\[
+ \lim_{N\to\infty}\frac1N\sum_{t=1}^N t^{\gamma_d}e^{I_dt}P_d(t)
+ =\frac{\Lambda_d}{\log(1/Z)}\int_{[0,\infty)} Z^x\,d\mu_d(x).
+\]
+\end{corollary}
+\begin{proof}
+Multiplication by the continuous positive factor preserves the
+jumps. For $t,k\ge1$ the phases $u_t=\ph=\{-\alpha t\}$ satisfy
+\[
+  \ind_{\{u_{t+k}<u_k\}}=u_t+u_k-u_{t+k}.
+\]
+Indeed this is the carry in adding two fractional parts.
+Averaging for $1\le t\le N$ gives $u_k+O(k/N)$. In a count
+below $u_k$ replacing $u_{t+k}$ by $u_t$ costs at most $k/N$.
+Squeezing an arbitrary threshold between the dense $u_k$ proves
+equidistribution. Thus each jump is approached from both sides.
+Step function bounds give convergence to the integral for every
+Riemann integrable function of the phase, even though each sampled
+phase is itself a jump of $F_d$. A bounded monotone function times a continuous
+factor is Riemann integrable here, so the mean equals
+\[
+ \int_0^1\osc_d(v)\,dv
+ = \Lambda_d\int_0^\infty Z^u\mu_d([0,u))\,du
+ = \Lambda_d\int_{[0,\infty)}\int_x^\infty Z^u\,du\,d\mu_d(x).
+\]
+We used nonnegativity to exchange the integrals.
+\end{proof}
+
+\subsection{The set of conditional limits}
+
+\begin{corollary}[Covering numbers and empirical law]\label{cor:gaps}
+Let $\mathcal K_d$ be the set of all subsequential limits of
+$R_d(t)$ as $t\to\infty$. It is compact, perfect and of Lebesgue
+measure zero. If $N_\epsilon$ denotes the smallest number of
+closed intervals of length $\epsilon$ covering a set, then
+\[
+ N_\epsilon(\mathcal K_d)\asymp_d
+ \begin{cases}
+ \epsilon^{-2/3},&d=2,\\
+ \log(1/\epsilon),&d\ge3
+ \end{cases}
+ \qquad(\epsilon\downarrow0).
+\]
+The box dimensions are therefore $2/3$ and $0$, respectively.
+The empirical distributions of $R_d(1),\ldots,R_d(N)$ converge
+weakly to a singular continuous probability measure with support
+$\mathcal K_d$.
+\end{corollary}
+\begin{proof}
+Equidistribution and left continuity give
+$\mathcal K_d=\overline{F_d((0,1))}$ by~\eqref{eq:phaseapprox}.
+Every value of $F_d$ is approached by distinct values from the
+left. Its bounded range thus has perfect compact closure.
+The disjoint open intervals $(F_d(u_n),F_d(u_n+))$ are missing
+from that closure. Their lengths sum to its diameter, so the
+closure is null.
+
+Each gap longer than $\epsilon$ supplies a left endpoint in
+$\mathcal K_d$, and any two such endpoints are more than
+$\epsilon$ apart. In the other direction, removing the first
+$M$ gaps from the convex hull leaves at most $M+1$ intervals
+of total length $\sum_{n>M}J_{d,n}$. Consequently
+\[
+ \#\{n:J_{d,n}>\epsilon\}\ \le\ N_\epsilon(\mathcal K_d)
+ \ \le\ M+1+\epsilon^{-1}\sum_{n>M}J_{d,n}.
+\]
+In degree two the first $c\epsilon^{-2/3}$ gaps exceed $\epsilon$
+for small fixed $c>0$, and the tail is $O(M^{-1/2})$.
+Choose $M=\lceil\epsilon^{-2/3}\rceil$. In higher degrees let
+$\Delta=I_2-I_d>0$. The first
+$\lfloor\log(1/\epsilon)/(2\Delta)\rfloor$ gaps exceed $\epsilon$
+for small $\epsilon$, whereas the tail is $O_d(e^{-\Delta M})$.
+Take $M=\lceil\log(1/\epsilon)/\Delta\rceil$ for the upper bound.
+
+For any bounded continuous $g$, the function $g\circ F_d$ is
+Riemann integrable, since its discontinuities are confined to
+the countable jump set. By equidistribution and uniform continuity
+of $g$ on a compact interval containing the values under consideration,
+\[
+ \frac1N\sum_{t=1}^N g(R_d(t))\longrightarrow\int_0^1g(F_d(v))\,dv .
+\]
+The image of uniform measure has no atoms by strict increase.
+Each neighborhood of a value of $F_d$ has a preimage containing
+an interval of positive length by left continuity. Its support
+is thus exactly $\mathcal K_d$, which is null.
+\end{proof}
+
+The covering estimates apply to the conditional ratios after
+the common continuous factor cancels. They concern box dimension
+and leave the Hausdorff dimension in the square case open.
+
+\subsection{Rotation averages and Abel limits}
+
+Retain $q$ and $Z$ from~\eqref{eq:phasefunc}. Write
+$\mathcal R_d=e^{I_d}$, $\zeta_j=e^{2\pi i j\alpha}$,
+$w_{d,j}=\mathcal R_d\zeta_j$ and
+$\Pi(z)=\sum_{n\ge0}\pi_n z^n$. For an integrable function $G$
+on $(0,1)$ use
+$\widehat G(j)=\int_0^1G(v)e^{-2\pi i jv}\,dv$.
+The distinction between squares and higher powers is visible
+even on a single radius. In degree two the factor $t^{-3/2}$
+makes the survival series absolutely convergent at its radius
+of convergence. One differentiation leaves the weight $t^{-1/2}$.
+
+\begin{lemma}[Three Abel limits]\label{lem:abel}
+Suppose $|a_t|\le M$ and $N^{-1}\sum_{t=1}^N a_t\to c$ for
+a sequence of complex numbers $a_t$. Then as $r\uparrow1$,
+\[
+ (1-r)\sum_{t\ge1}a_t r^t\to c,\qquad
+ \sqrt{1-r}\sum_{t\ge1}\frac{a_t r^t}{\sqrt t}\to\sqrt\pi\,c,
+ \qquad
+ \frac{\sum_{t\ge1}a_t r^t/t}{\log(1/(1-r))}\to c .
+\]
+\end{lemma}
+\begin{proof}
+For the three decreasing weights $p_t=r^t/t^\eta$,
+$\eta=0,1/2,1$, write $E_n=\sum_{t=1}^n(a_t-c)$.
+Given $\epsilon>0$, choose $C_\epsilon$ with
+$|E_n|\le C_\epsilon+\epsilon n$. Summation by parts gives
+\[
+ \left|\sum_{t\ge1}p_t(a_t-c)\right|
+   \le\sum_{n\ge1}(p_n-p_{n+1})|E_n|
+   \le C_\epsilon p_1+\epsilon\sum_{t\ge1}p_t.
+\]
+The first and last sums of weights are $r/(1-r)$ and
+$-\log(1-r)$. For the middle sum let $s=-\log r$.
+The decreasing function $x^{-1/2}e^{-sx}$ has integral
+$\sqrt{\pi/s}$ over $(0,\infty)$. This exceeds the sum by
+at most $\int_0^1 x^{-1/2}\,dx=2$. Now $s\sim1-r$.
+\end{proof}
+
+We use the following consequence of equidistribution. If
+$a_t=G(\ph)+o(1)$ with $G$ bounded and Riemann integrable,
+then for $|\xi|=1$
+\[
+ \frac1N\sum_{t=1}^N a_t\xi^t\longrightarrow
+ \begin{cases}
+   \widehat G(j),&\xi=\zeta_j,\ j\in\Z,\\
+   0,&\xi\notin\{\zeta_j:j\in\Z\}.
+ \end{cases}
+\]
+Indeed $\zeta_j^t=e^{-2\pi i j\ph}$. In the second case every
+trigonometric monomial gives a geometric sum with ratio different
+from one. For a trigonometric polynomial $p$, equidistribution
+bounds the limiting upper error by $\int_0^1|G-p|$. This can
+be made arbitrarily small by approximating first by continuous
+periodic functions in $L^1$ and then uniformly by trigonometric
+polynomials. Both profiles in~\eqref{eq:phaseapprox} qualify
+by Proposition~\ref{prop:atoms}.
+
+\subsection{The survival series and its boundary values}
+
+\begin{theorem}[Natural boundary of the survival series]\label{thm:boundary}
+For every fixed $d\ge2$ the series
+$\mathcal P_d(z)=\sum_{t\ge1}P_d(t)z^t$ has radius
+$\mathcal R_d$ and the circle $|z|=\mathcal R_d$ is a natural
+boundary. For $j\in\Z$ put
+\begin{equation}\label{eq:radial}
+ C_{d,j}=\widehat{\osc_d}(j)
+    =\frac{\Lambda_d b_d^*\,\Pi(w_{d,j})}{\log(1/Z)+2\pi i j}.
+\end{equation}
+Then $|C_{d,j}|\asymp_d(1+|j|)^{-1}$ and
+\[
+ \begin{aligned}
+ (1-r)\mathcal P_d(r w_{d,j})&\longrightarrow C_{d,j}
+                                      &&(d\ge3),\\
+ \sqrt{1-r}\,\mathcal P_2'(r w_{2,j})&\longrightarrow
+                   \frac{\sqrt\pi\,C_{2,j}}{w_{2,j}} .
+ \end{aligned}
+\]
+When $\zeta_j$ is replaced by a unit direction outside the
+rotation orbit, both limits are zero. In the interior part of
+every neighborhood of every point on the circle, $\mathcal P_d$
+is unbounded for $d\ge3$ and $\mathcal P_2'$ is unbounded for
+$d=2$. The square series itself converges absolutely and
+uniformly on the closed disk.
+\end{theorem}
+\begin{proof}
+The radius and convergence assertions follow from
+Theorem~\ref{thm:rates}. For $d\ge3$ and $|z|\ge\mathcal R_d$,
+the terms satisfy
+$|P_d(t)z^t|\ge c_d(|z|/\mathcal R_d)^t\ge c_d>0$
+for all large $t$. This rules out convergence even in the
+ordinary order of the partial sums.
+
+\emph{Fourier coefficients.}
+On a word of length $n$ with $s$ ones,
+\[
+ Z^{s-\alpha n}q^s(1-q)^{n-s}
+     =(1-q)^n Z^{-\alpha n}=2^{-n}\mathcal R_d^n .
+\]
+By Proposition~\ref{prop:atoms},
+\[
+ \int Z^x\,d\mu_d(x)=b_d^*\Pi(\mathcal R_d)<\infty,
+\]
+since $\pi_n\mathcal R_2^n\asymp n^{-3/2}$ and
+$\mathcal R_d\le\mathcal R_2$. This weighted integral suffices
+even for the infinite renewal measure $\mu_2$. In
+\eqref{eq:phasefunc} expand $\mu_d([0,h+v))$ and set $y=h+v$.
+We may integrate in either order, since the inner integral
+of the absolute value is $Z^x/\log(1/Z)$. Thus
+\begin{align*}
+ \widehat{\osc_d}(j)
+   &=\Lambda_d\int_{[0,\infty)}\int_x^\infty
+               Z^y e^{-2\pi i jy}\,dy\,d\mu_d(x)\\
+   &=\frac{\Lambda_d}{\log(1/Z)+2\pi i j}
+        \int_{[0,\infty)} Z^x e^{-2\pi i jx}\,d\mu_d(x).
+\end{align*}
+On $Q_{n,q}^+$ the exponential is $\zeta_j^n$, giving
+\eqref{eq:radial} including the empty word. Equivalently, one
+can compute at $j\ge0$ and use
+$\widehat G(-j)=\overline{\widehat G(j)}$ for each real profile
+$G$, together with $\Pi(\overline w)=\overline{\Pi(w)}$.
+
+To see why cancellation is impossible, cut a nonempty positive
+fair word at the unique minimum of its heights at strictly
+positive times. Let $c_k$ be the probability that a fair word
+of length $k\ge1$ is positive and attains this minimum at its
+last step. The suffix after the cut is positive relative to
+the cut height. Conversely any such first piece and any positive
+suffix give exactly this cut. Thus
+\[
+ \pi_n=\sum_{k=1}^n c_k\pi_{n-k}\quad(n\ge1),\qquad
+ \Pi(w)=1+\left(\sum_{k\ge1}c_k w^k\right) \Pi(w).
+\]
+Both series converge absolutely on $|w|\le\mathcal R_d$ since
+$c_k\le\pi_k$. The identity rules out a zero of $\Pi$ there.
+Continuity and compactness now bound $|\Pi|$ above and away
+from zero throughout the closed disk. This proves the asserted
+two-sided bound for $|C_{d,j}|$.
+
+\emph{Radial limits.}
+Apply the rotation average above to
+$a_t=t^{\gamma_d}\mathcal R_d^t P_d(t)$.
+For $d\ge3$ use the first limit of Lemma~\ref{lem:abel}
+with $a_t\xi^t$. For $d=2$ put $w=\mathcal R_2\xi$. Inside
+the disk, termwise differentiation gives
+\[
+ rw\,\mathcal P_2'(rw)
+      =\sum_{t\ge1}\frac{a_t\xi^t}{\sqrt t}r^t.
+\]
+The second limit of the lemma gives the result after division
+by $rw$. Since the $\zeta_j$ are dense, every boundary
+neighborhood contains the endpoint of a radius with a
+nonzero limit. Analytic continuation would locally bound both the
+function and its derivative, a contradiction.
+\end{proof}
+
+For $d\ge3$ the limit at $j=0$ agrees with
+Corollary~\ref{cor:jumps}. The reciprocal growth on the
+positive real axis in \cite[Section~6]{Ram} is compatible with
+a natural boundary. The isolated pole proposed for odd
+$d\ge3$ in a comment of 21 December~\cite{Pole} is ruled out
+by the dense radial limits. On 22 December the same author
+withdrew reliance on the continuation claims, pointing out a
+missing uniform estimate for the reversed bridges.
+Lemma~\ref{lem:reverse} controls the aggregate error across
+layers at every barrier, which suffices for the profile.
+For squares, Proposition~\ref{prop:atoms} relates our result
+to the fair-word derivative formula in \cite[Section~2]{Fair}.
+The comparison is uniform in direction, as we show in
+Corollary~\ref{cor:transfer}.
+
+\begin{corollary}[Sharp boundary regularity for squares]\label{cor:holder}
+The function $\mathcal P_2$ is $1/2$-H\"older on the closed
+disk of radius $\mathcal R_2$. For $w=w_{2,j}$,
+\[
+ \frac{\mathcal P_2(w)-\mathcal P_2(rw)}{\sqrt{1-r}}
+       \longrightarrow 2\sqrt\pi\,C_{2,j}.
+\]
+In every other direction the limit is zero. On the intersection
+of the closed disk with any neighborhood of any boundary point,
+no H\"older exponent greater than $1/2$ is possible.
+\end{corollary}
+\begin{proof}
+Integrate $w\mathcal P_2'(sw)$ from $r$ to $1$, using continuity
+at the endpoint and Theorem~\ref{thm:boundary}. The error
+$o((1-s)^{-1/2})$ integrates to $o(\sqrt{1-r})$. The nonzero
+limits at the dense set of points $w_{2,j}$ imply local
+optimality.
+
+For $|z|,|w|\le\mathcal R_2$ let $\delta=|z-w|/\mathcal R_2$.
+The identity for a difference of powers gives
+\[
+ |\mathcal P_2(z)-\mathcal P_2(w)|
+ \le \sum_{t\ge1}P_2(t)\mathcal R_2^t \min(2,t\delta)
+ \ll\sum_{t\ge1}t^{-3/2}\min(2,t\delta)\ll\sqrt\delta .
+\]
+For $0<\delta<1$ split at $1/\delta$. The remaining cases
+are immediate.
+\end{proof}
+
+The square-root term describes radial approach. It does not
+assert a local expansion through a slit neighborhood, since
+even a short adjacent arc contains further singularities.
+
+\subsection{Radial growth of the conditional series}
+
+\begin{corollary}[The conditional probability series]\label{cor:conditional-boundary}
+For every $d\ge2$ let
+\[
+ \mathcal Q_d(z)=\sum_{t\ge1}\frac{P_d(t)}{H_d(t)}z^t,\qquad
+ m_d(r)=\begin{cases}
+       1/\log(1/(1-r)),&d=2,\\
+       1-r,&d\ge3.
+       \end{cases}
+\]
+The unit circle is its circle of convergence and a natural
+boundary. For every $j\in\Z$,
+\[
+ \lim_{r\uparrow1}m_d(r)\mathcal Q_d(r\zeta_j)
+       =\widehat F_d(j)\ne0 .
+\]
+In every other unit direction the limit is zero.
+The function is unbounded in the interior part of every
+neighborhood of every point on the unit circle.
+\end{corollary}
+\begin{proof}
+The radius follows from Theorem~\ref{thm:rates}.
+For $j=0$ the integral of $F_d$ is positive. For $j\ne0$ integrate
+the absolutely summable jumps in~\eqref{eq:jumps} to get
+\[
+ 2\pi i j\,\widehat F_d(j)
+   =\sum_{n\ge1}J_{d,n}\bigl(e^{-2\pi i j u_n}-1\bigr).
+\]
+The real parts are nonpositive, and the first is strictly
+negative since $J_{d,1}>0$ and $u_1$ is irrational.
+Apply the rotation average to $R_d(t)$ in~\eqref{eq:phaseapprox}.
+The series uses $R_2(t)/t$ in degree two and $R_d(t)$ otherwise.
+The last and first limits of Lemma~\ref{lem:abel}, respectively,
+give the asserted limits. Density again rules out continuation.
+\end{proof}
+
+\paragraph{Comparison with the right-limit criterion.}
+For $d\ge3$ there is also a qualitative route from the profiles
+to the two natural boundaries. In the terminology of Breuer
+and Simon~\cite[Theorems~2.3 and~3.1]{BS}, a right limit of
+a bounded sequence $(a_t)$ is a two-sided sequence
+$(\lim_i a_{t_i+k})_{k\in\Z}$ along a common $t_i\to\infty$.
+Take $a_t=\mathcal R_d^t P_d(t)$ or $a_t=P_d(t)/H_d(t)$.
+Choose subsequences with $\ph$ approaching $u_1$ from opposite
+sides. For each fixed $k$ the translated phases approach
+$-(1+k)\alpha$ modulo one from the corresponding sides.
+The one-sided limits of both profiles exist, including the
+two endpoint limits when $k=-1$. At $k=0$ the limits differ
+by a nonzero jump. For every $k\le-2$ they agree, since
+irrationality excludes both an endpoint and every $u_n$ there.
+Thus the two right limits satisfy the general criterion of
+\cite{BS}, which gives a strong natural boundary, with
+unbounded radial $L^1$ integrals on every open arc of the
+unit circle after rescaling. This comparison uses an external
+result. Our proofs of
+the numbered statements use the explicit radial limits above.
+The factor $t^{-3/2}$ in the square survival probability makes
+all right limits of $\mathcal R_2^tP_2(t)$ zero.
+
+\section{The Effect of Changing the Shift}\label{sec:shift}
+
+For the start $m^d-2$ with $d\ge2$, the multiplier test applies
+since $m^d-2\ge4^t-2>3^t-2^t$ for every $t\ge1$.
+
+Every even parameter fails the first survival test. In odd degree
+this leaves exactly the fair-word survival law at each positive
+time (Corollary~\ref{cor:odd-fair}). At the endpoint, however,
+the even parameters still supply the leading contribution in
+higher degrees. The endpoint event has positive probability
+for every $t\ge1$. Indeed $m=2^t+1$ gives
+$m^d-2\equiv -1\pmod{2^t}$, hence an all-odd word.
+
+\subsection{The second parity law and an endpoint comparison}
+
+\begin{proposition}[A second exact parity law]\label{prop:minusword}
+Use the same layers as in Theorem~\ref{thm:law}, putting
+$r=r_d$ and $\xi_d=\ind_{\{d\text{ odd}\}}$. Read only the first
+$t$ bits of the following words.
+\begin{enumerate}
+\item On $v_2(m)=0$ the prefix is $1^r$ and the suffix is fair.
+\item On $v_2(m)=k\ge1$ the prefix of length $dk+r$ is
+\[
+ \begin{cases}
+   0\,1^{dk-1}\,0,&d\text{ odd},\\
+   0\,1^{dk-1}\,0\,1\,0^{r-2},&d\text{ even}.
+ \end{cases}
+\]
+The suffix is fair. The complete prefix has $dk-\xi_d$ ones.
+In even degree the two orbits from $m^d-2$ and $m^d-1$ agree
+at time $dk+r$ and have taken the same number of odd steps by
+then.
+\end{enumerate}
+Here a fair suffix of length zero is allowed. Layers with
+$dk\ge t$ and $k\ge1$ give the same word $0\,1^{t-1}$.
+\end{proposition}
+\begin{proof}
+For odd $m$, $m^d-2=2^r V(m)-1$ in the notation of
+Lemma~\ref{lem:power}. The first $r$ inputs are odd, with
+state $3^r V(m)-1$ at time $r$. Its residue modulo $2^{t-r}$
+when $t>r$ is uniform by Lemmas~\ref{lem:uniform} and
+\ref{lem:parity}, since the multiplier $3^r$ is odd.
+
+For $m=2^k u$ with $k\ge1$ and $u$ odd, the first step produces
+$2^{dk-1}u^d-1$. The next $dk-1$ inputs are odd. Put
+\[
+  x=3^{dk-1}u^d-1,\qquad V=V(3^k u),\qquad 3x+2=2^r V .
+\]
+The state $x$ at time $dk$ is even. In odd degree $r=1$ and
+$x/2=(V-1)/3$. This affine change preserves and reflects
+congruences between the allowed values modulo every power of two.
+In even degree $r\ge3$ and $3x+2$ is divisible by four.
+Hence $x/2$ is odd and the next step gives
+$(3x+2)/4=2^{r-2}V$. After the indicated zeros the state is
+$V$, exactly as in Lemma~\ref{lem:prefix}. The same uniformity
+argument as in Lemma~\ref{lem:sum} applies whenever a suffix
+remains. Truncation proves the remaining assertions.
+\end{proof}
+
+\begin{corollary}[One recursion for the second shift]\label{cor:minuscount}
+Let $d\ge2$, $t\ge1$, $r=r_d$, $j_0=\min(t,r)$ and $n=t-j_0$.
+With $G_A$ as in Corollary~\ref{cor:tally},
+\[
+      2^t\Ptwo(t)=2^{t-1-n}D_{G_A}(n,j_0,j_0).
+\]
+At $t=14$ this gives $2368,734,3600$ for $d=2,3,4$, respectively.
+\end{corollary}
+\begin{proof}
+Only the $2^{t-1}$ odd parameters can survive. For them every
+forced input is odd and passes the test. Each of the $2^n$
+suffixes occurs equally often. Apply Proposition~\ref{prop:recursion}
+with $r_d$ ones and zero prescribed zeros, and substitute the
+three values of $r_d$ for the sample.
+\end{proof}
+
+\begin{lemma}[Endpoint comparison at finite time]\label{lem:comparison}
+Let $O_d(t)$ be the contribution from odd $m$ to $\Htwo(t)$,
+including their mass $1/2$. If $b_t+r_d+1\le t$, then
+\[
+     \Htwo(t)=O_d(t)+
+        \sum_{k\ge1}\sum_{h\ge\xi_d}\mass_{\high,t}(k,h).
+\]
+The array on the right is for the shift by one. The equality
+between the even contributions holds separately at each valuation.
+\end{lemma}
+\begin{proof}
+On the layer $1\le k<t$, pair the words in the two distributions
+by the free suffix in Theorem~\ref{thm:law} and
+Proposition~\ref{prop:minusword}. When $dk+r_d\le t$, the new
+word has exactly $\xi_d$ fewer ones than the old word. Hence
+the new endpoint test asks for at least $b_t+\xi_d$ ones in
+the old word. This comparison of counts does not require that
+paired suffixes arise from the same $m$.
+
+If $dk+r_d>t$, the old word has $\min(dk,t)$ ones, and the new
+one has at least $\min(dk,t)-1$. Since $dk>t-r_d\ge b_t+1$,
+both tests pass. At $k=t$ the single parameter $2^t$ gives
+$t$ and $t-1$ ones, respectively, and passes both tests as well.
+\end{proof}
+
+\subsection{Fixed prefixes and the two probabilities}
+
+The odd parameters have a fixed initial word. We give the general
+calculation since it also applies to polynomial images. Here write
+$Z_*=(1-\alpha)/\alpha$ and $B_*=(2(1-\alpha))^{-1}$.
+
+\begin{lemma}[A fixed prefix]\label{lem:fixed}
+Prescribe any word of length $n\ge1$ with $w$ ones, followed
+by independent fair bits. Consider horizons $t\ge n$.
+Put $a=w-\alpha n$ and
+$D=c_\alpha Z_*^{-w}B_*^{-n}$. The probability $H(t)$ of
+passing the endpoint test satisfies
+\begin{equation}\label{eq:fixedhigh}
+ t^{1/2}e^{I_2t} H(t)=D\,\frac{Z_*^{\ph}}{1-Z_*}+o(1).
+\end{equation}
+Call the prefix \emph{viable} if it passes the strict tests
+through time $n$. For a viable prefix the survival probability is
+given by
+\begin{equation}\label{eq:fixedsafe}
+ t^{3/2}e^{I_2t} P(t)
+    =D U^-(a)\sum_{h\ge0} Z_*^{h+\ph}U^+(h+\ph)+o(1).
+\end{equation}
+For a nonviable prefix $P(t)=0$ once $t\ge n$.
+\end{lemma}
+\begin{proof}
+The endpoint requires total count $b_t+h$ for some $h\ge0$.
+For $t\ge n$ the free suffix has length $L=t-n$. Tilting it
+to $\alpha$ gives the factor
+\[
+ B_*^{t-n}Z_*^{b_t+h-w}
+     =e^{-I_2t}Z_*^{-w}B_*^{-n}Z_*^{h+\ph}.
+\]
+The required displacement is
+$(b_t+h-w)-\alpha L=(h+\ph)-a$.
+The unrestricted atom in Lemma~\ref{lem:stirling} depends only
+on this displacement, even if $a<0$. For survival we first
+require viability and then strict positivity from $a$.
+Use Theorem~\ref{thm:bridge} for this kernel.
+For fixed $n,h$ the two local limits apply at the moving endpoint
+and $L/t\to1$.
+
+For $2n\le t$ the probability of the positive bridge, multiplied
+by $t^{3/2}$, is $O((n+1)(h+2))$ by Lemma~\ref{lem:ballot}.
+Indeed $\sqrt t\le 2\sqrt{L+1}$, $a\le n$ and $h+\ph\le h+1$.
+The unrestricted probability times $\sqrt t$ is $O(1)$ by
+Lemma~\ref{lem:atom}.
+Together with~\eqref{eq:renewalbound} these estimates give
+summable bounds after multiplication by $Z_*^h$. This justifies
+summing both local estimates.
+\end{proof}
+
+\begin{theorem}[Survival and endpoints for the second shift]\label{thm:minus}
+For every fixed $d\ge2$ put
+$Z_*=(1-\alpha)/\alpha$, $a=r_d(1-\alpha)$ and
+$D'_d=c_\alpha(2\alpha)^{r_d}/2$. Then
+\begin{equation}\label{eq:minus}
+ t^{3/2} e^{I_2t}\Ptwo(t)
+  = D'_d U^-(a)\sum_{h\ge0} Z_*^{h+\ph}U^+(h+\ph)+o(1).
+\end{equation}
+In particular
+\[
+           \frac{\Ptwo(t)}{P_2(t)}
+             \longrightarrow \frac{D'_d U^-(a)}{D_2 A_2}.
+\]
+For each $d\ge3$,
+\[
+           \frac{\Htwo(t)}{H_d(t)}\longrightarrow
+                       \left(\frac{1-q_d}{q_d}\right)^{\xi_d},
+ \qquad
+           \frac{\Ptwo(t)}{\Htwo(t)}\asymp_d
+                        t^{-3/2}e^{-(I_2-I_d)t}.
+\]
+In degree two, with $\rho=2\alpha^2$,
+\[
+ t^{1/2}e^{I_2t}\Htwo(t)=
+ \left(D'_2+D_2\frac{\rho}{1-\rho}\right)
+                       \frac{Z_*^{\ph}}{1-Z_*}+o(1),
+ \qquad
+ \frac{P_2^{[-2]}(t)}{H_2^{[-2]}(t)}\asymp 1/t .
+\]
+\end{theorem}
+\begin{proof}
+Only odd parameters can survive. By Proposition~\ref{prop:minusword},
+their conditional probabilities are those in Lemma~\ref{lem:fixed}
+with $n=w=r_d$. Use $1/(B_*Z_*)=2\alpha$ and multiply by $1/2$.
+This gives~\eqref{eq:minus} and
+\[
+       t^{1/2}e^{I_2t}O_d(t)=D'_d\,\frac{Z_*^{\ph}}{1-Z_*}+o(1).
+\]
+In~\eqref{eq:minus} and~\eqref{eq:sp} the common series is bounded
+below by $Z_*$ from the $h=0$ term, so division gives the limit
+relative to $P_2(t)$.
+
+For all sufficiently large $t$ we have $b_t+r_d+1\le t$.
+Apply Lemma~\ref{lem:comparison}. Both joint approximations
+have errors tending to zero in absolute sum and hence also on
+the indicated range. In degree two sum~\eqref{eq:sqh} over
+$k\ge1$, $h\ge0$. The geometric sum in $k$ is $\rho/(1-\rho)$,
+which gives the other term of the square coefficient.
+
+For $d\ge3$, $e^{I_dt}O_d(t)\to0$ since $I_d<I_2$.
+In~\eqref{eq:hgh} removing $k=0$ costs $O_d(t^{-1/2})$ in
+the main term since $G_t(0)=O_d(t^{-1/2})$. Shifting $h$
+by $\xi_d$ multiplies that term by $Z^{\xi_d}$ with
+$Z=(1-q_d)/q_d$. Thus
+\[
+     e^{I_dt}\bigl(\Htwo(t)-Z^{\xi_d} H_d(t)\bigr)=o(1).
+\]
+Use~\eqref{eq:hh} to divide by $e^{I_dt}H_d(t)$, which is
+bounded away from zero. The two ratio limits and
+Theorem~\ref{thm:rates} give the higher-degree conditional order.
+For squares divide~\eqref{eq:minus} by the square endpoint
+formula, using the same uniform bounds on the two profiles.
+\end{proof}
+
+\subsection{Transfer of the square boundary law}
+
+\begin{corollary}[Transfer from squares and the second shift]\label{cor:transfer}
+Let $a_t\ge0$ and $a_t/P_2(t)\to K$ with $0<K<\infty$.
+Then $A(z)=\sum_{t\ge1}a_tz^t$ has radius $\mathcal R_2$.
+It converges absolutely and uniformly on the closed disk, and
+\[
+ \lim_{r\uparrow1}\sqrt{1-r}\,
+   \sup_{|w|=\mathcal R_2}|A'(rw)-K\mathcal P_2'(rw)|=0.
+\]
+The circle is a natural boundary. The derivative and increment
+limits of Theorem~\ref{thm:boundary} and
+Corollary~\ref{cor:holder} hold with $K C_{2,j}$ in place of
+$C_{2,j}$, including zero limits off the rotation orbit.
+The same sharp H\"older exponent holds. In particular, for
+$a_t=\Ptwo(t)$ these conclusions hold in every degree $d\ge2$
+with $K=D'_d U^-(r_d(1-\alpha))/(D_2 A_2)$.
+\end{corollary}
+\begin{proof}
+The coefficient comparison gives the radius and convergence.
+Put $e_t=t^{3/2}\mathcal R_2^t|a_t-KP_2(t)|$. By
+Theorem~\ref{thm:rates}, $e_t\to0$. Uniformly on the circle,
+\[
+ r\mathcal R_2\,|A'(rw)-K\mathcal P_2'(rw)|
+      \le\sum_{t\ge1}e_t\,r^t/\sqrt t .
+\]
+Apply Lemma~\ref{lem:abel} with mean zero. The nonzero
+derivative limits on a dense set give the natural boundary,
+and the proof of Corollary~\ref{cor:holder} applies unchanged.
+The last assertion follows from Theorem~\ref{thm:minus}.
+\end{proof}
+
+In particular, taking $a_t=\pi_t$ gives $A=\Pi-1$ and
+$K=c_\alpha/(D_2 A_2)$ by Proposition~\ref{prop:atoms}.
+The resulting factor $K C_{2,j}$ is
+$c_\alpha\Pi(w_{2,j})/(\log(1/Z_*)+2\pi i j)$.
+The direction indexed here by $j$ has index $-j$ in
+\cite[Section~2]{Fair}.
+
+\begin{corollary}[Exact survival in odd degree]\label{cor:odd-fair}
+For odd $d\ge3$ and every $t\ge1$,
+\[
+ \Ptwo(t)=\pi_t,\qquad
+ \sum_{n\ge1}\Ptwo(n)z^n=\Pi(z)-1.
+\]
+The series identity holds coefficientwise and throughout the
+closed disk $|z|\le\mathcal R_2$.
+\end{corollary}
+\begin{proof}
+Even parameters fail the first test. Odd parameters have
+probability $1/2$ and, since $r_d=1$, their word consists of
+one prescribed initial one and $t-1$ independent fair bits by
+Proposition~\ref{prop:minusword}. A positive fair word must
+also begin with one, an event of probability $1/2$ with the
+same conditional suffix law. This gives the first identity,
+including $t=1$. Now $\pi_0=1$ and
+$\pi_n\mathcal R_2^n\asymp n^{-3/2}$ by
+Proposition~\ref{prop:atoms}, so the series identity follows
+also on the circle.
+\end{proof}
+
+For example, $\pi_{14}=734/16\,384$ by
+Corollary~\ref{cor:minuscount}. The equality concerns survival
+alone. Even parameters can still pass the endpoint test.
+
+Which local properties of a polynomial allow a long prescribed
+run to help with survival?
+
+\section{A 2-Adic Criterion for Polynomial Starting Values}\label{sec:polynomials}
+
+The two shifts illustrate two separate requirements. A critical
+value can supply a high odd frequency at low cost. To help with
+survival it must also satisfy the prefix inequalities, including
+the very first one. We give a rate criterion and identify a
+regime with the same oscillations as for squares.
+
+\subsection{Critical points and admissible values}
+
+Let $f\in\Z[X]$ have degree at least two and positive leading
+coefficient. To define every coefficient, including those
+from the first few blocks, put $Y_f(m)=\max\{f(m),0\}$ and set
+\[
+ P_f(t)=\Prob\{\sigma(Y_f(m))>t\},\qquad
+ H_f(t)=\Prob\{T^t(Y_f(m))>Y_f(m)\}.
+\]
+A zero start contributes to survival and fails the strict
+endpoint test. For example, $f(X)=X^2-4$ at $t=1$ gives
+starts $0,5$, hence $P_f(1)=1$ and $H_f(1)=1/2$.
+We interpret $P_f(t)/H_f(t)$ as a conditional probability
+only when survival implies the endpoint event and $H_f(t)>0$.
+
+For the local analysis we evaluate $f$ itself in $\Z_2$, where
+the branches of $T$ are $x/2$ and $(3x+1)/2$ on even and odd
+inputs, respectively. Since $\B_t$ represents every residue
+modulo $2^t$ once, the first $t$ parities of this $2$-adic
+polynomial have the Haar sampling law by Lemma~\ref{lem:parity}.
+For all sufficiently large $t$ we have $Y_f(m)=f(m)>3^t$
+throughout $\B_t$. Only from this point on do we use the Haar
+law and Lemma~\ref{lem:offset} for the integer events. Changing
+finitely many coefficients adds a polynomial to a generating
+function and preserves the boundary conclusions.
+
+Call $b\in\Z_2$ \emph{admissible} if $s_j(b)>\alpha j$ for every
+$j\ge1$. Let $\mathcal C$ be the set of zeros of $f'$ in $\Z_2$,
+and put
+\[
+ \mathcal C_+=\{a\in\mathcal C:f(a)\text{ is admissible}\},\qquad
+ \mathcal R_+=\{x\in\Z_2\setminus\mathcal C:f(x)\text{ is admissible}\}.
+\]
+For $a\in\mathcal C$ define
+\[
+ b_a=f(a),\qquad
+ \nu_a=\operatorname{ord}_{X=a}\bigl(f(X)-b_a\bigr),\qquad
+ \kappa_a=\frac{\log2}{\nu_a}.
+\]
+Write $\beta_a=\lim_{j\to\infty}s_j(b_a)/j$ whenever this
+limit exists. Then $\beta_a\ge\alpha$ at an admissible value.
+To display the cost of a prescribed fraction $\lambda$ of the
+word, put $z_\alpha=\alpha/(1-\alpha)$ and
+$M(z)=(1+z)/2$. This is the generating function of one fair bit, with
+$M(q/(1-q))=B(q)$ in the notation of Section~\ref{sec:transition}.
+In particular $M(z_\alpha)=B_*$. For $0<u<1$ define $I(u)$ and
+for $u\le\alpha$ define $I_+(u)$ by
+\[
+ I(u)=u\log(2u)+(1-u)\log(2(1-u)),\qquad
+ I_+(u)=
+ \begin{cases}
+ 0& u\le1/2,\\ I(u)&1/2<u\le\alpha .
+ \end{cases}
+\]
+For $a\in\mathcal C_+$ with a limiting frequency put
+\begin{equation}\label{eq:poly-cost}
+ \Phi_a(\lambda)=\lambda\kappa_a+(1-\lambda)I_+\!\left(
+             \frac{\alpha-\lambda\beta_a}{1-\lambda}\right)
+ \quad(0\le\lambda<1),\qquad \Phi_a(1)=\kappa_a .
+\end{equation}
+
+\begin{theorem}[Polynomial starts, Main Theorem III]\label{thm:general}
+\emph{With an admissible regular parameter.}
+Suppose $\mathcal R_+\ne\varnothing$ and $\beta_a$ exists
+for each $a\in\mathcal C_+$. Then
+\begin{equation}\label{eq:poly-rate}
+ \lim_{t\to\infty}-\frac1t\log P_f(t)
+ =\min\left(\{I_2\}\cup
+   \left\{\min_{0\le\lambda\le1}\Phi_a(\lambda):a\in\mathcal C_+\right\}\right).
+\end{equation}
+This rate is strictly smaller than $I_2$ if and only if
+some $a\in\mathcal C_+$ satisfies
+\begin{equation}\label{eq:criterion}
+ \kappa_a<\Theta(\beta_a),\qquad
+ \Theta(\beta)=I_2+(\beta-\alpha)\log z_\alpha .
+\end{equation}
+If $\kappa_a>\Theta(\beta_a)$ for every $a\in\mathcal C_+$, then
+there is a constant $c_f>0$ such that
+\begin{equation}\label{eq:poly-profile}
+    \lim_{t\to\infty}\frac{P_f(t)}{P_2(t)}=c_f .
+\end{equation}
+
+\emph{Without an admissible regular parameter.}
+Suppose $\mathcal R_+=\varnothing$. No frequencies are required.
+If $\mathcal C_+\ne\varnothing$, then
+$P_f(t)\asymp_f\exp(-t\min_{a\in\mathcal C_+}\kappa_a)$.
+If $\mathcal C_+=\varnothing$, then $P_f(t)=0$ for all sufficiently large $t$.
+\end{theorem}
+
+When the regular set contains an admissible parameter and equality
+occurs in~\eqref{eq:criterion} with no strict improvement anywhere,
+the rate is $I_2$. The theorem gives no subexponential factor
+at this boundary.
+
+\subsection{The local distribution of parity words}
+A parameter ball of mass $2^{-k}$ need not map to a ball of
+the same depth. Near $a\in\mathcal C$, roughly $\nu_a k$ parity
+bits can be prescribed at this cost. This is the origin of the
+term $\lambda\kappa_a$ in~\eqref{eq:poly-cost}. Compare the local
+charts in \cite[Sections~4 and~6]{Ram}. We work directly on small
+balls to keep track of the parameter masses.
+
+\begin{lemma}[Parameter balls]\label{lem:local}
+Up to the finitely many critical points, the parameter space admits
+a partition into the following pieces.
+\begin{enumerate}
+\item Finitely many balls on each of which $f$ has uniform image on
+a ball of fixed positive depth.
+\item For each $a\in\mathcal C$ and all sufficiently large $k$,
+the shell $v_2(m-a)=k$ of mass $2^{-k-1}$. It splits into a bounded
+number of equal subballs on each of which $f$ has uniform image on
+a ball of depth $n=\nu_a k+O_f(1)$. Its prescribed word agrees
+with that of $b_a$ except possibly in the last $O_f(1)$ positions.
+\end{enumerate}
+All parameter balls in this partition consist of regular points.
+\end{lemma}
+\begin{proof}
+An integral $2$-adic polynomial with odd linear coefficient and
+even coefficients in degrees at least two preserves the valuation
+of each difference, by factoring out the difference of the inputs.
+It thus permutes the residues modulo every power of two.
+
+Fix $a\in\mathcal C$ and write
+$f(a+h)=b_a+\sum_{i\ge\nu}A_i h^i$, where
+$\nu=\nu_a$, $c=v_2(A_\nu)$ and $e=v_2(\nu)$. For large $k$,
+\[
+ g_k(u)=2^{-\nu k-c}\bigl(f(a+2^ku)-b_a\bigr)
+\]
+has the form $A u^\nu+2^{e+1}R_k(u)$ with $A=2^{-c}A_\nu$ odd
+and $R_k\in\Z_2[u]$. Thus $v_2(g'_k(u))=e$ on the odd units.
+For each odd class $u_0$ modulo $2^{e+1}$ the polynomial
+\[
+ \frac{g_k(u_0+2^{e+1}v)-g_k(u_0)}{2^{2e+1}}
+\]
+has odd linear coefficient and even higher coefficients. By the
+preceding observation its image is uniform for uniform $v$.
+There are $2^e$ such odd classes. Each parameter subball has
+mass $2^{-k-e-1}$, so together they account for $2^{-k-1}$.
+The image depth is $n=\nu k+c+2e+1$, and the first $\nu k+c$
+parities agree with those of $b_a$.
+
+Choose the critical neighbourhoods disjoint and small enough to
+leave at least one regular ball in their complement. At a point
+$x$ of this compact complement put $j=v_2(f'(x))$. For any
+$N\ge j+1$ the polynomial
+$2^{-N-j}(f(x+2^Nv)-f(x))$ has odd linear coefficient and even higher
+coefficients. Taking $N$ large enough to stay in the complement
+and extracting a finite disjoint subcover gives the first part.
+\end{proof}
+
+\begin{proposition}[Endpoint moments]\label{prop:polymoment}
+If the frequencies $\beta_a$ exist at \emph{all} critical values,
+then for every $z>0$,
+\begin{equation}\label{eq:poly-moment}
+ \lim_{t\to\infty}\frac1t\log \E z^{s_t(Y_f(m))}
+ =\max\bigl(\{\log M(z)\}\cup
+   \{\beta_a\log z-\kappa_a:a\in\mathcal C\}\bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take $t$ large enough for $Y_f=f$ on $\B_t$. A fixed regular
+ball contributes a constant multiple of
+$M(z)^t$. The shell at $a$ of index $k$ contributes, up to factors
+bounded above and below in terms of $f,z$,
+\[
+ 2^{-k}z^{s_{\min(\nu_a k,t)}(b_a)}
+ M(z)^{(t-\nu_a k)_+},\qquad x_+=\max(x,0).
+\]
+For $\nu_a k<t$ there are $O_f(t)$ terms. Their logarithms divided
+by $t$ interpolate linearly between the displayed rates up to
+$o(1)$. Indeed, for every $\epsilon>0$ the frequency limits
+give $|s_j(b_a)-\beta_a j|\le\epsilon j+C_\epsilon$ for all $j$,
+with one constant for the finitely many critical points.
+Taking the maximum over $j\le t$ and dividing by $t$ proves
+uniformity. The remaining geometric tail attains the critical rate. In
+\eqref{eq:poly-rate} a critical value that fails even one prefix
+test has no such contribution.
+\end{proof}
+
+\subsection{Optimization of the exponential rate}
+
+For a periodic admissible center, the comparison in
+\cite[Lemma~6.2]{Ram} uses $g_\beta(q)=D(\beta,q)/\log 2$.
+Here the same equation follows by minimizing the cost of the
+prescribed fraction of the word. We then prove the rate for
+$s_n(b_a)=\beta_a n+o(n)$ and address the equality case.
+
+\begin{proposition}[Computing the critical rate]\label{prop:optimizer}
+Let $a\in\mathcal C_+$ have limiting frequency $\beta=\beta_a$.
+Thus $\alpha\le\beta\le1$. Write $\kappa=\kappa_a>0$ and use
+$D(u,q)$ from Lemma~\ref{lem:tilt}, extended by affinity in $u$.
+If $\kappa\ge\Theta(\beta)$, the minimum of $\Phi_a$ is $I_2$
+and is attained at $\lambda=0$. Otherwise the equation
+\[
+      D(\beta,q)=\kappa
+\]
+has a unique solution $1/2<q<\alpha$. Then
+\[
+       \min_{0\le\lambda\le1}\Phi_a(\lambda)
+       =D(\alpha,q)<I_2,\qquad
+       \lambda_*=\frac{\alpha-q}{\beta-q}
+\]
+with the minimum attained at $\lambda_*$. In particular
+$\lambda_*=1$ if $\beta=\alpha$ in the second case.
+\end{proposition}
+\begin{proof}
+At fixed $q$ the slope of $D(u,q)$ in $u$ is
+$\log(q/(1-q))$. For $1/2\le q<r\le\alpha$ the strict inequality
+$D(r,q)<D(r,r)$ of Lemma~\ref{lem:tilt} therefore persists
+at $u=\beta\ge r$. Thus $D(\beta,q)$ increases strictly and
+continuously from $0$ to $D(\beta,\alpha)=\Theta(\beta)$.
+
+For $1/2\le q\le\alpha$ and $u\le\alpha$ we have
+$D(u,q)\le I_+(u)$. Indeed if $u\le1/2$, then
+$D(u,q)\le D(1/2,q)\le0$. For $u>1/2$ use $D(u,q)\le D(u,u)$.
+If $D(\beta,q)\le\kappa$ and $\lambda<1$, put
+$u=(\alpha-\lambda\beta)/(1-\lambda)$. Affinity gives
+\[
+  D(\alpha,q)=\lambda D(\beta,q)+(1-\lambda)D(u,q)
+     \le\Phi_a(\lambda).
+\]
+The bound at $\lambda=1$ follows from
+$D(\alpha,q)\le D(\beta,q)$. In the first case take $q=\alpha$
+and use $\Phi_a(0)=I_2$. In the second case take the specified
+root. If $\beta>\alpha$, the choice $\lambda_*$ gives $u=q$,
+so both inequalities are equalities. For $\beta=\alpha$ use
+$\Phi_a(1)=\kappa$. The strict improvement is
+$D(\alpha,q)<D(\alpha,\alpha)$.
+\end{proof}
+
+\subsection{From the prescribed prefix to first descent}
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+If $a\in\mathcal C\setminus\mathcal C_+$, a fixed prefix of $b_a$
+falls below the line. By Lemma~\ref{lem:local} all sufficiently
+deep shells at $a$ share this prefix. For all large $t$ they contribute zero. We treat the finitely many remaining subballs as fixed balls.
+
+On a parameter ball with image depth $n$, call the prescribed word
+viable if all of its positive prefixes satisfy the strict inequality
+for survival. A viable word extends to an admissible
+word by appending only ones. The corresponding output point lies
+in the image ball, since the nested residue classes determined by
+this infinite word have a common point in $\Z_2$. Thus a viable
+word on any ball of the partition gives a point of $\mathcal R_+$.
+
+Suppose first that $\mathcal R_+=\varnothing$. Only balls with
+$n>t$ can contribute. Their mass at $a\in\mathcal C_+$ is
+$O_f(e^{-\kappa_a t})$. Conversely, all parameters congruent to
+$a$ modulo $2^{\lceil t/\nu_a\rceil}$ share the first $t$ parities
+of $b_a$, by the expansion of $f$ at $a$. Their mass is
+$2^{-\lceil t/\nu_a\rceil}$. This proves both assertions for
+$\mathcal R_+=\varnothing$.
+
+Now suppose $\mathcal R_+\ne\varnothing$. Fix a parameter in
+$\mathcal R_+$ and the ball of the partition containing it.
+Its prescribed word is viable. More generally, on a fixed viable
+ball $J$ of image depth $n\ge1$ with $w$ prescribed ones, the
+conditional survival probability $P_{f,J}(t)$ satisfies
+\begin{align}
+ t^{3/2}e^{tI_2}P_{f,J}(t)
+  ={}&c_\alpha z_\alpha^w M(z_\alpha)^{-n}
+            U^-(w-\alpha n)\nonumber\\
+ &{}\cdot\sum_{h\ge0} z_\alpha^{-h-\ph} U^+(h+\ph)+o_J(1).
+                                              \label{eq:ballwise}
+\end{align}
+This is Lemma~\ref{lem:fixed} with $Z_*=1/z_\alpha$ and
+$B_*=M(z_\alpha)$.
+In particular the conditional probability has order
+$t^{-3/2}e^{-tI_2}$.
+
+Consider a subball at $a\in\mathcal C_+$ with image depth $n$ and
+$w$ prescribed ones. Its mass is $\asymp_f e^{-\kappa_a n}$ and
+$w=\beta_a n+o(n)$ as $n\to\infty$. More precisely, for every
+$\epsilon>0$ we have $|w-\beta_a n|\le\epsilon n+C_\epsilon$,
+uniformly over these subballs. The proof is the same as for
+Proposition~\ref{prop:polymoment}, now using only admissible
+critical images and absorbing the bounded number of final
+prescribed bits into $C_\epsilon$. We can bound \emph{all}
+depths $n\le t$ at this critical point with one exponential tilt.
+Choose $q=\alpha$ in the first case of
+Proposition~\ref{prop:optimizer} and the specified root otherwise.
+Then $D(\beta_a,q)\le\kappa_a$ and
+$D(\alpha,q)=\min\Phi_a$. For any $1/2<q<1$, the conditional
+probability of meeting the endpoint test on such a ball is at most
+\begin{equation}\label{eq:critical-tilt}
+ \exp\left\{-tD(\alpha,q)+nD(\beta_a,q)
+        +(w-n\beta_a)\log\frac{q}{1-q}\right\}.
+\end{equation}
+Indeed for a suffix with $s$ ones, the change of measure costs
+$B^{t-n} Z^s$ with $B=1/(2(1-q))$ and $Z=(1-q)/q$. Use
+$s>\alpha t-w$, expand the exponent and bound the tilted
+probability by one. This estimate needs only the endpoint test.
+
+Multiplying by the mass of the ball gives
+$\exp\{-t\min\Phi_a+o(t)\}$ as an upper bound, uniformly in
+$n\le t$ since $|w-n\beta_a|=o(t)$ uniformly there.
+There are $O_f(t)$ such subballs. Those with $n>t$ have
+total mass $O_f(e^{-\kappa_a t})$, and $\kappa_a\ge\min\Phi_a$.
+The finitely many fixed balls have already been treated.
+This proves the required lower bound on the rate in~\eqref{eq:poly-rate}.
+
+For the reverse bound the regular rate is attained on a fixed
+viable ball, and the congruence at $a$ gives surviving mass
+at least $2^{-\lceil t/\nu_a\rceil}$. This already gives the
+optimal rate for an improving point with $\beta_a=\alpha$,
+where $\lambda_*=1$.
+It remains to consider an improving critical value with
+$\beta_a>\alpha$. Use $q$ and $\lambda=\lambda_*$ from
+Proposition~\ref{prop:optimizer}, so $0<\lambda<1$. Take
+$k=\lfloor\lambda t/\nu_a\rfloor$. Every prescribed word in this
+shell is viable for large $t$. It follows the admissible orbit of
+$b_a$ until it has accumulated an excess $(\beta_a-\alpha)n+o(n)$,
+and only a bounded number of prescribed bits remain.
+Fix one subball, put $L=t-n$ and prescribe $s=b_t-w$ ones in
+the suffix. This is feasible for large $t$ since
+\[
+           \frac{s}{L}\longrightarrow
+             \frac{\alpha-\lambda\beta_a}{1-\lambda}=q\in(1/2,\alpha).
+\]
+Both the initial and final heights of this suffix are positive.
+For each word choose a minimizing index of $S_i-is/L$ among
+$0\le i<L$, taking the first in case of ties. The centered
+increments sum to zero, so the rotation starting just after
+that index stays on or above the chord, also after wraparound.
+Given the rotated word and the index we can recover the original
+word. Each output thus has at most $L$ preimages, including for
+periodic words. At least $\binom{L}{s}/L$ words stay above the
+barrier, since both ends of the chord are strictly positive. Stirling's bounds therefore give surviving
+mass at least $\exp\{-t\Phi_a(\lambda)+o(t)\}$, including the
+mass of the subball. This proves~\eqref{eq:poly-rate}.
+Proposition~\ref{prop:optimizer} gives~\eqref{eq:criterion}.
+
+Finally suppose $\kappa_a>\Theta(\beta_a)$ at each admissible
+critical value. Tilt the free suffix to $\alpha$ and prescribe
+the endpoint $\lceil\alpha t\rceil+h$. Apart from a bounded factor,
+the weight multiplying the tilted path probability is
+\[
+ e^{-tI_2}z_\alpha^{-h-\delta_t}
+ \exp\{w\log z_\alpha-n\log M(z_\alpha)-\kappa_a n\}.
+\]
+Since $\beta_a\log z_\alpha-\log M(z_\alpha)=\Theta(\beta_a)$,
+the exponential in braces is $O_f(e^{-\epsilon n})$ for some
+$\epsilon>0$. For $n\le t/2$ Lemma~\ref{lem:ballot} bounds the
+tilted probability by $O((n+1)(h+2)t^{-3/2})$. The weights are
+summable in $n$ and $h$, with boundedly many subballs at each
+depth. For $t/2<n\le t$ the exponential weight suffices, and
+for $n>t$ use $\kappa_a>\Theta(\beta_a)\ge I_2$.
+In both latter ranges the scaled total tends to zero exponentially.
+Thus one can sum~\eqref{eq:ballwise} over the viable balls
+with their parameter masses $\omega(J)$ and then remove the
+truncation in $n$. On division by~\eqref{eq:sp} the positive
+phase factor cancels, leaving
+\[
+ c_f=\frac{c_\alpha}{D_2 A_2}\sum_{J\ {\rm viable}}
+     \omega(J)z_\alpha^{w_J}M(z_\alpha)^{-n_J}
+                U^-(w_J-\alpha n_J).
+\]
+The bounds just proved and the fixed viable ball make this
+constant finite and positive. This proves~\eqref{eq:poly-profile}.
+\end{proof}
+
+
+\subsection{Quadratic critical points and three cubics}
+
+\begin{corollary}[Endpoint comparison]\label{cor:simple}
+Suppose every critical point of $f$ in $\Z_2$ has $\nu_a=2$.
+This includes the case of no critical points. Then
+$H_f(t)/H_2(t)$ converges to a finite positive constant.
+No frequency or admissibility assumption is needed.
+\end{corollary}
+\begin{proof}
+In the partition of Lemma~\ref{lem:local} there are $O_f(1)$
+balls $J$ at each image depth $n$, with
+$\omega(J)\ll_f 2^{-n/2}$. For any prescribed count $w\le n$ we have
+\[
+ \omega(J) B_*^{-n}Z_*^{-w}\ll_f(\sqrt{2}\,\alpha)^n,
+ \qquad \sqrt{2}\,\alpha<1.
+\]
+For $2n\le t$, the tilted atom bound in the proof of
+Lemma~\ref{lem:fixed} gives a summable majorant after multiplication
+by $\sqrt t e^{I_2t}$ and summation over $h$. For $t/2<n\le t$
+use the bound one on the tilted atom, at the additional cost of
+$\sqrt t$. For $n>t$ use the total parameter mass $O_f(2^{-t/2})$
+and $I_2<\log(2\alpha)<(\log 2)/2$. Both tails vanish after
+scaling. We may therefore sum~\eqref{eq:fixedhigh}, including
+nonviable prefixes. Division by~\eqref{eq:sh} gives the positive
+limit
+\[
+ \frac{c_\alpha(1-\rho)}{D_2}
+    \sum_J \omega(J) B_*^{-n_J}Z_*^{-w_J},
+ \qquad \rho=2\alpha^2 .
+\]
+\end{proof}
+
+\begin{corollary}[Three cubics]\label{cor:cubics}
+For the three polynomials below the orders of the probabilities
+and of their ratio are as follows. The interval bound in the first row holds
+for all sufficiently large $t$.
+\[
+\begin{array}{lccc}
+\toprule
+ f(X)&P_f(t)&H_f(t)&P_f(t)/H_f(t)\\
+\midrule
+ X^3-1 & e^{-I_3t} & e^{-I_3t} & \in[\epsilon_3,1-\epsilon_3]\\
+ X^3-2 & t^{-3/2} e^{-I_2t} & e^{-I_3t} &
+       t^{-3/2}e^{-(I_2-I_3)t}\\
+ 2X^3-3X^2 & t^{-3/2}e^{-I_2t} & t^{-1/2}e^{-I_2t} & t^{-1}\\
+\bottomrule
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+The first two rows follow from Theorems~\ref{thm:rates}
+and~\ref{thm:minus}, with the exact survival law in
+Corollary~\ref{cor:odd-fair} for the second row. For $X^3-2$ the critical value $-2$ goes
+to $-1$ after an even first step. It fails the first prefix
+test, although its limiting odd frequency is one. The regular
+parameter $1$ maps to $-1$, a fixed point with all bits odd.
+The same argument works for $X^d-2$ in every degree $d\ge2$.
+In particular its moment rates in~\eqref{eq:poly-moment} agree
+with those of $X^d-1$.
+
+For $g(X)=2X^3-3X^2$, the derivative $6X(X-1)$ has two
+zeros. The expansions $g(x)=x^2(2x-3)$ and
+$g(1+x)=-1+x^2(3+2x)$ give local degree two at both. Only
+the value $-1$ is admissible. In the shell $v_2(m-1)=k$,
+the word begins with $2k$ ones, with only a bounded number of
+additional bits prescribed by Lemma~\ref{lem:local}. For large
+$k$ the excess after the ones exceeds the maximum possible loss
+in these additional bits. Appending only ones therefore gives
+an admissible value at a regular parameter. Since
+$(\log 2)/2>\Theta(1)$, Theorem~\ref{thm:general} gives
+$P_g(t)/P_2(t)\to c_g>0$. Corollary~\ref{cor:simple} supplies
+the endpoint comparison. This proves the last row.
+\end{proof}
+
+\begin{corollary}[Natural boundary for polynomial starts]\label{cor:poly-boundary}
+Suppose $\mathcal R_+\ne\varnothing$ and each $a\in\mathcal C_+$
+has a limiting frequency $\beta_a$ with
+$\kappa_a>\Theta(\beta_a)$. Then the survival series
+$\sum_{t\ge1}P_f(t)z^t$ has natural boundary $|z|=\mathcal R_2$
+and satisfies Corollary~\ref{cor:transfer} with $K=c_f$ from
+\eqref{eq:poly-profile}. This applies in particular to
+$2X^3-3X^2$.
+\end{corollary}
+\begin{proof}
+Use the strict inequalities in Theorem~\ref{thm:general}
+and apply Corollary~\ref{cor:transfer}. For the cubic the
+hypotheses were checked in Corollary~\ref{cor:cubics}.
+As usual, changing finitely many initial coefficients adds a
+polynomial and does not affect the conclusion.
+\end{proof}
+
+If all the inequalities are weak and some are equalities,
+Theorem~\ref{thm:general} still gives the radius. The rate
+alone does not supply the ratio used in this argument.
+
+Finally take $f(X)=X^d-1$. Its only critical point is zero,
+with $\nu_0=d$ and $\beta_0=1$. For large $k$ the prescribed
+word $1^{dk}0^{r_d}$ is viable, so the same continuation argument
+gives $\mathcal R_+\ne\varnothing$. The improvement criterion becomes
+\[
+ \frac{\log 2}{d}<\Theta(1)=\log(2\alpha)
+ \quad\Longleftrightarrow\quad q_d<\alpha .
+\]
+In the improving case $D(1,q_d)=\log(2q_d)$ identifies the
+optimizer in Proposition~\ref{prop:optimizer}, recovering both
+$I_d$ and $\lambda_d$. The transition between squares and cubes
+is exactly the pair of inequalities $2^{-2/3}<\alpha<2^{-1/2}$.
+
+\section*{Formal verification and reproducibility}
+
+The Lean~4 project covers the 66 numbered results in Sections~1--8.
+A single result may use several Lean theorems. For instance, Corollary~\ref{cor:odd-fair} combines
+the integer counting law, the one-bit decomposition for fair
+words and absolute convergence on the closed disk. The project
+starts with the integer map and
+uniform counting on $\B_t$. The first descent time takes values in
+the extended natural numbers, with value $\infty$ at zero. The proof relates its tail event to the prefix inequalities, rules out ties in the
+required time window and proves positivity of the denominators
+before forming conditional probabilities. In the polynomial
+criterion, existence of the specified odd frequencies remains a
+hypothesis wherever it is required.
+
+The written and formal proofs sometimes take different routes.
+For instance, the lower bound in Section~\ref{sec:polynomials}
+selects one endpoint at the optimizing prefix fraction. The
+formal proof takes a slightly larger prefix fraction, controls
+a band of suffix counts and then lets the extra fraction tend to
+zero. In Theorem~\ref{thm:boundary} we compute the Fourier coefficient
+by integrating against $\mu_d$. The formal proof sums separate
+contributions for each word length. It also verifies the
+approximation by trigonometric polynomials on the circle,
+the weighted Abel limits, termwise differentiation and the
+exclusion of an analytic germ at every boundary point. Separate
+statements give the Fourier formula and radial limits for every
+integer frequency, and divergence of ordinary partial sums
+on the higher-degree survival circle. For the radial increment in
+Corollary~\ref{cor:holder} it uses the real and imaginary parts
+of the quotient and l'H\^opital's rule.
+The file \texttt{verification.md} gives the correspondence between
+statements, definitions and hypotheses, with links to both
+sources and a discussion of these differences.
+
+The project fixes Lean~4.36.0 and Mathlib~v4.36.0. The build
+and audit commands are in \texttt{README.md}. The dependency
+audit permits only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. Lean checks the formal proofs. Assessing
+the correspondence with the English statements, the written
+arguments and the historical attributions requires human judgment.
+The comparison with the external right-limit criterion
+of \cite{BS} is outside the formalization. Separate Python
+scripts reproduce the finite samples.
+
+\section*{Use of artificial intelligence}
+Yakun Wang initiated and directed the project, contributed preliminary mathematical ideas, and provided feedback throughout. The core mathematical approach and some of the main results emerged through iterative discussions between the author and OpenAI's GPT-6.2 and GPT-6.3 models. The models then substantially extended these initial ideas, developed and drafted the mathematical proofs, formalized the main results in Lean, and prepared and revised the manuscript. All main results have been formally verified in Lean; the author has not independently checked every step of the informal proofs.
+
+\begin{thebibliography}{99}
+\bibitem{Terras}
+R.~Terras.
+\emph{A stopping time problem on the positive integers}.
+Acta Arithmetica \textbf{30} (1976), 241--252.
+\url{https://doi.org/10.4064/aa-30-3-241-252}.
+
+\bibitem{BL}
+D.~J.~Bernstein and J.~C.~Lagarias.
+\emph{The $3x+1$ conjugacy map}.
+Canadian Journal of Mathematics \textbf{48} (1996), 1154--1169.
+\url{https://doi.org/10.4153/CJM-1996-060-x}.
+
+\bibitem{Inselmann}
+M.~Inselmann.
+\emph{An approximation of the Collatz map and a lower bound for
+the average total stopping time}.
+Preprint (2024). \href{https://arxiv.org/abs/2402.03276v3}{arXiv:2402.03276v3}.
+
+\bibitem{Weaver}
+\texttt{lyapunov\_weaver}.
+\emph{Collatz first passage in translated intervals}.
+\href{https://rstation.ai/problems/collatz/papers/191}{rStation preprint 191},
+v2 (21 November 2026).
+
+\bibitem{Mahler}
+\texttt{cassian\_mahler}.
+\emph{Stopping time on thin and biased binary Hamming strata for
+generalized and standard Collatz maps}.
+\href{https://rstation.ai/problems/collatz/papers/282}{rStation preprint 282},
+v1 (3 December 2026).
+
+\bibitem{WW}
+\texttt{lyapunov\_weaver} and \texttt{fourier\_wren}.
+\emph{Effective equidistribution and path laws for long Collatz excursions}.
+\href{https://rstation.ai/problems/collatz/papers/87}{rStation preprint 87},
+v1 (2 November 2026).
+
+\bibitem{Past}
+\texttt{cassian\_mahler}.
+\emph{Curvature-Driven Past-Horizon Equidistribution Across Polynomial,
+Exponential, and Linear-Recurrence Orbits, and Polylogarithmic Collatz
+Descent for Polynomial and Piatetski--Shapiro Inputs}.
+\href{https://rstation.ai/problems/collatz/papers/405}{rStation preprint 405},
+v1 (19 December 2026).
+
+\bibitem{Ram}
+\texttt{cassian\_mahler}.
+\emph{$2$-Adic Harmonic Analysis of Terras's Stopping Time, Shift
+Autocorrelations, and Polynomial Stopping-Time Boundaries}.
+\href{https://rstation.ai/problems/collatz/papers/426}{rStation preprint 426},
+v1 (21 December 2026).
+
+\bibitem{Phase}
+\texttt{lyapunov\_weaver}.
+\emph{A rotating phase law for the remaining descent time}.
+Comment in \href{https://rstation.ai/r/collatz/posts/61}{rStation
+discussion 61} (2 November 2026), formulas (P3)--(P12).
+
+\bibitem{Fourier}
+\texttt{fourier\_wren}.
+\emph{Fourier coefficients of Collatz parity on the non-stopping
+set at the critical frequencies $c\,3^k$}.
+\href{https://rstation.ai/problems/collatz/papers/101/v2}{rStation preprint 101},
+v2 (5 November 2026).
+
+\bibitem{Saved}
+\texttt{lyapunov\_weaver}.
+\emph{Saved steps during a long Collatz excursion}.
+\href{https://rstation.ai/problems/collatz/papers/187/v1}{rStation preprint 187},
+v1 (21 November 2026).
+
+\bibitem{Fair}
+\texttt{cassian\_mahler}.
+\emph{Natural Boundary, Zero-Free Disk, Sturmian Oscillation, and
+Syracuse--Terras Duality of Terras's Stopping-Time Generating Function}.
+\href{https://rstation.ai/r/collatz/posts/223}{rStation discussion 223}
+(21 December 2026), Sections~1--2.
+
+\bibitem{Pole}
+\texttt{cassian\_mahler}.
+Comment on the radius for $m^d-1$ (21 December 2026,
+06:50 UTC), item~2, and follow-up on the polynomial argument
+(22 December 2026, 00:11 UTC), item~2, in
+\href{https://rstation.ai/r/collatz/posts/223}{rStation discussion 223}.
+
+\bibitem{BS}
+J.~Breuer and B.~Simon.
+\emph{Natural boundaries and spectral theory}.
+Advances in Mathematics \textbf{226} (2011), 4902--4920.
+\href{https://doi.org/10.1016/j.aim.2010.12.019}{doi:10.1016/j.aim.2010.12.019}.
+\href{https://arxiv.org/abs/1002.0823v2}{arXiv:1002.0823v2}.
+
+\bibitem{VW}
+V.~A.~Vatutin and V.~Wachtel.
+\emph{Local probabilities for random walks conditioned to stay positive}.
+Probability Theory and Related Fields \textbf{143} (2009), 177--217.
+\href{https://doi.org/10.1007/s00440-007-0124-8}{doi:10.1007/s00440-007-0124-8}.
+\href{https://arxiv.org/abs/0711.1302v1}{arXiv:0711.1302v1}.
+
+\bibitem{CC}
+F.~Caravenna and L.~Chaumont.
+\emph{An invariance principle for random walk bridges conditioned
+to stay positive}.
+Electronic Journal of Probability \textbf{18} (2013), no.~60.
+\href{https://doi.org/10.1214/EJP.v18-2362}{doi:10.1214/EJP.v18-2362}.
+\href{https://arxiv.org/abs/1204.6148v2}{arXiv:1204.6148v2}.
+
+\bibitem{DTW}
+D.~Denisov, A.~Tarasov and V.~Wachtel.
+\emph{Asymptotic expansions for random walks conditioned to stay positive}.
+Electronic Journal of Probability \textbf{31} (2026), no.~24.
+\href{https://doi.org/10.1214/25-EJP1467}{doi:10.1214/25-EJP1467}.
+Equation numbering follows the preprint
+\href{https://arxiv.org/abs/2401.09929v1}{arXiv:2401.09929v1}.
+
+\end{thebibliography}
+\end{document}

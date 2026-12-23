@@ -1,0 +1,34 @@
+module
+
+public import Collatz.CriticalRate.Upper
+public import Collatz.ShiftComparison.SquareOrder
+public import Collatz.Rates.Recovery
+public import Collatz.Polynomial.Main
+public import Collatz.Polynomial.Cubics
+public import Collatz.Sampling
+public import Collatz.Excess
+public import Collatz.Oscillation.Sequences
+public import Collatz.Oscillation.Covers
+public import Collatz.Oscillation.Dimension
+public import Collatz.Oscillation.Empirical
+public import Collatz.Oscillation.Mean
+public import Collatz.Oscillation.Maximum
+public import Collatz.Local.Partition
+public import Collatz.FixedPrefix.After
+public import Collatz.Local.Dynamics
+public import Collatz.Local.Haar
+public import Collatz.Rates.Cube
+public import Collatz.Rates.Indices
+public import Collatz.Fluctuations.Moving
+public import Collatz.Polynomial.Constants
+public import Collatz.Polynomial.Consequences
+public import Collatz.Powers.Samples
+public import Collatz.Passage
+public import Collatz.Local.Pushforward
+public import Collatz.Boundary.Main
+public import Collatz.Boundary.Coefficients
+public import Collatz.Boundary.FairRatio
+public import Collatz.Boundary.Rays
+public import Collatz.Boundary.Convergence
+public import Collatz.Boundary.IntegerRays
+public import Collatz.Boundary.OddShift
