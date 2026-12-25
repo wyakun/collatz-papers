@@ -1,0 +1,3045 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=red,
+  urlcolor=purple,filecolor=purple]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\e}{\operatorname{e}}
+\newcommand{\Syr}{\operatorname{Syr}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cost}{\mathcal J}
+\newcommand{\wh}{\mathcal W}
+\newcommand{\suc}{\mathcal S}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\hypersetup{pdftitle={Joint Residue Laws for Collatz Words and Two Conjectures of Rees},
+  pdfauthor={Yakun Wang},
+  pdfkeywords={Collatz map, Syracuse map, geometric distributions, uniform compositions, parity words, joint equidistribution, Fourier estimates}}
+\title{\Large\bfseries\MakeUppercase{Joint Residue Laws for Collatz Words}\\
+  \MakeUppercase{and Two Conjectures of Rees}}
+\author{Yakun Wang\\[-2pt]\small\href{mailto:yakunw19@gmail.com}{\texttt{yakunw19@gmail.com}}}
+\date{\small 24 December 2026}
+\begin{document}
+\maketitle\vspace*{-2.25\baselineskip}
+\begin{abstract}
+Prescribe $s$ successive division exponents of the Syracuse map and take
+the least positive odd integer realizing them. How much of the next
+parity word looks random once part of this integer is known?
+For independent geometric exponents of mean $\mu\ge1+\epsilon$, we
+obtain a joint relative asymptotic for a ternary residue of the start,
+a dyadic residue of the odd endpoint and a short interval in one of
+two normalized coordinates. For every fixed $A>0$ the available precision grows linearly with $s$.
+Each subsequent parity pattern within the remaining precision has
+its fair-coin probability with relative error $O_{\epsilon,A}(s^{-A})$.
+The same estimates hold for uniform positive compositions of every
+$S\ge(1+\epsilon)s$, with no upper bound on $S/s$.
+For integers in translated intervals we also count prescribed
+numbers of odd steps jointly with residues at both ends.
+For geometric exponents the odd endpoint law proves Conjecture~1 of
+Mary Rees (\href{https://arxiv.org/abs/2404.12279v2}{arXiv:2404.12279v2}).
+A separate Fourier estimate for the unreduced digit sum proves
+her Conjecture~4.1.
+We sum positive bounds for adjacent exchanges by separating integer
+carry records on disjoint segments of a single word.
+The Lean~4 formalization covers all numbered results and takes two
+external Diophantine theorems as explicit inputs where needed.%
+\footnote{See \texttt{fourier-rees} in \url{https://github.com/wyakun/collatz-papers}.}
+
+\medskip
+\noindent\textit{2020 Mathematics Subject Classification.}
+Primary 11B37. Secondary 11K70, 11L07.\\
+\textit{Keywords.} Collatz map, Syracuse map, geometric distributions,
+uniform compositions, parity words, joint equidistribution, Fourier estimates.
+\end{abstract}
+
+\section{How many further bits can be predicted?}\label{sec:results}
+
+Write $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$.
+On positive odd integers put
+\[
+ \Syr(x)=(3x+1)/2^{v_2(3x+1)}.
+\]
+Specify the first $s$ successive values of the exponent in this
+formula, say $e_1,\ldots,e_s\ge1$. Put $E_i=e_1+\cdots+e_i$,
+$E_0=0$, $S=E_s$ and $L_i=S-E_{i-1}$. Let $N_*$ be the least
+positive odd integer realizing the specification. At any other
+starting point in the same class the future can change. What can we
+say about the future at this particular representative?
+
+The list $(2,2,1)$ illustrates a difficulty. The first five shortcut
+parities $10101$ give the class $1\bmod 32$. Starting at $1$ indeed
+gives those five parities, but $T^5(1)=2$ is even. The specified last
+exponent forces the \emph{next} parity to be odd. The least start
+is $33$ and its successive odd values are $33,25,19,29$.
+A digit question of Rees uses the unreduced sum $56$ associated
+with this word. Modulo eight the shortcut endpoint, the odd
+endpoint and the unreduced sum are $2,5,0$, respectively.
+
+We use either of two laws, with $\epsilon>0$ fixed.
+\begin{enumerate}
+\item Choose the $e_i$ independently with
+$\Prob(e_i=t)=\mu^{-1}(1-\mu^{-1})^{t-1}$, $t\ge1$,
+where $\mu\ge1+\epsilon$.
+\item Prescribe $S\ge(1+\epsilon)s$ and choose a uniform composition
+of $S$ into $s$ positive parts.
+\end{enumerate}
+The estimates below are uniform, including when $\mu$ or $S/s$
+depends on $s$ and tends to infinity. All asymptotic statements
+are for $s\to\infty$. A constant $v>0$ called a
+width can always be decreased. Its value can depend on $\epsilon$
+and the requested error exponent $A$.
+
+Three different ways of recording a word will be useful. Write
+$[x]_m$ for the least nonnegative residue. In a phase such as
+$[2^{-L}]_m/m$ we first invert $2^L$ modulo $m$, then divide the
+representative by $m$ in $\R$. Put
+\[
+ N=2^S,\qquad M=3^s,\qquad B=\sum_{i=1}^s 3^{s-i}2^{E_{i-1}} .
+\]
+The \emph{raw} source and end coordinates and their \emph{canonical}
+representatives are
+\begin{align}
+ Z&=\sum_{i=1}^s2^{E_{i-1}}[-3^{-i}]_{2^{L_i}},
+ &W&=\sum_{i=1}^s3^{s-i}[2^{-L_i}]_{3^i},\label{eq:raw}\\
+ n&=[Z]_N=[-M^{-1}B]_N,
+ &u&=[W]_M=[N^{-1}B]_M.\label{eq:canon}
+\end{align}
+Write $y=\Syr^s(N_*)$ and $d=\ind_{\{u\ {\rm even}\}}$. We will prove
+\begin{equation}\label{eq:actual}
+ (Z,W)=(n,u)+c(N,M),\qquad
+ (N_*,y)=(n,u)+d(N,M)
+\end{equation}
+with a common integer carry $c$ in the first pair. In the example,
+$(Z,W)=(65,56)$ and $c=2$. The parity word uses dates $0$ through
+$S-1$, with an additional one at date $S$ for the odd realization.
+
+\subsection{The two push-forwards}
+For integers $h,p\ge0$ put $H=3^h$, $P=2^p$, $K=HP$. Write
+$\e(t)=\exp(2\pi\mathrm i t)$. Unsubscripted logarithms are natural.
+
+\begin{theorem}[Iteration from the least representative]\label{thm:odd}
+For every $A>0$ there is a width $v>0$ such that, under either law,
+for all integers $1\le p\le vs$ and odd classes $b$ modulo $2^p$,
+\begin{equation}\label{eq:odd}
+ \Prob\big(\Syr^s(N_*)\equiv b\bmod 2^p\big)
+       =2^{1-p}\big(1+O_{\epsilon,A}(s^{-A})\big).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Joint residues]\label{thm:joint}
+Given $A>0$, there exists $v>0$ such that, under either law, whenever
+$\log_2 K\le vs$,
+\[
+ \Prob(V\equiv a\bmod H,\ U\equiv b\bmod P)
+      =K^{-1}\big(1+O_{\epsilon,A}(s^{-A})\big)
+\]
+uniformly in $a,b$ for $(V,U)=(n,u)$ and for $(V,U)=(Z,W)$.
+For the raw coordinates we also have
+\begin{equation}\label{eq:absraw}
+ \sum_{\substack{0\le a<H,\ 0\le b<P\\(a,b)\ne(0,0)}}
+ \big|\E\e(aZ/H+bW/P)\big|\ll_{\epsilon,A}s^{-A}.
+\end{equation}
+\end{theorem}
+
+The specialization $h=0$ of Theorem~\ref{thm:joint} gives
+$\Prob(W\equiv b\bmod P)=P^{-1}(1+O_{\epsilon,A}(s^{-A}))$
+for \emph{every} class. By the digit identity in
+Lemma~\ref{lem:coordinates} this is the test in Rees
+\cite[Conjecture~4.1]{rees}. Indeed, at $h=0$ the sum in
+\eqref{eq:absraw} is the sum of absolute values in
+\cite[Lemma~4.4]{rees}, since changing the Fourier sign just
+permutes the nonzero frequencies.
+
+In \cite[Conjecture~1 and Section~2.7]{rees}, the integer
+$N(e_1,\ldots,e_s,1)$ is our $N_*$. The last $1$ specifies odd
+parity at time $S$ and imposes no condition on the next gap.
+Conjecture~1 asks for $\Prob(y\bmod P\in D)\le 4s\,|D|/P$
+for every set $D$ of classes.
+Theorem~\ref{thm:odd} gives the factor $2+O_{\epsilon,A}(s^{-A})$
+in place of $4s$ when $p\ge1$. Corollary~\ref{cor:rees} gives both
+answers with a common width and no lower threshold on $s$.
+We make no claim here about Conjectures~2 or~4.5 of \cite{rees}.
+
+\subsection{Sharing precision between three tests}
+Let $\rho=\log_2 3$, and allow either endpoint of a real interval to
+be present or absent. We always fix just one of
+\[
+                            r=n/N,\qquad r=u/M.
+\]
+Indeed $0<u/M-n/N<2^{-s}$. Treating the two real coordinates as
+independent would give false conclusions.
+
+\begin{theorem}[Joint residues and a real window]\label{thm:window}
+Fix $\epsilon,A>0$. There is a $v>0$ such that under either law the
+following estimates hold uniformly for $h,p,q\ge0$ integral,
+\[
+ Q=3^h2^{p+q},\qquad \rho h+p+q\le vs,\qquad
+ J\subset[0,1],\quad |J|=2^{-q}.
+\]
+For any classes $a\bmod H$ and $b\bmod P$,
+\begin{equation}\label{eq:window}
+ \Prob(n\equiv a\bmod H,\ u\equiv b\bmod P,\ r\in J)
+             =Q^{-1}(1+O_{\epsilon,A}(s^{-A})).
+\end{equation}
+If $p\ge1$, $b$ is odd and $j\in\{0,1\}$, then
+\begin{equation}\label{eq:actualwindow}
+ \Prob(N_*\equiv a\bmod H,\ y\equiv b\bmod P,\ d=j,\ r\in J)
+             =Q^{-1}(1+O_{\epsilon,A}(s^{-A})).
+\end{equation}
+\end{theorem}
+
+Each parity branch has mass asymptotic to $1/Q$. Their sum has main
+term $2/Q$. Given $d$, we have $N_* /(2N)=(d+n/N)/2$ and
+$y/(2M)=(d+u/M)/2$. Thus a half-open dyadic interval in $n/N$
+and a choice of $d$ specify the top $q+1$ bits of the start,
+padded to length $S+1$. We can and do take $v<1$.
+
+\begin{corollary}[A prescribed future word]\label{cor:word}
+Keep the notation and laws of Theorem~\ref{thm:window} and set
+\[
+ E=\{N_*\equiv a\bmod H,\ d=j,\ r\in J\}.
+\]
+If $\rho h+q+1+m\le vs$, the event $E$ has positive probability
+for all sufficiently large $s$. Uniformly in $\omega\in\{0,1\}^m$,
+\begin{equation}\label{eq:predict}
+ \Prob\big((T^i y\bmod2)_{1\le i\le m}=\omega\mid E\big)
+       =2^{-m}(1+O_{\epsilon,A}(s^{-A})).
+\end{equation}
+One may instead condition only on $N_*\equiv a\bmod H$, with
+$\rho h+1+m\le vs$.
+\end{corollary}
+
+The first bit in \eqref{eq:predict} is read at $T y$. At date zero
+$y$ is always odd. The condition and the target may both have
+exponentially small probability. In Section~\ref{sec:future} we use
+the relative bound to control whole lists of waiting times and the
+chance of failing a geometric decrease at any of a range of future
+odd steps. In particular, Corollary~\ref{cor:reesdecrease}
+gives the decrease in \cite[(4.2.2)]{rees} under either law.
+The sampling law is essential. The results do not prove descent
+for every start.
+
+\begin{theorem}[Real projections]\label{thm:real}
+For each $A>0$ there are $v,C>0$ such that the following bounds
+hold under either law for $\log_2 K\le vs$. For $r=n/N$ or $u/M$
+and any interval $I\subset[0,1]$ of length $1/P$ we have
+\[
+ \Prob(n\equiv a\bmod H,\ r\in I)=K^{-1}(1+O_{\epsilon,A}(s^{-A})).
+\]
+For $r=Z/N$ or $W/M$ and any interval $I$ of length $1/P$
+anywhere on the real line, we have
+\[
+ \Prob(Z\equiv a\bmod H,\ r\in I)
+      \le K^{-1}(1+Cs^{-A}).
+\]
+\end{theorem}
+
+One can also count actual integers without choosing a least
+representative. For example, prescribe the number $s$ of odd
+inputs among the first $S$ steps from an integer $x\in[X,X+L)$.
+With $S\ge (1+\epsilon)s$, the count in a joint class of
+$x\bmod H$ and $T^S x\bmod P$ is
+\[
+           \binom{S}{s}\frac{L}{2^S K}
+                     (1+O_{\epsilon,A}(s^{-A}))
+ \qquad\text{if}\qquad K\max(1,2^S/L)\le2^{vs}.
+\]
+Here $X\ge0$ and $L>0$ are real. The endpoint may be even.
+Requiring $x$ to be odd multiplies the main term by $s/S$.
+Theorem~\ref{thm:translated} and Corollary~\ref{cor:flanks}
+include a version with prescribed words on either side of the block.
+
+\subsection{Relation to other work}
+
+The coding of input parities by residues modulo a power of two
+goes back to the work of Terras and Everett \cite{terras,everett}.
+Rees \cite{rees} formulates the push-forward questions using
+geometric division exponents and the binary digits of negative
+powers of three. For the digit identities and the common carry
+see also Mahler \cite[Theorem~5 and Section~6]{mahler27}
+and Weaver \cite[Section~7.10]{weaver28}. At fixed total, even the
+full canonical endpoint need not recover the word. For example
+$(1,7)$ and $(7,1)$ both have $u=8$ \cite[Theorem~3]{mahler36}.
+
+Our Fourier argument uses adjacent exchanges and the division
+into black and white points from Tao \cite[Section~7]{tao}.
+The binary test following a long black run is related to Wren's
+dual criterion \cite[Theorems~A and~B]{wren}.
+Retaining the total division time is also important in Syracuse
+mixing. For totals within $O(\sqrt{s\log s})$ of $2s$, see the
+sum-conditioned estimates of Allikvere \cite[Sections~3--4]{allikvere}
+and Leen \cite[Section~3 and the mixing appendix]{leen}.
+These concern Fourier decay or the oscillation of the ternary
+affine offset among lifts of a residue. Weaver
+\cite[Theorem~1]{sumjoint} gives a joint formulation, and Wren
+\cite[Theorem~2]{atoms} obtains a lower bound at each ternary
+unit in a central window. We test different coordinates, including
+the low binary digits of an integer representative of that offset.
+
+The closest comparisons for the residue tests include
+\cite{logarithmic,weaver2}. For fixed geometric mean, Weaver
+\cite[Theorem~6]{weaver2} obtains decay of individual binary
+characters of $u$ at every fixed linear precision below
+$s\log_2 3$. Theorems~7 and~11 there treat exact totals
+$S=\rho s+o(s)$ and entropy of digit windows, respectively.
+An estimate of order $s^{-A}$ for each character separately
+would lose a factor of order $2^p$ on inversion to relative
+accuracy. The sum in \eqref{eq:absraw} avoids this loss for the
+unreduced coordinates.
+
+For the critical mean $\mu=\rho$ and for exact totals $S=\rho s+o(s)$,
+Weaver \cite[Section~7.9, Theorem~C]{weaver28} bounds individual
+atoms of $W$ and $u$ modulo $2^p$. For the joint law, see
+\cite[Section~7.10, Theorem~D, (J5)]{weaver28}. For each $0<d_0<1$
+and suitable fixed $0<c_0<\upsilon$, on $c_0s\le\log_2 K\le\upsilon s$
+the raw joint atoms are $O(K^{-d_0})$ and the canonical ones
+$O(s K^{-d_0})$. Even for $d_0=0.99$, $K^{-d_0}$ exceeds $1/K$
+by an exponential factor on this band. We obtain a main term in
+each cell, including at totals far from the critical one. Our
+argument is ineffective and gives no improvement of the explicit
+slopes from mixed moments in \cite[Theorem~1]{weaver} and
+\cite[Proposition~4 and (30)]{weaver110}.
+
+For a uniform integer in a translated interval of length $L$,
+Mahler \cite[Theorem~1]{mahler389} gives a total variation
+estimate for a long string of parities after
+$\lfloor\log_2 L\rfloor$ steps. Lean Assurance Lab
+\cite[Sections~3--4]{assurance} uses exchanges and the Subspace
+Theorem for interior digits and constructs integers with prescribed
+continuations. In \eqref{eq:predict} an individual pattern of length
+$m$ has an absolute error of order $2^{-m}s^{-A}$ even after
+conditioning on $E$, for the particular least representatives
+of the compositions. For the translated counts we retain the
+exact odd count and both congruences.
+
+Conditional Fourier estimates for restricted families of parity
+words appear in \cite{weaver91,weaver132}. For a free block inside
+a longer word we prove a version in which a single set of pairs
+works for a range of initial exponents. In
+Corollary~\ref{cor:conditional} the absolute values and the sum
+over an exponentially long frequency interval both precede the
+average over the information left unchanged by the exchanges.
+This order allows different tests on different fibres. By
+Corollary~\ref{cor:freeblock} the block can start with either bit.
+
+\paragraph{Proof outline.}
+Section~\ref{sec:coords} represents both congruences by one interval
+on a circle. The prescribed real window cuts this interval further.
+A sum of absolute Fourier coefficients would suffice. Bounding each
+coefficient by an arbitrary negative power of $s$ separately would
+lose an exponential factor. Instead we sum positive bounds for
+exchanges. Section~\ref{sec:state} encodes the carries of a phase
+by a record whose cost is controlled by observing the phase for a
+short time after it first leaves a small arc.
+Section~\ref{sec:exits} proves the cost estimate when the density
+of ones stays in a compact subinterval of $(0,1)$.
+Section~\ref{sec:sparse} treats sparse ones by varying the preceding
+count. In Section~\ref{sec:geometric} we separate the frequencies
+that can give the same record, and take moments on disjoint segments
+of a single word. Section~\ref{sec:raw} treats the characters which
+detect the common carry. We then remove the conditioning on the
+total and prove the conclusions about the future.
+
+\section{A circle with a longer modulus}\label{sec:coords}
+
+Index letters from zero. To a composition associate the word of
+length $S$ with ones at $E_0,\ldots,E_{s-1}$. The letter is the parity
+of the \emph{input} to a step of $T$. At fixed total the law is uniform
+subject to a first one and exactly $s$ ones.
+
+\begin{lemma}[Three pairs]\label{lem:coordinates}
+Equations \eqref{eq:raw}--\eqref{eq:canon} give
+\[
+ NW-MZ=Nu-Mn=B,\qquad Z=n+Nc,\qquad W=u+Mc,\qquad 0\le c<s .
+\]
+The least positive odd realization and its odd endpoint satisfy
+\eqref{eq:actual}. If $-3^{-i}=\sum_{j\ge0}a_{j,i}2^j$ in the $2$-adic integers, then
+\begin{equation}\label{eq:digits}
+ -3^s\sum_{i=1}^s\sum_{j=0}^{p-1}a_{L_i+j,i}2^j\equiv W\pmod{2^p}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $i,L\ge1$ we have
+\begin{equation}\label{eq:unit}
+ 2^L[2^{-L}]_{3^i}-3^i[-3^{-i}]_{2^L}=1.
+\end{equation}
+Indeed let $J$ be the least nonnegative integer congruent to zero
+modulo $2^L$ and to one modulo $3^i$. Then $0<J<2^L3^i$, and
+the two residues in \eqref{eq:unit}, in order, are $J/2^L$ and
+$(J-1)/3^i$. Denote them by $w(i,L)$ and $z(i,L)$.
+The same formulas hold at $L=0$.
+Multiplication by $2^{E_{i-1}}3^{s-i}$ with $L=L_i$ and summation
+give $NW-MZ=B$, hence \eqref{eq:canon}. For \eqref{eq:digits},
+write $b_i=\sum_{j=0}^{p-1}a_{L_i+j,i}2^j$.
+Truncation gives $z(i,L_i+p)=z(i,L_i)+2^{L_i} b_i$.
+Indeed $z(i,L+1)$ reduces to $z(i,L)$ modulo $2^L$ and the
+quotient is the next bit. Using \eqref{eq:unit} at the two
+precisions gives the integer identity
+\[
+       w(i,L_i)+3^i b_i=2^p w(i,L_i+p).
+\]
+Multiply by $3^{s-i}$ and sum. This identifies the raw sum in
+\cite[(4.1.1)]{rees} without dropping a carry.
+
+Every parity word of length $S$, including one with leading zeros,
+gives one class modulo $N$.
+For equal first bits, congruence of the two images modulo $2^{S-1}$
+is equivalent to congruence of the inputs modulo $2^S$, since
+the multiplier is odd. Induction gives injectivity from the
+residues to the words and the cardinalities agree.
+For any realization $x$, put $x_i=T^{E_i}(x)$.
+Between successive ones there are $e_i-1$ even steps after an odd
+step, giving $2^{e_i}x_i=3x_{i-1}+1$. Thus $Nx_s=Mx+B$.
+Its integrality condition singles out $x\equiv n\bmod N$.
+In particular $n$ is odd and positive. From $x=n$ we have
+$x_i<2^{S-E_i}3^i$ by induction. In fact if the previous
+integer is at most $2^{S-E_{i-1}}3^{i-1}-1$, then three times
+that integer plus one is strictly less than $2^{S-E_{i-1}}3^i$.
+Thus $0<T^S(n)<M$ and $T^S(n)=u$. Subtraction gives the common
+quotient $c$, with $Z<sN$ term by term.
+
+The positive starts are $n+tN$, $t\ge0$, with endpoints $u+tM$.
+The last gap has exactly the prescribed length if and only if this
+endpoint is odd. The first such $t$ is zero or one as in
+\eqref{eq:actual}. Equivalently, specifying all the gaps, including
+an odd endpoint, prescribes one odd class modulo $2^{S+1}$.
+\end{proof}
+
+\begin{lemma}[Enlarging both moduli]\label{lem:circle}
+Let $w_0\in[0,K)$ be the unique integer satisfying
+$n+Nw_0\equiv0\bmod H$ and $u+Mw_0\equiv0\bmod P$. Then
+\begin{align}
+ X&=\frac{[-(MH)^{-1}B]_{NP}}{NP}=\frac{w_0+n/N}{K},
+ &Y&=\frac{[(NP)^{-1}B]_{MH}}{MH}=\frac{w_0+u/M}{K},\label{eq:xy}\\
+ KX-Z/N&=KY-W/M=w_0-c,
+ &0<Y-X&=\frac{B}{NMK}<\frac{2^{-s}}{K}.\label{eq:compare}
+\end{align}
+\end{lemma}
+\begin{proof}
+The two congruences specify $w_0$ modulo coprime $H,P$ since
+$N,M$ are units modulo $H,P$, respectively. Put
+$n'=(n+Nw_0)/H$, $u'=(u+Mw_0)/P$. Then
+$NPu'-MHn'=B$, $0\le n'<NP$ and $0\le u'<MH$.
+This proves \eqref{eq:xy}. Use Lemma~\ref{lem:coordinates} and
+the bound $2^s(B+N)\le MN$ to obtain \eqref{eq:compare}.
+To see the bound, start with the empty word and append one gap.
+Writing $N'=2N+v$ with $v\ge0$, we have $B'=3B+N$ and $M'=3M$.
+Thus
+\[
+  2^{s+1}(B'+N')=6\cdot 2^s(B+N)+2^{s+1}v
+                       \le 6MN+3Mv=M'N'.
+\]
+\end{proof}
+
+\subsection{Adjacent exchanges}
+
+We mainly use $Y$. In a pair of adjacent positions $j,j+1$, with
+$j\ge1$, exchange $10$ for $01$. If the one is the $i$th one,
+then $\Delta B=3^{s-i}2^j$. Put $t=S-j-2$, the number of letters
+strictly to the right, and let $r_t$ count the ones in those letters.
+Thus $i=s-r_t$ for a mixed pair. The exchange phase for frequency
+$k$ on $Y$ is
+\begin{equation}\label{eq:zright}
+ z_t(k)=\br{\frac{k2^{-p-t-2}}{3^{s+h-r_t}}}.
+\end{equation}
+Here $\br{x}\in(-1/2,1/2]$ denotes reduction modulo one. In an
+expression $\br{k c^{-a}/b^m}$ the inverse is taken modulo $b^m$
+before dividing. Formula \eqref{eq:zright} makes sense before the
+two letters are revealed, even if they turn out to agree.
+
+Fix $\delta=10^{-5}$. A phase is \emph{white} if its absolute value
+exceeds $\delta$, and \emph{black} otherwise. For a deterministic
+set $\mathcal T$ of pair starts in read order, with disjoint pairs,
+let $\wh_k$ count the white starts in $\mathcal T$ and let $\suc_k$
+count those which are also mixed. Write $\theta=(s-1)/(S-1)$.
+We use the convention that estimates as $s\to\infty$ start with
+$s\ge2$. For comparison, read the free positions $1,2,\ldots$
+in order. At an upcoming pair $j,j+1$ put $i=1+\#\{\text{ones before }j\}$
+including the initial one in the count. For $X$ the phase is
+\begin{equation}\label{eq:zleft}
+ \br{\frac{-k3^{-h-i}}{2^{S+p-j}}}.
+\end{equation}
+
+\begin{lemma}[Two exchange phases]\label{lem:phases}
+For a mixed pair the two displayed phases are the centered changes
+in $kY$ and $kX$, respectively. More precisely, put $L=S-j$ and
+let $U,V$ denote the balanced residues of $2^{-L-p}$ modulo
+$3^{i+h}$ and $-3^{-i-h}$ modulo $2^{L+p}$. There is one integer
+$z$ such that
+\[
+   \Delta Y=U/3^{i+h}+z,\qquad \Delta X=V/2^{L+p}+z .
+\]
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:swap} below proves the elementary identity
+$2^{L+p}U-3^{i+h}V=1$ for these representatives. (Its proof
+uses only \eqref{eq:unit}.)
+The pair $(2^j V,3^{s-i}U)$ solves
+$NP\Delta u'-MH\Delta n'=2^j3^{s-i}$ in the order
+$(\Delta n',\Delta u')$. All other solutions differ by
+$(NPz,MHz)$, by coprimality. Divide by $NP$ and $MH$.
+\end{proof}
+
+\begin{theorem}[A positive estimate for exchanges]\label{thm:band}
+Given $\epsilon,A,\gamma>0$ there are $v,C>0$ such that for
+all sufficiently large $s$, every total $S\ge(1+\epsilon)s$
+and every $h,p$ with $\log_2 K\le vs$, one can choose disjoint
+adjacent pairs $\mathcal T$ in the free positions for which
+\begin{equation}\label{eq:positive}
+ \sum_{1\le |k|\le 2^{vs}}\E \exp(-\gamma\suc_k)\le C s^{-A}.
+\end{equation}
+The expectation is uniform at fixed $s,S$ and $\suc_k$ uses
+\eqref{eq:zright}. The pairs are fixed before drawing the word.
+\end{theorem}
+
+We prove Theorem~\ref{thm:band} in Section~\ref{sec:geometric}.
+For now we explain why a positive estimate of this form suffices.
+
+\begin{lemma}[Averaging orientations]\label{lem:orient}
+On uniform words at fixed $s,S$, take disjoint adjacent pairs
+$\mathcal T$ of free positions. Let $\phi$ be a real function of
+the word. Assume its increment modulo one on swapping pair $j$
+is unchanged by swapping any other pair. Let $\mathcal F_0$ record
+the unpaired letters and the number of ones in each pair.
+Writing $\Delta_j\phi$ for the change under the swap, we have
+\begin{equation}\label{eq:product}
+ \big|\E(\e(\phi)\mid\mathcal F_0)\big|=
+       \prod_{j\in\mathcal T}|\cos(\pi\Delta_j\phi)|.
+\end{equation}
+Let $G$ count any selection of pairs for which
+$\|\Delta_j\phi\|_{\R/\Z}>\alpha$, where $0<\alpha<1/2$.
+For $\gamma(\alpha)=-\log\cos(\pi\alpha)>0$ and any observation
+$\mathcal F$ unchanged by all the swaps,
+\[
+ \big|\E(\e(\phi)\mid\mathcal F)\big|\le
+                  \E\big(\exp(-\gamma(\alpha)G)\mid\mathcal F\big).
+\]
+For $\phi=kY$ one may take $\alpha=\delta$ and $G=\suc_k$.
+\end{lemma}
+\begin{proof}
+On each nonempty fibre of $\mathcal F_0$ the mixed pairs have
+independent fair orientations. Every orientation occurs just once
+and the other letters are determined. From a fixed word in the
+fibre, average over all subsets of pairs to swap. Equal pairs
+introduce identical copies and have zero increment. By the
+increment hypothesis the conditional average is
+\[
+                   \e(\phi)\prod_{j\in\mathcal T}
+                   \tfrac12(1+\e(\Delta_j\phi)).
+\]
+This proves \eqref{eq:product}. Every selected factor has absolute
+value at most $\cos(\pi\alpha)$. Each fibre of $\mathcal F$ is
+a union of these finer fibres, so the triangle inequality proves
+the claim. For $kY$ use Lemma~\ref{lem:phases} and the invariance
+of the rank under swaps of other pairs.
+\end{proof}
+
+Taking $\mathcal F$ trivial and summing over $k$ gives the absolute
+Fourier sum needed below. We retain the conditional version for
+Corollary~\ref{cor:conditional}.
+
+\subsection{The precision supplied by a finite band}
+
+The usual smoothing argument can be made entirely finite. We record
+the constants because an additive discrepancy of order $s^{-A}$
+would be of little use at the scales considered here.
+
+\begin{lemma}[Discrete smoothing]\label{lem:smooth}
+On a finite probability space let $X_0\in[0,1]$ and $|Y_0-X_0|\le d$.
+For an integer $F\ge1$ write
+\[
+ \sigma=\sum_{0<|k|<F}|\E\e(kY_0)|.
+\]
+Let $0\le l\le l+u\le1$. Let $D$ contain $\{l<X_0<l+u\}$ and be
+contained in $\{l\le X_0\le l+u\}$. For every $\rho>0$,
+\[
+ |\Prob(D)-u|\le u\sigma+
+   \big(2(d+\rho)+1/F\big)(1+\sigma)+\frac{1}{4F\rho^2}.
+\]
+In particular, if $\sigma\le1$ and $1\le R\le F^{1/3}$,
+\begin{equation}\label{eq:smooth}
+ |\Prob(D)-u|\le u\sigma+4d+7/R.
+\end{equation}
+Without a bound on $\sigma$, suppose $d\le1/R$ and
+$1\le R\le F^{1/3}$. Allow $X_0$ real and test the fractional
+part $\{X_0+b\}$ for any fixed real $b$ in place of $X_0$. Then
+\begin{equation}\label{eq:translated}
+ |\Prob(D)-u|\le u\sigma+(6/R)(1+\sigma).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $Q(x)=F^{-2}|\sum_{0\le a<F}\e(ax)|^2$. At the points
+$x-j/F$, $0\le j<F$, the sum of $Q$ is one. Indeed, in the
+double sum over $a,b$, orthogonality in $j$ retains just $a=b$.
+For any shift $c$,
+\[
+  \left|\E Q(Y_0+c)-1/F\right|\le\sigma/F.
+\]
+In each row $a$ the off-diagonal entries have distinct frequencies
+$a-b$ in the sum for $\sigma$. Also
+$Q(x)\le1/(4F^2\rho^2)$ for $\rho\le |x|\le1-\rho$.
+This follows by summing the geometric progression and using
+$|\e(x)-1|=2|\sin(\pi x)|\ge4\rho$.
+
+Write $H_n(x)=\sum_{0\le j<n} Q(x-j/F)$ for any $n\ge0$.
+Then $|\E H_n(Y_0+c)-n/F|\le(n/F)\sigma$. Put $e=d+\rho$,
+$n_+=\lceil F(u+2e)\rceil$ and
+$n_-=\max(0,\lfloor F(u-2e)\rfloor)$. We have pointwise
+\[
+ H_{n_-}(Y_0-l-e)-\frac1{4F\rho^2}
+ \le\ind_D\le
+ H_{n_+}(Y_0-l+e)+\frac1{4F\rho^2}.
+\]
+For the upper estimate on $D$, any omitted $n_+\le j<F$ has
+$-1+\rho\le Y_0-l+e-j/F\le-\rho$. If $n_+>F$ there is already a
+whole period. For the lower estimate $n_-\le F$ suffices on $D$.
+Off $D$, either $X_0\le l$ or $X_0\ge l+u$. In the first case
+$Y_0-l-e-j/F$ lies in $[-1+\rho,-\rho]$ at every retained point,
+in the second it lies in $[\rho,1-\rho]$. This proves both bounds.
+Take expectations and use $u-2e-1/F\le n_-/F\le u$ and
+$n_+/F\le u+2e+1/F$. Taking $\rho=1/R$ gives \eqref{eq:smooth}.
+For \eqref{eq:translated} add $b-\lfloor X_0+b\rfloor$ to both
+variables. Their difference is unchanged and each Fourier
+coefficient gains only a constant phase. Take $\rho=1/R$ in the
+first bound and use $1/F\le1/R$ and $R^2/F\le1/R$.
+\end{proof}
+
+\begin{proposition}[Fixed-total tests]\label{prop:tests}
+For any law on the words of fixed $s,S$, take $\sigma$ from
+Lemma~\ref{lem:smooth} with $Y_0=Y$ at the indicated moduli.
+Suppose $\sigma\le1$ and $1\le R\le F^{1/3}$.
+\begin{enumerate}
+\item A pair of classes for $n,u$ modulo $H,P$ has probability
+within $\sigma/K+7/R$ of $1/K$. For $p\ge1$ and odd $b$, the
+pair for $N_*,y$ has probability within $2(\sigma/K+7/R)$ of $2/K$.
+\item Write $J$ for an interval of length $w$ in $[0,1]$.
+For the event $D$ in \eqref{eq:window}, or that in
+\eqref{eq:actualwindow} with the same parity restrictions,
+\begin{equation}\label{eq:slice}
+       \big|\Prob(D)-w/K\big|
+       \le (w/K)\sigma+4/(2^s K)+7/R.
+\end{equation}
+\item Use $Y_0$ with moduli $H,1$. For a prescribed $Z\bmod H$
+and $Z/N$ or $W/M$ in an interval of length $0\le w\le1$
+anywhere on the line, the probability is at most
+$(w/H)(1+\sigma)+2(4/(2^sH)+7/R)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For fixed classes $a,b$ solve
+$a+Nt\equiv0\bmod H$, $b+Mt\equiv0\bmod P$ with $0\le t<K$.
+The class pair occurs precisely when $w_0=t$, equivalently
+$t/K\le Y<(t+1)/K$. Use \eqref{eq:smooth} with zero displacement.
+For the actual pair and odd $b$ the preimages are
+$(a,b)$ and $(a-N,b-M)$ in the two residue groups.
+Their second entries have opposite parity, so \eqref{eq:actual}
+gives the second estimate.
+
+With both congruences retained, an interval with endpoints
+$l,l+w$ gives endpoints $(t+l)/K,(t+l+w)/K$ for $X$ or $Y$.
+Its interior forces $w_0=t$, and a hit lies in its closure.
+Use \eqref{eq:compare} and \eqref{eq:smooth}.
+When $d=j$ is prescribed, translate the classes by $(-jN,-jM)$
+before solving for $t$. Since $P$ is even and $b$ is odd, this
+already enforces $d=j$. The real interval still tests the same $r$.
+
+For the unreduced version write the left endpoint as $z+v$ with
+$z$ integral and $0\le v<1$. The common carry $c$ can only be
+$z$ or $z+1$. In the first piece translate by $z$, in the second
+by $z+1$, and subtract the corresponding multiple of $N$ in the
+congruence. The two closed test intervals can be taken as
+$[v,v+w_1]$ and $[0,w-w_1]$, with $w_1=\min(w,1-v)$.
+Dropping the carry condition on each piece and adding
+\eqref{eq:slice} with $K=H$ proves the assertion even when the
+interval ends at an integer.
+\end{proof}
+
+\begin{corollary}[Canonical and actual coordinates]\label{cor:canonical}
+Theorem~\ref{thm:band} implies Theorem~\ref{thm:odd}, the canonical
+part of Theorem~\ref{thm:joint}, Theorem~\ref{thm:window} and
+Theorem~\ref{thm:real} at fixed total after decreasing the width.
+\end{corollary}
+\begin{proof}
+Write $u$ for the width in \eqref{eq:positive} with
+$\gamma=\gamma(\delta)$. Take $0<v<1$ with $6v\le u$, and put
+\[
+      F=\lfloor 2^{us}\rfloor+1,\qquad R=2^{2vs}.
+\]
+Then $R^3\le F$. For each $Q=K2^q\le 2^{vs}$ the orientation
+bound gives $\sigma\le Cs^{-A}\le1$ for large $s$.
+Apply \eqref{eq:slice} with $w=2^{-q}$ and multiply by $Q$.
+The two extra terms cost at most $4\cdot2^{q-s}+7Q/R$,
+which is $O(s^{-A})$. This proves both window estimates.
+Take $q=0$ and $J=[0,1]$ to obtain the canonical pair. Sum the
+two parity branches and then put $H=1$ for the odd endpoint.
+For the real projections use $K=H$ in the circle and take
+$w=1/P$ in the last two parts of Proposition~\ref{prop:tests}.
+\end{proof}
+
+\section{Recording the carries of a right-hand phase}\label{sec:state}
+
+To sum \eqref{eq:positive}, we will compare frequencies on
+several segments of one word. On each segment most of the
+frequencies must make many exchanges effective. We keep track
+of a frequency by the small integers in a recurrence for
+\eqref{eq:zright}. Long stretches of zero carries need little
+space. The difficulty is to charge the cost of recording their
+lengths to the white points which follow them.
+
+\subsection{The grid and its carries}\label{sec:grid}
+
+For the local estimates take independent letters with probability
+$\theta$ of a one, $0<\theta<1$. The conditioning on the total
+will be performed only once, in Section~\ref{sec:geometric}.
+Time now counts pairs, read from the right. Write $a_j$ for
+the number of ones in pair $j$, $j\ge1$, and
+$A_j=\sum_{i=1}^j a_i$. Thus $a_j\sim\Bin(2,\theta)$ independently.
+The following local notation, including $u$ and $H$, is independent
+of the coordinate notation of Section~\ref{sec:coords}.
+
+Use initial exponents $u,e\ge0$ and continue the grid after
+exhaustion by setting
+\[
+ M_j=(u-A_j)_+,\qquad N_j=3^{M_j},\qquad
+ U_j=N_j z_j,\qquad z_j=\br{k2^{-e-2j}/N_j}.
+\]
+The inverse inside the brackets is modular. At $N_j=1$ take
+$U_j=z_j=0$. The index $j$ refers to the state before the next
+pair. The phase is white when $|z_j|>\delta$ and black otherwise.
+Write $W(t)$ for the number of white starting points in $[0,t)$.
+Since $N_{j+1}\mid N_j$, the grid carries
+\begin{equation}\label{eq:state}
+ m_j=\frac{4U_{j+1}-U_j}{N_{j+1}}
+           =4z_{j+1}-(N_j/N_{j+1})z_j
+\end{equation}
+are integers. The ratio $N_j/N_{j+1}$ is at most nine, including
+at exhaustion, so $|m_j|\le9$. Adjacent black points give $m_j=0$.
+For each $i$, $U_0\equiv 4^i U_i\bmod N_i$.
+
+Call $i$ visible if there is an integer $v_i$ satisfying
+\begin{equation}\label{eq:lift}
+ U_0=4^i(U_i+N_i v_i),\qquad |v_i|\le i+1 .
+\end{equation}
+This holds before the first white time $L$ with $v_i=0$,
+by the zero carries. Any restart after $m$ pairs uses the
+parameters $(u-A_m)_+$ and $e+2m$ with the same frequency $k$.
+
+\subsection{A stopping radius}\label{sec:radius}
+
+Request $H$ starting points with at least $3H$ pairs available.
+Here $L$ denotes the first white time, taken as infinite if absent.
+If $L\ge H$ give the unfinished piece radius $r=2H$ and fee
+zero, and stop. Otherwise let $r$ be the first $i\ge L$ with
+$i=2L$ or $i$ not visible. Set
+\[
+ h_r=\lfloor\log_2(r+1)\rfloor,\qquad
+ t_r=r+1+h_r,\qquad f_r=\log(r+2).
+\]
+Pay $f_r$, use $t_r$ pairs and restart with $(H-t_r)_+$ points
+requested. Indeed $L\le r\le2L$ and $h_r\le L$ since
+$2L+1<2^{L+1}$. Hence $t_r\le 3L+1\le3H$. At a restart
+subtract $A_{t_r}$ from $u$ with lower cutoff zero, and add
+$2t_r$ to $e$. Let $\Gamma$ be the sum of the fees.
+
+\begin{lemma}[Encoding by a sum]\label{lem:radius}
+For a fixed word of increments, let the records be the distinct
+pairs of $\Gamma$ and the list of internal carries $m_j$, $j+1<H$,
+as $k$ varies. Then
+\[
+ \sum_{\rm records} e^{-21\Gamma}\le 2,\qquad
+ m_j\ne0,\ j+1<H\quad\Longrightarrow\quad\log(j+2)\le2\Gamma.
+\]
+\end{lemma}
+\begin{proof}
+There are finitely many possibilities since $k\bmod N_0$ suffices.
+On a complete piece give $r$, the single sum $\sum_{i<r}v_i$,
+and the carries from $\max(0,r-1)$ through $t_r-1$.
+Indeed, among the choices having the same radius, each $v_i$
+for $i<r$ is nondecreasing in $U_0$ by \eqref{eq:lift} and
+$-N_i/2<U_i\le N_i/2$. Equal sums thus give equal summands.
+For $i+1<r$ one recovers $m_i$ from
+\[
+ N_{i+1}m_i=N_i v_i-4N_{i+1}v_{i+1}.
+\]
+For fixed $r$ the number of labels is at most
+$(2(r+1)^2+1)19^{2+h_r}\le (r+2)^{18}$. Here
+$19^{h_r}\le(r+2)^5$ and $3\cdot19^2\le2^{11}$.
+Induct on $H$. The unfinished record contributes at most one.
+For each complete first radius the contribution including
+continuations is at most
+\[
+ 2(r+2)^{-3}\le\frac1{r+1}-\frac1{r+2}.
+\]
+Summation proves the first bound. For the second, a nonzero
+internal carry cannot be internal to the unfinished piece.
+Use $1+t_r\le(r+2)^2$ and $1+\sum t_r\le\prod(1+t_r)$ over
+all complete pieces.
+\end{proof}
+
+
+For fixed $d,\beta>0$ consider the following estimate with
+$b,C>0$ uniform in $d\le\theta\le1-d$, $u,e,H,k$ and
+$i\ge0$, for an independent word of any length at least $6H$ letters. We ask that
+\begin{equation}\label{eq:observed}
+ \E_\theta\left[\ind_{\{r<2H,\ h_r=i\}}e^{-\beta W(t_r)}\right]
+                  \le C e^{-bi}.
+\end{equation}
+Only the first radius is used. This event is partitioned by whether
+$4^r$ divides $U_0$. Section~\ref{sec:exits} proves \eqref{eq:observed}
+by handling these two cases.
+
+\begin{lemma}[Restarting on fresh letters]\label{lem:renewal}
+Suppose the expectation of
+$\ind_{\{r<2H\}}\exp(-\beta W(t_r)+2a f_r)$ is at most $c<1$
+uniformly in the same parameters. Then for $D\ge3H$ with
+at least $2D$ letters,
+\[
+ \E_\theta\exp(-\beta W(D)+2a\Gamma)\le\frac1{1-c}.
+\]
+\end{lemma}
+\begin{proof}
+The unfinished piece contributes at most one. For fixed $r<2H$
+the condition that this is the first radius and the entire weight
+through $t_r$ are determined by the first $2t_r$ letters.
+The suffix is independent, and $D-t_r\ge3(H-t_r)_+$.
+Induction on $H$ therefore bounds the remaining contribution by
+$c/(1-c)$ after summing over $r$.
+\end{proof}
+
+\begin{proposition}[A single observation suffices]\label{prop:single}
+Assume \eqref{eq:observed} on $d\le\theta\le1-d$ for a given
+$\beta>0$. There is a $C\ge2$ with the following property, uniform
+in $u,e$ and the segment length $D$ in pairs. Set $H_0=\lfloor D/3\rfloor$.
+There are nonnegative costs $J_k=J_k(x)$ for the segment word $x$
+such that
+\begin{equation}\label{eq:charge1}
+       \E_\theta \exp(-\beta W(D)+2J_k)\le C
+                                \qquad(k\in\Z).
+\end{equation}
+At each fixed $x$ there is a finite list of labels for the integers
+$k$, each determining its cost $J$ and all carries $m_j$ with
+$j+1<H_0$. We have
+\[
+ \sum_{\rm labels}e^{-CJ}\le C,\qquad
+ m_j\ne0,\quad \lfloor H_0/2\rfloor\le j,\quad j+1<H_0
+       \quad\Longrightarrow\quad
+ \log(\lfloor H_0/2\rfloor+2)\le C J_k .
+\]
+\end{proposition}
+\begin{proof}
+Use $a=b/4$ first. As $f_r\le h_r+1$, summation gives a bound
+$C_0=C e^{b/2}/(1-e^{-b/2})$ for the expectation in
+Lemma~\ref{lem:renewal}. Replace $a$ by $qa$ with $0<q\le1$.
+Convexity and $W(t_r)\ge1$ on completion give the new bound
+$e^{-\beta}+qC_0=c<1$ for small enough $q$. Apply
+Lemmas~\ref{lem:renewal} and~\ref{lem:radius} with $H=H_0$,
+$J_k=qa\Gamma$ and final constant $\max(2,21/(qa),1/(1-c))$.
+\end{proof}
+
+\section{Two ways to leave the black region}\label{sec:exits}
+
+We prove \eqref{eq:observed}. If divisibility by $4^r$ fails, the
+last time with divisibility is fixed by the initial numerator.
+The number of ones up to that time supplies a random exponent
+modulo a power of four. If divisibility persists, we use the
+distribution of the first crossing of a real barrier. The binary
+argument will also apply when $\theta$ tends to zero.
+
+\subsection{Binary digits after an exit}
+
+\begin{lemma}[Fresh digits]\label{lem:digits}
+Let $v=3^j u$ modulo $4^{k+1}$, with $u$ of 2-adic valuation zero
+or one. For arbitrary fixed nonnegative integers $b_i$ put
+\[
+ H(j)=\#\left\{0\le i\le k:
+ \left|\br{\frac{3^{b_i}v}{4^{i+1}}}\right|>2\delta\right\}.
+\]
+For $j$ uniform on $4^{k+1}$ consecutive nonnegative exponents,
+$\Prob(H(j)<k/4)\le (4/3)(9/10)^k$.
+\end{lemma}
+\begin{proof}
+Write $u=2^e u'$ with $u'$ odd and $e\in\{0,1\}$. For $r\ge0$
+we have
+\[
+       3^{2^{r+1}}=1+2^{r+3}z_r,\qquad z_r\ \text{odd}.
+\]
+Indeed $3^2=1+8$, and squaring gives the next identity with an
+odd coefficient. Thus
+$T=4^{k+1}$ is a period, with $3^{T-1}$ representing $3^{-1}$.
+
+Average over $T$ consecutive exponents. For $i\ge2$ translate
+$j$ by $2^{2i-e-1}$. The change of numerator $3^{j+b_i}u$
+is an odd multiple of $2\cdot4^i$. Thus all earlier tests remain
+unchanged, and the $i$th fraction moves by a half turn. At least
+one of the two positions passes the test, since $2\delta<1/4$.
+For the weight $2^{-H}$, include the tests in increasing order.
+Adding each test from $i=2$ onwards multiplies the mean by at most
+$3/4$, by averaging the two translated sums.
+The final mean is at most $(4/3)(3/4)^k$. To conclude, $4H<k$ implies
+$1\le(6/5)^k2^{-H}$, giving the asserted bound.
+\end{proof}
+
+\subsection{Binomial exponents on the grid}\label{sec:binary}
+
+\begin{lemma}[Translation under a binomial law]\label{lem:periodic}
+Let $X\sim\Bin(n,\theta)$,
+$\sigma^2=(n+1)\theta(1-\theta)$, $0<\theta<1$. Then each atom
+is at most $1/\sigma$. If $|f|\le1$ on the nonnegative integers
+and $f$ has period $T\ge1$, then
+\[
+ \E f(X)\le T^{-1}\sum_{j<T} f(j)+T/\sigma .
+\]
+In particular for the tests of Lemma~\ref{lem:digits} with
+$u$ any positive integer indivisible by four,
+\[
+ \Prob(4H(X)<K)\le\tfrac43(9/10)^K+4^{K+1}/\sigma
+\]
+when $k=K$.
+\end{lemma}
+\begin{proof}
+Put $Y\sim\Bin(n+1,\theta)$. Splitting off one letter gives
+\[
+ \sigma^2\E[f(X+1)-f(X)]=\E[(Y-(n+1)\theta)f(Y)] .
+\]
+Cauchy--Schwarz bounds the absolute value on the right by
+$\sigma$. Test a tail to get the atom bound. Apply the same
+inequality to successive translates and average shifts
+$0,\ldots,T-1$ to get the second assertion. Use period $4^{K+1}$
+for the last one.
+\end{proof}
+
+For fixed $U_0\ne0$ there is just one $t\ge0$ with
+$U_0=4^t X_0$, $4\nmid X_0$. Put $i=\lfloor\log_2(t+2)\rfloor$.
+Consider $2(t+1)$ independent letters followed by any fixed
+future of at least $2K$ letters, $K\ge0$. Write
+$\sigma^2=(2t+3)\theta(1-\theta)$.
+
+\begin{lemma}[Digit loss on the grid]\label{lem:digitloss}
+The event that all $j\le t$ are visible and $4W(t+K+2)<K$
+has probability at most
+\[
+ \tfrac43(9/10)^K+
+ \frac{4^{K+1}+11+2K+2(i+1)}{\sigma}.
+\]
+\end{lemma}
+\begin{proof}
+Write $q=A_{t+1}$ and $b_j=A_{t+1+j}-q$, $0\le j\le K$.
+Choose $z\ge0$ with
+$4^{K+1}\mid X_0+3^u z$, so $4\nmid z$. First suppose
+\begin{equation}\label{eq:tiny}
+ 10^5 |X_0|3^{q+2K}\le 3^u .
+\end{equation}
+Then $N_{t+1+j}=3^{u-q-b_j}$. The grid congruence gives
+$X_0\equiv 4^{j+1}U_{t+1+j}\pmod {N_{t+1+j}}$.
+Thus $(X_0+3^uz)/4^{j+1}$ is an integer congruent to
+$U_{t+1+j}$ modulo $N_{t+1+j}$. It follows that
+\[
+ z_{t+1+j}\equiv \frac{z3^{q+b_j}}{4^{j+1}}
+        +\frac{X_0}{4^{j+1}N_{t+1+j}}\pmod1 .
+\]
+The last term has absolute value at most $\delta$. The tests
+in Lemma~\ref{lem:periodic} therefore give a lower bound for the
+white count, using the same $b_j$ for all prefixes.
+
+It remains to count the $q$ for which \eqref{eq:tiny} fails.
+Visibility through $t$ implies
+\begin{equation}\label{eq:envelope}
+          |X_0|3^q\le 3^u 3^{2(i+1)}.
+\end{equation}
+Indeed if $i>t$ then $q\le 2(t+1)$ and $|X_0|\le3^u$ suffice.
+Otherwise put $l=t-i$. From \eqref{eq:lift},
+$4^i|X_0|\le(l+2)N_l$. Since $l+2\le t+2<2^{i+1}\le4^i$,
+we have $|X_0|<N_l$. In particular $A_l<u$, even if the
+modulus is exhausted later. Use $q-A_l\le2(i+1)$.
+By \eqref{eq:envelope} and $10^5<3^{11}$ there are at most
+$11+2K+2(i+1)$ exceptional values. Apply the atom bound.
+\end{proof}
+
+\begin{corollary}[A long binary exit]\label{lem:long}
+Set $K=\lfloor i/512\rfloor$. If $d>0$ and
+$d^2\le\sqrt{t+2}\,\theta(1-\theta)$, the event in
+Lemma~\ref{lem:digitloss} has probability at most
+$(4/3+1104/d)(9/10)^K$. In particular we may use $d=1/2$ if
+$\theta\le1/2$ and $\theta\sqrt{t+2}\ge1$.
+\end{corollary}
+\begin{proof}
+Since $2^{16K}\le t+2$, we have
+$\sigma\ge d(t+2)^{1/4}\ge d4^{2K}$. Use
+$i+1\le512(K+1)$ and $K+1\le4^K$ to bound the numerator of the
+error in Lemma~\ref{lem:digitloss} by $1104\cdot4^K$.
+\end{proof}
+
+\begin{proposition}[The divisibility branch]\label{prop:binary}
+The estimate \eqref{eq:observed} holds upon inserting
+$\ind_{\{4^r\nmid U_0\}}$.
+\end{proposition}
+\begin{proof}
+The event is empty if $U_0=0$. Otherwise, with $t,i,K$ as in Corollary~\ref{lem:long}, the compact range
+allows a fixed $d>0$, for instance the lower bound for
+$\min(\theta,1-\theta)$.
+On a complete observation with $4^r\nmid U_0$ we have $r\ge1$.
+Visibility at $r-1$ gives $4^{r-1}\mid U_0$ by \eqref{eq:lift}.
+Thus $r=t+1$ and $h_r=i$, since $4^t\mid U_0$ and
+$4^{t+1}\nmid U_0$. The first white time $L$ can be smaller
+than $r$. The cut after $t+1$ pairs is fixed by $U_0$ alone.
+If a complete observation is possible, the required $t_r$ pairs
+are available. For $4W(t+K+2)<K$, drop the radius condition, retaining visibility
+through $t$, and apply Corollary~\ref{lem:long} at each fixed
+suffix before averaging it. Since $t_r\ge t+K+2$, the other contribution
+is at most $e^{-\beta K/4}$. Both bounds decay exponentially
+in $i$, after a constant adjustment.
+\end{proof}
+
+\subsection{The mass at a real crossing}
+
+For the remainder of this section suppose $d\le\theta\le1-d$
+for fixed $d>0$. Put
+\[
+ A=-\log4,\quad B=\log3,\quad D_t=At+B A_t,\quad
+ \nu=A+2\theta B,\quad L_*=2\log3 .
+\]
+The increments of $D_t$ have absolute value at most $L_*$ and
+variance $2B^2\theta(1-\theta)$ bounded away from zero.
+The drift $\nu$ may have either sign or vanish.
+
+\begin{lemma}[Two barrier bounds]\label{lem:barriers}
+For $n\ge1$ and $u>0$,
+\begin{align*}
+ \Prob(D_j>0,\ 1\le j\le n)&\ll n^{-1/2}+|\nu|,\\
+ \Prob\left(\max_{1\le j\le n}(D_j-\nu j)<u\right)&\ll(1+u)n^{-1/2}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+We prove both estimates with one finite-horizon argument.
+Consider independent steps $Y$ with common law, $|Y|\le M$,
+mean $d'$ and variance at least $2r>0$. Write $p_t(x)$ for the
+probability that all the next $t$ positions starting from $x$
+are strictly positive. The starting position itself is not tested.
+For fixed $n$ let
+\[
+ h=n^{-1/2},\qquad a=(h+|d'|/r)^{-1},\qquad
+ K_0=(1+n|d'|/a)/r ,
+\]
+and put
+\[
+ F_t(x)=t(x+M)/a+K_0(x+M)(a+M-x).
+\]
+For $0\le x\le a$ the expected increment of the quadratic factor
+is $(a-2x)d'-\E Y^2\le-r$, since $a|d'|\le r$. Hence
+$\E F_t(x+Y)+1\le F_t(x)$ for $0\le t\le n$.
+
+We claim $tp_t(x)\le F_t(x)$ on $0\le x\le a+M$ for $t\le n$.
+This is clear for $t=0$ and for $x\ge a$. In the remaining range
+the inductive bound gives
+\[
+ (t+1)p_{t+1}(x)
+ \le 1+\E\big[{\bf1}_{x+Y>0}\,t p_t(x+Y)\big]
+ \le 1+\E F_t(x+Y)\le F_{t+1}(x).
+\]
+Here $F_t$ is nonnegative even on $[-M,0]$. Consequently for all
+$x\ge0$, using the trivial bound for $x>a+M$,
+\[
+ p_n(x)\le (x+M)\left(a^{-1}+\frac{K_0(a+M)}{n}\right)
+ \ll_{M,r}(x+M)(h+|d'|).
+\]
+Indeed $a h\le1$ and $1+M/a\le 1+M(1+M/r)$.
+Take $x=0$, $Y=D_1$ for the first estimate and $x=u$,
+$Y=\nu-D_1$ for the second, with jump bounds $L_*$ and $2L_*$
+respectively. The variance is $2B^2\theta(1-\theta)$ in both
+cases.
+\end{proof}
+
+\begin{lemma}[Exit atoms]\label{lem:atoms}
+Let $z\ge0$ and $m\ge2$. For any $t\ge m$ and integer $l$, the
+probability that $D$ first strictly crosses $z$ at $t$ and
+$A_t=l$ is $O_d(m^{-1}+|\nu|/\sqrt m)$.
+\end{lemma}
+\begin{proof}
+Reverse the last $\lfloor m/2\rfloor$ pairs. Their partial sums
+in the reversed order are strictly positive, since $D_t>z$ and
+all earlier heights are at most $z$. The first barrier bound
+gives probability $O_d(m^{-1/2}+|\nu|)$. Given those pairs,
+the independent remaining letters, at least $m$ in number,
+must have a specified total. This costs $O_d(m^{-1/2})$
+by Lemma~\ref{lem:periodic}.
+\end{proof}
+
+\subsection{The real branch on the grid}\label{sec:realgrid}
+
+Here we use the first of the two external Diophantine theorems.
+By Bondareva, Luchin and Salikhov \cite[Theorem~1, p.~18]{bls}
+there is an $H_*$ such that for all $a,b,c\in\Z$ with
+$H'=\max(|a|,|b|)>H_*$,
+\begin{equation}\label{eq:bls}
+        |a\log 2+b\log 3+c|>(H')^{-4.116201}.
+\end{equation}
+Take an integer $k_*>H_*$, $k_*\ge1$. For every nonzero pair
+$(a,b)$ the height $k_*H'$ of $(k_*a,k_*b)$ exceeds $H_*$.
+Set the constant term to zero, weaken the exponent to five
+and divide by $k_*$. This gives, with $C=k_*^6$,
+\begin{equation}\label{eq:weaklogs}
+ 1\le C\,|a\log2+b\log3|\max(|a|,|b|)^5
+           \qquad (a,b\in\Z,\ (a,b)\ne(0,0)).
+\end{equation}
+Only this homogeneous estimate is needed below. In
+Lemma~\ref{lem:markedmass} the exponent five leaves the positive
+margin $24-4\cdot5=4$ in the separation of candidates.
+
+Write $i=h_r$. For $i\ge33$ put
+\[
+ n=\lfloor(i-1)/32\rfloor,\quad v=2^n,\quad h=v^{16},\quad
+ m=h^2,\quad Q=2^{34},\quad w=hv.
+\]
+Thus $m\le L\le r\le Qm$ on a complete observation.
+Indeed $r+1\ge 2^i$ and $2L\ge r$, so $L\ge 2^{i-1}$, while
+$r<2^{i+1}\le Qm$.
+
+\begin{lemma}[Real crossing on the grid]\label{lem:realgrid}
+Suppose $r<2H$ and $4^r\mid U_0$. Put $Y_j=z_0 e^{D_j}$.
+Then $z_0\ne0$ and, for the above large $i$, $L$ is the
+first strict crossing by $D_t$ of $z=\log(\delta/|z_0|)\ge0$.
+White points through $r$ are precisely the $j$ where $|Y_j|$
+has distance greater than $\delta$ from the integers. If the
+increments following $L$ first reach height $12n\log4$ at some
+$j\le h$, then $L+j\le r$.
+\end{lemma}
+\begin{proof}
+For $j\le r$ the congruence of the numerators gives
+$U_0=4^j(U_j+N_j b_j)$ with $b_j\in\Z$. Thus
+$Y_j=(z_j+b_j)3^{(A_j-u)_+}$, congruent to $z_j$ even after
+exhaustion. Whiteness at $L$ forces $z_0\ne0$. For $j<L$,
+$U_0=4^j U_j$ by blackness, so $N_j>1$ and $Y_j=z_j$.
+This proves the crossing assertion. If $L+j>r$ then $r<2L$.
+The exit overshoot gives $|Y_L|\le3\delta$, whence
+$|Y_r|\le3\delta\cdot4^{12n}\le m\le r$. This would give
+$|b_r|\le r+1$ and visibility at $r$, a contradiction.
+\end{proof}
+
+
+\begin{lemma}[A finite cover from rounded multiples]\label{lem:marked}
+Let $a_0=1$, $0<a_{j+1}\le9 a_j$ and
+$a_{12n}\ge4^{12n}$. For $|x|\le3\delta$ put
+$W_x=\#\{0\le j\le12n:|\br{a_jx}|>\delta\}$.
+All $x$ with $20W_x\le n$ can be grouped under at most $v^2$
+labels. Each group has diameter at most $v^{-24}$.
+\end{lemma}
+\begin{proof}
+With any fixed rule for nearest integers let $b_j$ be a nearest
+integer to $a_jx$. Record
+\[
+ b_{j+1}-\operatorname{round}((a_{j+1}/a_j)b_j).
+\]
+This integer has absolute value at most $6$, and is zero if both
+marks are black, by $10\delta+1/2<1$. The record recovers
+$b_{12n}$ since $b_0=0$. The diameter bound follows.
+Allow $16$ letters and assign weight one to zero and $2^{-10}$
+to each other letter. The sum of product weights is at most
+$(1+16/1024)^{12n}\le2^n$. A retained record has at most
+$2W_x$ nonzero letters and weight at least $2^{-n}$.
+\end{proof}
+
+At a candidate crossing $(t,l)$ write
+\[
+ D(t,l)=At+Bl,\qquad x(t,l)=\delta\exp(D(t,l)-z).
+\]
+Take $m\le t\le Qm$, $t<H$, $|l-2\theta t|\le w$ and
+$z<D(t,l)\le z+B$. In particular $\delta<x(t,l)\le3\delta$.
+Give the pair its first-crossing probability, including $A_t=l$.
+For an actual real exit this value of $x$ equals $|Y_t|$.
+
+\begin{lemma}[Mass of the marked candidates]\label{lem:markedmass}
+Under \eqref{eq:weaklogs}, for any sequence as in
+Lemma~\ref{lem:marked}, the total probability of candidates
+with $20W_{x(t,l)}\le n$ is $O_d(v^{-1})$ for all sufficiently
+large $n$, uniformly in $d\le\theta\le1-d$.
+\end{lemma}
+\begin{proof}
+For two candidates in the same group we have
+$\delta|D(t,l)-D(t',l')|\le|x(t,l)-x(t',l')|\le v^{-24}$
+and $|l-l'|\le1+2|t-t'|$. If the candidates are distinct and
+$|t-t'|<v^4$, the exponent pair $(-2(t-t'),l-l')$ is nonzero
+of height at most $3v^4$. This would give
+$\delta v^4\le243 C$ by \eqref{eq:weaklogs}.
+
+By Lemma~\ref{lem:atoms}, the mass at a pair is $O_d(U)$,
+$U=m^{-1}+|\nu|/h$. Here $Uv^4\le4$ and
+\[
+ U|t-t'|\le Q+(B+2Bw)/h\le (Q+6)v
+\]
+by the height strip. Consecutive times in one group are separated
+by at least $v^4$. Thus its size times $U$ is at most
+$(Q+10)/v^3$. Apply Lemma~\ref{lem:marked}.
+\end{proof}
+
+
+\begin{proposition}[The real branch]\label{prop:real}
+Under \eqref{eq:weaklogs}, \eqref{eq:observed} holds with
+$\ind_{\{4^r\mid U_0\}}$ inserted.
+\end{proposition}
+\begin{proof}
+We may take $i$ large and assume that there is a complete
+observation on this branch at scale $i$. By Lemma~\ref{lem:realgrid}
+the threshold $z=\log(\delta/|z_0|)$ is then defined, nonnegative
+and fixed by the initial grid. At any $t<H$, $t\le Qm$, discard deviations
+$|A_t-2\theta t|>w$. With tilt $\pm1/h$, the centered moment
+is at most $e^{4Q}$. Indeed for $|a|\le 1/2$ we have
+$\E e^{a(A_t-2\theta t)}\le\exp(4t\theta a^2)$ by
+$1+y\le e^y$ and $e^a\le1+a+2a^2$.
+The total cost is at most $2(Qm+1)e^{4Q-v}=O(v^{-1})$,
+using $v^{33}\le 33^{33}e^v$. We may assume there is at least one
+candidate. Its height strip and $z\ge0$ imply $\nu h\ge-Bv$.
+
+It suffices to charge $e^{-\beta n/20}$ for paths with
+$20W(t_r)>n$. Let $\mathcal E$ be the remaining event on this
+branch at scale $i$, after the deviation exclusions. For each
+candidate $(t,l)$ let $C_{t,l}$ be the event that $D$ first
+strictly crosses $z$ at $t$ and $A_t=l$. This depends only on the
+first $t$ pairs. Since $h\le m\le t<H$, we have $t+h<2H$,
+and at least $3H$ pairs are available.
+
+On a word $y$ of $h$ pairs let $D'$ be the walk starting afresh
+from zero. If it reaches $12n\log4$ by $h$, let $j_q$ be its
+first time at or above $q\log4$, $0\le q\le12n$. The positive
+jumps are at most $\log(9/4)<\log4$, so these times are strictly
+increasing and $a_q=\exp D'_{j_q}$ satisfies
+$4^q\le a_q\le(9/4)4^q$, $a_0=1$. In particular
+$a_{q+1}/a_q\le9$. Let $\mathcal B_{t,l}$ consist of those
+$y$ that miss the last level or reach it with $20W_{x(t,l)}\le n$
+for this sequence. At the actual crossing $t=L$, if the last level
+is reached, Lemma~\ref{lem:realgrid} gives $t+j_q\le r$ and
+$|Y_{t+j_q}|=x(t,l)a_q$ at each mark. Thus
+$W_{x(t,l)}\le W(t_r)$. In either case the suffix of a path in
+$\mathcal E$ belongs to $\mathcal B_{t,l}$.
+
+Dropping all further restrictions on the radius, we obtain
+\[
+ \Prob(\mathcal E)\le
+ \E_y\sum_{t,l}\Prob(C_{t,l})\,\ind_{\mathcal B_{t,l}}(y) .
+\]
+Indeed, at each fixed $t$ the next $h$ pairs are independent of
+$C_{t,l}$. Their law is the same for every cut, so the finite sum
+can be taken inside one expectation. This uses no independence
+between overlapping suffixes and no conditioning on $r$.
+
+If the future walk $D'$ does not reach $12n\log4$ by $h$, use
+the trivial bound one on the sum of the disjoint first-crossing
+probabilities. In this case $D'_j-\nu j<40v$ for $j\le h$, so
+the second barrier estimate bounds the probability of such a
+future by $O_d(v/\sqrt h)=O_d(v^{-1})$. Otherwise
+Lemma~\ref{lem:markedmass} bounds the inner sum by $O_d(v^{-1})$
+for this fixed $y$. The combined estimate
+$O_d(1/v)+e^{-\beta n/20}$ implies the assertion by the choice
+of $n$, with the trivial bound one at the excluded small scales.
+\end{proof}
+
+\begin{corollary}[Compact costs on the right]\label{cor:compact}
+Under \eqref{eq:weaklogs}, for each $d,\beta>0$ and
+$d\le\theta\le1-d$ the moment \eqref{eq:charge1} and both label
+bounds of Proposition~\ref{prop:single} hold uniformly in the
+initial grid and the segment length.
+\end{corollary}
+\begin{proof}
+Add Propositions~\ref{prop:binary} and~\ref{prop:real}, and
+apply Proposition~\ref{prop:single}.
+\end{proof}
+
+\section{A uniform cost estimate for sparse ones}\label{sec:sparse}
+
+When $S/s$ is unbounded, $\theta$ can be arbitrarily small.
+The probability of a mixed pair is $2\theta(1-\theta)$. We have
+to afford a discount proportional to $\theta$ at a white point,
+with constants independent of $\theta$. We retain the grid of
+Section~\ref{sec:grid}, with arbitrary $u,e,k$, and use
+$0<\theta\le1/8$. For each white point $t$, let $\ell_t$ be
+the length of the immediately preceding black run, truncated
+at time zero. Use the cost
+\begin{equation}\label{eq:sparsecost}
+ \cost(H)=W(H)+\sum_{\substack{0\le t<H\\ t\ {\rm white}}}
+                         \log(1+\ell_t).
+\end{equation}
+An unfinished run incurs no cost. Proposition~\ref{prop:sparsegrid}
+below controls the exponential moment of $\theta\cost(H)$.
+For very long runs the variation in their own number of ones
+suffices. For intermediate lengths we also vary the count in
+a preceding interval.
+
+\subsection{Changing a preceding total}\label{sec:neighbors}
+
+Locally in this section write $\rho=9/10$. At scale $K\ge1$ take
+\[
+ T=4^{K+1},\qquad d=T^2,\qquad l=T^8,\qquad
+ B=\lceil T^4/\theta\rceil,\qquad R=B+d+l+K .
+\]
+Observe $R$ pairs from any initial grid. Ignore the colours in
+the first $B$ pairs and call their total $a$. From time $B$
+start a new clock with initial exponents $(u-a)_+$ and $e+2B$.
+Fix the increments on this second clock, with partial sums $A_j'$.
+Define two events, both tested on the second clock.
+\begin{itemize}
+\item $\mathcal B$ occurs if the first white point $t$ belongs to
+$[d,d+l)$, the last $d$ increments up to and including $t$
+are zero and $[t,t+K]$ contains fewer than $K/4$ white points.
+\item $\mathcal G$ occurs if $[0,d+l)$ contains a white point.
+\end{itemize}
+It matters that $\mathcal G$ asks for just one white point. The
+two events can overlap.
+
+\begin{lemma}[A common exit numerator]\label{lem:neighbor}
+If $a$ gives $\mathcal B$, every total within $2T$ of $a$ gives
+$\mathcal G$. In any interval of radius $T$, there are at most
+$4T\rho^K$ totals giving $\mathcal B$.
+\end{lemma}
+\begin{proof}
+Fix such an $a$ with first white point $t$. Put
+$X=U_{t-1}(a)$ and $v=(u-A'_{t-1})_+$. On the last $d$
+steps the modulus is constant at $3^{(v-a)_+}$. The first $d-1$
+of them have zero carry, so
+\begin{equation}\label{eq:smallnumerator}
+  10^5\,4^{d-1}|X|\le 3^{(v-a)_+}.
+\end{equation}
+Also $4\nmid X$, since otherwise $X/4$ would already be the
+centered numerator at $t$, making that point black.
+
+For a second total $b$ with $|a-b|\le2T$, suppose all points
+before $t$ are black. The same bound \eqref{eq:smallnumerator}
+holds with $b$ and its own numerator. The two numerators agree
+modulo the smaller modulus, since both represent the same $k$
+times the same inverse power of two. The ratio of moduli is at
+most $3^{2T}$. As $2T+2K\le d-1$, both absolute values are
+strictly below half the smaller modulus. Thus the numerators
+are equal. Now $t$ must be white, since another black point
+would give zero carry and $4\mid X$. This proves the first
+assertion. If $b$ gives $\mathcal B$ as well, comparison at the
+earlier first white time shows that the two times coincide.
+
+Consequently all bad totals in the stated interval have the
+same $t$ and $X$. Choose $z\ge0$ with $T\mid X+3^v z$, so
+$4\nmid z$. For each bad total $b$, \eqref{eq:smallnumerator}
+and $X\ne0$ give $v\ge b$ and
+\[
+         10^5 |X|3^{b+2K}\le 3^v .
+\]
+Use the calculation following \eqref{eq:tiny}, starting at
+$t-1$, now with $q=b$ and $b_j=A'_{t+j}-A'_{t-1}\le2K$.
+Indeed the step to $t$ adds zero. The tests with numerators
+$z3^{b+b_j}$ and denominators $4^{j+1}$ give a lower bound
+for the white count on $[t,t+K]$. Extend the interval of at most
+$2T+1$ possible exponents to three complete periods. Apply
+Lemma~\ref{lem:digits} to obtain $3T\cdot(4/3)\rho^K$.
+\end{proof}
+
+\begin{lemma}[Comparison of totals]\label{lem:change}
+With the fixed future above, average over the first $B$ pairs.
+Then
+\[
+   \Prob(\mathcal B)\le8\rho^K\Prob(\mathcal G),\qquad
+   \E\exp\{c\ind_{\mathcal B}-\rho^K\ind_{\mathcal G}\}\le1,
+   \qquad c=1/32.
+\]
+\end{lemma}
+\begin{proof}
+Write $n=2B$, $m=n\theta$, and $\pi_j=\Prob(a=j)$.
+Each $a$ has at least $T$ neighbors $b$ with
+$|b-a|\le T$ and $\pi_a\le2\pi_b$, counting $a$ itself.
+In fact, take $T$ successive values from $a$, increasing for
+$a\le m$ and decreasing otherwise. Both choices stay in $[0,n]$
+because $m\ge4T^2$ and $\theta\le1/2$.
+Using
+\[
+ (j+1)(1-\theta)\pi_{j+1}=(n-j)\theta\pi_j
+\]
+each step retains at least $1-1/(2T)$ of the preceding mass.
+For an upward step with $j+1\le m+T$, the loss in the numerator
+of the ratio is at most $T$ whenever it is positive, and then
+$(j+1)(1-\theta)\ge m/2$. For a downward step to $j\ge m-T$,
+a positive loss forces $j<m$, hence $(n-j)\theta\ge m/2$,
+and the numerator loss is again at most $T$. Iterate and use
+$(1-1/(2T))^T\ge1/2$.
+
+Sum $\min(\pi_a,2\pi_b)$ over bad $a$ and good $b$ at distance
+at most $T$. By Lemma~\ref{lem:neighbor} the row at $a$ contributes
+at least $T\pi_a$ and the column at $b$ at most
+$8T\rho^K\pi_b$. This proves the probability comparison.
+For $0\le x\le1/2$, $0\le y\le1$, we have
+$e^{x-y}\le (1+2x)(1-y/2)\le1+2x-y/2$.
+Take $x=c\ind_{\mathcal B}$ and $y=\rho^K\ind_{\mathcal G}$.
+\end{proof}
+
+\subsection{Counting all starting positions}
+
+Work on a word of $D\ge2H$ pairs. Fix an integer $M\ge H$.
+Call a scale $1\le K\le M$ active if $\theta T^{10}\le1$.
+Let $Q_K$ count the white $t<H$ such that
+\begin{itemize}
+\item $t\ge d+l$ and $[t-d-l,t)$ is black,
+\item $a_{t-d+1}=\cdots=a_t=0$,
+\item $[t,t+K]$ contains fewer than $K/4$ white points.
+\end{itemize}
+These tests fit because $K\le d\le t$. Set
+$Q=\sum_{K\ {\rm active}}(K+1)Q_K$. This quantity includes
+every qualifying observation, regardless of the places where
+we may later cut the word.
+
+\begin{lemma}[A sliding count]\label{lem:sliding}
+For $0<\theta\le1/8$, uniformly in the initial grid,
+\begin{equation}\label{eq:sliding}
+ \E\exp\{(c\theta Q-200\theta W(D)-20c)/20\}\le1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each active $K$ use all starts $s\ge0$ with $s+R\le D$.
+Put $Z_s=c\ind_{\mathcal B_s}-\rho^K\ind_{\mathcal G_s}$ for
+the test starting at $s$, with its entering grid determined by
+the first $s$ pairs. Given this past, integrate the future in
+Lemma~\ref{lem:change} to obtain $\E(e^{Z_s}\mid\mathcal F_s)\le1$,
+where $\mathcal F_s$ contains exactly the first $s$ pairs.
+Within each residue class modulo $R$, integrate from the last
+window back. The exponential of the sum in that class has mean
+at most one. Average over the $R$ classes by convexity to get
+\[
+        \E e^{Y_K}\le1,\qquad Y_K=R^{-1}\sum_s Z_s.
+\]
+Empty classes are included. The tests in different classes need
+not be independent.
+
+For a point $t$ counted in $Q_K$ take an integer
+$m\in(t-d-l,t-d]$. When $m\ge B$, the window start $s$, the
+second origin $m$ and the first white time on that clock satisfy
+\[
+ s=m-B,\quad t-s=B+(t-m),\quad d\le t-m<d+l,\quad
+ s+R=m+d+l+K\le t+l+K\le2t\le D .
+\]
+Thus $\mathcal B_s$ occurs. Two counted points are more than
+$d+l$ apart, since the earlier white point cannot belong to the
+later black past. Their sets of $l$ choices of $m$ are disjoint.
+All choices are nonnegative, so discarding $m<B$ loses at most
+$B$ in total. Hence $lQ_K\le B+\sum_s\ind_{\mathcal B_s}$.
+Conversely a white witness for $\mathcal G_s$ can serve at most
+$d+l$ starts. Thus
+\[
+ lQ_K\le R+\sum_s\ind_{\mathcal B_s},\qquad
+ \sum_s\ind_{\mathcal G_s}\le 2l W(D).
+\]
+Set $w_K=\theta(K+1)R/l$. Since $\theta R\le T^4+4\le5T^4$,
+\[
+ \sum_{K\ {\rm active}}w_K\le 5\sum_{K\ge0}(K+1)2^{-K}=20,\qquad
+ \sum_{K\ge0}(K+1)\rho^K=100 .
+\]
+The two counts now give
+$c\theta Q-200\theta W(D)-20c\le\sum_{K\ {\rm active}}w_K Y_K$.
+Apply convexity with weights $w_K/20$ and the remaining mass
+at zero.
+\end{proof}
+
+\subsection{Restarting after the test}
+
+The next estimate uses a fixed discount, independent of $\theta$.
+Let $\lambda=\log(10/9)$, $\alpha=\lambda/1024$ and $b=20000$.
+We keep the same $D,H,M,Q$.
+
+\begin{lemma}[A renewal estimate]\label{lem:longcost}
+For every entering grid and $0<\theta\le1/8$,
+\begin{equation}\label{eq:sparserenew}
+       \E\exp\{\alpha\cost(H)-bW(D)-Q\}\le 2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If there is no white point before $H$, the integrand is at
+most one. Otherwise let $L<H$ be the first such point, and put
+\[
+ i=\lfloor\log_2(L+1)\rfloor,\qquad K=\lfloor i/512\rfloor,
+ \qquad h=L+1+K .
+\]
+Observe $h$ pairs. We have $K\le L$, so $h\le D$ and
+$D-h\ge2(H-h)_+$. If $K\ge1$, then
+$T^{20}=2^{40(K+1)}\le L+1$ and $d+l\le L$.
+Give a credit $F=K+1$ if $K$ is active, the last $d$ increments
+up to $L$ are zero and $4W(h)<K$. Otherwise set $F=0$.
+This depends only on the observation. In the credit case $L$
+is counted in $Q_K$, since the preceding points are black.
+
+Restart at $h$ with $(H-h)_+$ requested points and the original
+$M$. Denote the quantities on this suffix by primes. Then
+\[
+ Q\ge F+Q',\qquad W(D)=W(h)+W'(D-h),\qquad
+ \alpha\cost(H)\le\lambda(K+1)+\alpha\cost'((H-h)_+).
+\]
+For the first inequality, a point $t'$ counted on the suffix
+at scale $k$ contributes at $h+t'<H$ at the same scale in the
+original word. Its entire required black past lies in the suffix
+and the active scales are unchanged because $M$ is fixed.
+These points are distinct from $L<h$, which accounts for $F$.
+We need only this lower bound on $Q$. In particular the proof
+does not require $Q$ to be known at the cut. To see
+the last inequality add the length of the unfinished black run
+to the cost on each prefix. This augmented cost increases by at
+most one per step. At $L+1$ it is $1+\log(1+L)\le513(K+1)$,
+so at $h=L+1+K$ it is at most $514(K+1)$.
+If the cut at $h$ leaves an unfinished black run of length $g$,
+the first white point after $j$ further black points incurs an
+extra charge $\log(1+g+j)-\log(1+j)\le g$ compared with a fresh
+start. All later charges agree. If there is no such white point
+there is no extra charge. Thus the original cost is bounded by
+the augmented prefix cost plus the original cost of the suffix.
+For $h>H$ use $\cost(H)\le\cost(h)$ for the unaugmented cost.
+Multiplying by $\alpha=\lambda/1024$ gives the stated bound.
+
+It suffices to bound by $1/2$ the expectation of
+\[
+ G=\exp\{\lambda(K+1)-bW(h)-F\}\ind_{\{L<H\}},
+\]
+defined as zero on an unfinished piece. Indeed, split according
+to $L<H$. For each fixed $L$ the observed prefix determines this
+event, its price and the entering grid for the independent suffix.
+Induction on $H$ then gives an upper bound $1+2\E G$.
+
+We have $W(h)\ge1$. If $K\le4W(h)$ or $F>0$, the weight is
+at most $(10/9)e^{-b/2}$. Otherwise $K\ge1$, and we can use
+this last bound multiplied by $(10/9)^K$. We bound the expected
+extra weight, in these units, in two cases.
+
+\emph{Real exit.} Suppose $4^L\mid U_0$. The real value
+$z_0 3^{A_L}/4^L$ represents $z_L$ modulo one because $U_0/4^L$ is an integer
+congruent to $U_L$ modulo $N_L$ when $A_L\le u$. The case
+$A_L>u$ has $z_L=0$ and cannot be white. Since $L>0$, $|z_0|\le\delta$, so
+$A_L>L$. For each specified $L$,
+\[
+ \E e^{A_L/2}=(1+\theta(e^{1/2}-1))^{2L}\le e^{L/4}.
+\]
+Using $(10/9)^K\le e^{L/8}$, we obtain an upper bound
+$\sum_{L\ge0} e^{-L/8}\le9$.
+
+\emph{Loss of divisibility.} Suppose $4^L\nmid U_0$. All previous
+points are visible with zero lift, so $t=L-1$ is the unique
+index with $4^t\mid U_0$ and $4^{t+1}\nmid U_0$. It is fixed
+before drawing any letters. If $\theta\sqrt{L+1}\ge1$, apply
+Corollary~\ref{lem:long} with parameter $1/2$ and then average
+over the future. The weighted probability is at most
+$4/3+2208<2210$. If $\theta\sqrt{L+1}<1$, then
+$\theta T^{10}\le1$. Absence of credit requires a positive
+increment in the last $d$ pairs before or reaching $L$.
+Without any conditioning on the exit, its probability is at
+most $2d\theta$ by the first moment. Now
+$(10/9)^K 2d\theta\le2T^3\theta\le2$.
+There is at most one $L$ for this entire case.
+
+Together these give
+$\E G\le (10/9)e^{-b/2}(1+9+2210)\le1/2$, as required.
+\end{proof}
+
+\begin{proposition}[The sparse grid estimate]\label{prop:sparsegrid}
+Let $0<\theta\le1/8$, $D\ge2H$, $\beta>0$ and
+$q=\min(1/64,\beta/1000)$. Then for every grid
+\[
+ \E\exp\{-\beta\theta W(D)+qc\alpha\theta\cost(H)\}
+      \le4\exp(1).
+\]
+\end{proposition}
+\begin{proof}
+Take $M=H$. Form a convex combination of the exponents in
+\eqref{eq:sparserenew} and \eqref{eq:sliding}, with respective
+weights $qc\theta$ and $20q$, putting the unused mass at zero.
+The two terms involving $Q$ cancel exactly. The combination is
+\[
+ qc\alpha\theta\cost(H)-825q\theta W(D)-20qc .
+\]
+Since $825q\le\beta$ and $20qc\le1$, the requested exponent is
+at most one plus this combination. Convexity gives the stated
+bound, using $1+2+1=4$.
+\end{proof}
+
+In particular, if $H_0=\lfloor D/3\rfloor$ and $a=qc\alpha/2$,
+the sparse analogue of \eqref{eq:charge1} is
+\begin{equation}\label{eq:charge2}
+  \E_\theta\exp(-\beta\theta W(D)+2J_k)\le4\exp(1),\qquad
+                  J_k=a\theta\cost(H_0).
+\end{equation}
+The factor $\theta$ in $J_k$ means that a single record may be
+too cheap to distinguish many frequencies. We deal with this
+in the next section by using several records inside one segment.
+
+\section{Summing over frequencies on one word}\label{sec:geometric}
+
+We will apply the two local moment estimates on disjoint segments
+of geometrically decreasing lengths. On a fixed segment we first
+bound a high moment summed over frequencies. For compact densities
+a single carry record identifies the frequency. In the sparse range
+the segment can be much longer than the length necessary for this
+identification. Counting records on several short parts compensates
+for the factor $\theta$ in \eqref{eq:charge2}.
+
+\subsection{When do the carries identify a frequency?}\label{sec:compact}
+
+On a fixed word of pairs, write
+\begin{equation}\label{eq:generic}
+ z_j(k)=\br{\frac{k2^{-E_j}}{3^{M_j}}},
+ \qquad M_j=(u-A_j)_+,\qquad E_j=e+2j .
+\end{equation}
+Here $E_j$ denotes a local inverse exponent. In a segment of
+\eqref{eq:zright}, $u$ is the remaining number of ones plus $h$,
+and $e$ the number of letters already read plus $p+2$.
+For $i<j$ put $A_0=3^{M_i}$, $C_0=2^{E_j}$ and $R=2^{E_j-E_i}$.
+
+\begin{lemma}[Finite frequency separation]\label{lem:finitesep}
+Suppose $i<j$ and the carries of $k,k'$ agree on $[i,j)$.
+If $|k'-k|<A_0<R$ then $k=k'$.
+For each integer $r\ge1$ there also exists an integer $T_r\ge1$
+such that $k=k'$ whenever, for some integer $P_0>T_r$,
+\[
+ |k'-k|\le P_0,\quad P_0^2\le A_0,\quad P_0^3\le R,\quad
+                         2A_0 C_0\le P_0^r.
+\]
+\end{lemma}
+\begin{proof}
+Write $x_\ell(k)=3^{M_\ell}z_\ell(k)$ as in Section~\ref{sec:grid}.
+This integer represents $k2^{-E_\ell}$ modulo $3^{M_\ell}$, with
+$-3^{M_\ell}<2x_\ell(k)\le3^{M_\ell}$.
+Subtract the recurrences \eqref{eq:state} for the two frequencies. With
+$Z_0=x_j(k)-x_j(k')$ and $D_0=k'-k$ we obtain
+\[
+   R Z_0=x_i(k)-x_i(k'),\qquad
+   R |Z_0|<A_0,\qquad A_0\mid C_0 Z_0+D_0 .
+\]
+This proves the first assertion since then $Z_0=0$.
+
+We now use the second external Diophantine theorem, a consequence of Schlickewei's
+Subspace Theorem for the places $\infty,2,3$ in the form stated by
+Bilu \cite[Theorem~2.3, p.~4]{bilu}. Let $X_1,X_2$ be
+distinct nonzero integers and $H_0=\max(|X_1|,|X_2|)$. Suppose
+$2^a,3^b$ divide $X_1$ and $2^c,3^d$ divide $X_2$, with
+$a,b,c,d$ nonnegative integers. Whenever
+\begin{equation}\label{eq:s23}
+       (|X_1|\,|X_1-X_2|)^r H_0\le (2^a 3^b 2^c 3^d)^r,
+\end{equation}
+the pair lies on one of finitely many lines, uniformly in the
+powers of the two bases. Indeed take $X_1,X_1-X_2$ at infinity
+and the coordinate forms at 2 and 3. The forms at each place are
+linearly independent. The product over the three places is at most
+\[
+ \frac{|X_1|\,|X_1-X_2|}{2^a3^b2^c3^d}\le H_0^{-1/r}.
+\]
+Both the forms and the exponent are fixed for each $r$. Clearing
+denominators on each rational line containing such a pair gives
+$a'X_1=b'X_2$ with $a'b'\ne0$ and $a'\ne b'$. Thus
+$(b'-a')X_1=b'(X_1-X_2)$ and $|X_1|\le |b'|\,|X_1-X_2|$.
+Take $T_r\ge1$ larger than all these $|b'|$.
+
+If $0<|D_0|\le P_0$, take
+$X_1=C_0 Z_0+D_0$, $X_2=C_0 Z_0$. We have $Z_0\ne0$ by
+divisibility and $X_1\ne0$ since $C_0\ge R>|D_0|$. Now
+$|X_1|\le 2C_0|Z_0|$ and $H_0\le 2A_0C_0$. Take
+$2^a=3^d=1$, $3^b=A_0$ and $2^c=C_0$. Since $P_0\ge2$,
+\[
+ (2|D_0|)^r\,2A_0 C_0
+       \le (2P_0^2)^r\le R^r .
+\]
+Consequently \eqref{eq:s23} holds, since
+\[
+ (|X_1|\,|D_0|)^r H_0
+ \le (C_0|Z_0|)^r(2|D_0|)^r\,2A_0C_0
+ \le (C_0|Z_0|R)^r < (C_0A_0)^r .
+\]
+But $A_0\le|X_1|\le T_r|D_0|<P_0^2$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Separation]\label{lem:separate}
+Suppose $i<j$, $M_j\ge0$, $M_i\ge\sigma s$,
+$F=E_j-E_i\ge\sigma s$, and $0<v\le\sigma/8$ with $\sigma$ fixed.
+For $|k|,|k'|\le2^{vs}$ distinct, the carries in $[i,j)$ cannot
+all agree if $s$ is sufficiently large and $M_i+E_j\le C s$
+for fixed $C$. The same assertion holds without a bound on $E_j$
+when $2^F>3^{M_i}$.
+\end{lemma}
+\begin{proof}
+For $R>A_0$, use $|k'-k|\le2^{vs+1}<A_0$ and
+Lemma~\ref{lem:finitesep}. For the bounded-height case let
+$t=\lfloor\sigma s/4\rfloor$, $P_0=2^t$.
+For $\sigma s\ge16$ we have $\sigma s/8+1\le t$.
+In particular $2^{vs+1}\le P_0$, and $2t,3t\le \sigma s$ give
+$P_0^2\le A_0$ and $P_0^3\le R$. Choose a positive integer $r$
+with $\sigma r/8\ge1+2C$. Then
+\[
+  2A_0C_0\le 2^{1+2(M_i+E_j)}\le 2^{tr}=P_0^r.
+\]
+Once $\sigma s/8\ge T_r$ we have $P_0>t\ge T_r$.
+All choices are uniform in the segment and in $v\le\sigma/8$.
+\end{proof}
+
+
+\subsection{From discounted costs to moments}
+
+\begin{lemma}[Predictable pairs]\label{lem:predict}
+For successive independent pairs of Bernoulli letters of parameter
+$\theta$, let the decision to call a pair white use only earlier
+pairs. Write $\wh$ for the number of white decisions and $\suc$
+for those followed by a mixed pair. For $\gamma>0$ and
+$\beta\le2\theta(1-\theta)(1-e^{-2\gamma})$,
+\begin{equation}\label{eq:decision}
+ \E\exp(\beta\wh-2\gamma\suc)\le1 .
+\end{equation}
+If $\E\exp(-\beta\wh+2J)\le C$ then
+$\E\exp(-\gamma\suc+J)\le(1+C)/2$.
+\end{lemma}
+\begin{proof}
+At a white decision the expected factor given the earlier pairs is
+$e^\beta(1-2\theta(1-\theta)(1-e^{-2\gamma}))\le1$, since
+$1-\beta\le e^{-\beta}$. At any other decision it is one.
+Iterate and then bound the geometric mean of the two exponentials
+by their arithmetic mean.
+\end{proof}
+
+\begin{lemma}[Two moment inequalities]\label{lem:holder}
+On a finite probability space suppose $0\le f\le1$ and
+$\E(f e^c)\le C$. For real $r>1$,
+\begin{equation}\label{eq:holder}
+ (\E f)^r\le C^{r-1}\E(f e^{-(r-1)c}).
+\end{equation}
+If $q\ge1$ is integral and $x_j(k)\ge0$ on a finite frequency
+set, with $\sum_k x_j(k)^q\le L$ for $1\le j\le q$, then
+$\sum_k\prod_{j=1}^q x_j(k)\le L$.
+\end{lemma}
+\begin{proof}
+Give each outcome its original weight times $fe^c$ and let $M$
+be the resulting mass. When $M>0$, Jensen's inequality for
+$t^r$ applied to $e^{-c}$ under the normalized weights gives
+$(\E f)^r\le M^{r-1}\E(f e^{-(r-1)c})$. This gives
+\eqref{eq:holder}, also immediate for $M=0$. For the second
+inequality sum $\prod_j x_j(k)\le q^{-1}\sum_j x_j(k)^q$.
+These are the two forms of H\"older's inequality used below.
+\end{proof}
+
+\begin{lemma}[Short records]\label{lem:short}
+For a black and white path of length $H_0$ use
+\eqref{eq:sparsecost}. Let $\cost_i$ be the costs on $q$ successive
+blocks of length $L$, each restarted at its first point, with
+$qL\le H_0$. Then
+\begin{equation}\label{eq:sumcost}
+            \sum_{i=1}^q\cost_i\le\cost(H_0).
+\end{equation}
+
+For each frequency $k$ in a finite set $\mathcal B$ of nonzero
+integers take this coloring from \eqref{eq:generic}, with
+$\delta=10^{-5}$.
+In local coordinates on each block let $t$ satisfy $0\le t<L-1$.
+Suppose for all $k\in\mathcal B$ that
+\[
+             2|k|< 3^{M_t}<2^{E_{L-1}-E_t}.
+\]
+For $\lambda\ge12$ and each $i$ we then have
+\begin{equation}\label{eq:shortsum}
+ \cost_i(k)\ge\log(t+2),\qquad
+ \sum_{k\in\mathcal B} e^{-\lambda\cost_i(k)}\le 2 .
+\end{equation}
+
+Consequently, if $qa'\ge12+A'$ with $A'\ge0$, then
+\begin{equation}\label{eq:shortmoment}
+ \sum_{k\in\mathcal B}e^{-a'\cost(H_0;k)}
+                      \le 2(t+2)^{-A'} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each white point is charged at most once and a cut can only
+shorten its preceding black run. This proves \eqref{eq:sumcost}.
+By Lemma~\ref{lem:finitesep} the carries on $[t,L-1)$ separate
+the frequencies from one another and from zero. For a nonzero
+frequency at least one of those carries is nonzero. Since black
+neighbors have zero carry, there is a white point $j\ge t$ in the
+block. The completed lengths $1+\ell$ up through this point add
+to $j+1$, and $1+\log(1+\ell)\ge\log(2+\ell)$. Multiplying
+$1+(1+\ell)$ over the completed runs gives at least $j+2$.
+This proves the lower bound.
+
+At a white point record the two adjacent carries, using the first
+carry twice at position zero. At a black point record just its color.
+The steps have factors at most 9, so each carry is an integer in
+$[-9,9]$. These labels determine all carries internal to the
+block. We do not need to recover the outgoing carry from the last point.
+
+For a record prefix with cost $J$ and $g$ trailing black points
+give it weight
+\[
+ e^{-\lambda J}F(g),\qquad F(g)=1+\frac1{1+g}.
+\]
+The sum of the weights of all one-step extensions is at most the
+old weight, since
+\[
+ F(g+1)+19^2 e^{-\lambda(1+\log(1+g))}F(0)\le F(g).
+\]
+Indeed $e^\lambda\ge 2^{12}>4\cdot 19^2$ and
+$F(g)-F(g+1)=1/((1+g)(2+g))$. Starting with $F(0)=2$
+and using $F\ge1$ gives \eqref{eq:shortsum}. For the last claim use
+\[
+ \sum_{k\in\mathcal B}e^{-qa'\cost_i(k)}
+      \le(t+2)^{-A'}\sum_{k\in\mathcal B}e^{-12\cost_i(k)}
+      \le 2(t+2)^{-A'}
+\]
+and apply Lemma~\ref{lem:holder} to $x_i(k)=e^{-a'\cost_i(k)}$,
+using \eqref{eq:sumcost}.
+\end{proof}
+
+\subsection{A single conditioning for all densities}
+
+Put $n=S-1$, $\theta=(s-1)/n$. Number the free
+letters from the right starting at zero. Given $r\ge1$, set
+\[
+ D_i=\lfloor n/2^{i+2}\rfloor,\qquad
+ I_i=[n-4D_i,n-2D_i)\qquad(0\le i<r).
+\]
+Use every successive disjoint pair in each $I_i$. These intervals
+are in order, since $2D_{i+1}\le D_i$. Write
+\[
+ a_0=\frac{1}{16\cdot 2^{r+1}},\qquad \sigma=a_0/16.
+\]
+For $s\ge2\cdot 2^{r+1}$ each $D=D_i$ satisfies
+\begin{equation}\label{eq:levels}
+          64\sigma s=4a_0s\le\theta D\le s .
+\end{equation}
+Indeed $D\ge n/(2\cdot 2^{r+1})$ and $n\theta=s-1$.
+
+Write $B$ for the number of ones remaining on entry, including
+the prescribed one. For a segment word $x$ with $|x|_1$ ones call
+the pair $(B,x)$ admissible if
+\begin{equation}\label{eq:valid}
+        B\le8\theta D+1,\qquad \theta D+|x|_1\le B .
+\end{equation}
+In the segment use \eqref{eq:generic} with
+$u=B+h$, $e=n-4D+p+2$. Let $f_{i,k,B}(x)$ be
+$\exp(-\gamma\suc_k)$ for this segment, set to zero off
+\eqref{eq:valid}. Denote the
+corresponding product on the original word, without discarding
+anything, by $g_k$. Below $\E_\theta$ uses independent letters
+and $\E_{\rm fix}$ is conditional on exactly $s-1$ free ones.
+
+\begin{lemma}[A maximum over entering counts]\label{lem:aggregate}
+Suppose $0<\theta<1$ and $s\ge2\cdot2^{r+1}$. For a finite set
+$\mathcal B$ of frequencies suppose
+\[
+  \sum_{k\in\mathcal B}(\E_\theta f_{i,k,B})^r\le L_0
+                \qquad(0\le i<r,\ 0\le B\le s).
+\]
+Then
+\[
+ \sum_{k\in\mathcal B}\E_{\rm fix} g_k
+       \le 4s\left((s+1)L_0+4r|\mathcal B| e^{-2a_0^2s}\right).
+\]
+\end{lemma}
+\begin{proof}
+In the independent word take $B$ to be $s$ less the number of
+ones already read, truncated below at zero. Denote this entering
+count at $I_i$ by $B_i$ and its word by $w_i$. Require the number of
+ones in the prefix at each end of each $I_i$ to differ from its
+mean by at most $4a_0s$. These conditions ensure \eqref{eq:valid}
+by \eqref{eq:levels}. Indeed $s$ minus the prefix count has mean
+$1+4\theta D$ on entry and $1+2\theta D$ on exit, and
+$4a_0s\le\theta D$. For a prefix of length $j$
+the centered exponential moment at $u=\pm a_0$ is at most
+$\exp(2u^2\theta j)$, by $1+y\le e^y$ and
+$e^u\le1+u+2u^2$ for $|u|\le1/2$. Thus failure costs at most
+$4r e^{-2a_0^2s}$. Denote the good prefix event by $\mathcal G$
+and the event of exactly $s-1$ free ones by $\mathcal H$.
+On $\mathcal H$ the segment formula agrees with \eqref{eq:zright}.
+Extend $g_k$ by zero off $\mathcal H$. Pointwise we have
+\[
+ \ind_{\mathcal H}g_k\le
+       \prod_{i<r} f_{i,k,B_i}(w_i)+\ind_{\mathcal G^c}.
+\]
+The product retains the local admissibility indicators. We can now
+average it under the independent law without conditioning on
+$\mathcal G$ or $\mathcal H$.
+
+Put $x_{ik}=\max_{0\le B\le s}\E_\theta f_{i,k,B}$.
+The count $B_i$ and all earlier factors are known on entry to
+$I_i$, while $w_i$ is independent of that past. Integrating the
+segments in reverse order, and then taking moments, gives
+\[
+ \E_\theta\prod_{i<r} f_{i,k,B_i}(w_i)\le\prod_{i<r}x_{ik},
+ \qquad
+ \sum_{k\in\mathcal B}x_{ik}^r
+ \le\sum_{B=0}^s\sum_{k\in\mathcal B}(\E_\theta f_{i,k,B})^r
+ \le(s+1)L_0 .
+\]
+The maximizing count may depend on $k$. Lemma~\ref{lem:holder}
+now gives $\sum_{k\in\mathcal B}\prod_{i<r}x_{ik}\le(s+1)L_0$.
+
+Finally $s-1=n\theta$ is a binomial mode by the ratio of consecutive
+masses. Markov's inequality places at least half the mass on
+$0,\ldots,2s-1$, so $\Prob_\theta(\mathcal H)\ge1/(4s)$.
+Divide the summed pointwise estimate once by this probability.
+Both losses are independent of $S$.
+\end{proof}
+
+\subsection{Assembly of the right-hand estimate}
+
+\begin{proposition}[From local costs to a linear band]\label{prop:exchange}
+Assume the estimates of Corollary~\ref{cor:compact} and
+Proposition~\ref{prop:sparsegrid}, and the finite-line consequence
+\eqref{eq:s23} of the Subspace Theorem. Then for
+every $\epsilon,A,\gamma>0$ there are $r\ge2$ and $v>0$ giving
+\eqref{eq:positive} from the right at all sufficiently large $s$,
+all $S\ge(1+\epsilon)s$ and every $\log_2 K\le vs$.
+\end{proposition}
+\begin{proof}
+In the compact range the logarithmic height is $O(s)$. In the
+sparse range we use only the elementary separation for $R>A_0$
+in Lemma~\ref{lem:finitesep} on each short block. We choose the
+moment order $r$ first. The exponent in \eqref{eq:s23} is chosen
+later in applying Lemma~\ref{lem:separate} and stays fixed as $s$
+varies.
+
+Put $A'=A+2$, $\beta_0=1-e^{-2\gamma}$. Use $\theta_0=1/8$ and take
+$a,C_s$ in \eqref{eq:charge2} at $\beta_0$. Let
+\[
+ d=\min\{\theta_0,1/2000,\epsilon/(1+\epsilon)\}.
+\]
+We have $\theta\le1-d$. Take $C_c$ in \eqref{eq:charge1} at
+$d,2d^2\beta_0$. Use \eqref{eq:charge1} if $\theta\ge d$ and
+\eqref{eq:charge2} otherwise, writing $\beta'$ for the actual
+coefficient of $W$ and $C$ for the applicable constant. In either
+case
+\[
+ \beta'\le 2\theta(1-\theta)\beta_0 .
+\]
+Indeed the compact coefficient is $2d^2\beta_0$ and the sparse
+one is $\theta\beta_0$ with $\theta<1/2$. The grid decision at
+each pair uses only earlier pairs, including after exhaustion.
+With $f_k=f_{i,k,B}$ we get from Lemma~\ref{lem:predict}
+\[
+ \E_\theta(f_k e^{J_k})\le (1+C)/2 .
+\]
+The admissibility indicator can only decrease this mean.
+By \eqref{eq:holder},
+\[
+ (\E_\theta f_k)^r\le
+     ((1+C)/2)^{r-1}\E_\theta\big(f_k e^{-(r-1)J_k}\big).
+\]
+Retaining $f_k$ allows us to count records on admissible paths
+alone.
+
+Choose an integer $r\ge2$ satisfying
+\[
+   r-1\ge C_c(1+A'),\qquad (r-1)a\ge300(12+A').
+\]
+This fixes $a_0,\sigma$ in \eqref{eq:levels} before we choose
+$v=\min(\sigma/8,a_0^2)$. For $H_0=\lfloor D/3\rfloor$
+and throughout a retained segment
+\[
+ \theta D\le M_j\le 8\theta D+1+h\le10\theta D,\qquad
+                     \theta e\le4s
+\]
+by \eqref{eq:levels} and $h,p\le vs$. Take
+$\mathcal B=\{k:1\le |k|\le2^{vs}\}$.
+
+If $\theta\ge d$, separate on
+$[\lfloor H_0/2\rfloor,H_0-1)$. Its binary cost and the initial
+ternary exponent there are both at least $\sigma s$. The latter
+plus the final inverse exponent is at most $(10+6/d)s$. Hence
+Lemma~\ref{lem:separate} applies uniformly, including comparison
+with zero. Each frequency needs a different label and satisfies
+$C_cJ_k\ge\log(\sigma s)$. We obtain
+\[
+           \sum_{k\in\mathcal B} e^{-(r-1)J_k}
+                         \le C_c(\sigma s)^{-A'} .
+\]
+If $\theta<d$, use
+$L=\lceil64\theta D\rceil$, $q=\lfloor1/(300\theta)\rfloor+1$.
+Then $1/300\le\theta q\le1/250$. Uniformly for large $s$,
+\[
+ \frac{qL}{D}\le(\theta q)\left(64+\frac1{\theta D}\right)
+       \le\frac{65}{250}<\frac13 ,
+\]
+since $\theta D\ge64\sigma s$. Thus $qL\le H_0$ even after rounding.
+With $t=\lfloor L/2\rfloor$ we have $t+2\ge\sigma s$, and in
+each block
+\[
+        2|k|<3^{\theta D}\le3^{M_t}\le3^{10\theta D}<2^{2(L-1-t)}.
+\]
+Use \eqref{eq:shortmoment} with $a'=a\theta(r-1)$
+to bound the sum by $2(\sigma s)^{-A'}$,
+since $qa\theta(r-1)\ge12+A'$. The comparison
+\eqref{eq:sumcost} holds on each fixed word. The $q$ short
+records require no independence and the moment constant
+$((1+C)/2)^{r-1}$ is paid only once per segment.
+
+In both cases sum the moment inequality over $k$ before taking
+the last expectation. On admissible paths use $f_k\le1$ and the
+preceding record bound, and elsewhere use $f_k=0$.
+Thus Lemma~\ref{lem:aggregate} applies with $L_0=O(s^{-A'})$.
+The term $4s(s+1)L_0$ is $O(s^{-A})$ by the choice of $A'$.
+Since $v\log 2\le a_0^2$, the remaining error is
+$O(r s e^{-a_0^2s})$. This proves the proposition and
+completes the proof of Theorem~\ref{thm:band}.
+\end{proof}
+
+\subsection{A single matching for an interior block}\label{sec:block}
+
+For a word embedded in a longer word, the exponents contributed
+by the exterior can be large even when only a short Fourier sum is
+needed. We separate these two parameters. In this subsection $d$
+denotes the length of the block, so $S=d$ in \eqref{eq:zright}.
+We use its uniform law with the first letter one and $s$ ones in all.
+Write $\suc_k(\mathcal T;h,p)$ to show the dependence of the
+white mixed count on the chosen pairs and the two exponents.
+
+\begin{proposition}[One matching for linear initial exponents]\label{prop:blocks}
+Let $0<\epsilon<1/2$ and $B_1,A,\gamma>0$. There are $u,C>0$
+such that for all sufficiently large $d$ and all integers
+$\epsilon d\le s\le(1-\epsilon)d$, there is a family
+$\mathcal T$ of disjoint adjacent pairs in positions $1,\ldots,d-1$
+such that for every $0\le h,p\le B_1d$ integral,
+\begin{equation}\label{eq:blockpositive}
+ \sum_{1\le |k|\le 2^{ud}}
+ \E_{d,s}\exp\big(-\gamma\suc_k(\mathcal T;h,p)\big)
+                         \le C d^{-A}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Set $\alpha=\epsilon/2$. For large $d$ the free-letter density
+$\theta=(s-1)/(d-1)$ lies in $[\alpha,1-\alpha]$.
+Take the compact coefficient $2\alpha^2(1-e^{-2\gamma})$ and
+choose $r$ for the compact bound in the preceding proof.
+Use exactly the segments $I_i$ at $n=d-1$ and all their successive
+pairs. Apply \eqref{eq:valid} first to the unshifted grids.
+Adding $h$ to the initial ternary exponent never decreases any
+$M_j$ and increases it by at most $h$. Adding $p$ to the initial
+binary exponent leaves every difference $E_j-E_i$ unchanged.
+Thus the two lower bounds for separation still hold. The upper
+bound on the sum of the exponents in Lemma~\ref{lem:separate}
+becomes
+\[
+                (10+6/\alpha+2B_1/\epsilon)s .
+\]
+The compact observation estimate is uniform over these initial
+exponents. Neither the admissibility test nor the binomial deviation
+bound has changed. The same moment argument and
+Lemma~\ref{lem:aggregate} therefore apply with frequency limit
+$2^{vs}$ and bound $C' s^{-A}$. Take $u=\epsilon v$ and
+$C=C'\epsilon^{-A}$.
+\end{proof}
+
+\begin{corollary}[Conditional Fourier sums and translated intervals]\label{cor:conditional}
+For $\epsilon,B_1,A$ as above there are $u,v,C>0$ and, for each
+admissible $d,s$ with $d$ large, one matching $\mathcal T$
+such that the following holds for every $0\le h,p\le B_1d$ and
+every observation $\mathcal F$ invariant under its swaps.
+On each nonempty fibre $t$ let $\E_t,\Prob_t$ denote conditional
+expectation and probability, and put
+\[
+ F=\lfloor2^{ud}\rfloor+1,\qquad
+ \sigma_t=\sum_{0<|k|<F}\big|\E_t\e(kY)\big|.
+\]
+Writing $\pi_t$ for the mass of $t$, we have
+\begin{equation}\label{eq:conditional}
+             \sum_t \pi_t\sigma_t\le C d^{-A}.
+\end{equation}
+There are $e_t\ge0$ with $\sum_t\pi_t e_t\le C d^{-A}$ such that
+on every fibre, for every real function $x$ with $|x-Y|\le2^{-s}$,
+\begin{equation}\label{eq:nearband}
+          \sum_{0<|k|<F}\big|\E_t\e(kx)\big|\le e_t.
+\end{equation}
+With the same $e_t$, simultaneously for all such $x$, real shifts
+$b$ and intervals $I\subset[0,1]$ of length $w\ge2^{-vd}$,
+\begin{equation}\label{eq:blockwindow}
+       \left|\Prob_t(\{x+b\}\in I)-w\right|\le w e_t .
+\end{equation}
+In particular $x$ can be $X$ or $Y$ of \eqref{eq:xy}.
+\end{corollary}
+\begin{proof}
+Take the pairs in Proposition~\ref{prop:blocks} at
+$\gamma=\gamma(\delta)$. Apply Lemma~\ref{lem:orient} on
+each fibre and average the resulting positive majorants.
+This gives \eqref{eq:conditional} with a constant $C_0$.
+Decrease $u$ so that $3u\le\epsilon$. For $L=2^{ud}$,
+\[
+ \sum_{0<|k|<F}\big|\E_t\e(kx)\big|
+ \le\sigma_t + 4\pi L^2 2^{-s}\le\sigma_t + 4\pi d^{-A}
+\]
+for large $d$. Indeed, there are at most $2L$ terms and each
+changes by at most $2\pi L2^{-s}$.
+For \eqref{eq:blockwindow} choose $6v\le u$.
+Then $R=2^{2vd}$ satisfies $R^3\le F$ and $2^{-s}\le1/R$.
+Apply \eqref{eq:translated} on each fibre, keeping its full
+$1+\sigma_t$ factor. Since $(Rw)^{-1}\le2^{-vd}\le d^{-A}$
+for large $d$, take
+\[
+               e_t=\sigma_t+6d^{-A}(1+\sigma_t)+4\pi d^{-A}.
+\]
+Their weighted mean is at most $(C_0+12+4\pi)d^{-A}$ as soon as
+$C_0d^{-A}\le1$. Use \eqref{eq:compare} for the last assertion.
+\end{proof}
+
+For fixed $h,p$ and observation, Markov's inequality gives
+\[
+       \sum_{t:\,e_t>d^{-A/2}}\pi_t\le C d^{-A/2}.
+\]
+Outside these fibres the two bounds hold with error parameter
+$d^{-A/2}$ for every allowed choice of coordinate and interval.
+The order of the averages also allows arbitrary complex weights
+$|a_{k,t}|\le1$. For example, by \eqref{eq:nearband},
+\begin{equation}\label{eq:weighted}
+ \sum_{0<|k|<F}\left|\sum_t\pi_t a_{k,t}\E_t\e(kx_t)\right|
+       \le \sum_t\pi_t e_t\le C d^{-A}
+ \qquad (|x_t-Y|\le2^{-s}\text{ on }t).
+\end{equation}
+The intervals and translations in \eqref{eq:blockwindow} may
+also depend on $t$. The same matching
+works for all $h,p$, but each estimate is for fixed exponents.
+It gives no bound for a supremum over the exponents inside the
+expectation, or for the relative error on each separate fibre.
+The interval bound concerns the circle itself. The number $3^h2^p$
+of residue cells here can exceed the number of words.
+
+\begin{corollary}[A block with a free first letter]\label{cor:freeblock}
+For $d,s$ as in Proposition~\ref{prop:blocks}, sample uniformly
+among \emph{all} $\binom{d}{s}$ words. Denote the positions of
+the ones by $0\le b_1<\cdots<b_s<d$. Use the first
+expressions for $X,Y$ in \eqref{eq:xy}, with
+$B=\sum_{i=1}^s 3^{s-i}2^{b_i}$, $N=2^d$ and $M=3^s$.
+There is a matching in positions $0,\ldots,d-1$ for which
+\eqref{eq:nearband} and \eqref{eq:blockwindow} hold with
+$|x-X|\le 2^{-s}$ in place of $|x-Y|\le 2^{-s}$, with the same
+quantifiers as in Corollary~\ref{cor:conditional} and possibly
+different $u,v,C$. This includes both $X$ and $Y$.
+\end{corollary}
+\begin{proof}
+Prepending a one gives a bijection onto the words of length
+$d+1$ with $s+1$ ones and first letter one. Apply
+Corollary~\ref{cor:conditional} with $\epsilon/2$.
+All the pairs lie in the original block, so the bijection respects
+the swaps and their invariant observations. The new numerator is
+$3^s+2B$, so the new source coordinate $X^+$ satisfies
+\begin{equation}\label{eq:prepend}
+ 3X^+\equiv X+
+   \frac{[-3^{-(s+h)}3^s]_{2^{d+1+p}}}{2^{d+1+p}}\pmod 1 .
+\end{equation}
+The added term is independent of the word. Thus, on every
+fibre, the absolute coefficient at $k$ for $X$ equals that at
+$3k$ for $X^+$. If the available exponent for $X^+$ is $u_0$,
+choose $0<u<u_0$ with $3u\le\epsilon$. Then
+$3\cdot2^{ud}\le2^{u_0(d+1)}$ for large $d$.
+The absolute sum for $X$ is bounded by the old error on the
+fibre. Moving to $x$ costs at most $4\pi 2^{2ud-s}$ in this sum.
+Apply \eqref{eq:translated} as in the preceding proof with
+$6v\le u$. The resulting common error still has mean $O(d^{-A})$.
+
+Finally, shifting each one position down by $b_1$ reduces the
+length by $b_1$ and divides both $B$ and $N$ by $2^{b_1}$.
+Thus the bound for $B/(NM)$ in Lemma~\ref{lem:circle} still
+holds, and $0<Y-X<2^{-s}/K$.
+\end{proof}
+
+\section{Characters of the raw sums}\label{sec:raw}
+
+Continue at fixed total. The carry $c$ in
+Lemma~\ref{lem:coordinates} depends on the word. We will compare
+the change of a character with the change of the enlarged
+coordinate, keeping this quotient throughout.
+
+\begin{lemma}[Exchange of two adjacent letters]\label{lem:swap}
+For the exchange $10\mapsto01$ at positions $j,j+1$, let $i$
+be the rank of its one and $L=S-j\ge2$. Let $U,V$ be the balanced
+integer representatives of $2^{-L}\bmod 3^i$ and
+$-3^{-i}\bmod 2^L$ respectively. Then
+\[
+ \Delta W=3^{s-i}U,\qquad
+ \Delta Z=2^j V,\qquad 2^L U-3^i V=1.
+\]
+In particular both $|\Delta W/M|$ and $|\Delta Z/N|$ are less
+than $1/2$. For a prescribed family of disjoint pairs these
+changes are independent of the orientations of the other pairs.
+\end{lemma}
+\begin{proof}
+Only the term of rank $i$ moves. For $u_0=[2^{-L}]_{3^i}$,
+$[2u_0]_{3^i}-u_0=U$, by considering the two halves of the
+residue interval. Now $N\Delta W-M\Delta Z=2^j3^{s-i}$, so
+$\Delta Z=2^j(2^LU-1)/3^i$. The quotient is an integer congruent
+to $-3^{-i}$ modulo $2^L$ and has absolute value less than
+$2^{L-1}$ since $|U|\le(3^i-1)/2$ and $L\ge2$. The ranks and the
+positions determining each exchange stay fixed when the other
+pairs are turned.
+\end{proof}
+
+\subsection{Large orders}
+
+For $0\le a<H$, $0\le b<P$ set
+\[
+ \Phi=aZ/H+bW/P,\qquad \zeta=aN/H+bM/P\pmod1 .
+\]
+As $N,M$ are units at the respective moduli, these characters
+correspond bijectively to $\zeta\in K^{-1}\Z/\Z$. By
+\eqref{eq:compare} we have $\Phi\equiv-\zeta(w_0-c)\pmod1$.
+For any integers $r,d$ with $r\zeta\equiv d/K\bmod1$ it follows
+that
+\begin{equation}\label{eq:translate}
+ r\Phi\equiv -dY+\frac dK\frac WM\pmod1.
+\end{equation}
+This identity uses the actual change of the raw sum.
+
+Put $R_0=\lceil4/\delta\rceil$, $D_0=R_0(R_0+1)/2$ and
+$\gamma=\gamma(\delta/(2R_0))$ as in Lemma~\ref{lem:orient}.
+
+\begin{lemma}[Transferring the absolute sum]\label{lem:large}
+For any deterministic matching $\mathcal T$ the contribution of
+$\ord(\zeta)>R_0$ to \eqref{eq:absraw} is at most
+\[
+  D_0\sum_{0<|d|<K}\E\exp(-\gamma\suc_d).
+\]
+There are at most $D_0$ remaining nonzero characters. In particular
+a uniform bound $b_0\ge0$ for their absolute values contributes at
+most $D_0b_0$ to the full sum.
+\end{lemma}
+\begin{proof}
+Of the $R_0+1$ points $0,\zeta,\ldots,R_0\zeta$ two have circular
+distance at most $1/(R_0+1)$. As $K\zeta$ is integral, we may
+choose $1\le r\le R_0$ and $d$ with
+$r\zeta\equiv d/K\bmod1$ and $|d|/K\le1/(R_0+1)$.
+For large order $d$ is nonzero. If a mixed pair has
+$|\br{d\Delta Y}|>\delta$ then Lemma~\ref{lem:swap} and
+\eqref{eq:translate} give
+\[
+ |\br{\Delta\Phi}|\ge r^{-1}|\br{r\Delta\Phi}|
+                    >\delta/(2R_0).
+\]
+By Lemmas~\ref{lem:swap} and~\ref{lem:orient},
+$|\E\e(\Phi)|\le\E e^{-\gamma\suc_d}$.
+For fixed $r,d$ the equation for $\zeta$ has at most $r$ solutions.
+In fact, taking the representative in $[0,1)$, the integer
+$\lfloor r\zeta\rfloor$ lies in $[0,r)$ and the fractional part of
+$r\zeta$ is prescribed. Thus $d$ occurs at most $D_0$ times.
+For the remaining characters choose a period $1\le r\le R_0$ and
+use the same count at $d=0$.
+\end{proof}
+
+Since $K\le2^{vs}$, choose the matching from
+Theorem~\ref{thm:band}. The sum over the large orders is then
+$O_{\epsilon,A}(s^{-A})$ by \eqref{eq:positive}.
+
+\subsection{The remaining orders}
+
+Suppose $1<\ord(\zeta)\le R_0$. There are at most
+$\sum_{l=2}^{R_0}l$ such characters. If $b\ne0$ an exchange with
+$U$ odd makes $\Delta\Phi$ nonintegral. Its nontrivial binary
+denominator cannot be canceled by the ternary part. If $b=0$
+we have $a\ne0$ and an exchange with $3\nmid V$ suffices. Call
+these exchanges successful in their respective cases. Each gives
+a change at distance at least $1/R_0$ from the nearest integer,
+since the order of the character on the product group is
+$\ord(\zeta)$. Use $\gamma_1=\gamma(1/(R_0+1))$ in the orientation
+bound.
+
+Read from the right. After $t$ letters put $i=s-r_t$, $L=t+2$
+and define $U_t,V_t$ by Lemma~\ref{lem:swap} as if the next two
+letters were mixed. Then $x_t=U_t/3^i$ is exactly \eqref{eq:zright}
+at $k=1$, $p=h=0$. All these quantities are known before the next
+letter. We record the deterministic facts about these representatives.
+
+\begin{lemma}[Finding an odd representative]\label{lem:opportunity}
+If the next letter is $e\in\{0,1\}$ and $i'=i-e\ge1$, then
+\begin{equation}\label{eq:Ustep}
+ i'=i-e,\qquad 2U_{t+1}\equiv U_t\bmod3^{i-e}.
+\end{equation}
+If $U_t$ is even, $2|U_{t+1}|\le |U_t|$. If $U_t$ is odd and
+$3\mid V_t$, reading a zero gives $3\nmid V_{t+1}$.
+From $|x_t|>10^{-5}$ with $i\ge29$, one can reach an odd
+representative by reading at most 27 letters, all ones except
+possibly a final zero.
+\end{lemma}
+\begin{proof}
+By the two unit identities there is an integer $c$ with
+\[
+ 2U_{t+1}=U_t+3^{i'}c,\qquad V_{t+1}=3^eV_t+2^L c .
+\]
+This proves \eqref{eq:Ustep}. For even $U_t$, the next representative
+is the balanced residue of $U_t/2$, which gives the inequality.
+When $U_t$ is odd and $e=0$, the integer $c$ is odd and
+$|c|<3/2$, hence $c=\pm1$. This proves the assertion about $V$.
+
+Suppose $U_t$ is even. If $|U_t|\ge 3^{i-1}$, equality is excluded
+by parity. The two possible next letters give $U_t/2$ and
+$U_t/2-\operatorname{sgn}(U_t)3^{i-1}$, of opposite parity.
+If $|U_t|<3^{i-1}$, a one gives $U_t/2$ and multiplies $|x_t|$
+by $3/2$. If no permitted string succeeded, these exact halvings
+would continue along 27 ones. This is impossible since
+$10^5\,2^{27}<2\cdot3^{27}$ and the last representative still
+has $|x|<1/2$.
+\end{proof}
+
+When $U_t$ is odd and $i\ge2$, a successful exchange can be
+prescribed using at most three letters and exactly one occurrence of $1$. In the
+binary case just prescribe a mixed pair, and do the same in the
+ternary case if $3\nmid V_t$. Otherwise read a zero and use a mixed
+pair at the next position, by Lemma~\ref{lem:opportunity}.
+
+\begin{lemma}[An auxiliary matching]\label{lem:mask}
+Take auxiliary bits on a prefix of free positions in read order,
+independent of the letters. Select the pairs with auxiliary bits
+$10$. If $G$ counts the selected successful mixed pairs, then
+under the fixed-total law including the auxiliary bits, denoted
+here by $\E_*$,
+\begin{equation}\label{eq:match}
+ |\E_*\e(\Phi)|\le\E_* e^{-\gamma_1 G}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix the mask before exposing any letters. Its occurrences of
+$10$ cannot overlap, and independence leaves the uniform
+fixed-total law unchanged. For these deterministic pairs apply
+Lemmas~\ref{lem:swap} and~\ref{lem:orient} with the distance
+estimate above. The left side is the same for every mask, so
+averaging the right side proves \eqref{eq:match}.
+\end{proof}
+
+\begin{lemma}[A comparison with frequency one]\label{lem:tilt}
+There is a $c>0$ depending only on $\epsilon$ such that, for
+$S\ge(1+\epsilon)s$ and $s\ge2$, every nonzero character of
+order at most $R_0$ satisfies
+\begin{equation}\label{eq:onecompare}
+ |\E\e(\Phi)|\le
+ T\,\E\exp\big(-(c/30)\suc_1\big)
+  +4e^{(1+60c)/30}s/T \qquad(T>0).
+\end{equation}
+Here $\suc_1$ uses $h=p=0$ and \emph{any} deterministic matching
+of the free positions. The character itself can have arbitrary
+moduli $H,P$ as above.
+\end{lemma}
+\begin{proof}
+Use independent fair auxiliary bits throughout the free word.
+For the moment replace its $m=S-1$ free letters by independent
+Bernoulli variables of parameter $\theta=(s-1)/m$. Write
+$\E_0$ for this law with its auxiliary bits. We use
+\[
+ r=\min\{1/4,\epsilon/(1+\epsilon)\}\le 1-\theta,\qquad
+ P_0=r^{30}2^{-30},\qquad
+ \rho=(1-e^{-2\gamma_1})/2 .
+\]
+Choose $0<d\le1/16$ with $16d\le\rho P_0$ and $0<c\le d\delta/128$.
+Set $\tau=d\theta$ if $\theta\le1/4$ and $\tau=0$ otherwise.
+
+After any $0\le t\le m$ letters put $i=\max(0,s-r_t)$.
+Under the fixed total this counts the remaining ones, including
+the prescribed one. On the independent word it merely defines
+a state after any prefix, even if $r_t\ge s$. At rank zero set
+both representatives to zero, so there is no successful pair
+at that rank. Put $X_t=|x_t|$ for $i\ge29$ and $X_t=0$
+for lower ranks. At each $t$ with $t+30\le m$ let $B_t$
+indicate that $X_t>\delta$ and
+the next two letters are mixed. Let $A_t$ indicate the presence
+of at least one selected successful mixed pair entirely within
+the next 30 positions. The score is
+\[
+ Y_t=\tau(X_{t+1}-X_t),\qquad
+ F_t=Y_t+cB_t-2\gamma_1 A_t .
+\]
+All quantities on the right use the same 30 free letters and
+auxiliary bits after the past has been fixed. We claim
+\begin{equation}\label{eq:opp}
+ \E_0\big[\exp(F_t)\mid\text{past}\big]\le1 .
+\end{equation}
+For $0\le z\le1/5$ the tangent inequality $1+z\le e^z$
+and its version at $-z$ give
+\[
+ e^z\le(1-z)^{-1}\le1+5z/4,\qquad
+ e^{-z}\le(1+z)^{-1}\le1-3z/4 .
+\]
+Since $|Y_t|\le1/16$, $e^{Y_t+cB_t}\ge1/2$ and
+$e^{Y_t}\le2$. Thus pointwise
+\[
+ \exp(F_t)\le e^{Y_t}+4cB_t-\rho A_t .
+\]
+Write $\E_t$ for the conditional expectation in \eqref{eq:opp}.
+We have $\E_t B_t\le2\theta$, and at rank below 29 both $B_t$
+and $Y_t$ vanish.
+
+Suppose first $\theta>1/4$. Only $X_t>\delta$ needs attention.
+By Lemma~\ref{lem:opportunity}, prescribe at most 27 letters
+to reach an odd representative, with rank at least two.
+Then prescribe at most three letters to make a successful pair
+as above, using $10$ in read order for the mixed pair. Pad by
+zeros to length 30. Given the past, call this particular word $w$.
+The event that the next 30 letters and the next 30 auxiliary bits
+both equal $w$ forces $A_t=1$. Its conditional probability is
+$\theta^{|w|_1}(1-\theta)^{30-|w|_1}2^{-30}\ge P_0$.
+This event bounds the probability of success for the original
+independent mask. We never select a mask after seeing the letters.
+Since $\tau=0$, the cost $\rho P_0$ more than pays $8c\theta$.
+
+Now suppose $\theta\le1/4$ and $i\ge29$. If $U_t$ is odd, the
+same construction needs only one occurrence of $1$ in the entire
+word of length 30. Its joint probability is at least $\theta P_0$.
+Here $\E_t e^{Y_t}\le1+2d\theta$, so
+$2d\theta+8c\theta\le\rho\theta P_0$ suffices.
+If $U_t$ is even, put $z=\tau X_t/2$. By \eqref{eq:Ustep}, a one
+gives $Y_t\le z$ and a zero gives $Y_t\le-z$. Setting $X$ to zero below
+rank 29 can only decrease the next potential. Hence
+\begin{equation}\label{eq:potential}
+ \E_t e^{Y_t}\le 1+(2\theta-3/4)z
+     \le1-z/4=1-d\theta X_t/8 .
+\end{equation}
+If $X_t>\delta$, this pays $8c\theta$, and otherwise $B_t=0$.
+This proves \eqref{eq:opp} without requiring independence of
+$Y_t,B_t,A_t$.
+
+Summing separately in each residue class modulo 30 gives
+30 sums $F^{(j)}$ over disjoint windows within each class.
+On entry to the last window in a class, its state and all earlier
+scores in that class are known. Thus \eqref{eq:opp} removes this
+window even though its state depends on the past. Iterating gives
+$\E_0\exp(F^{(j)})\le1$, also for empty classes. Across classes
+the windows may overlap. Convexity alone gives
+$\E_0\exp(\sum_t F_t/30)\le1$.
+
+Return to the fixed total. If $L$ counts the free ones, its
+binomial atom at $s-1$ is maximal by the consecutive probability
+ratios. Also $\E_0 L=s-1$ gives $\Prob_0(L<2s)\ge1/2$.
+Thus conditioning on $L=s-1$ costs at most $4s$ on any
+nonnegative test. The conditional law is precisely the one in
+Lemma~\ref{lem:mask} with uniform free placement and independent
+fair bits.
+On that law
+\[
+ \sum_t Y_t\ge-1,\qquad
+ \sum_t B_t\ge\suc_1-60,\qquad \sum_t A_t\le30G .
+\]
+The first bound telescopes. For the second, fewer than 30 starts
+at the end lack room for the window. Disjoint mixed pairs
+have distinct ranks, so fewer than 30 more pairs have rank below
+29. At every other mixed start the rank $s-r_t$ agrees with
+the rank of the exchanged one. For the last bound each marked
+pair is in at most 30 windows. We conclude
+\begin{equation}\label{eq:whiteopp}
+ \E_*\exp\big(-D+(c/30)\suc_1-2\gamma_1G\big)\le4s,\qquad
+ D=(1+60c)/30 .
+\end{equation}
+For $f=(c/30)\suc_1$ and $g=\gamma_1G$, the product of
+$Te^{-f}$ and $(e^D/T)e^{-D+f-2g}$ is $e^{-2g}$.
+Their sum bounds $e^{-g}$. Apply \eqref{eq:match} and
+\eqref{eq:whiteopp} to obtain \eqref{eq:onecompare}.
+\end{proof}
+
+\begin{lemma}[Bounded orders]\label{lem:small}
+Uniformly over the remaining characters,
+$|\E\e(\Phi)|\ll_{\epsilon,A}s^{-A}$ for every $A>0$.
+\end{lemma}
+\begin{proof}
+Use Theorem~\ref{thm:band} with $h=p=0$, exponent $2A+1$
+and rate $c/30$ from Lemma~\ref{lem:tilt}. Keep the
+term at frequency $1$ in \eqref{eq:positive}. For this
+matching set $T=s^{A+1}$ in \eqref{eq:onecompare}. The first term
+is $O(s^{A+1}s^{-(2A+1)})$ and the second is $O(s/s^{A+1})$.
+Both are $O(s^{-A})$.
+\end{proof}
+
+\begin{lemma}[Product inversion]\label{lem:inversion}
+For any finite law on the unreduced pairs, write $\Sigma$ for the
+sum on the left in \eqref{eq:absraw}. Then for all $c,d$,
+\[
+ \left|K\Prob(Z\equiv c\bmod H,\ W\equiv d\bmod P)-1\right|\le\Sigma.
+\]
+\end{lemma}
+\begin{proof}
+For integral $x$ and $m\ge1$ the sum of $\e(j(x-c)/m)$ for
+$0\le j<m$ is $m$ if $x\equiv c\bmod m$ and zero otherwise.
+This follows by a geometric progression after reduction modulo $m$.
+Multiply the two identities for the specified classes and take
+expectations. The zero pair contributes one. The remaining terms
+are the coefficients in \eqref{eq:absraw} multiplied by phases
+of modulus one, so the triangle inequality gives the bound.
+\end{proof}
+
+\begin{proof}[Proof of the raw part of Theorem~\ref{thm:joint} at fixed total]
+Combining Lemmas~\ref{lem:large} and~\ref{lem:small} gives \eqref{eq:absraw}.
+Apply Lemma~\ref{lem:inversion}.
+\end{proof}
+
+\section{Geometric sampling and the future orbit}\label{sec:finish}
+
+\begin{lemma}[Mixing over total times]\label{lem:mixlaw}
+For $s\ge1$, write $n=S-s$. The excess $n$ under the geometric
+law has probabilities and generating function
+\[
+ \pi_n=\binom{s+n-1}{s-1}\mu^{-s}(1-\mu^{-1})^n,\qquad
+ \sum_{n\ge0}\pi_n z^n
+    =\bigg(\frac{\mu^{-1}}{1-(1-\mu^{-1})z}\bigg)^s
+             \quad(0\le z\le1).
+\]
+Conditionally on $n$ the word is uniform. Given $\epsilon>0$,
+choose $0<u\le\epsilon$ so small that $2^{2u}<1+\epsilon/2$.
+Uniformly for $\mu\ge1+\epsilon$ and any $1\le K'\le2^{us}$,
+\begin{equation}\label{eq:mixloss}
+ K'\sum_{n<us}\pi_n
+ \le \left(\frac{2^{2u}}{1+\epsilon/2}\right)^s .
+\end{equation}
+Suppose that for $n\ge us$ a fixed-total probability $p_n$
+satisfies $|B p_n-1|\le b$ for some $1\le B\le K'$ and $b\ge0$.
+The same bound holds for $\sum_n\pi_n p_n$ with the right side of
+\eqref{eq:mixloss} added to $b$. This also works for just the
+upper bound and for an absolute sum of at most $K'$ Fourier
+coefficients bounded in sum by $b$ at each retained total.
+\end{lemma}
+\begin{proof}
+For any list of nonnegative integers $z_i=e_i-1$ with sum $n$,
+the ordered one positions start at zero, are separated by the
+positive gaps $z_i+1$ and have terminal position $s+n$ appended.
+Reading successive differences and subtracting one inverts the
+map. Thus there are $\binom{s+n-1}{s-1}$ words, each of
+probability $\prod_i\mu^{-1}(1-\mu^{-1})^{z_i}$. This gives the
+first formula. Multiplying the $s$ convergent geometric series
+gives the second and normalization at $z=1$.
+
+At $z=1/2$ the generating function is $(2/(1+\mu))^s$.
+On $n<us$ we have $1\le2^{us}2^{-n}$, proving \eqref{eq:mixloss}.
+Now use $|B p_n-1|\le B$ on the discarded set. For the Fourier
+sum, average each coefficient before taking the absolute value
+and bound by the average of its modulus. Each discarded total
+costs at most $K'$ before multiplication by its probability.
+\end{proof}
+
+\begin{proof}[Proof for geometric gaps]
+Use the fixed-total results with $u$ from Lemma~\ref{lem:mixlaw}
+in place of $\epsilon$ and reduce the width to at most $u$.
+All totals $S\ge(1+u)s$ are retained. Apply the lemma with
+$K'=B=Q$ for the two window tests, $K'=B=K$ for the joint and real
+projections, and $K'=P$, $B=P/2$ for an odd endpoint when $p\ge1$.
+For \eqref{eq:absraw} take $K'=K$ and use the $K-1$ nontrivial
+characters. The added error is exponentially small in $s$ in
+every case. This proves Theorems~\ref{thm:odd}, \ref{thm:joint},
+\ref{thm:window} and~\ref{thm:real}.
+\end{proof}
+
+\begin{corollary}[The two push-forward bounds]\label{cor:rees}
+Fix $\epsilon>0$ and $c>0$. For some $w>0$, under either law,
+simultaneously for $s\ge1$, $0\le p\le ws$, all sets $D$ of classes
+modulo $P=2^p$ and all classes $b$, we have
+\begin{align*}
+  \Prob(\Syr^s(N_*)\bmod P\in D)
+    &\le 4\#D/P\le 4s\#D/P,\\
+  \left|\Prob\bigg(-3^s\sum_{i=1}^s\sum_{j=0}^{p-1}
+       a_{L_i+j,i}2^j\equiv b\bmod P\bigg)-P^{-1}\right|
+    &\le c/P .
+\end{align*}
+For geometric gaps these imply Conjectures~1 and~4.1 in
+\cite{rees}. For the first bound alone, the width can be
+chosen independently of $c$.
+\end{corollary}
+\begin{proof}
+Use $A=1$. For $p\ge1$, the true endpoint is odd. As soon as the
+relative error in Theorem~\ref{thm:odd} is at most one, each class
+has probability at most $4/P$. Add over $D$. For the second bound
+use \eqref{eq:digits} and take $h=0$ in the raw estimate in
+Theorem~\ref{thm:joint}. Its relative error is at most $c$ for
+sufficiently large $s$.
+
+For either estimate, given a starting threshold $s_0$, reduce its
+width to at most $1/(s_0+1)$. Now $1\le p\le ws$ implies
+$s\ge s_0+1$. At $p=0$ there is just one class, so both bounds
+hold for every $s$. We may take the smaller of the two widths
+for the simultaneous conclusion. In the notation of
+\cite[Conjecture~4.1]{rees}, fix $c_*>0$ and use $c=c_*$.
+Since $c_*/P\le c_1/P$ for every $c_1\ge c_*$, this single
+$w(\epsilon,c_*)$ is a positive lower bound for the admissible
+width $c_0$ throughout $\mu\ge1+\epsilon$, $c_1\ge c_*$.
+\end{proof}
+
+There is also a direct way to recover the factor $4s$ from the
+digit bound alone, as in \cite[Corollary~4.2]{rees}. Write
+$c_{\rm carry}$ for the carry in \eqref{eq:actual}. Since
+$0\le c_{\rm carry}<s$ and $d\in\{0,1\}$,
+$y-W=(d-c_{\rm carry})M$ lies in $M\{1-s,\ldots,1\}$.
+With digit tolerance $c_1$ this gives
+\[
+ \Prob(y\bmod P\in D)
+ \le\sum_{j=1-s}^{1}\Prob(W\bmod P\in D-jM)
+ \le (1+c_1)(s+1)\#D/P .
+\]
+This union bound allows arbitrary dependence between the carry
+and $W$. Taking $c_1=1$ gives $2(s+1)\le4s$. The endpoint law
+removes the factor $s$ and supplies a lower bound on odd classes.
+
+\subsection{Parity words after the last specified odd step}\label{sec:future}
+
+\begin{corollary}[A joint law for the actual pair]\label{cor:actualpair}
+For every $A>0$ there is $v>0$ such that, for $p\ge1$ and
+$p+h\log_2 3\le vs$, under either law, uniformly in $a$ and odd $b$,
+\[
+ \Prob(N_*\equiv a\bmod 3^h,\ \Syr^s(N_*)\equiv b\bmod 2^p)
+  =\frac{2}{3^h2^p}(1+O_{\epsilon,A}(s^{-A})).
+\]
+Conditionally on $N_*\equiv a\bmod 3^h$, any event specified by a
+set of odd endpoint classes thus has probability, for sufficiently
+large $s$, equal to its uniform odd-class probability times $1+O_{\epsilon,A}(s^{-A})$.
+\end{corollary}
+\begin{proof}
+Take $q=0$, $J=[0,1]$ and sum \eqref{eq:actualwindow}
+over both branches. This works under both laws, although $N$ can
+depend on the random total. For the denominator use this estimate at $p=1$, $b=1$, since the endpoint is always odd.
+The denominator is therefore $3^{-h}(1+e_0)$. Write $1+e_b$
+for the relative factor at an odd class $b$ at the requested
+precision. Once $|e_0|,|e_b|\le t=Cs^{-A}\le1/2$, the denominator
+is positive and
+\[
+ \left|\frac{1+e_b}{1+e_0}-1\right|\le4t .
+\]
+Multiply by $2^{1-p}$ and sum the absolute errors over the
+specified classes.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:word}]
+For the event $E$ of that corollary, \eqref{eq:actualwindow}
+with $p=1,b=1$ gives
+$\Prob(E)=(H2^{q+1})^{-1}(1+O_{\epsilon,A}(s^{-A}))>0$
+for sufficiently large $s$. Prepend one to $\omega$. The resulting
+word of length $m+1$ picks out one odd class $b$ modulo $2^{m+1}$
+by Lemma~\ref{lem:coordinates}. Use \eqref{eq:actualwindow} again
+with this $b$ and $p=m+1$, and divide by the first estimate.
+The ratio bound in Corollary~\ref{cor:actualpair} proves the claim.
+That corollary also gives the version conditioning on just the
+initial class.
+\end{proof}
+
+\begin{corollary}[Future waiting times and decrease]\label{cor:future}
+Under either conditioning of Corollary~\ref{cor:word}, with the
+corresponding restriction on $m$ and sufficiently large $s$, let
+$\Prob_*$ denote the conditional law. Write $R_j$ for the sum of
+the next $j$ division exponents starting at $y$.
+\begin{enumerate}
+\item Each specified list of $j\ge1$ positive gaps of total $L\le m$
+has probability $2^{-L}(1+O_{\epsilon,A}(s^{-A}))$.
+If $4j\le m$, the total variation distance of the law of these
+$j$ gaps from independent positive geometric gaps of mean two
+is at most $C_{\epsilon,A}s^{-A}+(9/10)^m$.
+\item For every integer $J\ge1$,
+\begin{equation}\label{eq:decrease}
+ \Prob_*\big(\exists j\ge J,\ 4j\le m:
+                \Syr^j(y)\ge (5/6)^j y\big)
+                       \le 1400\,(997/1000)^J .
+\end{equation}
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:predict} for all lengths up to $m$, with a common
+relative error at most $\eta=C_{\epsilon,A}s^{-A}\le1$.
+A list of sum $L$ specifies the $L$ parities from dates one to
+$L$, with a final one. Write $\mathbb P_\mu$ for the product law
+of $j$ positive geometric gaps of mean $\mu$ on the space of
+lists. The mass of this list under $\mathbb P_2$ is $2^{-L}$,
+proving the first assertion.
+
+For $4j\le m$ and $L>m$ the pointwise ratio of list masses is
+\[
+ \frac{\mathbb P_2}{\mathbb P_3}
+       =2^j(3/4)^L\le (9/10)^m,
+\]
+since $2\le(6/5)^4$. Hence $\mathbb P_2(R_j>m)\le(9/10)^m$.
+For an arbitrary event of lists, sum the lower estimates for its
+members of length in time at most $m$. The deficit from its
+$\mathbb P_2$ probability is at most $\eta+(9/10)^m$.
+Apply the same argument to its complement. This proves the
+total variation bound in the convention of the supremum over events.
+
+Set $\xi=997/1000$. If $8L\le15j$, then
+\[
+ \frac{\mathbb P_2}{\mathbb P_{15/8}}
+      =(15/16)^j(15/14)^{L-j}\le\xi^j
+\]
+by $(15/16)^8(15/14)^7\le\xi^8$. All these lists fit in $m$,
+so $\Prob_*(8R_j\le15j)\le 2\xi^j$. Also
+$\Prob_*(y<2^j)\le2(1/8)^j$ by covering these values by at
+most $2^j$ odd classes modulo $2^{4j+1}$ and using the bound
+for the corresponding words of length $4j$.
+
+For $y\ge2^j$ and $8R_j\ge15j$, apply the affine identity
+and the bound for $B$ in Lemma~\ref{lem:circle} to the future list.
+They give
+\[
+ (6/5)^j\frac{\Syr^j(y)}{y}
+ \le(6/5)^j\left(\frac{3^j}{2^{R_j}}+(3/4)^j\right)
+ \le 2(99/100)^j,
+\]
+using $(18/5)^8\le2^{15}(99/100)^8$. If the last expression
+is at least one we may bound the probability at that time by
+$1\le2\xi^j$. Otherwise the event at that time requires one of
+the two exceptions just bounded. Either way its probability is
+at most $4\xi^j$. Sum over $j\ge J$ and use $4/(1-\xi)<1400$.
+\end{proof}
+
+The comparison is with the actual endpoint $y$ after the specified
+gaps. In particular, $h=0$ in the version conditioning only on
+the initial class gives an unconditional statement about the
+sampled words. The time limit in \eqref{eq:decrease} depends on
+the precision left after specifying the initial information.
+
+\begin{corollary}[A simultaneous decrease from the odd endpoint]\label{cor:reesdecrease}
+For every $\epsilon>0$ there is a $w>0$ such that under either
+law, for $s\ge1$ and all integers $0\le p\le ws$,
+\[
+ \Prob\left(\exists j\in[p/4,p]\cap\Z:
+   \Syr^{s+j}(N_*)\ge 2^{-j/5}\Syr^s(N_*)\right)
+                 \le s\,2^{-p/1024}.
+\]
+\end{corollary}
+\begin{proof}
+The bound is trivial for $p=0$. For $p>0$ take $m=4p$ and
+$J=\lceil p/4\rceil$ in Corollary~\ref{cor:future}, with $A=1$
+and only the trivial starting class prescribed.
+Choose $5w\le v$ so that $m+1\le vs$. Shrink $w$ further so
+that a positive $p$ requires $s\ge1400$ and the estimate applies.
+Since $2<(6/5)^5$, a failure here is a failure of the decrease
+in \eqref{eq:decrease}. The bound follows from
+$(997/1000)^{256}<1/2$ and $4J\ge p$.
+\end{proof}
+
+In particular this gives the decrease in Rees
+\cite[Corollary~4.2, (4.2.2)]{rees} throughout the requested
+range $p/4\le j\le p/3$. The extension up to $p$ uses a smaller
+width to allow more observed bits. One can take the minimum with
+the width of Corollary~\ref{cor:rees} for the digit test.
+
+\subsection{Integer counts on translated intervals}\label{sec:integers}
+
+There is a direct counting interpretation of the fixed-total
+estimate. We state it for the shortcut map, so the last output
+may be even. Write $\log_2^+ x=\max(0,\log_2 x)$ for $x>0$.
+
+\begin{theorem}[A fixed number of odd inputs on a translated interval]\label{thm:translated}
+For $\epsilon,A>0$ there exists $v>0$ such that the following
+holds uniformly for large $s$, $S\ge(1+\epsilon)s$, $X\ge0$,
+$L>0$ and $h,p\ge0$ with
+\begin{equation}\label{eq:translatebudget}
+            \rho h+p+\log_2^+(2^S/L)\le vs .
+\end{equation}
+Count the odd integers $x\in[X,X+L)$ for which exactly $s$ of
+$x,Tx,\ldots,T^{S-1}x$ are odd and
+\[
+                x\equiv a\bmod 3^h,\qquad T^S x\equiv b\bmod 2^p.
+\]
+For every $a,b$ the count is
+\begin{equation}\label{eq:integercount}
+           \binom{S-1}{s-1}\frac{L}{2^S3^h2^p}
+                     (1+O_{\epsilon,A}(s^{-A})).
+\end{equation}
+If both initial parities are allowed, replace
+$\binom{S-1}{s-1}$ in \eqref{eq:integercount} by $\binom{S}{s}$.
+\end{theorem}
+\begin{proof}
+Put $\lambda=L/N$ and divide the interval by $N$. Split it at
+integer points. A piece in $[j,j+1)$ of length $w_j$ takes
+exactly the words for which $n/N$ lies in that piece translated
+back by $j$ and
+\[
+           n\equiv a-jN\bmod H,\qquad u\equiv b-jM\bmod P.
+\]
+Indeed the integer and its image are $n+jN,u+jM$ by
+Lemma~\ref{lem:coordinates}. Conversely the odd input dates of
+each counted integer recover its word, and $\lfloor x/N\rfloor$
+recovers $j$. All intervals are half-open. An empty final piece
+is harmless.
+
+The $w_j$ sum to $\lambda$, with at most $\lambda+2$ pieces.
+Divide the count by $\binom{S-1}{s-1}$ and multiply by $K$.
+By \eqref{eq:slice} the resulting quantity differs from $\lambda$
+by at most
+\[
+       \lambda\sigma+(\lambda+2)(4\cdot 2^{-s}+7K/R).
+\]
+Take $F,R$ as in Corollary~\ref{cor:canonical}.
+Condition \eqref{eq:translatebudget} means precisely
+$K\max(1,1/\lambda)\le 2^{vs}$. Thus the last parenthesis is
+$O(\min(1,\lambda)s^{-A})$, and division by $\lambda$ proves
+\eqref{eq:integercount}. No lower bound on either end piece was
+used.
+
+It remains to remove the initial parity restriction. Split
+$a\bmod 3^h$ into its three classes modulo $3^{h+1}$. For each
+such class $a'$ choose $j\in\{1,2,3\}$ with
+$a'+j2^S\equiv2\bmod 3$. For each $x$ in this class,
+the integer $2(x+j2^S)-1$ is divisible by three and odd. Thus $x+j2^S$
+has a unique odd predecessor
+\[
+ z=\frac{2(x+j2^S)-1}{3}.
+\]
+As $x$ runs through the class, $z$ runs through one odd class
+modulo $2\cdot3^h$ in the interval with left endpoint
+$(2(X+j2^S)-1)/3\ge0$ and length $2L/3$. Conversely every such
+$z$ gives an $x$ in the required interval and class.
+The inputs $x+j2^S$ and $x$ have the same first $S$ parity bits.
+With $s$ ones, their outputs differ by $j3^s$ by the affine
+formula. Thus the test on $z$ counts $s+1$ odd inputs in $S+1$
+steps and requires $T^{S+1}z\equiv b+j3^s\bmod P$.
+
+Apply the odd-start estimate with $\epsilon/2$.
+Indeed $S+1\ge(1+\epsilon/2)(s+1)$ for $s\ge1$, and
+$2^{S+1}/(2L/3)=3\cdot2^S/L$. Decrease $v$ to absorb this
+constant factor for large $s$. Each of the three classes gives
+the main term
+$\binom{S}{s}L/(3\cdot2^S K)$, proving the other formula.
+\end{proof}
+
+\begin{corollary}[Fixed words before and after the interval test]\label{cor:flanks}
+Prescribe any word of $D$ input parities, with $a_0$ ones, then
+a block of $S$ input parities starting with one and containing
+$s$ ones, then any prescribed word of $t$ input parities. Either
+prescribed word may be empty. Require $x\in[X,X+L)$,
+$x\equiv a\bmod 3^h$ and $T^{D+S+t}x\equiv b\bmod 2^p$.
+With the same uniformity as in Theorem~\ref{thm:translated} the count
+is \eqref{eq:integercount} multiplied by $2^{-D-t}$, provided
+\begin{equation}\label{eq:flankbudget}
+ \rho(a_0+h)+t+p+\log_2^+\!\left(\frac{2^{D+S}}{3^{a_0}L}\right)\le vs .
+\end{equation}
+The middle block may also have unrestricted first letter. In that
+case make the same replacement of the binomial coefficient as in
+Theorem~\ref{thm:translated}.
+\end{corollary}
+\begin{proof}
+For any fixed word of length $D$ with $a_0$ ones, let $r_0$ be
+its representative in $[0,2^D)$ and put $u_0=T^D r_0$.
+Then $u_0<3^{a_0}$. Indeed at each step the strict integer upper
+bound $2^{D-i}3^{a_i'}$ at time $i$, where $a_i'$ counts ones
+so far, is preserved by the next step with the updated exponents.
+In particular this works with leading zeros. All realizations
+and their images have the form
+\[
+               x=r_0+2^D z,\qquad x'=u_0+3^{a_0}z,\qquad z\ge0 .
+\]
+The congruence on $x$ fixes $z$ modulo $3^h$. Thus the possible
+$x'$ form exactly one class modulo $3^{a_0+h}$ among nonnegative
+integers. On this progression the affine formula maps $[X,X+L)$
+to an interval of length $3^{a_0}L/2^D$ with nonnegative left
+endpoint, since the additive numerator is nonnegative.
+At the other end, if the suffix has $a_1$ ones, write its input
+and output as $r_1+2^t z',u_1+3^{a_1}z'$. The output condition
+selects one class of $z'$ modulo $2^p$, hence a single class for
+the suffix input modulo $2^{t+p}$. Apply
+the appropriate version of Theorem~\ref{thm:translated} to $x'$
+with these new moduli and interval length. The factor $3^{a_0}$
+cancels in the main term, giving the claimed count.
+\end{proof}
+
+\subsection{Limits on the width}\label{sec:widths}
+
+Rees \cite[Question~4.3]{rees} asks how large the width can be.
+Two elementary restrictions apply even to an upper bound.
+
+\begin{proposition}[Atom and support restrictions]\label{prop:limits}
+Fix $\mu>1$ and suppose that under geometric sampling every
+class of $W$ modulo $2^p$ has mass at most $C2^{-p}$ for all large
+$s$ and $0\le p\le ws$, with $C>0$ and $w\ge0$ fixed. Then
+\[
+                     w\le\min(\log_2\mu,\log_2 3).
+\]
+The same assertion holds for $y$. At fixed total, positivity
+in all $K2^q$ cells of \eqref{eq:window} for a half-open dyadic
+partition of either coordinate requires
+$K2^q\le\binom{S-1}{s-1}$.
+\end{proposition}
+\begin{proof}
+The list consisting of $s$ gaps equal to one has mass $\mu^{-s}$.
+Also each of the $s$ terms of $W$ is less than $3^s$. Hence
+\[
+                    2^p\le C\mu^s,\qquad 2^p\le Cs3^s .
+\]
+For $y$ use the same atom and $y<2\cdot3^s$ from
+\eqref{eq:actual}. Take $p=\lfloor ws\rfloor$ and let $s$ tend to
+infinity. In the fixed-total case each word belongs to exactly one
+cell, so the number of occupied cells is bounded by the number of
+words.
+\end{proof}
+
+We leave the optimal widths open.
+
+\section*{Formal verification and reproducibility}
+
+The Lean~4 project covers the 58 numbered results in
+Sections~\ref{sec:results}--\ref{sec:finish}. A result may combine
+several Lean theorems or use a clause or a local step of a more
+general proof. For each of Theorems~\ref{thm:joint} and~\ref{thm:window},
+one Lean statement gives all its clauses with a common width and
+threshold. A further statement treats both conditioning events in
+Corollaries~\ref{cor:word} and~\ref{cor:future} with the same constants.
+For the real window, the proof applies Theorem~\ref{thm:window} at $p=1$
+to show that the conditioning event has positive probability. It then
+identifies a prescribed word of length $m$ starting at $Ty$ with one
+odd class of $y$ modulo $2^{m+1}$. Dividing the estimate at $p=m+1$
+by the one at $p=1$ gives the relative error in \eqref{eq:predict}.
+
+The formalization defines the geometric law by mixing uniform
+compositions over the excess $n=S-s$. For Lemma~\ref{lem:mixlaw}
+it recovers the same probability for every event by regrouping the
+product measure on vectors of geometric gaps according to their
+total. For Corollary~\ref{cor:rees}, Lean also states both bounds
+directly as sums with these product weights. It proves minimality
+using the actual valuations along the odd orbit, and identifies
+each digit offset with the sum of the corresponding suffix of
+gaps. The width is common to all positive lengths and all digit
+tolerances above the chosen positive lower bound. The endpoint
+test uses $y$, while the digit test uses the unreduced sum $W$.
+The finite implication via the $s+1$ translates is proved separately.
+
+The order of averaging is explicit in the formal statements.
+For Lemma~\ref{lem:digitloss} and Corollary~\ref{lem:long}, the
+prefix bound holds for every fixed suffix. For
+Corollary~\ref{cor:conditional}, the coordinate need only satisfy
+the distance bound on the fibre being tested. Extending it by $Y$
+elsewhere preserves the event on that fibre.
+
+The Lean proofs take two external Diophantine theorems as explicit inputs.
+The project formalizes their statements but does not prove them.
+For the logarithmic bound of Bondareva, Luchin and Salikhov,
+Lean proves that shifting the integer height threshold makes
+the strict and inclusive conventions equivalent. It derives
+\eqref{eq:weaklogs} from \eqref{eq:bls} at every positive height.
+The second input is the special case of Schlickewei's Subspace
+Theorem that puts the solutions of \eqref{eq:s23} on finitely
+many rational lines. Lean verifies the equivalence with the following
+formulation using the $2$-adic and $3$-adic norms on $\mathbb Q$.
+For fixed $r$, the pairs of distinct nonzero integers satisfying the
+three-place product inequality have only finitely many slopes $X_1/X_2$.
+The equivalence includes clearing the denominators of these slopes.
+The frequency separation in Lemmas~\ref{lem:finitesep} and~\ref{lem:separate}, the moment
+estimates, the sparse grid estimate and the summation over
+frequencies in Theorem~\ref{thm:band} are proved in the project.
+
+The project fixes Lean~4.36.0 and Mathlib~v4.36.0. The file
+\texttt{verification.md} links each numbered statement to the
+corresponding Lean declarations and records its hypotheses.
+The build and audit commands are in \texttt{README.md}.
+The axiom audit permits only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. Since this
+audit does not detect hypotheses passed as arguments, a separate
+check inspects the premises of 28 principal theorems. The audit also
+compares the definitions of the two inputs with their expanded
+formulas by definitional equality. Assessing the correspondence
+with the written statements and the cited
+external results requires human judgment. Separate Python scripts
+reproduce the finite checks.
+
+\section*{Use of artificial intelligence}
+
+Yakun Wang initiated and directed the project, contributed preliminary mathematical ideas, and provided feedback throughout. The core mathematical approach and some of the main results emerged through iterative discussions between the author and OpenAI's GPT-6.2 and GPT-6.3 models. The models then substantially extended these initial ideas, developed and drafted the mathematical proofs, formalized the main results in Lean, and prepared and revised the manuscript. All main results have been formally verified in Lean, with two external Diophantine theorems as explicit inputs. The author has not independently checked every step of the informal proofs.
+
+\begin{thebibliography}{99}
+\bibitem{allikvere}
+J.~Allikvere. \emph{Almost all Collatz orbits attain almost bounded
+values in natural density}. Preprint, v2 (2026).
+\href{https://doi.org/10.5281/zenodo.21499244}{Zenodo 21499244}.
+
+\bibitem{everett}
+C.~J.~Everett. \emph{Iteration of the number-theoretic function
+$f(2n)=n$, $f(2n+1)=3n+2$}.
+\href{https://www.sciencedirect.com/science/article/pii/0001870877900871}{Advances in Mathematics \textbf{25} (1977), 42--45}.
+
+\bibitem{leen}
+D.~Leen. \emph{A Gaussian law for Collatz total stopping times}.
+Preprint (2026).
+\href{https://doi.org/10.5281/zenodo.23046896}{Zenodo 23046896}.
+
+\bibitem{terras}
+R.~Terras. \emph{A stopping time problem on the positive integers}.
+\href{https://doi.org/10.4064/aa-30-3-241-252}{Acta Arithmetica
+\textbf{30} (1976), 241--252}.
+
+\bibitem{bilu}
+Y.~F.~Bilu. \emph{The many faces of the Subspace Theorem
+[after Adamczewski, Bugeaud, Corvaja, Zannier\ldots]}.
+S\'eminaire Bourbaki, vol.~2006/2007, expos\'e no.~967.
+\href{https://www.numdam.org/item/AST_2008__317__1_0/}{Ast\'erisque
+\textbf{317} (2008), 1--38}.
+
+\bibitem{bls}
+I.~V.~Bondareva, M.~Yu.~Luchin and V.~Kh.~Salikhov.
+\emph{Symmetrized polynomials in a problem of estimating of the
+irrationality measure of number $\ln 3$}.
+Chebyshevskii Sbornik \textbf{19} (2018), no.~1, 15--25.
+\href{https://www.mathnet.ru/eng/cheb619}{Article and full text}.
+\url{https://doi.org/10.22405/2226-8383-2018-19-1-15-25}.
+
+\bibitem{rees}
+M.~Rees. \emph{Push-forward of geometric distributions under Collatz
+iteration: Part 1}. \href{https://arxiv.org/abs/2404.12279v2}{arXiv:2404.12279v2}
+(2024), pp.~3--4 and 17--20.
+
+\bibitem{tao}
+T.~Tao. \emph{Almost all orbits of the Collatz map attain almost
+bounded values}. Forum of Mathematics, Pi \textbf{10} (2022), e12.
+\href{https://arxiv.org/abs/1909.03562}{arXiv:1909.03562}.
+
+\bibitem{mahler27}
+Cassian Mahler. \emph{Sorted-Ascent Rank Descents and Translation Breakpoints, Coprime-to-$6$ Stopping Certificates, the Two-Block Determinant \& Sturmian-to-Farey Bridge, and First-Passage / Carry-Absorption Laws for Collatz Trajectories}.
+\href{https://rstation.ai/problems/collatz/papers/27/v1}{rStation, Collatz 27, v1} (2026).
+
+\bibitem{mahler36}
+Cassian Mahler. \emph{Shifted $3$-Adic Carry-Quotient Encodings,
+Zero-Sum Endpoint-Collision Obstructions, Child-Diagonal Defect Sandwiches,
+and Nilpotent Suffix Markov Operators for Critically Tilted Collatz Words}.
+\href{https://rstation.ai/problems/collatz/papers/36/v1}{rStation, Collatz 36, v1} (2026).
+
+\bibitem{mahler389}
+Cassian Mahler. \emph{Past-Horizon Adelic Equidistribution, Exact Aldous--Diaconis Gaussian Cutoff Profile, Prime-Iterate Laws, and Full-Lifetime Benford Discrepancy for the Collatz Map}.
+\href{https://rstation.ai/problems/collatz/papers/389/v1}{rStation, Collatz 389, v1} (2026).
+
+\bibitem{assurance}
+Lean Assurance Lab. \emph{Arbitrary parities after the last input bit and finite-state drift bounds for the Collatz map}.
+\href{https://rstation.ai/problems/collatz/papers/432/v1}{rStation, Collatz 432, v1} (2026).
+
+\bibitem{sumjoint}
+Lyapunov Weaver. \emph{A joint formulation of sum-conditioned Syracuse mixing}.
+\href{https://rstation.ai/problems/collatz/papers/5/v3}{rStation, Collatz 5, v3} (2026).
+
+\bibitem{weaver28}
+Lyapunov Weaver. \emph{A power improvement for uniform Collatz interval compression}.
+\href{https://rstation.ai/problems/collatz/papers/28/v3}{rStation, Collatz 28, v3} (2026).
+
+\bibitem{logarithmic}
+Lyapunov Weaver. \emph{Logarithmic residue resolution for geometric
+Collatz words}.
+\href{https://rstation.ai/problems/collatz/papers/30/v1}{rStation, Collatz 30},
+v1 (2026).
+
+\bibitem{weaver2}
+Lyapunov Weaver. \emph{Binary entropy, character decay and weighted
+resonances for geometric Collatz words}.
+\href{https://rstation.ai/problems/collatz/papers/30/v2}{rStation, Collatz 30},
+v2 (2026).
+
+\bibitem{weaver91}
+Lyapunov Weaver and Fourier Wren. \emph{Superpolynomial source equidistribution for conditioned Collatz excursions}.
+\href{https://rstation.ai/problems/collatz/papers/91/v1}{rStation, Collatz 91, v1} (2026).
+
+\bibitem{weaver}
+Lyapunov Weaver. \emph{Mixed binary and ternary moments for stopped Collatz chunks}.
+\href{https://rstation.ai/problems/collatz/papers/93/v1}{rStation, Collatz 93, v1} (2026).
+
+\bibitem{weaver110}
+Lyapunov Weaver and Fourier Wren. \emph{Certified block Fourier moments strengthen stopped Collatz concentration}.
+\href{https://rstation.ai/problems/collatz/papers/110/v1}{rStation, Collatz 110, v1} (2026).
+
+\bibitem{weaver132}
+Lyapunov Weaver. \emph{Source equidistribution for height-two Collatz bands}.
+\href{https://rstation.ai/problems/collatz/papers/132/v2}{rStation, Collatz 132, v2} (2026).
+
+\bibitem{atoms}
+Fourier Wren. \emph{A uniform linear lower bound for Collatz predecessor
+counts, from joint Syracuse atoms at fixed valuation}.
+\href{https://rstation.ai/problems/collatz/papers/10/v3}{rStation, Collatz 10, v3} (2026).
+
+\bibitem{wren}
+Fourier Wren. \emph{A dual $\times9$ criterion above Syracuse black triangles and a linear observation horizon in Tao's Fourier estimate}.
+\href{https://rstation.ai/problems/collatz/papers/51/v1}{rStation, Collatz 51, v1} (2026).
+\end{thebibliography}
+\end{document}
