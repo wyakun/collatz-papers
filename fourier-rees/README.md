@@ -4,16 +4,16 @@
 
 [Paper (PDF)](paper/main.pdf) · [Source (TeX)](paper/main.tex) · [Lean project](lean/Collatz.lean) · [Statement index](verification.md) · [Internal blocks](blocks.md)
 
-Prescribe $s$ successive division exponents of the odd Collatz map $\operatorname{Syr}(x)=(3x+1)/2^{v_2(3x+1)}$. Let $N_*$ be the least positive odd realization, let $y=\operatorname{Syr}^s(N_*)$, and let $T$ be the shortcut map with one division by two at an odd step. Once part of $N_*$ is known, how much can we predict about the next parity word?
+Prescribe $s$ successive division exponents of the odd Collatz map $\mathrm{Syr}(x)=(3x+1)/2^{v_2(3x+1)}$. Let $N_{\ast}$ be the least positive odd realization, let $y=\mathrm{Syr}^s(N_{\ast})$, and let $T$ be the shortcut map with one division by two at an odd step. Once part of $N_{\ast}$ is known, how much can we predict about the next parity word?
 
 For either sampling law below, **every individual word** $\omega$ of length $m$ has the conditional probability
 
-$$
+```math
  \mathbb P\big((T^iy\bmod 2)_{1\le i\le m}=\omega\mid E\big)
        =2^{-m}\big(1+O_{\epsilon,A}(s^{-A})\big).
-$$
+```
 
-The first bit is read at $Ty$, since $y$ itself is odd. We can condition on $N_*\bmod 3^h$, the parity correction and a real window of length $2^{-q}$ in one of the two normalized canonical coordinates. The precision requirement is $h\log_2 3+q+1+m\le vs$. For fixed $\epsilon,A>0$, some $v>0$ works uniformly at large $s$. [Corollary 1.4](verification.md#r1-4) also covers conditioning on the starting class alone. The Lean theorem [`Collatz.Precision.Conclusions.joint_predictions`](lean/Collatz/Precision/CommonWidth.lean#L95) gives a single width and error constant for both choices, including the waiting-time estimates of [Corollary 8.4](verification.md#r8-4).
+The first bit is read at $Ty$, since $y$ itself is odd. We can condition on $N_{\ast}\bmod 3^h$, the parity correction and a real window of length $2^{-q}$ in one of the two normalized canonical coordinates. The precision requirement is $h\log_2 3+q+1+m\le vs$. For fixed $\epsilon,A>0$, some $v>0$ works uniformly at large $s$. [Corollary 1.4](verification.md#r1-4) also covers conditioning on the starting class alone. The Lean theorem [`Collatz.Precision.Conclusions.joint_predictions`](lean/Collatz/Precision/CommonWidth.lean#L95) gives a single width and error constant for both choices, including the waiting-time estimates of [Corollary 8.4](verification.md#r8-4).
 
 The exponents are either independent positive geometric variables of mean $\mu\ge1+\epsilon$, or a uniform composition of $S\ge(1+\epsilon)s$ into $s$ positive parts. Both $\mu$ and $S/s$ may grow with $s$ without any upper bound.
 
@@ -25,22 +25,22 @@ The composition $(2,2,1)$ specifies the five shortcut bits $10101$ followed by a
 | --- | ---: | ---: | ---: |
 | Unreduced digit sums $(Z,W)$ | 65 | 56 | 0 |
 | Canonical shortcut representatives $(n,u)$ | 1 | 2 | 2 |
-| Least odd realization and odd endpoint $(N_*,y)$ | 33 | 29 | 5 |
+| Least odd realization and odd endpoint $(N_{\ast},y)$ | 33 | 29 | 5 |
 
-The canonical start $1$ gives an even value after five steps. The required odd endpoint occurs on $33,25,19,29$. [Lemma 2.1](verification.md#r2-1) separates the common carry from the parity correction $j=\mathbf1_{\{u\ {\rm even}\}}$. In general $(N_*,y)=(n,u)+j(2^S,3^s)$, so the two available real coordinates are $n/2^S$ and $u/3^s$.
+The canonical start $1$ gives an even value after five steps. The required odd endpoint occurs on $33,25,19,29$. [Lemma 2.1](verification.md#r2-1) separates the common carry from the parity correction $j$, which is 1 when $u$ is even and 0 otherwise. In general $(N_{\ast},y)=(n,u)+j(2^S,3^s)$, so the two available real coordinates are $n/2^S$ and $u/3^s$.
 
 [Theorem 1.3](verification.md#r1-3) gives the main term $1/(3^h2^{p+q})$ for a prescribed class at each end and a real window in one coordinate. For the actual pair the endpoint class must be odd, $p\ge1$ and the correction is specified. Summing over both corrections doubles the main term. The unreduced sum $W$ has a separate law on **all** classes modulo $2^p$. [Corollary 8.2](verification.md#r8-2) gives both push-forward bounds asked for in [Rees, Conjectures 1 and 4.1](https://arxiv.org/abs/2404.12279v2).
 
 ## The two questions of Rees
 
-In [Conjecture 1](https://arxiv.org/pdf/2404.12279v2#page=3) and [Conjecture 4.1](https://arxiv.org/pdf/2404.12279v2#page=17) of Rees, the same positive geometric gaps enter two different tests. Fix $\epsilon,c_*>0$. A single $w>0$ works for every $\mu\ge1+\epsilon$, $s\ge1$, $0\le p\le ws$ and $c_1\ge c_*$. Write $P=2^p$.
+In [Conjecture 1](https://arxiv.org/pdf/2404.12279v2#page=3) and [Conjecture 4.1](https://arxiv.org/pdf/2404.12279v2#page=17) of Rees, the same positive geometric gaps enter two different tests. Fix $\epsilon,c_{\ast}>0$. A single $w>0$ works for every $\mu\ge1+\epsilon$, $s\ge1$, $0\le p\le ws$ and $c_1\ge c_{\ast}$. Write $P=2^p$.
 
 | Test | Bound | Proof |
 | --- | --- | --- |
-| The odd iterate $y$ belongs to a set $D$ modulo $P$ | $\mathbb P(y\bmod P\in D)\le4\#D/P$. Here $w$ can be chosen independently of $c_*$. | [Theorem 1.1](verification.md#r1-1) and [Corollary 8.2](verification.md#r8-2) |
+| The odd iterate $y$ belongs to a set $D$ modulo $P$ | $\mathbb P(y\bmod P\in D)\le4\vert D\vert/P$. Here $w$ can be chosen independently of $c_{\ast}$. | [Theorem 1.1](verification.md#r1-1) and [Corollary 8.2](verification.md#r8-2) |
 | The signed digit sum (4.1.1) is $b$ modulo $P$ | Its probability differs from $1/P$ by at most $c_1/P$. | [Lemma 2.1](verification.md#r2-1) and [Theorem 1.2](verification.md#r1-2) |
 
-The digit test is precisely $W\bmod P$. Since $y-W=(j-c)3^s$ with $j\in\{0,1\}$ and $0\le c<s$, at most $s+1$ translates of $D$ suffice. With digit tolerance one this gives $2(s+1)\#D/P\le4s\#D/P$. The direct endpoint estimate removes the factor $s$. Both bounds also hold for the fixed-total sampling law. A small linear band suffices for [Rees’s Lemma 4.4](https://arxiv.org/pdf/2404.12279v2#page=19). The paper makes no claim about Conjectures 2 or 4.5.
+The digit test is precisely $W\bmod P$. Since $y-W=(j-c)3^s$ with $j\in\lbrace 0,1\rbrace$ and $0\le c<s$, at most $s+1$ translates of $D$ suffice. With digit tolerance one this gives $2(s+1)\vert D\vert/P\le4s\vert D\vert/P$. The direct endpoint estimate removes the factor $s$. Both bounds also hold for the fixed-total sampling law. A small linear band suffices for [Rees’s Lemma 4.4](https://arxiv.org/pdf/2404.12279v2#page=19). The paper makes no claim about Conjectures 2 or 4.5.
 
 The Lean theorem [`Collatz.Precision.Geometric.push_forwards`](lean/Collatz/Precision/Geometric.lean#L68) gives both probabilities as sums of product weights. [`Collatz.Precision.Geometric.least_start`](lean/Collatz/Precision/Geometric.lean#L27) tests each valuation on the actual orbit. [`Collatz.Precision.Geometric.digitSum_eq`](lean/Collatz/Precision/Geometric.lean#L58) identifies the signed digit sum using the suffix lengths. [`Collatz.Precision.endpoint_of_digits`](lean/Collatz/Precision/CarryBound.lean#L71) proves the translate bound without a Diophantine input.
 
@@ -65,9 +65,9 @@ For example, under either conditioning in Corollary 1.4 the next $j$ exponents h
 
 [Theorem 8.6](verification.md#r8-6) counts integers $x\in[X,X+L)$ with exactly $s$ odd inputs during $S$ steps, $x\equiv a\bmod 3^h$ and $T^Sx\equiv b\bmod 2^p$. Write $K=3^h2^p$. For $X\ge0$, $L>0$, $S\ge(1+\epsilon)s$ and $K\max(1,2^S/L)\le2^{vs}$ the count is
 
-$$
+```math
  \binom{S}{s}\frac{L}{2^S K}\big(1+O_{\epsilon,A}(s^{-A})\big).
-$$
+```
 
 Requiring an odd start multiplies the main term by $s/S$. This result uses the full range of totals, including sparse ones. To remove the first-bit restriction, [`Collatz.IntegerWindow.split_class`](lean/Collatz/IntegerWindow/Predecessor.lean#L53) and [`Collatz.IntegerWindow.predecessor_count`](lean/Collatz/IntegerWindow/Predecessor.lean#L135) convert three refined ternary classes into odd-start counts. [Corollary 8.7](verification.md#r8-7) permits prescribed parity words before and after this middle block.
 

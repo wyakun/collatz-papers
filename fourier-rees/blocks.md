@@ -22,17 +22,17 @@ The choice in step 2 works for all exponents in step 3. The expectation in step 
 
 Put $N=2^d$, $M=3^s$, $H=3^h$ and $P=2^p$. Let $B$ be the affine numerator of the block, so that $NT^d x=Mx+B$ on its input class. Write $[z]_m$ for the least nonnegative residue. The coordinates in [Lemma 2.2](verification.md#r2-2) are
 
-$$
+```math
  X=\frac{[-(MH)^{-1}B]_{NP}}{NP},\qquad
  Y=\frac{[(NP)^{-1}B]_{MH}}{MH},\qquad
  0<Y-X<2^{-s}/(HP).
-$$
+```
 
 **B.P.** In a mixed pair at $j,j+1$, let $i$ be one plus the number of ones strictly before $j$. Moving its one to the right changes $kY$ modulo one by $[k\,2^{-(d+p-j)}]_{3^{i+h}}/3^{i+h}$. Let $m_k$ count mixed pairs for which this change has distance greater than $10^{-5}$ from an integer. For some $u,C>0$ the matching satisfies
 
-$$
+```math
  \sum_{1\le |k|\le 2^{ud}}\mathbb E\exp(-\gamma m_k)\le C d^{-A}.
-$$
+```
 
 Use [`Collatz.Exchange.LargeShifts.uniform`](lean/Collatz/Exchange/LargeShifts.lean#L148) with [`Collatz.Matching.positive`](lean/Collatz/Matching/Positive.lean#L19). The Lean frequency set [`Collatz.Fourier.band`](lean/Collatz/Fourier/Sample.lean#L25) excludes zero and has strict endpoints at $F=\lfloor 2^{ud}\rfloor+1$. At [Theorem 2.4](verification.md#r2-4) the range of shifts is tied to the article's small width. Proposition 6.8 separates the two scales.
 
@@ -40,16 +40,16 @@ Use [`Collatz.Exchange.LargeShifts.uniform`](lean/Collatz/Exchange/LargeShifts.l
 
 For suitable $u,v,C>0$, the order of the operations is
 
-$$
+```math
  \sum_t\pi_t\sum_{0<|k|<F}
-       \left|\mathbb E_t\exp(2\pi i kY)\right|\le C d^{-A}.
-$$
+       \vert \mathbb E_t\exp(2\pi i kY)\vert\le C d^{-A}.
+```
 
 There are $e_t\ge0$ with $\sum_t\pi_t e_t\le C d^{-A}$. On every cell the absolute Fourier sum for any $x_t$ within $2^{-s}$ of $Y$ is at most $e_t$. Simultaneously, if $I\subset[0,1]$ has length $w\ge2^{-vd}$, then for every real $b$,
 
-$$
- \left|\mathbb P_t(\{x_t+b\}\in I)-w\right|\le w e_t .
-$$
+```math
+ \vert \mathbb P_t(\lbrace x_t+b\rbrace\in I)-w\vert\le w e_t .
+```
 
 For fixed exponents and observation, the total mass of cells with $e_t>d^{-A/2}$ is at most $C d^{-A/2}$ by Markov’s inequality. This controls the mass discarded when a proof needs a uniform error on the remaining cells. If a subsequent argument conditions on a rare event, the cost of discarding these cells must be compared with the probability of that event.
 
@@ -73,9 +73,9 @@ Use **[Corollary 6.10](verification.md#r6-10)** for a uniform choice among all $
 
 With a plus sign denoting the padded word, $B^+=3^s+2B$ and
 
-$
- 3 X^+\equiv X+\frac{[-3^{-(s+h)}3^s]_{2^{d+1+p}}}{2^{d+1+p}}\pmod1 .
-$
+```math
+ 3 X^+\equiv X+\frac{[-3^{-(s+h)}3^s]_{2^{d+1+p}}}{2^{d+1+p}}\pmod{1} .
+```
 
 The shift is constant. The coefficient at frequency $k$ for $X$ has the same modulus as that at $3k$ for $X^+$. Reduce the exponent of the frequency band so it fits after tripling. For the free block the permitted perturbation is $|x-X|\le2^{-s}$, which includes $Y$. The test uses the original $s,d$ throughout.
 
@@ -92,23 +92,23 @@ In Lean the original positions are stored as $1,\ldots,d$ and the inserted one a
 
 For this calculation let the block contain $r$ ones. Call its starting bit $u$, the numbers of ones before and after it $a,c$, and the total $n=a+r+c$. The cut is $b=u+d+p$ with $p\ge0$. For an additional global ternary exponent $h'$ put
 
-$$
+```math
  \Theta(m,b,D)=\frac{[-3^{-m}D]_{2^b}}{2^b}.
-$$
+```
 
 The affine numerator of the entire word has the form
 
-$$
- B_{\rm all}=D+2^u3^c B_{\rm block}.
-$$
+```math
+ B_{\mathrm{all}}=D+2^u3^c B_{\mathrm{block}}.
+```
 
 The part $D$ is determined by the exterior and the counts. The following identity is exact, including at grid boundaries.
 
-$$
- \Theta(n+h',b,B_{\rm all})
- =\left\{X_{\rm block}(a+h',p)+\Theta(n+h',b,D)\right\},
+```math
+ \Theta(n+h',b,B_{\mathrm{all}})
+ =\lbrace X_{\mathrm{block}}(a+h',p)+\Theta(n+h',b,D)\rbrace,
  \qquad p=b-u-d .
-$$
+```
 
 Indeed, multiplication by $3^c$ cancels the $c$ later ones in the inverse power. Multiplication by $2^u$ cancels the first $u$ binary places in the denominator. Contributions at positions at least $b$ vanish modulo $2^b$. The total number of ones must stay fixed in this argument. The locations of later ones can vary while their number still enters the earlier coefficients.
 
@@ -123,10 +123,10 @@ Suppose that after fixing exterior information the remaining blocks are independ
 
 Let $E$ denote success at every stage, $w=\prod_i w_i$ and $\bar e_i=\mathbb E e_i$. For any real $f=f(t_1,\ldots,t_\ell)$ with $|f|\le1$,
 
-$$
- \left|\mathbb E(f\mathbf1_E)-w\mathbb E f\right|
- \le w\left(\prod_{i=1}^{\ell}(1+\bar e_i)-1\right).
-$$
+```math
+ \vert \mathbb E(f\mathbf{1}_E)-w\mathbb E f\vert
+ \le w(\prod_{i=1}^{\ell}(1+\bar e_i)-1).
+```
 
 First condition on the complete tuple $t$. Integrate the last block and work backwards. The conditional absolute error is at most $w(\prod_i(1+e_i(t_i))-1)$. Multiply by the weight only after this step. Independence gives the product of the mean factors. The function $f$ can couple all the observations. For $0\le \bar e_i\le E_0\le1$ the right side is at most $w(2^\ell-1)E_0$.
 
