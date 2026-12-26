@@ -1,0 +1,2892 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=red,
+  urlcolor=purple,filecolor=purple]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P_*}
+\newcommand{\EE}{\mathbb E_*}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dif}{\mathbin{\triangle}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\len}[1]{\lvert #1\rvert}
+\newcommand{\gain}{G}
+\newcommand{\comp}{\mathcal G}
+\newcommand{\realset}{\mathcal F}
+\newcommand{\num}{C}
+\newcommand{\rate}{n^{-2}\log^5(2+n)}
+\newcommand{\arctest}{\mathcal E}
+\newcommand{\arc}{\mathbb R/\mathbb Z}
+\DeclareMathOperator{\Ber}{Ber}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\hypersetup{pdftitle={Digit Laws for Record Inverse Histories of the Collatz Map},
+  pdfauthor={Yakun Wang},
+  pdfkeywords={Collatz map, Syracuse map, inverse histories, record increments,
+  parity words, joint equidistribution, random walk bridges}}
+\title{\Large\bfseries\MakeUppercase{Digit Laws for Record Inverse Histories}\\
+  \MakeUppercase{of the Collatz Map}}
+\author{Yakun Wang\\[-2pt]\small\href{mailto:yakunw19@gmail.com}{\texttt{yakunw19@gmail.com}}}
+\date{\small 26 December 2026}
+\begin{document}
+\maketitle\vspace*{-2.25\baselineskip}
+\begin{abstract}
+Among odd starts that reach the same odd endpoint in at most
+$n$ accelerated Collatz steps, compare the intercepts in their
+affine formulas. A history of length $n$ sets a record if it
+maximizes the intercept and strictly improves the previous maximum.
+We count records whose total number of divisions by two is in a
+fixed, sufficiently wide band about $n\log_2 3$. Every interval of
+length $3^n$ on the positive half-line contains
+$\asymp 3^{\theta n}n^{-3/2}$ such starts, where $\theta$ is the
+binary entropy of $\log_3 2$.
+For a uniform choice of these starts, each string of $m$ shortcut
+parities following the endpoint has probability
+$2^{-m}(1+O(n^{-1/2}\log^5 n))$, uniformly for $m\le cn$ with
+some $c>0$.
+One can shorten the interval by an exponential factor, prescribe
+a ternary residue and fix separated internal binary digits of the
+start, all within a common linear precision budget. Two comparisons
+with competing histories retain the volume of an exponentially
+small digit cell in the error bound. We also prove an intercept
+tail estimate, exponential bounds for record survival up to the
+available precision and for failure of descent over a prescribed
+range of later odd steps, and a formula for the sum of logarithmic
+increments over a truncated range of least representatives.
+The Lean~4 formalization uses two explicit external Diophantine
+inputs.%
+\footnote{See \texttt{critical-records} in
+\url{https://github.com/wyakun/collatz-papers}.}
+
+\medskip
+\noindent\textit{2020 Mathematics Subject Classification.}
+Primary 11B37. Secondary 11K70, 60G50.\\
+\textit{Keywords.} Collatz map, Syracuse map, inverse histories,
+intercept records, parity words, joint equidistribution, random walk bridges.
+\end{abstract}
+
+\section{A record and the next parity word}\label{sec:results}
+
+Suppose that a positive odd integer $x$ reaches an odd integer $y$
+in $n$ accelerated Collatz steps. Other odd starts may reach the
+same endpoint in at most $n$ such steps. We select $x$ by comparing the additive
+terms in their affine formulas. We then ask how much this selection
+tells us about the parities \emph{after} $y$.
+
+Write
+\[
+ T(x)=\begin{cases}x/2&x\text{ even},\\(3x+1)/2&x\text{ odd},\end{cases}
+ \qquad U(x)=\frac{3x+1}{2^{v_2(3x+1)}}\quad(x>0\text{ odd}).
+\]
+The gap word $A=A_n(x)=(a_1,\ldots,a_n)$ lists the successive
+exponents of two in the formula for $U$. Its duration is
+$S=S_n(x)=a_1+\cdots+a_n$. Put
+\[
+ y=U^n x=T^S x=G(A)x+M(A), \qquad G(A)=3^n2^{-S}.
+\]
+Starting from zero, apply $h\mapsto(3h+1)/2^{a_i}$ in order to
+obtain the intercept $M(A)$. For a positive odd $y$ let $H_n(y)$
+be the greatest intercept among all paths to $y$ of at most $n$
+odd steps, including the empty path. At fixed $y$, maximizing $M$
+is equivalent to maximizing the accumulated correction to
+multiplicative growth. Indeed, on a path from $x$ of length $k$,
+\begin{equation}\label{eq:correction}
+  \sum_{j=0}^{k-1}\log\left(1+\frac{1}{3U^j x}\right)
+       =\log\frac{y}{y-M}.
+\end{equation}
+
+For $n\ge1$ we say $x$ sets an \emph{intercept record} at depth $n$
+if $M(A)=H_n(y)>H_{n-1}(y)$. On a record put
+$g_n(x)=(M(A)-H_{n-1}(y))/G(A)$, and put $g_n(x)=0$ otherwise.
+Write $h_n(x)=M(A)$ and
+\[
+ R_n(t;x):\quad M(A)=H_n(y)>H_{n-1}(y),\qquad g_n(x)\ge t .
+\]
+At $t=0$ we still require a strict record. Section~\ref{sec:history}
+proves attainment, shows that this condition depends only on the word
+and explains why a later record forces all preceding records. Write
+$R_n(t)$ for the corresponding family of words and $R_n=R_n(0)$.
+
+We call a duration critical when $S- n\log_2 3$ is bounded,
+so that $\log G(A)$ is bounded. We use
+\[
+ \rho=\log_2 3,\qquad \pi=1/\rho,\qquad
+ \theta=-\pi\log_2\pi-(1-\pi)\log_2(1-\pi),\qquad \lambda=3^{\theta-1}<1.
+\]
+All other logarithms are natural unless indicated. Let
+$\mathcal S_n(D)=\{S\in\N:|S-\rho n|\le D\}$, and let $N_{n,S}(t)$
+count the words in $R_n(t)$ of duration $S$. Define
+\[
+ \Lambda_{n,t}(D)=\sum_{S\in\mathcal S_n(D)}2^{-S-1}N_{n,S}(t),\qquad
+ B_n^*=3^{\theta n}n^{-3/2},\qquad e_n=n^{-1/2}\log^5(2+n).
+\]
+For fixed $n\ge1$ the records in this band have natural density
+$\Lambda_{n,t}(D)$ among all positive integers. Each word gives a
+single class modulo $2^{S+1}$ by Lemma~\ref{lem:code}. The extra
+factor $1/2$ imposes odd output.
+
+\subsection{Translated intervals}
+
+There are absolute constants $D_0>0$ and $0<t_0\le1/3$ common to
+the four theorems below. Fix $D\ge D_0$ and $0<\alpha<1/4$.
+Our bounds are uniform for $0\le t\le t_0$ and for all the
+specified residues and strings. Thresholds for $n$ may depend on
+the fixed parameters.
+
+A starting condition consists of an interval $[Z,Z+Y)$,
+with real $Z\ge0$, $Y>0$, a congruence $x\equiv a\bmod 3^h$, and prescribed
+binary digits of $x$ in positions $[b_i-q_i,b_i)$, counted from
+position zero. Here $0\le q_i\le b_i$, and the $b_i$ are separated
+from one another and from zero by at least $\alpha n$. Require
+$b_i+\alpha n\le S$ for every $S\in\mathcal S_n(D)$. Write
+$Q=\sum_i q_i$ and allow both $h=0$ and an empty list of digits.
+
+Let $\mathcal P$ consist of the odd positive integers satisfying the
+starting condition, $S_n(x)\in\mathcal S_n(D)$ and $R_n(t;x)$.
+For $y=U^n x$ and a binary string $\omega$ of length $m$, let
+$\mathcal P_\omega$ be the subset on which $Ty,\ldots,T^m y$
+have parities $\omega$, in that order. The empty string gives
+$\mathcal P$ itself.
+
+\begin{theorem}[Translated integer law]\label{thm:integer}
+There are $v,\delta>0$, depending only on $\alpha$, such that if
+\begin{equation}\label{eq:precision}
+ \rho h+Q+m+1+(\rho n-\log_2Y)_+\le vn,
+\end{equation}
+then, as $n\to\infty$, uniformly in the starting condition, $t$ and $\omega$,
+\begin{equation*}\tag{I$^+$}\label{eq:Iplus}
+ \#\mathcal P_\omega
+ =\frac{Y\Lambda_{n,t}(D)}{3^h2^{Q+m}}\big(1+O_{D,\alpha}(e_n)\big).
+\end{equation*}
+For all sufficiently large $n$, all these sets are nonempty and
+\begin{equation}\label{eq:conditional-tail}
+ \frac{\#\{x\in\mathcal P_\omega:h_n(x)>H\}}{\#\mathcal P_\omega}
+       \ll_{D,\alpha} H^{-\delta}\qquad(H\ge1).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Record mass]\label{thm:band}
+For each sufficiently large $n$ there is an $s\in\mathcal S_n(D_0)$
+such that $N_{n,s}(t_0)\gg B_n^*$. Consequently, for fixed
+$D\ge D_0$, uniformly in $0\le t\le t_0$,
+\begin{equation}\label{eq:band}
+ \sum_{s\in\mathcal S_n(D)}N_{n,s}(t)\asymp_D B_n^*,
+ \qquad \Lambda_{n,t}(D)\asymp_D \lambda^n n^{-3/2}.
+\end{equation}
+\end{theorem}
+
+For example, take no prescribed digits and fix $\alpha=1/8$.
+For any real $d\ge0$ put $Y=3^n2^{-d}$. If $m+1+d\le vn$, every
+interval $[Z,Z+Y)$ with $Z\ge0$ contains $\asymp_D 2^{-d}B_n^*$
+odd starts satisfying the duration and record conditions.
+For a uniform choice from these starts each subsequent string of
+length $m$ has probability $2^{-m}(1+O_D(e_n))$. Both $d$ and
+$m$ can be proportional to $n$. The coefficient
+$\Lambda_{n,t}(D)$ depends on $n$. We do not evaluate a limiting
+constant.
+
+\subsection{What a digit test reveals about a record word}
+
+A gap word of duration $S$ has an input string of $S$ shortcut
+parities, starting at $x$ and ending just before $y$. Write
+$C(A)=2^S M(A)$, an integer. For $b\ge1$ put
+\[
+ \Theta_{q,b}(C)=2^{-b}[-3^{-q}C]_{2^b}\in\arc ,
+\]
+where brackets take the least nonnegative residue. Fix $C_0\ge3$. For $1\le i\le r$
+choose integers $1\le b_i\le C_0n$, $0\le h'_i\le C_0n$ and arcs
+$I_i$ of positive length $w_i$. Set $l_0=0$, $l_i=\min(b_i,S)$
+and require $l_i-l_{i-1}\ge\alpha n$. Write
+\begin{equation}\label{eq:cell}
+ \arctest=\bigcap_{i=1}^r
+   \{\Theta_{n+h'_i,b_i}(C(A))\in I_i\},\qquad w=\prod_{i=1}^r w_i .
+\end{equation}
+Either endpoint may be included. An empty list has volume one.
+The number of tests is bounded in terms of $\alpha$.
+For $h'_i=0$ and $b_i\le S$, the tested coordinate is
+$[x]_{2^{b_i}}/2^{b_i}$ for every realization $x$. Only the last cut can exceed $S$.
+
+For each $S$ in the band choose such a cell $\arctest_S$.
+The tests may vary with $S$ but their product length $w$ is common.
+Put $p=\lfloor\alpha n/4\rfloor$. Let $F$ be any event on the
+duration and the first and last $p$ bits of the input string.
+Write $N_{n,S}(t;F)$ for the number of words counted by $N_{n,S}(t)$
+that satisfy $F$.
+
+\begin{theorem}[Stability of the first and last bits]\label{thm:reserve}
+There is a $c=c(\alpha,C_0)>0$ such that for $w\ge2^{-cn}$,
+uniformly in $F$,
+\begin{equation}\label{eq:reserve}
+ \sum_{S\in\mathcal S_n(D)}
+ \left|N_{n,S}(t;F\cap\arctest_S)-wN_{n,S}(t;F)\right|
+ \ll_{D,\alpha,C_0} w e_n\sum_{S\in\mathcal S_n(D)} N_{n,S}(t).
+\end{equation}
+Under the uniform law on all record words in the band with margin
+at least $t$, the probability of passing the cell is $w(1+O(e_n))$.
+Conditioning on this success changes the joint law of the duration
+and the two strings of $p$ bits by $O(e_n)$ in total variation.
+\end{theorem}
+
+The error in \eqref{eq:reserve} is measured against the entire
+band. Its factor $w$ is essential for the conditional assertion.
+Corollary~\ref{cor:local} gives a local estimate at every duration
+and every $0\le t\le1/3$, allowing a larger class of observations.
+
+\subsection{How long can the record last?}
+
+\begin{theorem}[Remaining lifetime and descent]\label{thm:orbits}
+Equip $\mathcal P$ with uniform probability under
+\eqref{eq:precision}. For some $c_1>0$ and every integer $k\ge1$,
+\begin{equation}\label{eq:life}
+ \Pr\{\exists j\ge k:R_{n+j}(0;x)\}
+ =\Pr\{R_{n+k}(0;x)\}
+ \ll_{D,\alpha} e^{-c_1\min(k,m+1)} .
+\end{equation}
+Fix $0<\eta<2-\rho$ and $2(\rho+\eta-1)<\sigma\le2$.
+For some $c_2>0$ and all integers $1\le J\le k$ with $\sigma k\le m$,
+\begin{equation}\label{eq:fall}
+ \Pr\{\exists j\in[J,k]:U^{n+j}x\ge 2^{-\eta j}x\}
+     \ll_{D,\alpha,\eta,\sigma} e^{-c_2 J}.
+\end{equation}
+There is no restriction on the later duration in \eqref{eq:life},
+or on later records in \eqref{eq:fall}.
+\end{theorem}
+
+The sample in both estimates is selected before prescribing the
+future string. To control a record $k$ odd steps later we can test
+survival on just $k-1$ free bits. The first bit, at $y$, is known.
+For descent we estimate the probability of too many odd steps in
+too little time. Taking $\sigma=2$ allows us to see the entire
+string needed for this test. For smaller $\sigma$ we allow every
+unobserved bit of the test to be one. In both estimates we control
+the current intercept by \eqref{eq:conditional-tail}.
+
+Section~\ref{sec:energy} sums the logarithmic increment over the
+least positive starts of record words. On a range of consecutive
+dyadic intervals it gives a main term with a computable coefficient
+and an exponential bound for the contribution still present $k$
+steps later. Over a complete ternary period, after removing the
+row of the fixed point, the total increment is
+$\gg\lambda^n/\sqrt n$.
+
+\subsection{Other selections at a common endpoint}
+
+A close comparison is the inverse-minimal family of
+Weaver~\cite{minima,ballot}. For a word $A$ the inverse function is
+\[
+       y\longmapsto y/G(A)-M(A)/G(A).
+\]
+For large endpoints in a fixed class, the affine comparison
+of \cite[Lemma 2]{ballot} maximizes $G$ first, then $M/G$.
+The all-prefix family $\mathcal I_n$ in that paper imposes this
+comparison for sufficiently large realizations, and also requires
+expanding forward prefixes. The rate in \cite{ballot} for odd Haar
+mass is the same exponential rate $\lambda$ as in \eqref{eq:band}.
+The orders on histories are different, even for expanding paths.
+
+For example, the word $(1,1,1,1,2,2,3)$ takes $543$ to $581$ and
+every nonempty prefix has gain greater than one. At that endpoint
+\[
+ H_6=809/1024 < H_7=2347/2048=M(A).
+\]
+The one-step predecessor $387$ has gain $3/2>2187/2048=G(A)$,
+so this record fails the large-endpoint comparison. Conversely
+$(1,1,1,1,1,1,2,3,1,3)$ takes $51327$ to $92495$ and wins the
+gain-first comparison through depth ten. Any competitor beating
+one of its prefixes would also beat the full word after the common
+suffix was appended. Hence the gain-first comparison holds at every prefix.
+Its nonempty prefixes also have gain greater than one.
+The full gain is $59049/32768$, but the intercept
+$68137/32768$ is below $H_9(92495)=2471/1024$.
+The exact comparisons, including the quantifier over all legal
+competitors, are verified in Lean. Example~\ref{ex:equal} below
+illustrates why one must also compare words of equal length.
+
+Other comparisons concern the clock and the competitors.
+Weaver~\cite[Section 5.4]{occupation} uses reciprocal-square
+weights and tests against the complete orbits of a bounded set of
+small starts. In \cite[Theorem 1]{meeting} the first encounter
+with an orbit from a smaller positive integer gives a survival
+density of order $2^{(\theta-1)j}(j+1)^{-3/2}$ at shortcut time
+$j$. We use odd depth, compare with every history of bounded
+depth at the given endpoint and require a strict improvement of
+the intercept. The lower bound in Section~\ref{sec:band} shares
+two ideas with \cite{ballot,occupation}, a critical bridge and
+a bound on the number of words per endpoint class. Our use of
+a difference of two tables produces a positive normalized margin
+at a depth from which we can return to the prescribed $n$.
+
+\subsection{Digit laws and the method of proof}
+
+Parity coding relates an initial shortcut string to a single
+dyadic residue class, as in the stopping-time work of
+Terras~\cite{terras} and Everett~\cite{everett}.
+Geometric gaps and their ternary images occur in the work of
+Tao~\cite{tao} and Rees~\cite{rees}. For unrestricted
+positive compositions, \cite{B} gives joint relative estimates
+at linear precision and includes a translated integer law at a
+given count and duration. The intercept comparison in the present
+paper selects a small subset of that count slice. The record
+condition can change under a single exchange of adjacent bits.
+
+For other choices of the subset, \cite{excursions,bands}
+estimate source characters under excursion and height constraints.
+The compression estimate of \cite[Theorem D]{compression} controls
+joint atoms. Variable precision for selected sources in arbitrary
+intervals and character estimates at a selected endpoint appear
+in \cite{coupling,endpoint}. Sharma~\cite[Theorem 13.1]{sharma}
+treats multiplicative non-descent with nonnegative weights by
+counting complete cylinders. An error proportional to $3^n$ divided
+by the interval length would not tend to zero at the lengths used
+in our example. Here \eqref{eq:Iplus} concerns individual strings,
+including exponentially unlikely strings, after comparison with
+other paths. The cited rStation papers are identified by their
+public versions.
+
+We first estimate the probability that the intercept stays
+above a fixed positive threshold while the walk ends near zero. This permits a deep minimum
+of the log gain, with an exponential penalty for its depth.
+Section~\ref{sec:band}
+uses this estimate to prove Theorem~\ref{thm:band}, independently
+of the digit laws. In Sections~\ref{sec:blocks} and~\ref{sec:proxy}
+we choose matched pairs of adjacent positions and construct an
+event constant under their exchanges. The free-block theorem of
+\cite{B} applies to this event. The main problem is to control
+its disagreement with the actual record condition inside a
+prescribed cell.
+
+A competing history may have a different duration and may use
+fewer odd steps. We first cut the two histories to equal odd
+depth, then align them in shortcut time. For the alignment we
+adapt Weaver's argument with predictable disagreements and long
+runs of agreement~\cite[Section 6 and Appendix A]{saved}.
+Here one must handle a competitor from which a prefix has already
+been removed. If a meeting is forced, we propagate it to an odd
+time, restore that prefix and cancel a common suffix. When the histories stay
+apart, the comparison changes the very digits under test.
+Section~\ref{sec:align} returns the tests to independent blocks
+after this second change and retains the factor $w$ in the error.
+This proves \eqref{eq:reserve} and the tail estimate needed in
+Section~\ref{sec:starts}. The descent bound concerns a selected finite sample. It
+leaves open the question of descent for every positive integer.
+
+\section{Inverse histories and the two clocks}\label{sec:history}
+
+\subsection{From gaps to bits}
+
+A word $A=(a_1,\ldots,a_n)$ of positive integers specifies the times
+$S_i=\sum_{j=1}^i a_j$ at which the shortcut orbit is odd, with
+$S_0=0$ and $S=S_n$. The input string has length $S$ and ones at
+$S_0,\ldots,S_{n-1}$. We require an odd output at time $S$.
+Write $A|_i$ for the prefix with $i$ gaps.
+
+For any binary string $B$ let $d(B)$ and $k(B)$ count its bits and
+ones, respectively. If the ones occur at $p_0<\cdots<p_{k-1}$, set
+\[
+ C(B)=\sum_{i=0}^{k-1}3^{k-1-i}2^{p_i},\qquad
+ G(B)=3^k2^{-d},\qquad M(B)=2^{-d}C(B),\qquad T_B=3^{-k}C(B).
+\]
+Use the same notation for a gap word and its input string.
+The subscript in $T_B$ denotes the normalized intercept.
+For a concatenation $PQ$ we have
+\begin{align}
+ C(PQ)&=3^{k(Q)}C(P)+2^{d(P)}C(Q),\label{eq:conc}\\
+ M(PQ)&=G(Q)M(P)+M(Q),&
+ T_{PQ}&=T_P+T_Q/G(P).\label{eq:comp}
+\end{align}
+Here and below, $\len A$ counts gaps when $A$ is a gap word.
+If $x$ realizes $B$, then $2^dT^d x=3^k x+C(B)$, by induction on $d$.
+
+\begin{lemma}[Realizations and endpoints]\label{lem:code}
+A length-$d$ binary string determines one input class modulo $2^d$,
+and these classes are distinct. At fixed $d,k$, the integer $C(B)$
+determines $B$. The positive odd realizations of $A$ are exactly the
+positive members of
+\[
+ x\equiv (2^S-C(A))3^{-n}\pmod{2^{S+1}} .
+\]
+Their odd endpoints form one positive odd class modulo $2\cdot3^n$.
+\end{lemma}
+\begin{proof}
+Two inputs with the same first parity have $T$-images congruent
+modulo $2^j$ precisely when they agree modulo $2^{j+1}$.
+Induction gives the assertion about input classes by counting.
+The first one of a nonzero string occurs at $v_2(C(B))$. Subtract
+its summand and iterate to recover the other positions.
+The congruence for $x$ gives the input class of the specified bits
+after reduction modulo $2^S$, by the affine identity and the oddness
+of $3^n$. The extra bit forces odd output. Increasing $x$ by
+$2^{S+1}$ increases the endpoint by $2\cdot3^n$. Conversely, a
+positive odd endpoint in this class gives an integral inverse at
+each step, since divisibility by $3^n$ in $2^S y-C(A)$ implies
+the successive divisibilities by $3$ from the last gap backwards.
+An integral inverse $(2^a y-1)/3$ is positive and odd.
+\end{proof}
+
+Denote the least positive odd realization by $X(A)$. A calculation
+with a competitor will always use the same actual endpoint on both
+sides. In particular, replacing an endpoint by its class is permitted
+only after verifying the depth needed for that replacement.
+
+\subsection{The intercept table}
+
+For a positive odd $y$ let $H_r(y)$ be the largest $M(D)$ over
+histories $D$ ending at $y$ with at most $r$ gaps. Include the empty
+history with intercept zero. To see
+\eqref{eq:correction}, multiply the factors on a path $D$ from
+$x$ to $y$. Their product is $y/(G(D)x)=y/(y-M(D))$, a strictly
+increasing function of $M(D)$ for fixed $y$.
+
+\begin{lemma}[The finite recursion]\label{lem:bell}
+The table $H_r$ depends only on $y\bmod 3^r$. Its entries are
+attained and are at most $(3/2)^r-1$. Starting with $H_0=0$, one has for $r\ge1$
+\[
+ H_r(y)=\max\left(\{0\}\cup
+ \left\{\frac{1+3H_{r-1}((2^ay-1)/3)}{2^a}:
+  1\le a\le r+2,\quad 2^ay\equiv1\pmod 3\right\}\right).
+\]
+If $r\ge1$ and $3\nmid y$, then $H_r(y)\ge1/4$.
+\end{lemma}
+\begin{proof}
+The update $h\mapsto(3h+1)2^{-a}$ gives the upper bound by induction.
+If $3\mid y$ there is no nonempty history. Otherwise one of $a=1,2$
+is legal. For $a\ge r+3$ the upper bound at depth $r-1$ gives a
+value at most $(3(3/2)^{r-1}-2)2^{-a}<1/4$. This proves the
+finite recursion and attainment. For each legal last gap the preceding
+endpoint modulo $3^{r-1}$ is determined by $y\bmod 3^r$.
+Induction proves the period assertion.
+\end{proof}
+
+\begin{definition}[Intercept record]\label{def:record}
+A gap word $A$ of length $n\ge1$ sets an \emph{intercept record} if
+\[
+ R_n:\qquad M(A)=H_n(y)>H_{n-1}(y).
+\]
+Its margin is $g_n=(M(A)-H_{n-1}(y))/G(A)$ on $R_n$ and zero
+otherwise. For $0\le t\le1/3$ put $R_n(t)=R_n\cap\{g_n\ge t\}$.
+These definitions are independent of the chosen realization.
+\end{definition}
+
+\begin{lemma}[Uniqueness and inheritance]\label{lem:prefix}
+At a positive table increment the winning word is unique.
+Every nonempty prefix of a word in $R_n(t)$ satisfies the same
+record condition at its own length and threshold $t$. In particular,
+writing $h_i=M(A|_i)$, we have
+\[
+ 0\le g_n\le1/3,\qquad R_n\ \Longrightarrow\
+       h_i\ge1/4\quad (1\le i\le n).
+\]
+\end{lemma}
+\begin{proof}
+A winner has length $n$. Since $C(A)$ is odd, equality of
+intercepts forces equal durations, and Lemma~\ref{lem:code} gives
+uniqueness. Appending a common suffix multiplies the difference of
+intercepts by its gain and multiplies the reference gain by the same
+factor. Thus a competitor preventing a prefix record, or making its
+margin too small, would do the same to the whole word. Removing the
+first gap of $A$ gives a competitor with intercept $M(A)-G(A)/3$.
+This proves the margin bound. Each nonempty prefix ends at a unit
+modulo $3$, so Lemma~\ref{lem:bell} gives the lower bound on $h_i$.
+\end{proof}
+
+For use below call $D$ a \emph{veto} of $A$ if it ends at the same
+$y$ and satisfies one of the following conditions.
+\begin{equation}\label{eq:veto}
+ \begin{array}{ll}
+ \len D<n & M(D)\ge M(A)\ \text{or}\ M(D)>M(A)-tG(A),\\
+ \len D=n & M(D)>M(A).
+ \end{array}
+\end{equation}
+Thus failure of $R_n(t)$ is equivalent to existence of a veto.
+The first weak inequality matters at $t=0$. Exactly attaining a
+positive margin is allowed.
+
+\begin{example}[A loss at equal depth]\label{ex:equal}
+Consider $A=(2,1,2,1,2,1,4,2,1,1,2,1)$ with $X=1366009$ and
+$y=692327$. At time eleven the endpoint is $y'=461551$ and
+the recursion in Lemma~\ref{lem:bell} gives
+\[
+ H_{10}(y')=\frac{298829}{131072}<
+ H_{11}(y')=M(A|_{11})=\frac{1254365}{524288}.
+\]
+Thus every nonempty proper prefix sets a record. At the last step
+we find
+\[
+ H_{11}(y)=\frac{1027559}{262144}<
+ M(A)=\frac{4287383}{1048576}<
+ H_{12}(y)=\frac{602353}{131072}.
+\]
+The equal-depth winner $(1,1,1,1,1,1,1,2,3,1,1,3)$
+starts at $170751$. The full word beats every shorter history
+and still fails to set a record.
+\end{example}
+
+\paragraph{Simultaneous comparison of inverse functions.}
+For clarity we justify the large-endpoint interpretation used in
+Section~\ref{sec:results}. The following elementary threshold is
+enough at fixed depth. For a reference history of length $n$ and
+duration $S$, take
+\[
+                  y\ge (2^S+1)(3/2)^n .
+\]
+All odd endpoints in the same class modulo $3^n$ admit the same
+histories of depths at most $n$ by Lemma~\ref{lem:code}. A rival
+of depth $k\le n$, duration $d$ and intercept $b$ starts at
+$3^{-n}F(y-b)$ with $F=2^d3^{n-k}\in\N$. The reference has
+$F_0=2^S$. If $F>F_0$, then
+\[
+ F(y-b)\ge (F_0+1)(y-b)>F_0 y
+\]
+by $0\le b<(3/2)^n$. If $F<F_0$, interchange the roles, since
+the same threshold suffices with $F$ in place of $F_0$.
+For $F=F_0$ the larger intercept gives the smaller start.
+Thus maximizing the gain and then the intercept is equivalent to
+minimizing the start, simultaneously over all durations of rivals.
+A better gain or a better intercept at equal gain persists on
+appending a common suffix. This also proves the prefix assertion
+for the second example in Section~\ref{sec:results}.
+
+\subsection{Critical mass}
+
+Keep $\rho,\pi,\theta$ from Section~\ref{sec:results} and set
+$p_*=-\log_2(1-\pi)>1$.
+Under $\PP$ a string of $d$ independent $\Ber(\pi)$ bits with $k$
+ones has mass $\pi^k(1-\pi)^{d-k}$. A gap word with $n$ positive
+independent geometric gaps of parameter $\pi$ has mass
+$\pi^n(1-\pi)^{S-n}$. These masses agree on the input strings.
+Indeed, fixing the initial one in the gap process removes one factor
+$\pi$ and the stopping one supplies it again. Thus at fixed $S$ we
+work in the unconditioned bit space, retaining the indicators of
+the first one and the total count. Uniformly for $\len{S-\rho n}\le D$,
+\begin{equation}\label{eq:mass}
+        \pi^n(1-\pi)^{S-n}\asymp_D 3^{-\theta n}.
+\end{equation}
+
+Let $P_j$ count ones before bit $j$ and put
+\[
+ V_j=P_j\log3-j\log2,\qquad W_i=V_{S_i},\qquad
+ h(j+1)=(3^{\eps_j}h(j)+\eps_j)/2.
+\]
+With $h(0)=0$ one has $h(S_i)=h_i$ and
+\begin{equation}\label{eq:path}
+ G(A|_i)=e^{W_i},\qquad T_A=\tfrac13\sum_{i<n}e^{-W_i}.
+\end{equation}
+Within a gap the walk rises once and then decreases, and $h$ decreases
+after the first bit. Consequently a constant lower bound on the $W_i$, including
+$W_0$, holds at every bit time. For $h$ the lower bound at the
+noninitial gap endpoints suffices for every positive bit time.
+
+\section{Critical bridges with a lower barrier on the intercept}\label{sec:tools}
+
+The height of the critical walk can be negative even while the
+intercept stays above a fixed positive threshold. We need a local
+bound that charges for a deep minimum and retains the full bridge
+factor. We work on a finite string throughout. In this section
+$h(i)$ starts at a specified $h\ge0$ and follows the bit update
+of Section~\ref{sec:history}. Set
+\[
+ L_i=V_i/\log3=P_i-i\pi,\qquad a_j^*=(1+j)^{-3/2},\qquad
+ \mathcal H_j(h)=\{h(i)\ge a\ (1\le i\le j)\}.
+\]
+Fix any $a>0$. Constants may depend on $a$. We will use $a=1/16$
+for orbits of records.
+
+\subsection{A local bound for the walk}
+
+\begin{lemma}[Local ballot estimates]\label{lem:plain}
+For $x,y\ge0$ and $j\ge0$,
+\begin{equation}\label{eq:ballot}
+ \PP\{\min_{i\le j}(x+V_i)\ge0,\ x+V_j\in[y,y+1]\}
+      \ll (1+x)(1+y)a_j^* .
+\end{equation}
+The same estimate holds with $W$ in place of $V$ and $j$ counting
+gaps. For $L$ with a half-open interval $[y,y+1)$, a valid upper
+bound is $C_*(x+1)(y+2)a_j^*$, where
+$C_*=72/(\pi(1-\pi))^3$.
+\end{lemma}
+\begin{proof}
+At a prescribed terminal value $b\ge0$ of $x+L_j$ the bound is
+$C_*(x+1)(b+1)a_j^*$ by \cite[Lemma 3.8]{D}. The possible
+values are spaced by one. Rescaling by $\log3$ costs a constant.
+In gap time a unit interval for $x+W_j$ admits a bounded number
+of durations $S_j$ since their heights are spaced by $\log2$.
+At each duration the bit and gap masses agree, and a lower
+barrier at all gap endpoints holds also between them. Finally
+$S_j\ge j$. The empty word gives the case $j=0$.
+\end{proof}
+
+We will use
+\begin{equation}\label{eq:conv}
+  \sum_{i=0}^j a_i^*a_{j-i}^*
+     \le 16a_j^*\sum_{i\ge0}a_i^* .
+\end{equation}
+For $2i\le j$ one has $a_{j-i}^*\le8a_j^*$, and the other half
+of the sum follows by reflection.
+
+\subsection{The first downcrossing}
+
+For $R\ge0$ let $\sigma$ be the first time $L_i<-R$, with no
+crossing assigned the value $+\infty$. If $\sigma=j$ then
+$-R-1<L_j<-R$, since each downward step has size $\pi<1$.
+The path up to and including time $j$ stays above $-R-1$.
+Lemma~\ref{lem:plain} with
+starting height $R+1$ and terminal interval $[0,1)$ gives
+\begin{equation}\label{eq:drop}
+ \PP(\sigma=j)\le 2 C_*(R+2)a_j^*.
+\end{equation}
+
+\begin{lemma}[Intercept at a first crossing]\label{lem:visit}
+There is an absolute $C_1$ such that for $j\ge1$,
+\begin{equation}\label{eq:hitmoment}
+ \EE[h(j)\one_{\{\sigma=j\}}]\le
+  3^{-R}h\,\PP(\sigma=j)+C_1(1+R)a_j^* .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The affine update gives
+\begin{equation}\label{eq:heightflow}
+ h(j)=3^{L_j}h+\tfrac13\sum_{i<j}\eps_i 3^{L_j-L_i}.
+\end{equation}
+Fix $i<j$. On $\sigma=j$ put $x=R+L_i\ge0$. Given the first
+$i$ bits that stay above $-R$, the remaining $j-i$ bits must
+cross below $-x$ for the first time on their last step.
+Their probability is bounded by \eqref{eq:drop} with $x$ in
+place of $R$. In the bin $l\le x<l+1$ the multiplier
+$3^{L_j-L_i}$ is at most $3^{-l}$. The mass of eligible
+prefixes in that bin is at most $C_*(R+1)(l+2)a_i^*$.
+Consequently
+\[
+ \EE[3^{L_j-L_i}\one_{\{\sigma=j\}}]
+ \le 2 C_*^2(R+1)a_i^*a_{j-i}^*
+       \sum_{l\ge0}(l+3)^2 3^{-l}.
+\]
+Use $\eps_i\le1$ and \eqref{eq:conv}. This keeps the factor
+$a_j^*$ in the bound for the intercept at the crossing.
+\end{proof}
+
+\subsection{A loss at each restart}
+
+Choose $R=r_*\pi$ with $r_*$ a positive integer. Put
+$K_R=1+C_1(1+R)\sum_{j\ge0}a_j^*$. For every horizon $N$,
+Lemma~\ref{lem:visit} gives
+\[
+  \EE[h(\sigma)\one_{\{\sigma\le N\}}]\le 2^{-r_*}h+K_R,
+\]
+where the expectation denotes a finite sum over crossing times.
+Fix $r_*\ge2$ so large that $4K_R2^{-r_*-1}<a$.
+Set $q=(1-\pi)^{r_*+1}$ and $\Phi(h)=2K_R/q+h$.
+
+\begin{lemma}[Contraction at a crossing]\label{lem:contraction}
+There are $0<\gamma<1$ and $C_R<\infty$ such that, with
+\[
+ p_j(h)=\EE\!\left[\Phi(h(j))
+             \one_{\{\sigma=j\}\cap\mathcal H_j(h)}\right],
+\]
+we have for every $h\ge0$ and every $N$
+\begin{equation}\label{eq:contraction}
+ \sum_{j=1}^N p_j(h)\le\gamma\Phi(h),\qquad
+ p_j(h)\le C_R a_j^*\Phi(h).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $h\le4K_R$ a string starting with $r_*+1$ zeros fails
+survival by the crossing time. No crossing can occur earlier.
+Extend all strings to the common length $\max(N,r_*+1)$.
+The surviving first crossings are disjoint and avoid this cylinder,
+so their total mass is at most $1-q$. The loss in the expected
+potential is at least
+\[
+  (2K_R/q)q+(1-2^{-r_*})h-K_R\ge K_R .
+\]
+For $h>4K_R$ use the bound one for the total crossing mass.
+The loss is at least $h/2$. Both estimates give
+$\gamma=1-q/8$. The individual bounds follow from
+\eqref{eq:drop} and \eqref{eq:hitmoment}.
+\end{proof}
+
+\subsection{A shifted weight for the first crossing}
+
+The last part of a string can be much shorter than the whole
+string. We need a strict saving after weighting each crossing
+by the bridge cost of the remaining time.
+
+\begin{lemma}[A shifted convolution bound]\label{lem:renewal}
+There are a fixed integer $M\ge0$ and $\gamma\le\delta<1$ such
+that $u_n=a_{M+n}^*$ satisfies
+\begin{equation}\label{eq:weighted-kernel}
+ \sum_{j=1}^n p_j(h)u_{n-j}\le\delta\Phi(h)u_n
+ \qquad(n\ge0,\ h\ge0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $s_0>1$ with $\gamma s_0^3<1$.
+If $M+n+1\le s_0^2(M+n-j+1)$, then
+$u_{n-j}\le s_0^3 u_n$. Otherwise
+$(1-s_0^{-2})(M+n+1)<j$, giving
+$a_j^*\le(1-s_0^{-2})^{-3/2}u_n$.
+Apply the two estimates in \eqref{eq:contraction}, respectively.
+After division by $\Phi(h)u_n$ the left side is at most
+\[
+ \gamma s_0^3+
+ C_R(1-s_0^{-2})^{-3/2}\sum_{k\ge M}a_k^*.
+\]
+This is at most $\delta=(1+\gamma s_0^3)/2$ for large fixed $M$.
+\end{proof}
+
+\subsection{Weak survival on a bridge}
+
+\begin{theorem}[Weak survival]\label{lem:weak}
+There is $\kappa>0$ such that for every $h\ge0$, $n\ge0$ and
+$y,b\in\R$,
+\begin{equation}\label{eq:exact-weak}
+ \PP\{\mathcal H_n(h),\ L_n=y,\ \min_{i\le n}L_i\le-b\}
+  \ll (1+h)e^{\kappa(y-b)}a_n^*.
+\end{equation}
+In particular, for $D_1>0$ fixed and $\eta=\kappa/\log3$,
+\begin{equation}\label{eq:weak}
+ \PP\{\mathcal H_n(h),\ |V_n|\le D_1,\ \min_{i\le n}V_i\le-b\}
+ \ll_{D_1}(1+h)e^{-\eta b}a_n^* .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Choose $\kappa>0$ small enough that
+$\zeta=\delta e^{2\kappa(R+1)}<1$. We prove the bound
+$C\Phi(h)e^{\kappa(y-b)}u_n$ in \eqref{eq:exact-weak}
+by induction on $n$, simultaneously in $y,b,h$.
+
+On $\{\sigma>n\}$ the event requires $b\le R$ and $y\ge-R$.
+The half-open bound in Lemma~\ref{lem:plain} gives a cost of at
+most $C_*(R+1)(R+y+2)a_n^*$. Since
+\[
+ R+y+2\le(2+\kappa^{-1})e^{\kappa(R+y)},\qquad
+ a_n^*\le (M+1)^{3/2}u_n ,
+\]
+this is at most $C_0e^{\kappa(y-b)}u_n$. Here we used $b\le R$ to absorb $e^{\kappa(R+b)}$
+in $C_0$. The argument includes $n=0$.
+
+On $\{\sigma=j\}$ put $z=L_j\in(-R-1,-R)$. The suffix starts
+with intercept $h(j)$. Its required terminal height and depth,
+relative to the cut, are $y-z$ and $b+z$. If the depth had
+already been attained before $j$, the new minimum at $j$ attains
+it too, so time zero of the suffix is allowed. This explains the
+use of arbitrary real $b$. For each fixed prefix the remaining
+bits have the original product law. By induction and
+\eqref{eq:weighted-kernel}, summing over the first crossing gives
+at most
+\[
+ C e^{\kappa(y-b)+2\kappa(R+1)}
+     \sum_{j=1}^n p_j(h)u_{n-j}
+ \le C\zeta\Phi(h)e^{\kappa(y-b)}u_n.
+\]
+Take $C=C_0/(1-\zeta)$ and use $\Phi\ge1$.
+Now $u_n\le a_n^*$ and $\Phi(h)\ll1+h$. The possible values
+of $L_n$ are spaced by one, so summing over the bounded terminal
+window proves \eqref{eq:weak}.
+\end{proof}
+
+\begin{corollary}[A minimum before the horizon]\label{cor:deep}
+For every horizon $N$ and $b\ge0$,
+\[
+ \PP\{\exists\, i\in[1,N]:\mathcal H_i(h),\ V_i\le-b\}
+     \ll (1+h)e^{-\eta b}.
+\]
+\end{corollary}
+\begin{proof}
+Allow time zero and work in $L$ units with depth $b'$.
+Induct on $N$ with majorant $\Phi(h)e^{\kappa(R-b')}$.
+It is at least one for $b'\le R$. Otherwise the witness must
+occur at or after a first crossing $j$. The remaining depth is
+$b'+L_j$. Apply the induction hypothesis to the suffix and
+\eqref{eq:contraction} to the prefix. The resulting multiplier
+is at most $\gamma e^{\kappa(R+1)}<1$. Set $b'=b/\log3$.
+\end{proof}
+
+\begin{corollary}[Geometric gaps]\label{cor:weak-gap}
+Take $\eta$ from Theorem~\ref{lem:weak} with $a=1/16$. For fixed
+$D>0$, $n\ge1$ and $|S-\rho n|\le D$,
+\[
+ \PP\{S_n=S,\ h_i\ge 1/16\ (1\le i\le n),\
+             \min_{i\le n}W_i\le-b\}
+   \ll_D e^{-\eta b}n^{-3/2}
+\]
+in the independent geometric gap law. In particular the mass
+of $R_n$ at this duration is $O_D(n^{-3/2})$.
+\end{corollary}
+\begin{proof}
+Use the equality of word masses in Section~\ref{sec:history}.
+The noninitial gap endpoint inequalities imply survival at every
+positive bit time. The minimum occurs at a gap endpoint and
+$|V_S|\le D\log2$. Apply Theorem~\ref{lem:weak} with $h=0$ and
+$j=S\ge n$. For the last assertion take $b=0$, including the
+initial height, and use Lemma~\ref{lem:prefix}.
+\end{proof}
+
+\section{Positive record mass in a fixed band}\label{sec:band}
+
+We prove Theorem~\ref{thm:band} in this section.
+We will first produce many words at depth $N=n+L$, for a fixed
+$L$, at whose endpoints $H_N-H_n$ is large. A word witnessing
+this difference need not itself win. We pass to a winner at one
+of the intermediate depths and count how many original words
+can give the same prefix of that winner.
+
+\subsection{A discounted occupation estimate}
+
+For a string of duration $S$, write
+\[
+ \mathcal B(R,b)=\{\min_{j\le S}L_j\ge-R,\ L_S=b\},\qquad
+ I_L=\{j:L\le j\le S-L\},\qquad A_L=\sum_{j\ge L}a_j^* .
+\]
+We use $L$ without a subscript for the fixed number of extra gaps.
+For $v>0$ put $Z_L(R,v)=\sum_{j\in I_L}e^{-v(R+L_j)}$.
+
+\begin{lemma}[Discounted visits]\label{lem:visits}
+If $R,R+b\ge0$, then
+\[
+ \EE[\one_{\mathcal B(R,b)} Z_L(R,v)]
+   \ll_v (1+R)(2+R+b)A_L a_S^* .
+\]
+\end{lemma}
+\begin{proof}
+At each cut $j$, partition according to
+$\ell\le R+L_j<\ell+1$. Apply Lemma~\ref{lem:plain} to the
+prefix and, conditional on that prefix, to the remaining bits
+with initial height $R+L_j$. The contribution is at most
+\[
+ C_*^2(1+R)(2+R+b)a_j^*a_{S-j}^*
+ \sum_{\ell\ge0}(\ell+4)^2e^{-v\ell}.
+\]
+Splitting $I_L$ at $S/2$ as in \eqref{eq:conv} gives
+$\sum_{j\in I_L}a_j^*a_{S-j}^*\le16 A_L a_S^*$.
+\end{proof}
+
+Set
+\[
+ \tau=\log3\left(1-\frac{\log2}{\log(5/2)}\right),\qquad
+ Z_L=Z_L(0,\tau).
+\]
+We have $0<\tau<\log3$ and $(5/2)(1-\pi)<1$.
+On $\mathcal B(0,b)$, $M(A)\le G(A)Z_0$ by \eqref{eq:path}.
+Here a nonempty nonnegative bridge starts with a one.
+
+\subsection{Controlling all shorter competitors}
+
+Fix $K>0$, $b\ge1$, and a bridge $A\in\mathcal B(0,b)$
+of gain $G=G(A)$ and intercept $M(A)\le KG$. At bit time $j$
+write $z=L_j$ and $m=S-j$. Consider an inverse history $D'$ to
+the same endpoint, of depth $k=P_S-P_j$ and duration $d$, such that
+\begin{equation}\label{eq:band-rival}
+ f=G(D')\ge G e^{-\tau z},\qquad M(D')\le G/4+f/3.
+\end{equation}
+We allow any odd realization of the bridge. Denote by $\mathcal D_j$
+the event including the bridge and intercept conditions above
+that such a pair of histories exists.
+
+\begin{lemma}[Cost of a rival at one cut]\label{lem:band-rival}
+Uniformly in $b\ge1$ and $0\le j\le S$,
+$\PP(\mathcal D_j)\ll_K b\,a_j^*a_{S-j}^*$.
+\end{lemma}
+\begin{proof}
+The gain identity $f/G=2^{m-d}e^{-z\log3}$ gives
+\[
+ r=m-d\ge0,\qquad z\log3\le r\log(5/2),\qquad z\le r.
+\]
+In particular $G\le f\,3^r$. Along $D'$ the terminal height in
+units of $\log3$ is $b-z+r\pi\ge-r$. Every one at time $i$ in
+$D'$ contributes $f e^{-L_i(D')\log3}/3$ to its intercept.
+By \eqref{eq:band-rival} that intercept is at most $f3^r$.
+Thus $L_i(D')\ge-r-1$ at the ones. In a string of zeros the
+minimum is at the next one or at the terminal time. The same
+lower bound therefore holds throughout.
+
+Let $V$ be the last $m$ bits of $A$, $x'$ the input at the cut
+and $u$ the start of $D'$. Equality of the outputs gives
+\[
+ \Delta=2^r u-x',\qquad
+ C(V)=2^r C(D')+3^k\Delta .
+\]
+In particular $\Delta$ is an integer. The affine terms give
+$\Delta=T_V-2^r T_{D'}$, where
+$T_V\le e^{z\log3}K$ by \eqref{eq:comp} and
+$2^r T_{D'}\le e^{z\log3}/4+2^r/3$. Hence
+$|\Delta|\le(K+2)(5/2)^r$.
+For a fixed prefix, $r,\Delta$ and $D'$ determine $V$ by
+Lemma~\ref{lem:code}, since $m$ and $k$ are fixed. We may sum
+over all such triples even if a bridge has several witnesses. The product weight of $V$ is exactly
+$(1-\pi)^r$ times that of $D'$.
+
+For fixed $r$ the prefix must stay nonnegative and end in $[0,r]$.
+Its mass is $O((r+4)^2a_j^*)$. Given the prefix, apply
+Lemma~\ref{lem:plain} with initial height $r+1$ and prescribed
+terminal height $r+1+b-z+r\pi$ to $D'$. This costs
+$O(b(r+4)^2a_d^*)$. Since $a_d^*\le(r+4)^2a_m^*$,
+the total cost, including all displacements, is at most
+\[
+ O_K(b\,a_j^*a_m^*)\sum_{r\ge0}(r+4)^6
+                    \big((5/2)(1-\pi)\big)^r .
+\]
+This argument also covers a cut at a zero bit of the original word.
+\end{proof}
+
+Call a bridge \emph{clean} if $Z_0\le K$, $Z_L\le1/4$ and
+$\mathcal D_j$ fails for every $j\in I_L$. For
+$b=N-\pi S\ge1$ with $|N-(S+1)\pi|\le C$ and
+$32C\le\pi(1-\pi)\sqrt{S+1}$, we have
+\begin{equation}\label{eq:bridge-lower}
+ \PP(\mathcal B(0,b))\ge b\,a_S^*/32 .
+\end{equation}
+Indeed the mass at count $N$ is at least $1/(32\sqrt{S+1})$
+by \cite[Lemma 3.6]{D}, and the fraction of good cyclic starts
+is at least $b/S$ by \cite[Lemma 3.9]{D}. By
+Lemma~\ref{lem:visits} the loss from $Z_0>K$ is at most
+$O(b\,a_S^*/K)$. Choose $K$ so this is at most $b\,a_S^*/128$.
+The other losses together are $O_K(b A_L a_S^*)$ by the last
+two lemmas. Fix $L\ge1$ large enough that these too cost at most
+$b\,a_S^*/128$. Thus clean bridges have mass at least
+$b\,a_S^*/64$. Both choices precede the choice of terminal height.
+
+\subsection{From a clean bridge to a record}
+
+Take $N=n+L$ and $S=\lfloor(n-2)/\pi\rfloor$. Now
+$2\le n-\pi S\le3$, so $L+2\le b\le L+3$ and
+\eqref{eq:bridge-lower} applies for large $n$. Also
+$(3/2)^L\le G/6$ since $G=3^b$.
+
+\begin{lemma}[Separation of the two tables]\label{lem:band-gap}
+At any odd endpoint $y$ of a clean bridge,
+$H_n(y)\le G/4$ and $H_N(y)\ge G/3$.
+\end{lemma}
+\begin{proof}
+For every inverse history $B$ to $y$ of depth $k\le n$ we claim
+\[
+ M(B)\le (3/2)^L+
+   \frac G3\sum_{\substack{j\in I_L\\P_j\ge N-k}}e^{-\tau L_j}
+ \le G/4 .
+\]
+The second bound uses $Z_L\le1/4$. For $k\le L$ the first follows
+from $M(B)\le(3/2)^k-1$. For the induction step $k>L$, deleting
+the first gap leaves intercept $M(B)-G(B)/3\le G/4$. Choose the
+one of $A$ at time $j$ with $P_j=N-k$. Since $N-k\ge L$ and
+$S-j\ge k$, this is an interior time. If $G(B)\ge Ge^{-\tau L_j}$,
+the history $B$ would satisfy \eqref{eq:band-rival}. Thus the
+new summand at $j$, absent from the bound for $k-1$, pays for
+the deleted gap. Finally $H_N(y)\ge M(A)\ge G/3$ by the initial
+one of $A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:band}]
+There is a table increment at some $n<k\le N$ of size at least
+$G/(12L)$. Let $B$ be the winning word there, of duration $d$
+and gain $f$. Deletion of its first gap bounds the increment by
+$f/3$, so $f\ge G/(4L)$. Since $f2^d\le G2^S$, we have
+$d\le S+4L$. Write $s=d(B|_n)$ and $r=S+4L-s\ge0$.
+Also
+$f/G=3^{k-N}2^{S-d}\le 2^{S-s}\le 2^r$.
+By Lemma~\ref{lem:prefix}, $B|_n$ is a record with margin at least
+\[
+ G/(12Lf)\ge u_r,\qquad u_r=(12L\,2^r)^{-1}.
+\]
+
+Choose one realization of each clean bridge and one such $k$.
+We bound the mass assigned to a given $r$ by counting the
+possible data. For each prefix of duration $s$ there are at most
+$(r+1)2^r$ choices of the remaining bits and their length.
+A full $B$ fixes $y\bmod 3^k$, hence $y\bmod 3^n$.
+Using $2^S y\equiv C(A)\pmod{3^N}$ gives $C(A)\bmod 3^n$.
+Moreover $0\le C(A)\le K3^N$, so the quotient upon division
+by $3^n$ has at most $\lfloor K3^L\rfloor+1$ choices.
+These data recover $A$ by Lemma~\ref{lem:code}.
+The ratio of the weight of $A$ to that of the prefix is
+$\pi^L(1-\pi)^{r-5L}$. Consequently, with
+$p_{n,s}(u)=\PP\{S_n=s,R_n(u)\}$ and $q=2(1-\pi)<1$,
+\begin{equation}\label{eq:prefix-charge}
+ a_S^*/64\le C_{K,L}
+     \sum_{r=0}^{S+4L}(r+1)q^r p_{n,S+4L-r}(u_r).
+\end{equation}
+In \eqref{eq:exact-weak} take $a=1/4$ and choose $\kappa>0$
+small enough that $qe^\kappa<1$. This is possible since
+decreasing $\kappa$ preserves $\delta e^{2\kappa(R+1)}<1$
+in that proof, where $R$ is its fixed crossing level. Using
+the initial time for the minimum test gives
+\[
+ p_{n,s}(u_r)\ll e^{\kappa(n-\pi s)}a_s^*
+ \ll e^{\kappa(3+r)}(r+4)^2a_S^* .
+\]
+Thus the terms $r>R$ on the right of \eqref{eq:prefix-charge}
+contribute at most $a_S^*/256$ for a fixed sufficiently large $R$.
+Some $r\le R$ gives $p_{n,s}(u_R)\gg a_S^*\gg n^{-3/2}$.
+Take $t_0=u_R$ and $D_0=6+R+4L$. The first assertion follows
+from \eqref{eq:mass}. The upper bound at every duration in the
+band follows from Corollary~\ref{cor:weak-gap}. There are at most
+$2D+1$ durations and $2^{-s-1}\asymp_D3^{-n}$ on the band,
+which proves both estimates in \eqref{eq:band}.
+\end{proof}
+
+\section{Conditional estimates for internal blocks}\label{sec:blocks}
+
+\subsection{The tests and their supporting intervals}
+
+Fix $D>0$, $0<\alpha<1/4$ and $C_0\ge3$. Throughout Sections
+5--8 we assume $\len{S-\rho n}\le D$. Recall the
+cell \eqref{eq:cell} and the clipped cuts $l_i=\min(b_i,S)$,
+with $l_0=0$. The tests have arbitrary endpoint conventions.
+
+We use the same tests on arbitrary binary strings with $n$ ones,
+including those starting with zero. A condition on the first letter
+will be imposed separately. For each $i$ choose a deterministic
+interval $[u_i,u_i+d_i)$ in $[l_{i-1},l_i)$ with $d_i\ge\delta n$
+for a fixed $\delta>0$. Write $B_i$ for the bits there. The
+\emph{exterior} consists of all remaining bits. We keep the exterior
+and the counts $s_i=k(B_i)$ fixed in a group.
+
+\begin{lemma}[The group law]\label{lem:group}
+A group with exterior string $z$ and block counts $(s_i)$ has mass
+\begin{equation}\label{eq:groupmass}
+ \pi^{k(z)}(1-\pi)^{d(z)-k(z)}
+ \prod_{i=1}^r p_{d_i}(s_i),\qquad
+ p_d(s)=\binom ds\pi^s(1-\pi)^{d-s}.
+\end{equation}
+In a group of positive mass the blocks are independent uniform
+strings of their prescribed counts. The unconditioned mass of
+groups with some $s_i\notin[d_i/4,3d_i/4]$ is
+$O_{\alpha}(\exp(-\kappa\delta n))$ for an absolute $\kappa>0$.
+\end{lemma}
+\begin{proof}
+A tuple of block strings and an exterior string determines exactly
+one input string. Its mass factors over these strings. Summing first
+over strings with given counts gives \eqref{eq:groupmass} and the
+conditional law by division. The same identity follows by applying
+the following equality successively, with all other letters fixed,
+\[
+ \EE[\one_{\{k(B)=s\}} f(B)]
+   = p_d(s)\binom ds^{-1}\!\!\sum_{k(Y)=s} f(Y).
+\]
+For the last assertion use $3/5<\pi<2/3$, which follows from
+$3^3<2^5$ and $2^3<3^2$. A noncentral count has
+$|s-d\pi|\ge d/60$. The two binomial tails cost at most
+$2\exp(-2d/60^2)$ by the exponential moment bound. Sum over the cuts.
+The bound is taken before imposing either $P_S=n$ or a record.
+\end{proof}
+
+\subsection{The matching supplied by the one-block theorem}
+
+Here is the precise input from \cite[Corollary 6.10]{B}.
+Fix $K,A_0>0$. There are $v,C>0$ such that for all sufficiently
+large $d$ and $d/4\le s\le3d/4$, one can choose a matching of
+disjoint adjacent pairs among the $d$ letters. A uniform string
+$B$ with $s$ ones is observed through the count on each matched
+pair and every unmatched letter. Write $t$ for this observation
+and $\mathbb P_{d,s}$ for the uniform law just described.
+For all integers $0\le h,p\le Kd$ put
+\[
+       X_{s,h,p}(B)=\Theta_{s+h,d+p}(C(B)).
+\]
+For these exponents there is a nonnegative $e(t)$ with
+$\mathbb E_{d,s} e(t)\le C d^{-A_0}$, such that on each nonempty fibre,
+simultaneously for all rotations $\zeta$ and all arcs $I$ of width
+$w'\ge2^{-vd}$,
+\begin{equation}\label{eq:single}
+ \left|\mathbb P_{d,s}\{X_{s,h,p}(B)+\zeta\in I\mid t\}-w'\right|
+      \le w'e(t).
+\end{equation}
+Each observation is weighted by the size of its fibre.
+The matching is chosen before the exponents, rotation and arc.
+The first bit is free. The leading one in the padding argument of
+\cite{B} does not enter $C(B)$ or the length $d$ here.
+For $w'<1$ rotate the entire arc into $(0,1)$, preserving its
+endpoint conventions. For length one, a missing endpoint can be
+rotated to zero and the interval taken to be $(0,1)$. The whole
+circle is automatic.
+
+\subsection{What an earlier test can see}
+
+\begin{lemma}[Rotation at a cut]\label{lem:coordinates}
+Write a full input as $PBQ$, with $d(P)=u$, $k(P)=a$, $d(B)=d$,
+$k(B)=s$, $k(Q)=c'$, $a+s+c'=n$. At a cut $b=u+d+p$ the test
+coordinate, even after adding a fixed integer $Z$ to the numerator,
+is a translate of $X_{s,a+h',p}(B)$. The translation can depend on
+$P,Q$ and their counts. At every cut $b'\le u$ the arrangement of
+the letters of $B$ is invisible when $s$ is fixed.
+\end{lemma}
+\begin{proof}
+The numerator is
+\[
+ Z+3^{s+c'}C(P)+2^u3^{c'}C(B)+2^{u+d}C(Q).
+\]
+In the third term the factor $2^u$ reduces the binary modulus
+to $2^{d+p}$ and $3^{c'}$ cancels in the inverse power of three.
+All other terms give an additive rotation on the circle. For
+$b'\le u$ the third and fourth terms vanish modulo $2^{b'}$.
+These statements also hold for negative $Z$, by reducing it modulo
+the largest binary modulus. The coefficient of $C(P)$ explains
+the need to keep the later count.
+\end{proof}
+
+In a group, the rotation at block $i$ may read the preceding blocks
+and the exterior. Every later block starts at or after $b_i$.
+Thus the rotation is independent of the arrangement in the later
+blocks. Exterior bits between the block and its cut do contribute.
+
+\begin{lemma}[Joint estimate in a group]\label{lem:ordered}
+Fix a group with total count $n$ and all block densities in
+$[1/4,3/4]$. Use the matchings above with
+$K=2C_0/\delta$. Denote expectation within this group by
+$\mathbb E_g$. For any real function $|f|\le1$ of the entire tuple
+of observations,
+\begin{equation}\label{eq:group-law}
+ \left|\mathbb E_g[f\one_{\arctest}]-w\mathbb E_g f\right|
+ \le w\left(\prod_{i=1}^r(1+C d_i^{-A_0})-1\right).
+\end{equation}
+The bound holds for $w\ge2^{-cn}$ with $c>0$ sufficiently small.
+It allows a fixed exterior translation of the numerator.
+\end{lemma}
+\begin{proof}
+At the $i$th cut both $a+h'_i$ and $p=b_i-u_i-d_i$ are at most
+$2C_0 n$. Moreover $w_i\ge w\ge2^{-vd_i}$ for $c\le v\delta$.
+Fix the observations $t_1,\ldots,t_r$. By Lemma~\ref{lem:group}
+the blocks remain independent under this separate conditioning.
+Integrate the last one first. Given all the earlier strings, its
+conditional probability lies within $w_r e_r(t_r)$ of $w_r$.
+If the relative error for the earlier joint probability is
+bounded by $D'$, adjoining this test gives an error at most
+$D'+e_r(t_r)(1+D')$. Induction gives the bound
+$\prod_i(1+e_i(t_i))-1$. Taking absolute values after conditioning
+and using $|f|\le1$ gives
+\[
+ \left|\mathbb E_g[f\one_{\arctest}]-w\mathbb E_g f\right|
+ \le w\,\mathbb E_g\left[\prod_i(1+e_i(t_i))-1\right].
+\]
+The observations are independent across the blocks. Factoring
+the expectation of the product and using the mean error bounds
+proves \eqref{eq:group-law}.
+\end{proof}
+
+\subsection{Returning to the original word}
+
+Two words belong to the same orbit if they agree on the exterior,
+the block counts and all observations. Independent exchanges of
+mixed pairs give all words in the orbit.
+
+\begin{theorem}[A common matching for all selections]\label{thm:groups}
+For every fixed $A_0>0$ there are $c>0$ and a choice of the
+matchings, indexed by block length and count only, with the
+following property. Let $\mathcal G_0$ be any union of their orbits
+supported on central block counts and $P_S=n$.
+For $w\ge 2^{-cn}$ and all sufficiently large $n$,
+\begin{equation}\label{eq:raw-law}
+ \big|\PP(\mathcal G_0\cap\arctest)-w\PP(\mathcal G_0)\big|
+       \ll_{\alpha,\delta,C_0,A_0} w n^{-A_0}.
+\end{equation}
+The same family works for all such unions, even those defined
+after inspecting the orbits.
+\end{theorem}
+\begin{proof}
+In a group use the indicator of $\mathcal G_0$ in
+Lemma~\ref{lem:ordered}. Multiply by \eqref{eq:groupmass} and
+sum. The masses sum to at most one, $r$ is bounded and every
+$d_i\ge\delta n$.
+
+For clarity we give the equivalent induction directly on the
+independent bits. It records the two facts needed when the selection
+reads several blocks. At an intermediate step use the numerator
+$Z+3^{c'}C(P)$ and total exponent $k(P)+c'+h'_i$. Removing a
+fixed trailing string $Y$ after $P$ changes the two exterior
+parameters to
+\[
+       c'+k(Y),\qquad Z+2^{d(P)}3^{c'}C(Y).
+\]
+Integrating over $Y$ therefore costs no error. When the removed
+string is the last free block, the second summand is invisible to
+all the earlier cuts. At each fixed past and last count the
+section of the selection is constant on the observed fibres of
+that block. By \eqref{eq:single} its tested mass differs from its
+mass times the last width by at most $p_d(s)w_r\varepsilon$,
+where $\varepsilon$ bounds the mean error in every block.
+This cost is needed only for central past blocks passing all
+earlier tests. Their probability, averaged over the last count,
+is at most $\prod_{i<r}w_i(1+\varepsilon)^{r-1}$ by induction.
+For the main term fix the whole last block. The section on the
+past is again invariant, so the induction applies once more.
+Writing $E_r$ for the error divided by the volume gives
+\[
+ E_0=0,\qquad E_r\le E_{r-1}+\varepsilon(1+\varepsilon)^{r-1}.
+\]
+This yields $(1+\varepsilon)^r-1$. In both proofs, division by
+the probability of a record or by the probability of $P_S=n$
+is unnecessary.
+\end{proof}
+
+If a further deterministic reserve of length proportional to $n$
+is required to contain a specified minimum number of ones below
+its mean by a fixed multiple of $n$, its failure has exponentially
+small unconditioned probability. A finite number of these failures
+and the noncentral block counts of Lemma~\ref{lem:group} cost
+$O(wn^{-A_0})$ after decreasing $c$. In Section~\ref{sec:proxy}
+we use $A_0=8$.
+
+\subsection{A short initial string at a Bellman threshold}
+
+We will also need a small interval estimate for a different
+coordinate. It uses the full initial string and holds before any
+record selection.
+
+\begin{lemma}[A thin interval at a table value]\label{lem:thin}
+Let $0\le k\le S$, $k+m\le n$, and let $I$ be any real interval
+of length less than $3^{-k}$. For arbitrary $t\in\R$,
+\[
+ \PP\{P_S=n,\ \eps_0=1,\ T_A-t-H_m(y)/G(A)\in I\}
+ \le \pi^k .
+\]
+Here $y$ is any odd endpoint realizing the word. The same bound
+holds if a further event is imposed inside the braces.
+\end{lemma}
+\begin{proof}
+Write the input as $XY$ with $d(X)=k$ and fix $Y$.
+A possible $X$ has $s=n-k(Y)$ ones. In particular $k(Y)\ge m$.
+For each realization the affine equation on $Y$ gives
+$2^{S-k}y\equiv C(Y)\pmod{3^m}$. Hence $H_m(y)$ is fixed by
+periodicity. The total gain is fixed too. Now
+\[
+ T_{XY}=3^{-s}\big(C(X)+2^kT_Y\big).
+\]
+Distinct possible prefixes have distinct integer numerators by
+Lemma~\ref{lem:code}, and their values of $T_{XY}$ are separated by
+at least $3^{-s}\ge3^{-k}$. At most one prefix works. Its original
+mass is $\pi^s(1-\pi)^{k-s}\le\pi^k$. Sum over $Y$ under the
+unconditioned product law.
+\end{proof}
+
+\section{An invariant comparison event}\label{sec:proxy}
+
+Let $\realset$ be the event in the length-$S$ bit space that the
+first bit is one, $P_S=n$ and the resulting gap word belongs to $R_n(t)$.
+Here $0\le t\le1/3$. We keep the indicators of both bit conditions
+in every comparison. Throughout Sections~\ref{sec:proxy}--\ref{sec:align},
+estimates involving the prescribed cell are for sufficiently large
+$n$ and $w\ge2^{-cn}$, with $c=c(\alpha,C_0)>0$ sufficiently small,
+unless a different precision is specified. We may decrease $c$
+without changing the matching.
+
+\begin{theorem}[Selection in a prescribed cell]\label{thm:V}
+There is $c=c(\alpha,C_0)>0$ such that, for $w\ge 2^{-cn}$ and all sufficiently
+large $n$, the invariant event $\comp$ constructed below satisfies
+\begin{equation*}\tag{V}\label{eq:V}
+ \PP((\realset\dif\comp)\cap\arctest)
+        +w\PP(\realset\dif\comp)\ll w\,\rate .
+\end{equation*}
+The same pairs work for the comparison on the cell and on the
+whole space. Moreover
+\begin{equation}\label{eq:proxy-law}
+ \big|\PP(\comp\cap\arctest)-w\PP(\comp)\big|\ll w n^{-8}.
+\end{equation}
+The constants are uniform in the margin and the tests.
+\end{theorem}
+
+For example, the bits $10101$ encode $(2,2,1)$, a record.
+With positions numbered from zero, exchanging the $10$ at $2,3$ gives $10011$,
+which fails already at the first gap. Indeed its first intercept is
+$1/8$. Thus a conditional estimate on invariant observations requires
+a comparison before it can be applied to the record event.
+
+\subsection{The protected parts of the word}
+
+Use the integer scales
+\[
+ m=\lfloor\alpha n/100\rfloor,\qquad
+ J=\lfloor m/10\rfloor,\qquad t_1=\lfloor m/2\rfloor.
+\]
+Here $t_1$ counts shortcut bits and $m,J$ count gaps. In
+Sections~\ref{sec:proxy}--\ref{sec:align} the local parameter $m$
+specifies how many gaps to protect. We return to the notation for
+future strings in Section~\ref{sec:starts}. Choose
+\begin{equation}\label{eq:scales}
+ B=K_B\log n,\qquad T_0=K_T\log n,\qquad
+ R_0=K_R\log n,\qquad U_0=K_U\log n.
+\end{equation}
+Choose the four positive constants sufficiently large in this order.
+
+Take a block of length $p=\lfloor\alpha n/4\rfloor$ starting at
+$l_{i-1}+\lceil(l_i-l_{i-1})/3\rceil$ for each $i$. For large $n$
+it lies in the middle third of $[l_{i-1},l_i)$. The first and last
+$p$ bits of the full string lie outside the blocks. Reserve them. Call a
+group regular if every block has density of ones in $[1/4,3/4]$,
+the first reserve has at least $m+1$ ones, and the last has at least
+$m$. The grouped data are the external letters and the count in each
+block. By the independent bit law the mass of irregular groups is
+$O(e^{-\kappa n})$ for some $\kappa>0$. Use the same reserves if
+there are no tests. Use the common family of matchings in
+Theorem~\ref{thm:groups} with $A_0=8$. Observe the count on each
+matched pair and the value of every unpaired letter. An orbit consists of all words
+giving this observation in the group. On a regular orbit with first
+bit one and total count $n$, the first and last $m$ gaps are fixed.
+
+For a word in such an orbit let $\underline W_j$ be the
+minimum of $W_j$ over its orbit. Each one in increasing order moves
+by at most one bit. Hence
+\begin{equation}\label{eq:movement}
+ 0\le W_j-\underline W_j\le\log2,\qquad
+ \tfrac14 h_j(A)\le h_j(A')\le4h_j(A)
+\end{equation}
+for any two words in the orbit. Indeed, in \eqref{eq:path} the
+gain at the $j$th gap endpoint and each summand in the normalized
+intercept change by factors between $1/2$ and $2$. Write
+\[
+ T^\partial=\frac13\left(\sum_{0\le j<m}e^{-W_j}
+                      +\sum_{n-m\le j<n} e^{-W_j}\right).
+\]
+The last $m$ gaps and $S$ determine the positions $S_{n-m},\ldots,S_n$.
+Both sums are consequently fixed on the orbit. The final sum can
+matter even for a long positive excursion since the terminal height
+is bounded. The endpoint class modulo $3^m$ is fixed
+by the final $m$ gaps by Lemma~\ref{lem:code}.
+
+\begin{definition}[The comparison event]\label{def:proxy}
+The event $\comp$ requires a regular group, first bit one,
+$P_S=n$, and the following three conditions.
+\begin{enumerate}
+\item $A|_m$ belongs to $R_m(t)$.
+\item $\underline W_j\ge-B$ for $0\le j\le n$ and
+$\underline W_j\ge U_0$ for $J\le j\le n-m$.
+\item $T^\partial-t-H_m(y)/G(A)>2e^{-T_0}$.
+\end{enumerate}
+\end{definition}
+Every condition is constant on the orbit. In particular, the first
+condition refers to the endpoint of the prefix, while the third uses
+the endpoint of the entire word. Theorem~\ref{thm:groups} now gives
+\eqref{eq:proxy-law}. Under the second condition,
+\begin{equation}\label{eq:trunc}
+ 0\le T_A-T^\partial\le n e^{-U_0}/3=o(e^{-T_0}).
+\end{equation}
+
+\subsection{True records excluded by the comparison}
+
+\begin{lemma}[Missed records]\label{lem:miss}
+Under the hypotheses of Theorem~\ref{thm:V} one has
+\[
+ \PP((\realset\setminus\comp)\cap\arctest)
+     +w\PP(\realset\setminus\comp)\ll w\,\rate.
+\]
+\end{lemma}
+\begin{proof}
+An irregular group costs $O(wn^{-8})$ after decreasing $c$.
+On regular groups take the union of the orbits meeting each missed
+event. Each such union is invariant, so Theorem~\ref{thm:groups}
+bounds its tested mass by $w$ times its mass plus $O(wn^{-8})$.
+We estimate the enlarged events without any test. All words in the
+union have $h_j\ge1/16$ at each positive gap endpoint by
+Lemma~\ref{lem:prefix} and \eqref{eq:movement}.
+
+At any fixed bit time only a pair straddling the cut can affect
+the cumulative count. Hence $L_i$ changes by at most one throughout
+an orbit. Charge first all orbits containing a word with some
+$V_i<-B$. Every member then has a minimum below $-B+\log3$.
+The intercept is smallest within each gap at its right endpoint,
+among the positive times after reading the initial one of that gap.
+Theorem~\ref{lem:weak} thus gives $O_D(e^{-\eta B}a_S^*)$ for this
+charge, at most $O(n^{-3})$ for large $K_B$.
+
+If the middle barrier fails on any remaining orbit, its witnessing
+gap endpoint is at a bit time $i$ with $J\le i\le S-m$.
+All members satisfy $L_i\le U_0/\log3+1$ at that same time.
+Put $R=B/\log3$, $W=U_0/\log3+1$ and $y=n-S\pi$.
+For each $0\le z=R+L_i\le R+W$, the prefix has mass at most
+$C_*(R+1)(z+2)a_i^*$ by Lemma~\ref{lem:plain}.
+The suffix starts at translated height $z$ and ends at $R+y$.
+Its admissible mass is at most $C_*(z+1)(R+y+2)a_{S-i}^*$
+if $R+y\ge0$, and zero otherwise. The prefix and suffix use
+disjoint bits. There are at most $R+W+1$ possible values of $z$.
+Since $|y|$ is bounded and $J,m$ are proportional to $n$, the
+total is bounded by
+\begin{equation}\label{eq:middle}
+ C_D(1+B)^2(1+B+U_0)^3 (S+1)a_J^*a_m^*
+       \ll_{D,\alpha}\rate .
+\end{equation}
+
+Condition 1 holds for every true record. If only condition 3 fails,
+then $M(A)\ge tG(A)+H_m(y)$ for the true record. In view of
+\eqref{eq:trunc}, on its entire orbit we have
+\[
+      -e^{-T_0}\le T_A-t-H_m(y)/G(A)\le 3e^{-T_0}.
+\]
+Apply Lemma~\ref{lem:thin} with $k=\lfloor T_0/(2\log3)\rfloor$.
+For large $n$ we have $k+m\le n$ and $4e^{-T_0}<3^{-k}$.
+The mass of the enlarged event is at most $\pi^k=O(n^{-3})$
+on choosing $K_T$ sufficiently large. We impose no record
+condition when estimating this interval probability.
+In particular, the tested mass plus $w$ times the untested mass
+of the missed records is
+\[
+ \ll_{D,\alpha,C_0} e^{-c_1 n}
+  +w\left(n^{-8}+e^{-\eta B}a_S^*+\pi^k+
+   (1+B)^2(1+B+U_0)^3(S+1)a_J^*a_m^*\right)
+\]
+for some $c_1>0$. Decreasing $c$ absorbs the first term and
+proves the assertion.
+\end{proof}
+
+\subsection{A suffix of a shortest veto}
+
+\begin{lemma}[A suffix with sufficient gain]\label{lem:veto}
+For $A\in\comp\setminus\realset$ fix any odd realization and
+choose a shortest veto $D'$ at its endpoint.
+It has a suffix $D_1$ of length $k=n-\ell>m$ such that
+\begin{equation}\label{eq:found}
+ \frac{G(D_1)}{G(A)}\ge \beta_\ell=\frac{e^{-T_0}}{(1+\ell)^2},
+ \qquad M(D_1)\le M(A)+G(D_1)/3.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By condition 3, every history of length at most $m$ has intercept
+less than $M(A)-tG(A)-2e^{-T_0}G(A)$. Thus $\len{D'}>m$.
+From its final $m$ gaps to the full veto the intercept increases by
+more than $2e^{-T_0}G(A)$, also in the equal-depth case of
+\eqref{eq:veto}. Prepending one gap increases the intercept by
+one third of the gain of the new suffix. Write $H=e^{-T_0}G(A)$.
+If all suffixes of length $k>m$ had gain less than
+$H/(1+n-k)^2$, each increment, with $d=1+n-k$, would be
+less than $H/(3d^2)\le H/d-H/(d+1)$. The sum would be at
+most $H$. Thus at least one suffix has the first property.
+Removing its first gap leaves a proper suffix of $D'$ which cannot
+veto $A$ by minimality. This gives the second property.
+\end{proof}
+We retain $D'$ for a later cancellation argument. The suffix $D_1$
+need not itself veto the candidate.
+
+\section{Replacing histories of equal depth}\label{sec:depth}
+
+We bound $\comp\setminus\realset$ in two steps. The first
+replacement compares words with the same number of gaps. The second
+compares strings of the same duration. These yield different
+likelihood ratios, both needed below.
+
+\subsection{The signed displacement}
+
+Fix a witness as in Lemma~\ref{lem:veto}. Write $A=PV$ with
+$\len P=\ell$, $\len V=\len{D_1}=k$. Use the realization $X$
+fixed when choosing the veto, put $x'=U^\ell X$, and let $z$
+start the path $D_1$ to the same $y$.
+Put
+\[
+ r_0=d(V)-d(D_1),\qquad
+ \Delta=T_V-2^{r_0}T_{D_1}.
+\]
+We use $r_0$ for a signed time difference and $r$ for the number of
+tests. As the next identity shows, $\Delta$ is a dyadic rational
+and need not be integral when $r_0<0$. For $P$ empty take
+$S_\ell=W_\ell=0$.
+
+\begin{lemma}[The first displacement]\label{lem:offset}
+One has
+\begin{align}
+ G(D_1)/G(A)&=2^{r_0}e^{-W_\ell}, &
+ \Delta&=2^{r_0}z-x', \label{eq:delta}\\
+ C(A)&=3^kC(P)+2^{S_\ell}\big(2^{r_0}C(D_1)+3^k\Delta\big),
+      \label{eq:first-image}\\
+ \len\Delta&\le 2^{r_0}\left(n e^B/(3\beta_\ell)+1/3\right).
+      \label{eq:delta-size}
+\end{align}
+For fixed $P,D_1,r_0,\Delta$ there is at most one $A$.
+\end{lemma}
+
+\begin{proof}
+The two gains of the tails have ratio $2^{r_0}$. Equate their
+outputs and use \eqref{eq:conc} to get the first two lines.
+The global barrier gives $T_A\le n e^B/3$. In fact, each of the
+$n$ odd steps contributes at most $e^B/3$ to $T_A$. Both $T_V$
+and $2^{r_0}T_{D_1}$ are nonnegative. By \eqref{eq:found},
+\[
+ T_V\le e^{W_\ell}T_A,\qquad
+ 2^{r_0}T_{D_1}\le e^{W_\ell}T_A+2^{r_0}/3,\qquad
+ e^{W_\ell}\le 2^{r_0}/\beta_\ell .
+\]
+The absolute difference is bounded by the larger term. The data determine $d(V)$ and $C(V)$,
+hence $V$ by Lemma~\ref{lem:code}.
+\end{proof}
+
+\subsection{A large shortening pays for its displacement}
+
+\begin{proposition}[Large shortening]\label{prop:long}
+Under the hypotheses of Theorem~\ref{thm:V}, for sufficiently large
+$K_R$, the mass of candidates in
+$\comp\setminus\realset$ with a witness satisfying $r_0\ge R_0$
+and passing $\arctest$ is $O(wn^{-3})$. Omitting $\arctest$ gives
+$O(n^{-3})$.
+\end{proposition}
+\begin{proof}
+Put
+\[
+ L_0=\lceil R_0\rceil,\qquad
+ D_*=\left\lceil\frac{S e^{B+T_0}(1+n)^2}{3}+\frac13\right\rceil,
+ \qquad \chi=2(1-\pi)=2^{1-p_*}<1 .
+\]
+Suppose that $f\ge0$ is an integer with $L_0+f\le\alpha n/4$
+and $\chi^f\le w$. We claim the tested mass is at most
+\begin{equation}\label{eq:long-cost}
+ 3^r w\,\mathcal L,\qquad
+ \mathcal L=(S+1)^2(n+1)(2D_*+1)\chi^{L_0}.
+\end{equation}
+For $r_0\ge L_0$, $\Delta$ is integral. By \eqref{eq:delta-size},
+$n\le S$ and $\beta_\ell^{-1}\le e^{T_0}(1+n)^2$, its absolute
+value is at most $2^{r_0}D_*$. The exact ratio is
+\begin{equation}\label{eq:first-ratio}
+ \frac{\PP(V)}{\PP(D_1)}
+       =(1-\pi)^{r_0}=2^{-p_*r_0}.
+\end{equation}
+Fix $S_\ell,k,r_0,\Delta$. Each pair $P,D_1$ has at most one
+preimage by Lemma~\ref{lem:offset}. Enlarge the image to independent
+bit strings of the given durations and counts, retaining only the
+tests in \eqref{eq:first-image}. In particular we can drop both
+first-letter conditions.
+
+Suppose first $r_0\le\alpha n/4$. Place $r_0$ zeros between $P$
+and $D_1$. These zeros specify positions in the numerator and carry
+no sampling weight. Put $z_0=S_\ell+r_0$. Let $j$ be the largest
+index with $l_j\le z_0+\alpha n/4$, taking $j=0$ if there is no
+such positive index. Split $D_1=Q_0Q_1$ in bits, with $Q_1$ starting
+at $u=\max(z_0,l_j)$. The early cuts $1,\ldots,j$, clipped again
+at $S_\ell$, have successive gaps at least $\alpha n/2$.
+Indeed the extra clipping removes at most $r_0+\alpha n/4$ from
+the last gap. For the late cuts the first gap from $u$ is at least
+$\alpha n/4$, by the threshold if $u=z_0$ and by separation otherwise.
+Every early $b_i$ is at most $u$ unless $Q_1$ is empty.
+In that exceptional case its numerator is zero.
+
+Fix $Q_0$. The required count $t=k-k(Q_0)$ of $Q_1$ is now known.
+Discard infeasible counts. The old numerator becomes
+\[
+ 3^k C(P)+2^u C(Q_1)+W,\qquad
+ W=2^{S_\ell}3^k\Delta+2^{z_0}3^t C(Q_0).
+\]
+For each $P$, apply Lemma~\ref{lem:peel} below to $Q_1$ with
+preceding count $\ell+k(Q_0)$. This costs at most
+$3^{r-j}\prod_{i>j}w_i$. Early tests are independent of $Q_1$
+at the prescribed count, since $2^u C(Q_1)$ vanishes modulo
+their moduli. Apply the same lemma to $P$ with later count $k$
+and exterior $W$, at cost $3^j\prod_{i\le j}w_i$. These estimates
+include the prescribed counts. Averaging over $Q_0$ gives $3^r w$.
+
+Summing \eqref{eq:first-ratio} over at most $2^{r_0}(2D_*+1)$
+displacements now costs at most $(2D_*+1)\chi^{r_0}$ times
+the image bound. If $r_0>\alpha n/4$, discard all tests on the image
+and use $\chi^{r_0}\le\chi^{L_0}\chi^f\le\chi^{L_0}w$.
+A union over $S_\ell,r_0,k$ proves \eqref{eq:long-cost}.
+With no tests the same calculation gives $\mathcal L$.
+
+Take $f=\lfloor\alpha n/8\rfloor$ and decrease $c$ so that
+$c<(p_*-1)\alpha/8$. Both conditions on $f$ then hold for large
+$n$. Since $S=O(n)$, it suffices to choose
+$K_R(p_*-1)\log2>9+K_B+K_T$.
+\end{proof}
+
+\begin{corollary}[An early cut]\label{cor:short}
+Choose $K_U>K_R\log2+K_T+4$. For every remaining witness,
+\[
+      \ell<J,\qquad \len{r_0}=O(\log n),\qquad
+      S_\ell\le \rho\ell+B/\log2 .
+\]
+\end{corollary}
+\begin{proof}
+The gain inequality gives
+$r_0\log2\ge W_\ell-T_0-2\log(1+\ell)$.
+Use $W_\ell\ge-B$ for the lower bound on $r_0$. Since $k>m$,
+any $\ell\ge J$ would satisfy $W_\ell\ge U_0$ and force
+$r_0>R_0$. The final inequality follows from $W_\ell\ge-B$.
+\end{proof}
+
+Although the time difference is now logarithmic, the discarded
+prefix can still have length proportional to $n$. The next step
+will avoid enumerating that prefix.
+
+\section{Aligning the two paths}\label{sec:align}
+
+\subsection{A local initial state}
+
+For the remaining witnesses of Corollary~\ref{cor:short} define
+\[
+ d=1+(r_0)_+,\quad e=1+(-r_0)_+,\quad u=S_\ell+r_0,\quad
+ s=S_\ell+d=u+e .
+\]
+The two paths start at $x'$ and $z$ in \eqref{eq:delta}. We read
+$d$ and $e$ bits, respectively, starting at the two tails. Both fixed initial ones are then in the past.
+These pieces exist since $k=n-\ell$ and $d+e=O(\log n)$.
+We have $s\le\rho J+O(\log n)$ and $t_1-s\gg_\alpha n$.
+Write $X_\tau=T^\tau X$ and $Z_\tau=T^{\tau-u}z$ for $s\le\tau\le S$.
+Thus $X_S=Z_S=y$ even when $u$ is negative.
+
+\begin{lemma}[A polynomial list of initial states]\label{lem:initial}
+Let $i,j$ count the ones in the two pieces of length $d,e$, with
+numerators $C_x,C_z$. The tuple $(s,i,j,B_s)$ with
+$B_s=3^i Z_s-3^j X_s$ belongs to a deterministic set of at most
+$n^{O(1)}$ integer tuples.
+\end{lemma}
+\begin{proof}
+Put $E_0=2^d z-2^e x'=2^e\Delta$. The affine identities give
+\begin{equation}\label{eq:aligned}
+ 2^{d+e}B_s=3^{i+j}E_0+3^i2^d C_z-3^j2^e C_x.
+\end{equation}
+The numerator of any string of length $d$ is at most $3^d-2^d$,
+by induction on the last bit. Hence
+$\len{B_s}\le3^{d+e}(\len{E_0}+2)$. By \eqref{eq:delta-size}
+and Corollary~\ref{cor:short}, $\len{E_0}\le n^{O(1)}$.
+For example, for integer bounds $d+e\le J_*$ and $|E_0|\le R_*$,
+take the whole box with at most
+\[
+ (t_1+1)(J_*+1)^2\big(2\cdot3^{J_*}(R_*+2)+1\big)
+\]
+entries. We can choose $J_*=O(\log n)$ and $R_*=n^{O(1)}$.
+With $L_0,D_*$ as in
+Section~\ref{sec:depth}, choose the least integer $E_*$ such that
+\[
+ 2^{E_*}\ge 2^{L_0}e^{B+T_0}(1+n)^2,
+ \qquad J_*=L_0+E_*,\qquad R_*=2^{L_0}D_* .
+\]
+Indeed $d\le L_0$ and $2^e=2^{d-r_0}\le 2^{E_*}$ by
+\eqref{eq:found} and $W_\ell\ge-B$. Also
+$|E_0|\le 2^dD_*$. In this enumeration the discarded prefix enters only through
+its duration. In particular we never enumerate its possible strings.
+\end{proof}
+
+\subsection{A predictable process}
+
+Weaver~\cite[Section 6 and Appendix A]{saved} uses predictability
+on the two aligned paths to study earlier arrivals from smaller
+starts. In particular, few disagreements leave a long common block,
+with different consequences for equal and unequal counts of ones.
+Here we use the unrestricted law on the first string alone. Many
+disagreements will give a surplus of ones in the remaining part
+of the other string. We will use this surplus while imposing
+the digit tests on the original word.
+
+Fix a tuple in this set. Under the reference law the first path uses independent
+$\Ber(\pi)$ bits from time $s$. No validity or coalescence
+condition is imposed in defining the update. Set $v_s=j-i$ and $\beta_s=B_s/3^i$.
+Use the ring $\Z[1/3]$ for the offsets. At each time $\tau$, the
+second bit $\eps'$ equals the first bit $\eps$ if $\beta_\tau$
+is even in this ring, and equals $1-\eps$ otherwise. Update by
+\begin{equation}\label{eq:predict}
+ v'=v+\eps'-\eps,\qquad
+ 2\beta'=3^{\eps'}\beta+\eps'-3^{v'}\eps .
+\end{equation}
+The right side reduces to zero modulo two. Thus the recurrence is
+defined on the whole independent bit space. In particular the
+decision to count a mismatch precedes the reading of $\eps$.
+
+For actual paths this gives $Z_\tau=3^{v_\tau}X_\tau+\beta_\tau$.
+Equivalently, increment $i,j$ by $\eps,\eps'$ at each step and store
+$B=3^iZ_\tau-3^jX_\tau$. Its update is
+\[
+ 2B'=3^{\eps+\eps'}B+3^{i+\eps}\eps'-3^{j+\eps'}\eps .
+\]
+The integer form gives the same parity decision without dividing by
+powers of three. With $a(\tau)$ and $a'(\tau-u)$ the cumulative
+counts from $X$ and $z$, respectively,
+\begin{equation}\label{eq:countshift}
+ v_\tau=\ell+a'(\tau-u)-a(\tau).
+\end{equation}
+
+\begin{lemma}[Cancellation]\label{lem:absorb}
+For any actual witness for $A\in\comp\setminus\realset$,
+$X_\tau\ne Z_\tau$ at every aligned time $s\le\tau\le S_m$.
+This includes even states and in particular excludes
+$(v,\beta)=(0,0)$ by time $t_1$.
+\end{lemma}
+\begin{proof}
+Suppose the two states agree. Their remaining durations agree, so
+determinism carries the equality forward to time $S_m$. At this
+time the common state is odd. The suffix from there to $y$
+contains exactly $n-m$ odd steps and has the same gap word on
+both paths. In particular, the suffix lies entirely inside $D_1$.
+
+Write $D'=D_0'D_1$ for the \emph{full} veto. The head $D_0'$ must
+be restored before we cancel the common suffix. The path obtained
+by concatenation is the path of $D'$ itself. Indeed the starting
+integer is the same, and two odd stopping times of a given orbit
+with the same number of preceding odd steps coincide. Otherwise
+the earlier odd time would contribute another odd step. This
+argument identifies the intercept even when a path is initially
+specified only by its starting value, depth and endpoint.
+
+Cancellation leaves a history to the endpoint of $A|_m$ of depth
+$\len{D'}-(n-m)$, between zero and $m$. The remaining history
+is shorter than $A|_m$ precisely when $D'$ was shorter than $A$.
+The common suffix has positive gain. Removing it divides the
+intercept difference and the reference gain by this same number.
+Thus both the strict and weak comparisons in \eqref{eq:veto}
+retain their respective signs. This contradicts condition 1
+of Definition~\ref{def:proxy}.
+\end{proof}
+
+\begin{lemma}[Drift before the first test]\label{lem:drift}
+There are constants $c_2,c_3>0$ and an event $\mathcal A$
+depending only on the first $t_1$ bits such that
+\[
+ \PP(\mathcal A)\le 3\exp(-c_3n^{1/3}),\qquad
+ v_{t_1}\le -c_2 n^{1/3}\quad\text{outside }\mathcal A
+\]
+for every remaining actual witness. The same prefix event works
+for all durations in the prescribed window and all margins.
+\end{lemma}
+\begin{proof}
+Put $h=n^{1/3}$, $\delta_*=\alpha/5000$, and $\sigma=\delta_*/100$.
+Use
+\[
+   q=\lceil h\rceil,\qquad a_*=\sigma/h,\qquad
+   b=\lceil20\sigma h^2\rceil .
+\]
+We take one candidate box for all $S$, using $3n$ in place of $S$
+in the bound defining $D_*$. Thus $J_*=O(\log n)$ and
+$N_0$, the size of the box, is polynomially bounded. Every actual
+start satisfies $s\le2J+O(\log n)$ and $s+qb\le t_1$ since
+$qb\le\delta_* n$ and $t_1-2J\ge 2\delta_* n$ for large $n$.
+Discard the event
+\[
+ \max_{\tau\le t_1}|P_\tau-\pi\tau|>4a_* t_1 .
+\]
+By the exponential moment bound for independent bits and a union
+over times, its probability is at most
+$2(t_1+1)\exp(-2a_*^2 t_1)$. On the remaining paths
+$V_\tau\le4a_*t_1\log3$ up to time $t_1$.
+
+Fix one candidate tuple and let $N$ count the mismatches in
+$[s,t_1)$. If $N<q$, at least one of the first $q$ disjoint
+$b$-bit intervals is free of mismatches. At its beginning $\tau$
+we have $|v_\tau|\le J_*+q$, since each mismatch changes $v$
+by one. During this interval $v$ is constant.
+
+Suppose $v_\tau=0$. The two remaining strings have the same
+duration and, by \eqref{eq:countshift}, the same number of ones.
+Write $g$ for their common gain. Their intercepts are nonnegative
+and bounded above by $M(A)$ and $M(D_1)$, respectively, since
+omitting an initial part removes a nonnegative contribution.
+Thus $gX_\tau$ and $gZ_\tau$ both lie in
+$[y-\max(M(A),M(D_1)),y]$. Using $G(A)=e^{V_\tau}g$,
+\eqref{eq:found} and \eqref{eq:delta} gives
+\begin{equation}\label{eq:beta-growth}
+ |Z_\tau-X_\tau|
+ \le e^{V_\tau}\left(\frac{S e^B}{3}+\frac{2^{L_0}e^B}{3}\right)
+ < 2^b .
+\end{equation}
+Indeed $t_1\le n$ gives a logarithmic upper bound
+$4\sigma h^2\log3+O(\log n)$ for the middle expression,
+whereas $b\log2\ge20\sigma h^2\log2$. The common $b$ bits
+force $2^b\mid Z_\tau-X_\tau$ by Lemma~\ref{lem:code}. Equality
+of the states now contradicts Lemma~\ref{lem:absorb}. This use of
+the common endpoint needs no estimate on the intervening offsets.
+
+For $v\ne0$, fix the past up to $\tau$ before examining the run.
+An actual witness requires
+\[
+          (3^v-1)X_\tau+\beta_\tau\equiv0\pmod{2^b}.
+\]
+All powers of three in the denominator are units. Multiplication
+by $3^{\max(-v,0)}$ makes the coefficient of $X_\tau$ a nonzero
+integer of absolute value $c_v=3^{|v|}-1$. For any two
+solutions their difference times $c_v$ vanishes modulo $2^b$.
+For $0\le x<2^b$ among these solutions the values
+$\lfloor c_v x/2^b\rfloor$ are distinct, so at most $c_v$ input
+classes are possible. Each class imposes one $b$-bit string by
+Lemma~\ref{lem:code},
+of probability at most $\pi^b$. In forming the exceptional event use
+only pasts with $0<|v_\tau|\le J_*+q$ and the listed permissible
+$b$-bit strings. There is no conditioning on the ultimate value of
+$N$. A union over starts costs at most
+$(t_1+1)3^{J_*+q}\pi^b$ per tuple.
+
+For the other case put $\gamma=(2\pi-1)/4$ and
+$\xi=(1-\pi)e^\gamma+\pi e^{-\gamma}<1$. Indeed,
+$e^x\le1+x+2x^2$ for $|x|\le1/2$ gives $\xi\le1-2\gamma^2$.
+At a mismatch the increment in $v$ is $1$ on a zero and $-1$
+on a one. The one-step conditional mean gives
+\begin{equation}\label{eq:drift}
+ \EE\left[e^{\gamma(v_{t_1}-v_s)}\xi^{-N}\right]=1,\qquad
+ \PP\{N\ge q,\ v_{t_1}-v_s\ge-L\}\le e^{\gamma L}\xi^q .
+\end{equation}
+Take the union over all $N_0$ tuples. If we require
+$q_0$ extra ones on the remaining path, the large-mismatch exception
+for each tuple costs at most $e^{\gamma(q_0+J_*)}\xi^q$ by
+\eqref{eq:drift}, since $|v_s|\le J_*$. Thus the full prefix exception for a target
+$q_0$ has the finite upper bound
+\begin{align}
+ \PP(\mathcal A)&\le \mathcal H+
+       N_0 e^{\gamma(q_0+J_*)}\xi^q,\label{eq:prefix-cost}\\
+ \mathcal H&=2(t_1+1)e^{-2a_*^2 t_1}
+       +N_0(t_1+1)3^{J_*+q}\pi^b .\notag
+\end{align}
+To finish, set
+\[
+ d_*=-\tfrac14\log\xi,\qquad c_2=d_*/\gamma,\qquad
+ c_3=\min(d_*,\sigma^2\delta_*),\qquad q_0=\lceil c_2h\rceil .
+\]
+The three terms above are each at most $e^{-c_3 h}$ for large $n$.
+For the height alarm use $t_1\ge\delta_* n$ to bound its logarithm
+by $-2\sigma^2\delta_*h+O(\log n)$. For a run off the diagonal
+the logarithm is at most $20\sigma h^2\log\pi+O(h+\log n)$.
+For the drift exception it is at most $-3d_* h+O(\log n)$.
+Every start and every tuple was included before testing for a
+witness, which gives the asserted uniformity.
+\end{proof}
+
+\subsection{A terminal segment estimate with all earlier cuts retained}
+
+We give a separate upper bound on the replacement space. This
+makes explicit how the factor $w$ survives the change in the number
+of ones. The argument uses only the unweighted consequence of
+\cite[Corollary 6.10]{B}. There are no pairs to transport from the
+original word.
+
+\begin{lemma}[Successive removal of terminal segments]\label{lem:peel}
+Suppose $u$ bits have already been read and $u+L\le S$.
+For this lemma clip the cuts at the end of the current string,
+so $\tilde l_i=\min(b_i,u+L)$ and $\tilde l_0=u$. Require
+$\tilde l_i-\tilde l_{i-1}\ge\delta n$ for every $1\le i\le r$,
+where $\delta>0$ is fixed. Let $Y$ be a string of $L$ independent
+$\Ber(\pi)$ bits. For integers $0\le a\le u$, $c'\ge0$, $k\ge0$
+and \emph{any} integer $D'$, we have
+\begin{equation}\label{eq:peel}
+ \PP\left\{\begin{array}{l}
+ k(Y)=k,\quad
+ \Theta_{a+k+c'+h'_i,b_i}
+         (D'+2^u3^{c'}C(Y))\in I_i\\
+ \text{for every }1\le i\le r
+ \end{array}\right\}\le 3^r w .
+\end{equation}
+This holds for $w\ge2^{-cn}$ and all sufficiently large $n$, with
+$c>0$ depending only on $\delta,C_0$. There is no
+lower bound on the probability of $k(Y)=k$.
+\end{lemma}
+
+\begin{proof}
+We can enclose the arcs in closed arcs of the same widths, using
+the whole circle for width one. Reduce $D'$ modulo the largest
+binary modulus, once for all the cuts. For an empty list use the
+bound one. If $b_r<u+L$, first fix the entire string $Z$ after
+$b_r$. Put $s=k(Z)$. If $s>k$ the event is empty. Otherwise its
+tests on the part up to $b_r$ have target count $k-s$ and later
+count $c'+s$. Indeed the contribution of $Z$ itself is a multiple
+of $2^{b_r}$, and all earlier summands acquire the factor $3^s$.
+The resulting bound is uniform in $Z$, so averaging costs nothing.
+
+We can therefore work with the string ending at $u+L$ and last
+cut satisfying $b_r=u+L+p$, $p\ge0$.
+Take $u+m'=b_{r-1}$ if $r>1$ and $m'=0$ otherwise, write
+$Y=PQ$ with $d(P)=m'$, $d(Q)=d=L-m'$, and fix $s=k(Q)$.
+The numerator splits as
+\begin{equation}\label{eq:peel-split}
+  D'+2^u3^{s+c'}C(P)+2^{u+m'}3^{c'}C(Q).
+\end{equation}
+All earlier cuts see the first two terms only. They test $P$ with
+target count $k-s$ and later count $s+c'$. The induction works
+for arbitrary later count, since it cancels from the local
+exponent. We omit $s>k$.
+
+For a fixed $P$ with $k(P)=k-s$, the last coordinate is a translate of
+\[
+ 2^{-d-p}[-3^{-(s+a+k(P)+h'_r)}C(Q)]_{2^{d+p}} .
+\]
+Indeed $2^{u+m'}$ cancels in the binary modulus and $3^{c'}$
+cancels in the ternary power. This identity is exact at a boundary.
+If $d/4\le s\le 3d/4$, the uniform fixed-count estimate in
+\cite[Corollary 6.10]{B} gives conditional probability at most
+$2w_r$, with a free first letter. Its hypotheses follow from
+$d\ge\delta n$, $p\le C_0 n$, $a+k(P)+h'_r\le S+C_0n$ and
+$w_r\ge w\ge2^{-cn}$. Denote $\PP(k(Q)=s)$ by $p_d(s)$.
+For this $P$ the probability including the count is at most
+\[
+        f_d(s)=2w_r p_d(s)+
+          \one_{\{s<d/4\ {\rm or}\ s>3d/4\}}p_d(s).
+\]
+The same bound applies to a noncentral count by discarding the last
+test. By the binomial tail estimate,
+$\sum_s f_d(s)\le2w_r+2\exp(-2d/60^2)\le3w_r$.
+Integrating over $P$ for each $s$ uses the inductive estimate
+$3^{r-1}\prod_{i<r}w_i$. Multiplication and summation give
+\eqref{eq:peel}. The factor $p_d(s)$ was retained until this last sum.
+\end{proof}
+
+\begin{lemma}[An exterior depending on the count]\label{lem:flexible}
+In Lemma~\ref{lem:peel} omit the condition $k(Y)=k$, put
+$k=k(Y)$ in all the coordinates and allow $c'=c'(k)$ and
+$D'=D'(k)$ to be arbitrary functions of this count. The same
+bound $3^r w$ holds.
+\end{lemma}
+\begin{proof}
+We use the same induction, summing only over the final count $s=k(Q)$ at each step. For fixed $P,s$ the two parameters are known. On the earlier
+cuts, for $j=k(P)$ the new functions are
+\[
+       c''(j)=s+c'(j+s),\qquad D''(j)=D'(j+s).
+\]
+These are also the functions obtained when fixing a surplus
+string of count $s$ after the last cut. Thus the earlier problem is
+of the same form with no condition on $j$. Its bound multiplies $f_d(s)$, and the sum over $s$ again
+costs at most $3w_r$.
+\end{proof}
+
+\subsection{The equal-time replacement}
+
+Put $\tau=t_1$, $L=S-\tau$, and write $A$ in bits as $PQ$ with
+$d(P)=\tau$. We now use $a=k(P)$, $k=n-a$. Fix the past $P$ and
+one of the candidate tuples. Read its update to time $\tau$.
+Outside the exceptional event of Lemma~\ref{lem:drift}, a remaining
+actual witness has $g=-v_\tau\ge c_2 n^{1/3}$.
+By \eqref{eq:countshift},
+\[
+       a-g=\ell+a'(\tau-u)\ge0 .
+\]
+The remaining competitor string $Q'$ has length $L$, with $k+g$
+ones. Its first letter can be zero. At the common endpoint,
+\[
+ 3^k X_\tau+C(Q)=3^{k+g}Z_\tau+C(Q').
+\]
+Consequently
+\begin{equation}\label{eq:second-image}
+ C(Q)=C(Q')+H,\quad H=3^{k+g}\beta_\tau,\qquad
+ C(A)=3^k C(P)+2^\tau(H+C(Q')).
+\end{equation}
+Here $H$ is determined by the past and the tuple. If $H$ is not
+integral there is no actual witness. Equivalently, for the integer
+state $(i,j,B_\tau)$ with $i-j=g$, we may compute the displacement
+as $\lfloor3^{k+g}B_\tau/3^i\rfloor$. On every actual pair the
+division is exact.
+
+\begin{proposition}[A replacement of equal duration]\label{prop:second}
+Use the tests and precision of Theorem~\ref{thm:V}.
+Fix a nonnegative integer $q_0$, an event $\mathcal A$ on the
+first $\tau$ bits and $N_0$ candidates. For each candidate let
+$g\in\N$ and $H\in\Z$ be arbitrary functions of these bits.
+Count strings $PQ$ passing \eqref{eq:cell} with $P_S=n$ for which
+$P\in\mathcal A$ or some candidate has $q_0\le g\le a$ and admits
+a string $Q'$ of length $L$ with
+\[
+     k(Q')=k+g,\qquad C(Q)=C(Q')+H .
+\]
+Their total mass is at most
+\begin{equation}\label{eq:budget}
+        3^r w\left(\PP(\mathcal A)+
+                   N_0\left(\frac{1-\pi}{\pi}\right)^{q_0}\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For an exceptional past use Lemma~\ref{lem:peel} on the old tail,
+with $u=\tau$, $a=k(P)$, $c'=0$ and exterior $3^kC(P)$.
+For a fixed past and candidate with feasible counts, the prescribed
+displacement and Lemma~\ref{lem:code} show that each $Q'$ determines at most one
+$Q$. This remains true if a given $Q$ has several witnesses.
+The likelihood ratio is
+\begin{equation}\label{eq:second-ratio}
+ \frac{\PP(Q)}{\PP(Q')}=
+ \frac{\pi^k(1-\pi)^{L-k}}{\pi^{k+g}(1-\pi)^{L-k-g}}
+       =\left(\frac{1-\pi}{\pi}\right)^g .
+\end{equation}
+No stopping bit is charged in either string. In particular $H$ is
+fixed before any of the new tail bits are averaged. After using this
+multiplicity and ratio, enlarge the image to \emph{all} strings
+$Q'$ with $k+g$ ones satisfying the transformed tests.
+Apply Lemma~\ref{lem:peel} with the following data.
+\[
+ u=\tau,\qquad a_{\rm new}=a-g,\qquad k_{\rm new}=k+g,\qquad
+ c'=0,\qquad D'=3^kC(P)+2^\tau H .
+\]
+The total exponent $a_{\rm new}+k_{\rm new}+h'_i=n+h'_i$ is
+unchanged for every cut. The first available gap is at least
+$\alpha n-\tau\ge\alpha n/2$ and every later gap is unchanged.
+Thus the new space costs $3^r w$ uniformly in the signed displacement.
+Sum first against the original probability of the past, then over
+the $N_0$ candidates. Since $\pi>1/2$, this proves \eqref{eq:budget}.
+\end{proof}
+
+\subsection{Completion of the selection estimate}
+
+The two replacements use different samples. In the table the ratio
+is the mass of the old string divided by that of its image.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Section~\ref{sec:depth} & Section~\ref{sec:align}\\
+\midrule
+Strings & $V\longmapsto D_1$ & $Q\longmapsto Q'$\\
+Fixed quantity & $k$ gaps & $L$ bits\\
+Change & $r_0$ fewer bits & $g$ more ones\\
+Ratio & $(1-\pi)^{r_0}$ & $((1-\pi)/\pi)^g$\\
+Data for inversion & $P,r_0,\Delta$ & past and one initial tuple\\
+Where the tests are estimated & $P$ and $Q_1$ & $Q'$ with preceding count $a-g$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Write $\mathcal B$ for the union of the missed records and the
+large shortenings of Proposition~\ref{prop:long}. Suppose the list
+of $N_0$ candidates covers all remaining discrepancies outside the
+prefix event $\mathcal A$, with excess count at least $q_0$.
+Applying \eqref{eq:budget} with the given tests and with an empty list
+bounds the left side of \eqref{eq:V} by
+\begin{equation}\label{eq:finiteV}
+ \PP(\mathcal B\cap\arctest)+w\PP(\mathcal B)
+ + (3^r+1)w\left(\PP(\mathcal A)+N_0((1-\pi)/\pi)^{q_0}\right).
+\end{equation}
+The comparison event and the prefix exception are held fixed in
+both applications. In particular, none of the error terms from a
+change of word is divided by a local count probability.
+More explicitly, the contribution from false positives alone is
+bounded by
+\begin{equation}\label{eq:false-price}
+ (3^r+1)w\left[
+ \mathcal L+\mathcal H+
+ N_0\left(e^{\gamma(q_0+J_*)}\xi^q+
+ ((1-\pi)/\pi)^{q_0}\right)\right].
+\end{equation}
+Indeed, a witness failing the start, duration or displacement
+bounds of Lemma~\ref{lem:initial} has already been counted in
+\eqref{eq:long-cost}. For the others the alternatives are the
+prefix exceptions of \eqref{eq:prefix-cost} and the equal-time
+replacement. All events in this calculation are measured on the
+original bit space.
+
+\begin{proof}[Proof of Theorem~\ref{thm:V}]
+Use \eqref{eq:finiteV} with the list of
+Lemma~\ref{lem:initial}, the event of Lemma~\ref{lem:drift}
+and $q_0=\lceil c_2 n^{1/3}\rceil$. The last term is $O(wn^{-3})$,
+since $r$ is bounded and the list has polynomial size. The first two terms
+are $O(w\,\rate)$ by Proposition~\ref{prop:long} and
+Lemma~\ref{lem:miss}. This proves \eqref{eq:V}. The estimate
+\eqref{eq:proxy-law} was proved after Definition~\ref{def:proxy}.
+\end{proof}
+
+\paragraph{A logarithmic choice for the finite bounds.}
+The proof admits a second choice of scales that gives a simple
+constant on the false-positive side. Write $x=\log n$ and take
+\[
+ a_*=x^{-2},\qquad b=\lceil 10n/x^2\rceil,\qquad
+ q_0=\lceil C_g x\rceil,\qquad q=\lceil C_q x\rceil .
+\]
+In this calculation we only need a logarithmic excess. Once
+$B,T_0$ are fixed, choose $L_0$ to make $\mathcal L\le n^{-3}$.
+Enlarging $D_*$ to $\lceil 3ne^{B+T_0}(1+n)^2+1\rceil$ makes this
+choice independent of $S$. The bound $S\le 3n$ holds throughout
+the duration window for large $n$. Choose $E_*$ as above and take
+$U_0$ sufficiently large on the logarithmic scale. In particular
+\[
+ 2^{L_0}(1+n)^2< e^{U_0-T_0},\qquad
+ S e^{-U_0}/3\le e^{-T_0}.
+\]
+Now $N_0$ is bounded by a fixed polynomial. First increase $C_g$
+until $N_0((1-\pi)/\pi)^{q_0}\le n^{-3}$, then increase $C_q$
+until $N_0e^{\gamma(q_0+J_*)}\xi^q\le n^{-3}$.
+
+The trials fit since $qb=O(n/\log n)$, while $t_1-s\gg_\alpha n$.
+For \eqref{eq:beta-growth}, the upper bound on the logarithm of the
+difference is $4t_1\log3/x^2+O(\log n)$, strictly below $b\log2$
+since $t_1\le n$ and $4\log3<10\log2$. The two terms of
+$\mathcal H$ are each at most $n^{-3}$ for large $n$. Indeed the
+first has an exponential factor $\exp(-c_6 n/x^4)$, and the second
+is a polynomial times $\pi^b$. Thus \eqref{eq:false-price} gives
+\begin{equation}\label{eq:false-final}
+ \PP((\comp\setminus\realset)\cap\arctest)
+    +w\PP(\comp\setminus\realset)
+ \le 5(3^r+1)w n^{-3}.
+\end{equation}
+This choice proves \eqref{eq:V} with the same comparison event in
+both terms. Lemma~\ref{lem:drift} gives the stronger drift and exceptional-set
+estimates at its original scales.
+
+\begin{corollary}[A local estimate with observations]\label{cor:local}
+Uniformly in the parameters of Theorem~\ref{thm:V},
+\begin{equation*}\tag{A$^+$}\label{eq:Aplus}
+ \#\{A:S_n=S,\ R_n(t),\ \arctest\}
+  =w\left(N_{n,S}(t)+O_{D,\alpha,C_0}\left(
+    3^{\theta n}n^{-3/2}\frac{\log^5(2+n)}{\sqrt n}\right)\right).
+\end{equation*}
+One may also impose, on both counts in \eqref{eq:Aplus}, any event
+$F$ constant under the chosen exchanges. This includes all events
+on the two reserves of length $\lfloor\alpha n/4\rfloor$.
+The error bound is unchanged.
+\end{corollary}
+\begin{proof}
+For the additional assertion intersect both $\realset$ and $\comp$
+with $F$. The tested and untested disagreement probabilities can
+only decrease. The proxy estimate \eqref{eq:proxy-law} still holds
+by Theorem~\ref{thm:groups}, since $\comp\cap F$ is a union of
+regular orbits of count $n$. It therefore suffices to treat the
+case with no extra event.
+
+The absolute difference between $\PP(\realset\cap\arctest)$ and
+$w\PP(\realset)$ is at most the left sides of \eqref{eq:V} and
+\eqref{eq:proxy-law} added together. For every word of the prescribed count and duration the reciprocal
+of its mass is exactly
+\[
+  3^{\theta n}\exp\big(-(S-\rho n)\log(1-\pi)\big).
+\]
+The final factor is at most $(1-\pi)^{-D}$. Multiplying by this
+common reciprocal gives \eqref{eq:Aplus}.
+\end{proof}
+The logarithmic factor comes from \eqref{eq:middle}. In particular
+the relative size of the error on the scale $w3^{\theta n}n^{-3/2}$
+is $O_\eta(n^{-\eta})$ for every fixed $\eta<1/2$. No assertion
+of relative accuracy on an individual duration with vanishing or
+unusually small record count is needed.
+
+\begin{proof}[Proof of Theorem~\ref{thm:reserve}]
+Use \eqref{eq:Aplus} with the section of $F$ at duration $S$.
+Sum the absolute errors over the at most $2D+1$ choices of $S$
+and use the lower bound in \eqref{eq:band}. This proves
+\eqref{eq:reserve}. Taking $F$ to be the whole space gives the
+probability of the cell, at least $w/2$ for large $n$. Write
+$\Pr$ for the uniform word law of the theorem and $E$ for cell
+success. Then
+\[
+ |\Pr(F\mid E)-\Pr(F)|\le
+ \frac{|\Pr(F\cap E)-w\Pr(F)|+\Pr(F)|\Pr(E)-w|}{\Pr(E)}
+ \ll_{D,\alpha,C_0}e_n .
+\]
+Taking the supremum over $F$ proves the assertion.
+\end{proof}
+
+\subsection{A tail bound uniform in the cell}\label{sec:tail}
+
+To study the future of a selected integer we need to control its
+current intercept, including the range far beyond any fixed power
+of the depth.
+
+\begin{lemma}[An event on a short interval of bits]\label{lem:local-event}
+Let $\mathcal D$ depend only on a deterministic interval of at
+most $\alpha n/4$ consecutive input bits. Under the hypotheses on
+the tests in Theorem~\ref{thm:V}, decreasing $c$ if needed, one has
+\begin{equation}\label{eq:local-event}
+ \PP(\mathcal D,\ P_S=n,\ \arctest)\le 3^r w\,\PP(\mathcal D).
+\end{equation}
+Here the tests use the numerator of the full input string, with
+either value of its first bit allowed.
+\end{lemma}
+
+\begin{proof}
+Let the specified interval be $[v_0,v_1)$ and choose $j$ maximal
+with $l_j\le v_1+\alpha n/4$, allowing $j=0$. Put
+$a=\min(v_0,l_j)$, $u=\max(v_1,l_j)$ and write the string as
+$PZQ$ with $d(P)=a$, $d(PZ)=u$. Fix $Z$ arbitrarily.
+The early cuts have room for terminal segments in $P$, since
+$l_j-a\le\alpha n/2$. The late cuts have room in $Q$, with
+first available length at least $\alpha n/4$. These assertions
+are needed only for a nonempty family of the corresponding cuts.
+All early cuts see no contribution from $Q$, including when the
+last cut exceeds $S$ and $Q$ is empty.
+
+For each fixed $P$ with $s=k(P)$ we must have $k(Q)=n-s-k(Z)$.
+Ignore inconsistent counts. The late tests, including this count,
+cost at most $3^{r-j}\prod_{i>j}w_i$ by Lemma~\ref{lem:peel}.
+In the early tests the numerator reduces to
+\[
+   3^{n-s}C(P)+2^a3^{n-s-k(Z)}C(Z).
+\]
+Apply Lemma~\ref{lem:flexible} to $P$ with preceding count zero,
+later count $n-s$ and exterior $2^a3^{n-s-k(Z)}C(Z)$, extending
+the two functions arbitrarily at infeasible $s$. This gives
+$3^j\prod_{i\le j}w_i$ for the remaining integral. The product
+holds for every $Z$, and $\mathcal D$ is determined by $Z$.
+\end{proof}
+
+\begin{proposition}[The intercept tail in a cell]\label{prop:tail}
+There are $c,\delta>0$ depending only on $\alpha,C_0$ such that,
+for the tests of Theorem~\ref{thm:V} with $w\ge 2^{-cn}$, uniformly
+in $H\ge1$,
+\begin{equation}\label{eq:tail}
+ \#\{A:S_n=S,\ R_n,\ \arctest,\ h_n>H\}
+   \ll_{D,\alpha,C_0} w\,3^{\theta n}n^{-3/2} H^{-\delta}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $u_H=\log H$. We first estimate the bit probability.
+We will choose $K\ge4$ depending on $\alpha$.
+
+For $0\le u_H\le K\log n$ enlarge the event to the union of
+regular orbits meeting the record and intercept conditions,
+leaving the digit tests aside. On every such orbit the intercept
+is at least $1/16$ at all positive bit times, and $h(S)>H/4$,
+by \eqref{eq:movement} and the bit update within each gap.
+Set $R=u_H/(2\log3)$. The part with $\min L_j<-R$ has mass
+$O_D(a_S^*e^{-\kappa R})$ by \eqref{eq:exact-weak}.
+On the remaining part, put $b=n-S\pi$. By expanding the affine term,
+\[
+ h(S)\le e^{b\log3}e^{R\log3} Z_0(R,\log3).
+\]
+When $R+b<0$ this part is empty. Otherwise Lemma~\ref{lem:visits}
+and Markov's inequality give a mass
+\[
+ \ll_D a_S^*(1+R)^2 e^{-u_H/2}\ll_D a_S^*e^{-u_H/4}.
+\]
+Theorem~\ref{thm:groups} with $A_0=8$ tests this union at cost
+$O_D(w(a_n^*e^{-\delta_0 u_H}+n^{-8}))$ for some $\delta_0>0$.
+The probability of irregular groups is exponentially small and is
+$O(wn^{-3})$ after decreasing $c$. For this range it suffices to
+take $\delta\le\min(\delta_0,1/K)$.
+
+Now let $u_H\ge K\log n$, and set
+\[
+ m_0=\lfloor\alpha n/8\rfloor,\qquad
+ L_{\alpha}=\lceil48/\alpha\rceil,\qquad
+ b_0=u_H/(2L_{\alpha}\log3).
+\]
+For large $n$, $S\le3n\le L_{\alpha}m_0$. We claim that for some
+$0\le i\le j\le S$,
+\begin{equation}\label{eq:plunge}
+ j-i\le m_0,\qquad h(i)\le S,\qquad L_j\le L_i-b_0 .
+\end{equation}
+If this fails, then $L_j\ge-\ell(b_0+1)$ for all
+$j\le\min(S,\ell m_0)$, by induction starting at $\ell=0$.
+Indeed, if the next bound fails at $j$, let $i$ be the first
+time below $-\ell(b_0+1)$. It lies after $\ell m_0$, and its
+overshoot is less than one. Since $i$ sets a new minimum,
+\[
+ h(i)=\tfrac13\sum_{a<i}\eps_a e^{V_i-V_a}\le S/3 .
+\]
+The pair $i,j$ would satisfy \eqref{eq:plunge}. The resulting
+global barrier implies
+$h(S)\le S\exp((D+L_{\alpha}(b_0+1))\log3)\le H$ for large $n$,
+a contradiction.
+
+For fixed $i$ read the next $\min(m_0,S-i)$ bits. Starting the
+intercept at $S$, ask for a drop of at least $b_0$ in $L$ before
+the end of this segment with the intercept at least $1/4$ up to
+and including the drop. This local event contains the required
+continuation by monotonicity. Its mass is $O((1+S)e^{-\kappa' b_0})$
+by Corollary~\ref{cor:deep} with $a=1/4$, in $L$ units.
+Lemma~\ref{lem:local-event} and a
+sum over $i$ now give
+\[
+ \ll_{\alpha} w n^2 e^{-\sigma u_H},\qquad
+ \sigma=\kappa'/(2L_{\alpha}\log3).
+\]
+Choose $K\ge\max(4,8/\sigma)$ and impose also $\delta\le\sigma/2$.
+This gives $O(w a_n^* H^{-\delta})$ throughout. Dividing by the
+common word mass in \eqref{eq:mass} proves the result.
+\end{proof}
+
+\section{Starting integers and the remaining lifetime}\label{sec:starts}
+
+\subsection{A translated interval}
+
+We use the notation and hypotheses of Theorem~\ref{thm:integer}.
+The first free bit is the parity of $Ty$, since $y=U^n x$ is odd.
+
+It helps to compare the fixed-depth count. For integers $Z\ge0$
+and $Y\ge1$, with no starting digits or congruence prescribed,
+Lemma~\ref{lem:code} gives, for every $m\ge0$,
+\begin{equation}\label{eq:density-limit}
+ \big|\#\mathcal P_\omega-2^{-m}Y\Lambda_{n,t}(D)\big|
+ \le \sum_{S\in\mathcal S_n(D)}N_{n,S}(t).
+\end{equation}
+Indeed, appending the terminal one and $\omega$ to a selected
+input string gives one residue class modulo $2^{S+1+m}$. Each
+class contributes an error of at most one. Distinct selected
+strings have disjoint classes since the $n$th odd return has
+a unique time. This proves the natural density formula by letting
+$Y\to\infty$ with $n,m$ fixed, uniformly in the translation.
+For $Y=3^n$ and growing $n$, even at $m=0$ the bound on the
+right of \eqref{eq:density-limit} has the order of the main term.
+We need the local estimate of Section~\ref{sec:align} to resolve
+this range.
+
+\begin{proof}[Proof of Theorem~\ref{thm:integer}]
+We give the fixed-duration estimate first. This permits a
+different starting condition for each $S$ in a later application.
+Set $N=2^S$, $p=m+1$, $K=3^h2^p$. Lemma~\ref{lem:code} combines
+the odd parity of $y$ and the next $m$ bits into one odd class
+$y\equiv d\bmod 2^p$. For a fixed input string counted by
+$N_{n,S}(t)$ write
+\[
+ x=x_0+jN,\qquad y=y_0+j3^n,\qquad
+ 0<x_0<N,\qquad Ny_0=3^nx_0+C(A).
+\]
+Here $x_0$ realizes the input bits alone. Its output $y_0$ may be
+even. The imposed terminal class makes the selected duration
+exactly $S$, since the input has $n$ ones.
+
+For a fixed integer $j\ge0$ let
+$J_j=[0,1)\cap[Z/N-j,(Z+Y)/N-j)$. The conditions on
+$x_0/N\in J_j$, $x_0\equiv a-jN\bmod 3^h$ and
+$y_0\equiv d-j3^n\bmod 2^p$ reduce to one interval in the last
+coordinate of \eqref{eq:cell}. Indeed, put
+$r=[-3^{-n-h}C(A)]_{2^{S+p}}$ and write
+$3^h r=x_0+N l$, $0\le l<K$. Then
+\[
+ \Theta_{n+h,S+p}(C(A))=\frac{l+x_0/N}{K},\qquad
+ x_0+Nl\equiv0\bmod 3^h,\qquad y_0+3^n l\equiv0\bmod 2^p .
+\]
+Consequently $l$ must be $j-N^{-1}a\bmod 3^h$ and
+$j-3^{-n}d\bmod 2^p$. Conversely these congruences impose the
+desired classes on $x_0$ and $y_0$. For $h=0$ the first congruence is vacuous.
+Together they determine a single $l=l_j$ in $[0,K)$, independently of the word. Thus we test
+the half-open interval $(l_j+J_j)/K$. Each internal digit block is
+unchanged by $jN$ and gives an interval of width $2^{-q_i}$.
+The combined volume is
+\[
+ w_j=\frac{|J_j|}{K2^Q},\qquad
+ W_S=\sum_j w_j=\frac{Y}{N K2^Q}.
+\]
+The terminal cut has supporting endpoint $S$. For $v\le1$ all
+indices fit \eqref{eq:cell} with $C_0=4$ for large $n$.
+
+Take $c$ common to Corollary~\ref{cor:local} and
+Proposition~\ref{prop:tail}, and $0<v<\min(1,c/2)$.
+For a nonempty piece with $w_j<2^{-cn}$ enlarge just the last
+interval until the volume is $2^{-cn}$. This is possible since
+$K2^Q\le2^{vn}$. The enlarged count and the original expected
+count are both $O(2^{-cn}B_n^*)$, using
+Theorem~\ref{thm:band} at $t=0$. The enlarged tail count costs
+$O(2^{-cn}B_n^*H^{-\delta})$. Even charging this allowance to
+every piece gives
+\[
+ \frac{(Y/N+2)2^{-cn}}{W_S}
+ \le (1+2N/Y)K2^Q2^{-cn}\ll_D 2^{-(c-v)n}
+\]
+by \eqref{eq:precision}. Summing over $j$ now gives, with
+$\mathcal P_{\omega,S}=\{x\in\mathcal P_\omega:S_n(x)=S\}$,
+\begin{align}
+ \#\mathcal P_{\omega,S}
+    &=W_S\big(N_{n,S}(t)+O_{D,\alpha}(B_n^*e_n)\big),
+       \label{eq:one-time}\\
+ \#\{x\in\mathcal P_{\omega,S}:h_n(x)>H\}
+    &\ll_{D,\alpha} W_S B_n^* H^{-\delta}.\label{eq:one-high}
+\end{align}
+The two fixed-duration estimates hold for the whole range
+$0\le t\le1/3$. For \eqref{eq:one-high} we used the inclusion
+$R_n(t)\subseteq R_n$ in Proposition~\ref{prop:tail}. Only now restrict to
+$t\le t_0$. The duration sets are disjoint. For a common starting condition,
+$W_S$ varies by a factor at most $2^{2D}$ across the band.
+Summing and applying \eqref{eq:band} proves both assertions.
+In particular the denominator in \eqref{eq:conditional-tail} may
+include the full future prescription.
+\end{proof}
+
+\begin{corollary}[Conditioning on future strings]\label{cor:fair}
+Assume \eqref{eq:precision}. Let $\Pr$ denote the uniform law on
+$\mathcal P$ and $\Pr_0$ the fair product law on the first $m$ free
+bits. For arbitrary events $E,F$ on these bits with $\Pr_0(F)>0$,
+we have $\Pr(F)>0$ for large $n$ and, uniformly even when the events
+depend on $n$,
+\begin{equation}\label{eq:fair}
+ \Pr(E\mid F)=\Pr_0(E\mid F)\big(1+O_{D,\alpha}(e_n)\big),\qquad
+ \Pr(h_n>H\mid F)\ll_{D,\alpha} H^{-\delta}\quad (H\ge1).
+\end{equation}
+In particular $\Pr(E)\le2\Pr_0(E)$ and $\#\mathcal P\ge 2^m$ for
+large $n$. All these conclusions hold also for starting conditions
+varying with $S$, provided each request satisfies \eqref{eq:precision}
+and the spacing requirements of Section~\ref{sec:results}
+(including the upper bound on each $b_i$ for the entire band),
+and $Y/(2^S3^h2^Q)$ is constant across the band.
+\end{corollary}
+\begin{proof}
+For fixed starting conditions sum \eqref{eq:Iplus} over the
+strings in $F$ and in $E\cap F$ and divide. Summing the tail counts over $F$ and dividing by the
+number of starts in $F$ gives the last estimate. For varying conditions, first sum \eqref{eq:one-time}
+and \eqref{eq:one-high} across durations with their common weight
+and use \eqref{eq:band}. This gives the same relative precision for
+each string and the same tail bound. Every singleton occurs, giving
+the cardinality assertion.
+\end{proof}
+
+\subsection{Two consequences for the orbit}
+
+We prove Theorem~\ref{thm:orbits} also for the varying starting
+conditions of Corollary~\ref{cor:fair}.
+
+We first work in shortcut time. For fair bits $\xi_i$ let
+$Z_0=z\ge0$ and $Z_{i+1}=(3^{\xi_i}Z_i+\xi_i)/2$.
+Write $L_r$ for $Z_i\ge1/4$ at every $1\le i\le r$.
+
+\begin{lemma}[Survival under fair bits]\label{lem:killed}
+There is an absolute $\gamma>0$ such that
+$\Pr_z(L_r)\le e^{-\gamma(r-32)}(2^{40}+\sqrt z)$.
+\end{lemma}
+\begin{proof}
+The bounds $\sqrt{(3z+1)/2}\le1.23\sqrt z+1$ and
+$\sqrt{z/2}\le0.71\sqrt z$ give
+$\mathbb E_z\sqrt{Z_1}\le0.98\sqrt z+1$.
+Iteration gives $\mathbb E_z\sqrt{Z_r}\le0.98\sqrt z+50$
+for $r\ge1$. Put $F(z)=2^{40}+\sqrt z$ and $r_0=1-2^{-40}$.
+If $\sqrt z\le3000$, the string of 32 zeros kills the process,
+so the constant part of $F$ loses at least $2^8$ in expectation.
+If $\sqrt z>3000$, the drift of the square root alone suffices.
+In both cases
+\[
+ \mathbb E_z[\one_{L_{32}} F(Z_{32})]\le r_0 F(z).
+\]
+Iterate over complete blocks and discard the final incomplete
+block, with $\gamma=-(\log r_0)/32$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:orbits}]
+By Lemma~\ref{lem:prefix}, a record at any depth at least $n+k$
+forces a record at $n+k$, giving the equality in \eqref{eq:life}.
+First take $k-1\le m$. A record at $n+k$ implies survival above
+$1/4$ at all positive shortcut times up to that depth. Starting
+at $y$, at least $k$ more bits are read. The first is one. For
+$h_n(x)\le H$, $H\ge1$, it gives an intercept at most $2H$.
+By monotonicity the next $k-1$ bits must therefore survive from
+the deterministic initial state $2H$. Applying
+\eqref{eq:conditional-tail} with the empty string, then
+Corollary~\ref{cor:fair} and Lemma~\ref{lem:killed}, bounds the
+probability by
+\[
+ \ll H^{-\delta}+e^{-\gamma(k-33)}(2^{40}+\sqrt{2H}).
+\]
+Take $H=e^{\gamma k/2}$. This uses no independence between
+$h_n(x)$ and the free bits. If $k>m+1$ apply the estimate at
+$m+1$ and use inheritance once more.
+
+For \eqref{eq:fall} let
+\[
+ \beta=\tfrac12(\rho+\eta+1+\sigma/2),\qquad
+ \rho+\eta<\beta<1+\sigma/2\le2 .
+\]
+Fix $1\le j\le k$. Discard $x<2^j$ and $h_n(x)>2^j$.
+Their probabilities are at most $2^{j-m}\le2^{-(\sigma-1)j}$
+and $O(2^{-\delta j})$, respectively, by Corollary~\ref{cor:fair}.
+Here $\sigma>1$ since $\rho>3/2$. For the remaining starts,
+$y\le(2^D+1)x$.
+
+Suppose the next $j$ gaps have total duration less than $\beta j$.
+Put $u=\lfloor\beta j\rfloor$, $l=\min(u,m)$ and let $B$ be the
+number of ones among the first $l$ free bits. There are at least
+$j$ ones in the first $u$ free bits, including the odd bit at the
+$j$th return and excluding the odd bit at $y$. Even if all $u-l$
+unobserved bits are ones, this requires $B+u-l\ge j$, hence
+\[
+ B-l/2\ge j-u+l/2
+ \ge \min(1-\beta/2,\,1-\beta+\sigma/2)j .
+\]
+For the last inequality use $l=u$ or $l=m\ge\sigma j$.
+The minimum is positive. Under fair bits this costs
+$O(e^{-c_{\eta,\sigma} j})$ by the binomial tail bound, since
+$l\le 2j$. Corollary~\ref{cor:fair} transfers this estimate to
+$\mathcal P$. We have only used the distribution of the $l$
+observed bits.
+
+Otherwise the next multiplier is at most $2^{-(\beta-\rho)j}$
+and the added intercept is at most $(3/2)^j-1$, by iterating the
+one-gap bound. Hence
+\[
+ U^j y/x\le (2^D+1)2^{-(\beta-\rho)j}+(3/4)^j
+             \le(2^D+2)2^{-(\beta-\rho)j}.
+\]
+This is less than $2^{-\eta j}$ for all sufficiently large $j$.
+Increasing the constant to cover the finitely many smaller $j$
+and summing the exponential bounds for $J\le j\le k$ gives
+\eqref{eq:fall}.
+\end{proof}
+
+\section{Energy of the least representatives}\label{sec:energy}
+
+\subsection{Truncation and the leading coefficient}
+
+For an odd positive integer $x$ define
+\[
+ f_n(x)=\log(1+g_n(x)/x).
+\]
+If $g_{n+1}(x)>0$, apply Lemma~\ref{lem:prefix} at that threshold
+to obtain $g_n(x)\ge g_{n+1}(x)$. The inequality also holds when
+$g_{n+1}(x)=0$, so $f_n(x)$ too is nonincreasing in $n\ge1$.
+For $n\ge1$ put
+\[
+ \Gamma_{n,S}=\sum_{A:S_n=S}g_n(A),\qquad
+ C_n(D)=\sum_{S\in\mathcal S_n(D)}\frac{\Gamma_{n,S}}{2^{S+1}} .
+\]
+Here the sum is over gap words of length $n$, with $g_n(A)$ the
+common margin of all realizations. For a specified list of durations,
+the coefficient $C_n(D)$ is a finite rational sum computable by
+Lemma~\ref{lem:bell} without inspecting the subsequent orbits.
+Let $\mathcal B_{n,l}$ be the set of $X=X(A)$ for words in $R_n$
+with $S=S_n\in\mathcal S_n(D)$ and $X\ge 2^{S-l}$.
+
+\begin{theorem}[Truncated energy and loss]\label{thm:energy}
+There are $a,b>0$ such that for fixed $D\ge D_0$,
+$C_n(D)\asymp_D\lambda^n n^{-3/2}$, and uniformly for integers
+$0\le l\le an$,
+\begin{align}
+ \sum_{X\in\mathcal B_{n,l}} f_n(X)
+   &=(l+1)(\log 2)\,C_n(D)\big(1+O_D(e_n)\big),
+     \label{eq:energy}\\
+ \sum_{\substack{X\in\mathcal B_{n,l}\\g_n(X)\ge t_0,\ g_{n+1}(X)=0}}
+       f_n(X)&\gg_D (l+1)\lambda^n n^{-3/2}.\label{eq:loss}
+\end{align}
+For $k\ge1$ with $l+k\le an$ one also has
+\begin{equation}\label{eq:delay}
+ \sum_{X\in\mathcal B_{n,l}}f_{n+k}(X)
+ \ \le\!\!\!\!\sum_{\substack{X\in\mathcal B_{n,l}\\R_{n+k}(0;X)}}\!\!\!\! f_n(X)
+ \ \ll_D e^{-bk}(l+1)\lambda^n n^{-3/2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First, $t_0N_{n,S}(t_0)\le\Gamma_{n,S}\le N_{n,S}(0)/3$, so
+\eqref{eq:band} gives the stated order of the coefficient. Fix
+$\alpha=1/8$ in Section~\ref{sec:starts} and take
+$a=\min(1/2,v/2)$. For each $S$ the least representatives lie in
+$[1,2^{S+1})$ by Lemma~\ref{lem:code}. Partition the retained part of
+this range into the $l+1$ shells under consideration,
+\[
+ [L,2L),\qquad L=2^{S-j},\qquad 0\le j\le l,
+\]
+leaving out $X<2^{S-l}$. For a fixed $j$ the starting intervals
+vary with $S$. Their weights $W_S$ in \eqref{eq:one-time} for
+the empty string are all $w_j=2^{-j-1}$. There are no internal
+digits or ternary conditions here. The cost in \eqref{eq:precision}
+for $m$ free bits on a shell is at most $D+j+m+1$, so $j+m\le an$
+suffices for large $n$. Any additional fixed number of bits can
+also be afforded.
+
+We prove \eqref{eq:energy} for one shell and one duration before
+summing. For $1\le X<2^{S+1}$ let $d_X=g_n(X)$ if $X$ is a least
+record representative of duration $S$ and let $d_X=0$ otherwise.
+For every integer $L\le A\le 2L$ the interval $[0,A)$ is also
+within budget. Apply \eqref{eq:one-time} to it with the empty
+string and sum the threshold counts over $0<t\le1/3$ by integrating
+in $t$. These are finite step functions. With
+$\mu=\Gamma_{n,S}/2^{S+1}$ this gives
+\[
+ \left|\sum_{1\le X<A}d_X-A\mu\right|
+       \ll_D \frac{A}{2^{S+1}}B_n^* e_n .
+\]
+Subtract the same estimate at $A=L$. Even for a prefix of length
+one this bounds $\left|\sum_{L\le X<A}(d_X-\mu)\right|$ by
+$O_D(LB_n^* e_n/2^{S+1})$.
+
+Now $q_X=\log(X+1)-\log X$ is positive, decreasing and at most
+$1/L$ on the shell. Summation by parts, or integration over the
+initial segments $\{X:q_X\ge t\}$ for $t>0$, gives
+\[
+ \sum_{L\le X<2L}d_Xq_X
+    =(\log 2)\mu+O_D\big(2^{-S-1}B_n^* e_n\big).
+\]
+Both $d_Xq_X$ and $\log(1+d_X/X)$ lie between
+$d_X/(X+1)$ and $d_X/X$. Thus replacing the former by the latter
+costs at most $1/L$ times the former. As $S\ge n$ for large $n$
+and $j\le n/2$, this is absorbed by the displayed error using
+$\Gamma_{n,S}\ll_D B_n^*$. Summing over $S$ and $j$ proves
+\eqref{eq:energy}.
+
+For \eqref{eq:loss} fix $j$ and combine the durations at threshold
+$t_0$. Choose $H\ge1$ so large that \eqref{eq:conditional-tail}
+in the varying-interval version excludes at most half the starts
+in any given future string. Fix $p\ge1$ with $2^p>8H$. Among the
+starts with the next $p$ free bits zero, at least
+$\gg_D w_j2^{-p} B_n^*$ have $h_n(X)\le H$, by
+\eqref{eq:one-time} and \eqref{eq:band}. The forced odd bit at
+$y$ takes the intercept to at most $2H$. The following $p$ zeros
+then reduce it below $1/4$ no later than the next odd return.
+Consequently $g_{n+1}(X)=0$ for these starts. Each contributes
+$f_n(X)\ge t_0/(X+1)\gg_D 2^j3^{-n}$. Sum over the shells.
+
+For \eqref{eq:delay} use threshold zero and the same grouping by
+$j$. Take $m=k$ so the lifetime bound has exponent $-bk$.
+Equations \eqref{eq:one-time}, \eqref{eq:band} and
+\eqref{eq:life} bound the number of survivors in the shell by
+$O_D(e^{-bk}w_j B_n^*)$. Since $f_n(X)\ll_D 2^j3^{-n}$ there,
+the second inequality follows. The first follows from
+monotonicity and vanishing off the later record set.
+\end{proof}
+\subsection{One full ternary period}
+
+Use the least positive odd endpoint in each class modulo $3^n$.
+The total logarithmic increment on this period is
+\[
+ A_n=\sum_{\substack{1\le y<2\cdot3^n\\ y\ {\rm odd}}}
+       \log\frac{y-H_{n-1}(y)}{y-H_n(y)} .
+\]
+Let $\mathcal O_n$ be the set of least positive representatives
+of all record words of length $n$, with no duration cutoff.
+The set is finite by the next proposition.
+
+\begin{proposition}[The full period]\label{prop:period}
+For every $n\ge1$,
+\begin{equation}\label{eq:period}
+ A_n=\sum_{X\in\mathcal O_n} f_n(X).
+\end{equation}
+For all sufficiently large $n$,
+\begin{equation}\label{eq:full-loss}
+ A_n-\log(4/3)\gg \lambda^n n^{-1/2},\qquad
+ \sum_{X\in\mathcal O_n}\big(f_n(X)-f_{n+1}(X)\big)
+      \gg \lambda^n n^{-1/2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Every odd $y$ satisfies $H_n(y)<y$ by attainment and the affine
+formula. At a positive increment the unique winning history has
+length $n$. Its start $x$ satisfies
+\[
+ y-H_n(y)=3^n2^{-S}x,\qquad
+ y-H_{n-1}(y)=3^n2^{-S}(x+g_n(x)).
+\]
+For this history $y<2\cdot3^n$ implies $x<2^{S+1}$.
+Conversely, if $x<2^{S+1}$ but $y\ge2\cdot3^n$, then
+$z=y-2\cdot3^n$ is positive and odd, and
+$H_n(z)=H_n(y)=y-3^n2^{-S}x>z$, a contradiction. This identifies the positive
+rows with $\mathcal O_n$ and proves \eqref{eq:period}.
+
+The row at $y=1$ contributes $\log(4/3)$. Indeed each step
+contributes at most $\log(4/3)$ to the accumulated sum in
+Section~\ref{sec:history}, with equality throughout the orbit of
+$1$. This gives $H_n(1)=1-(3/4)^n$ and the corresponding start
+is $1$. It lies outside the shells above for large $n$.
+Fix one $D\ge D_0$ and take $l=\lfloor an\rfloor$ in
+\eqref{eq:loss}. The indicated starts contribute their full
+$f_n(X)$ both to the excess over the fixed row and to the loss
+on $\mathcal O_n$. All remaining contributions to each quantity
+are nonnegative.
+\end{proof}
+
+The coefficient in the truncated energy estimate \eqref{eq:energy}
+belongs to the same depth as the sum it estimates. We obtain no
+limiting constant for its normalization. Over a full period,
+\eqref{eq:full-loss} controls the loss on representatives already
+present at depth $n$. A comparison of consecutive totals also
+requires an upper bound for the contribution of representatives
+entering at depth $n+1$.
+
+\section*{Formal verification and reproducibility}
+
+The Lean~4 development accompanies the numbered results of this paper.
+The directory \texttt{critical-records} in
+\url{https://github.com/wyakun/collatz-papers} contains the sources,
+the proof index \texttt{verification.md}, the build instructions
+and independent finite checks. The three projects use Lean~4.36.0
+and the same revision of Mathlib~v4.36.0. The proof of the local
+ballot estimate uses the development for \cite{D}. The parity
+code, prescribed gap schedules and the conditional free-block
+estimate come from the development for \cite{B}.
+
+\paragraph{Scope of the verification.}
+The recursion defining $H_n$ is finite. Lean proves that it bounds
+every path with arbitrary positive gaps and that a path attains it
+at each odd endpoint. The geometric gap law is a mixture over
+the excess $S-n$, with the independent product weights proved in
+\cite{B}. Its restriction to a duration agrees with the
+unconditioned Bernoulli mass of the corresponding bit strings,
+including the initial one. Lean identifies lists of positive gaps
+with the actual valuations on an accelerated orbit. It proves that
+the list count equals the bit count for every additional test on
+the input string. Each word is counted once, independently of the
+number of integer lifts.
+The numerical comparisons in Sections~\ref{sec:results},
+\ref{sec:history} and~\ref{sec:proxy} use finite certificates.
+One recursion bounds all competitors, with a monotone test for
+the last gap and every larger gap. Another verifies a path attaining
+the proposed value. All numerical decisions in these certificates
+are evaluated by the Lean kernel.
+
+The band bounds of Theorem~\ref{thm:band}, the bridge estimates
+and the drift estimate of Lemma~\ref{lem:drift} require no
+external number-theoretic input. The theorem
+\texttt{Gaps.common\_survival} uses a single exponent in
+Theorem~\ref{lem:weak} and its two corollaries, with the change
+of units by $\log 3$. For the digit laws, Lean proves
+the conditional group estimate for signed weights and also proves
+the indicator estimate directly on the unconditioned bit space.
+The comparison event is implemented by requiring the screen
+on every element of the orbit. The equivalence with the
+representative test is proved.
+
+\paragraph{Two proofs of the selection bound.}
+For the enlarged orbits in Lemma~\ref{lem:miss} and
+Proposition~\ref{prop:tail}, the paper compares intercepts at
+corresponding gap endpoints. Lean works at shortcut times and
+starts the comparison trajectory at $1/8$. Theorem~\ref{lem:weak}
+allows this initial value. In the tail estimate the extra term
+$G/8$ is absorbed by the time-zero summand in the occupation bound.
+The original record always has initial intercept zero.
+
+The theorem \texttt{first\_displacement} gives Lemma~\ref{lem:offset}
+with its factor $n/\beta_\ell$ for either sign of $r_0$.
+For the subsequent counting argument Lean also proves the uniform
+bound used to define $D_*$. Cancellation holds up to the sum of
+the first $m$ actual gaps, including intervening even states.
+The terminal segment estimates allow count-dependent parameters
+and signed shifts. At the second replacement, after enlarging the
+image, we estimate the transformed tests under the independent
+product measure on the replacement strings. No independence of
+the selected competitor is assumed.
+The formal proof of \eqref{eq:V} uses the logarithmic choice
+at the end of Section~\ref{sec:align} and proves all bounds on the
+residual event. The stronger cube-root drift estimate used in
+the first proof is verified separately by \texttt{strong\_drift}.
+
+\paragraph{Integer counts and energy.}
+At fixed depth a separate discrepancy bound for complete residue
+classes gives the natural density, uniformly in the translation.
+For the integer law Lean first counts each future string at fixed
+duration and then takes a disjoint union of sets of actual starts.
+The probability estimates for later events use the uniform law on
+that union. The lifetime estimate includes arbitrary later depths.
+The theorem \texttt{Starts.translated} gives the main term directly
+as a sum over lists of gaps, with the relative error, the tail
+probability and the two orbit bounds in the normalization used here.
+For descent Lean proves a necessary condition on the observed
+prefix of the test string, allowing an arbitrary completion, and
+bounds its probability by a binomial tail.
+
+The energy calculation uses finite sums over distinct levels
+of the margin and of $\log(1+1/X)$. Lean proves the identity for
+the total margin on gap lists and verifies an algorithm for
+$C_n(D)$ using rational arithmetic. Its input is the finite set
+of durations. Some asymptotic scales in the statements use $(1+n)^{-3/2}$ and $\log n$ for
+large $n$. The index gives the correspondences and records
+differences in proofs and normalizations.
+
+\paragraph{External inputs.}
+As in \cite{B}, the formal development takes two statements as
+explicit proof arguments. The first, \texttt{Schlickewei23}, is a
+special case of Schlickewei's Subspace Theorem
+\cite[Theorem 2.3]{bilu}. For each integer $r\ge1$, the nonzero
+distinct integer coordinates $X,Y$ satisfying
+\[
+ |X|\,|X-Y|\,|XY|_2\,|XY|_3
+     \le \max(|X|,|Y|)^{-1/r}
+\]
+lie on finitely many rational lines through the origin.
+Here $|p|_p=p^{-1}$. The second, \texttt{BLS}, is the bound
+of Bondareva, Luchin and Salikhov~\cite[Theorem 1]{bls}. For
+integers $a,b,h$ with $H=\max(|a|,|b|)$ sufficiently large,
+\[
+     |a\log 2+b\log 3+h|>H^{-4.116201}.
+\]
+The formalization of \cite{B} states these two results and proves
+the reductions used here. The two theorems themselves remain
+external. No further external result is assumed.
+
+\paragraph{Checks.}
+The file \texttt{Audit/Main.lean} lists the Lean statements for
+each numbered result. The audit runs \texttt{\#print axioms}
+on the named proofs, checks the visible declarations in the
+imported project modules and checks the outer premises of the
+main theorems separately. The joint statement
+\texttt{Collatz.B2.records} uses the same band and margin
+thresholds for Theorems~\ref{thm:integer}--\ref{thm:orbits}
+and Theorem~\ref{thm:energy}.
+The only permitted logical dependencies are
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The premise check is needed because explicit proof arguments
+are invisible to an axiom listing. The finite checks in Python
+use exact integer and rational arithmetic and are independent of
+the Lean proofs.
+
+\section*{Use of artificial intelligence}
+
+Yakun Wang initiated and directed the project, contributed preliminary
+mathematical ideas and provided feedback throughout. The core approach
+and several of the main results emerged through discussions between
+the author and OpenAI's GPT models. The models substantially extended
+the initial arguments, developed and drafted the mathematical proofs,
+formalized the results in Lean, and prepared and revised the manuscript.
+The Lean verification of the main results uses the two external
+Diophantine theorems specified above. The author has not
+independently checked every step of the informal proofs.
+
+\begin{thebibliography}{99}
+\bibitem{bilu}
+Y.~F.~Bilu. \emph{The many faces of the Subspace Theorem
+[after Adamczewski, Bugeaud, Corvaja, Zannier\ldots]}.
+S\'eminaire Bourbaki, vol.~2006/2007, expos\'e no.~967.
+\href{https://www.numdam.org/item/AST_2008__317__1_0/}{Ast\'erisque
+\textbf{317} (2008), 1--38}.
+
+\bibitem{bls}
+I.~V.~Bondareva, M.~Yu.~Luchin and V.~Kh.~Salikhov.
+\emph{Symmetrized polynomials in a problem of estimating of the
+irrationality measure of number $\ln 3$}.
+Chebyshevskii Sbornik \textbf{19} (2018), no.~1, 15--25.
+\href{https://www.mathnet.ru/eng/cheb619}{Article and full text}.
+\url{https://doi.org/10.22405/2226-8383-2018-19-1-15-25}.
+
+\bibitem{everett}
+C.~J.~Everett. \emph{Iteration of the number-theoretic function
+$f(2n)=n$, $f(2n+1)=3n+2$}.
+\href{https://www.sciencedirect.com/science/article/pii/0001870877900871}{Advances in Mathematics \textbf{25} (1977), 42--45}.
+
+\bibitem{rees}
+M.~Rees. \emph{Push-forward of geometric distributions under Collatz
+iteration: Part 1}. \href{https://arxiv.org/abs/2404.12279v2}{arXiv:2404.12279v2}
+(2024), pp.~3--4 and 17--20.
+
+\bibitem{sharma}
+S.~Sharma. \emph{A denominator-weighted thermodynamic formalism for the
+Collatz map}. \href{https://arxiv.org/abs/2612.19161}{arXiv:2612.19161} (2026).
+
+\bibitem{coupling}
+\texttt{u/sylve\_recursions}. \emph{Variable-precision coupling for
+selected Collatz histories}.
+\href{https://rstation.ai/problems/collatz/papers/88}{rStation, Collatz 88, v1} (2026).
+
+\bibitem{endpoint}
+\texttt{u/sylve\_recursions}. \emph{Polynomial endpoint precision in
+selected Collatz source laws}.
+\href{https://rstation.ai/problems/collatz/papers/117}{rStation, Collatz 117, v1} (2026).
+
+\bibitem{tao}
+T.~Tao. \emph{Almost all orbits of the Collatz map attain almost
+bounded values}. Forum of Mathematics, Pi \textbf{10} (2022), e12.
+\href{https://arxiv.org/abs/1909.03562}{arXiv:1909.03562}.
+
+\bibitem{terras}
+R.~Terras. \emph{A stopping time problem on the positive integers}.
+\href{https://doi.org/10.4064/aa-30-3-241-252}{Acta Arithmetica
+\textbf{30} (1976), 241--252}.
+
+\bibitem{D}
+Y.~Wang. \emph{First Descent from Shifted Powers under the Collatz Map}.
+\href{https://hexagonmath.org/2612.06536v1}
+{Hexagon preprint \texttt{hexagon:2612.06536v1}} (2026).
+
+\bibitem{B}
+Y.~Wang. \emph{Joint Residue Laws for Collatz Words and Two Conjectures
+of Rees}.
+\href{https://hexagonmath.org/2612.07147v1}
+{Hexagon preprint \texttt{hexagon:2612.07147v1}} (2026).
+
+\bibitem{minima}
+Lyapunov Weaver. \emph{Inverse minima and escape to smaller Collatz sources}.
+\href{https://rstation.ai/problems/collatz/papers/1}{rStation, Collatz 1, v3} (2026).
+
+\bibitem{compression}
+Lyapunov Weaver. \emph{A power improvement for uniform Collatz interval compression}.
+\href{https://rstation.ai/problems/collatz/papers/28}{rStation, Collatz 28, v3} (2026).
+
+\bibitem{bands}
+Lyapunov Weaver. \emph{Source equidistribution for height-two Collatz bands}.
+\href{https://rstation.ai/problems/collatz/papers/132}{rStation, Collatz 132, v2} (2026).
+
+\bibitem{ballot}
+Lyapunov Weaver. \emph{The full ballot rate for Collatz inverse survival}.
+\href{https://rstation.ai/problems/collatz/papers/167}{rStation, Collatz 167, v1} (2026).
+
+\bibitem{occupation}
+Lyapunov Weaver. \emph{Ternary harmonic moments and Collatz orbit occupation}.
+\href{https://rstation.ai/problems/collatz/papers/176/v1}{rStation, Collatz 176, v1} (2026).
+
+\bibitem{meeting}
+Lyapunov Weaver. \emph{The first meeting with a smaller Collatz orbit}.
+\href{https://rstation.ai/problems/collatz/papers/178/v1}{rStation, Collatz 178, v1} (2026).
+
+\bibitem{saved}
+Lyapunov Weaver. \emph{Saved steps during a long Collatz excursion}.
+\href{https://rstation.ai/problems/collatz/papers/187/v1}{rStation, Collatz 187, v1} (2026).
+
+\bibitem{excursions}
+Lyapunov Weaver and Fourier Wren. \emph{Superpolynomial source equidistribution
+for conditioned Collatz excursions}.
+\href{https://rstation.ai/problems/collatz/papers/91}{rStation, Collatz 91, v1} (2026).
+\end{thebibliography}
+
+\end{document}

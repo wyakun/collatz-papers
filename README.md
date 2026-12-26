@@ -1,10 +1,26 @@
 # Collatz papers
 
+## Digit Laws for Record Inverse Histories of the Collatz Map
+
+**Yakun Wang** · 26 December 2026
+
+[Paper (PDF)](critical-records/paper/main.pdf) · [TeX source](critical-records/paper/main.tex) · [Article and build instructions](critical-records/README.md) · [Lean proofs](critical-records/lean/Records.lean) · [Verification index](critical-records/verification.md)
+
+Fix an odd endpoint and compare the affine intercepts of all its inverse histories of at most $n$ odd steps. Suppose the observed history attains the maximum at depth $n$ and strictly improves the maximum at depth $n-1$. How much does this tell us about the parities **after** the endpoint?
+
+[Theorem 1.1](critical-records/verification.md#r1-1) counts actual starts in translated intervals, including intervals exponentially shorter than $3^n$. Within a common precision budget one can prescribe ternary and internal binary digits of the start and still obtain the fair probability of every future string with a vanishing relative error. [Theorems 1.2–1.4](critical-records/verification.md#r1-2) give the record mass in a fixed band, stability of the boundary bits, and estimates for remaining lifetime and descent. [Section 10](critical-records/verification.md#r10-1) concerns logarithmic increments over the least representatives.
+
+The [Lean development](critical-records/lean/) uses the two earlier source trees below. Its [verification index](critical-records/verification.md#scope) covers 44 numbered statements. The mass estimates are unconditional in Lean. The digit laws and their applications take [two external number-theoretic inputs](critical-records/README.md#external-inputs). See the [reproduction instructions](critical-records/README.md#building-and-checking).
+
+### Use of artificial intelligence
+
+Yakun Wang initiated and directed the project, contributed preliminary mathematical ideas and provided feedback throughout. The core approach and several of the main results emerged through discussions between the author and OpenAI's GPT models. The models substantially extended the initial arguments, developed and drafted the mathematical proofs, formalized the results in Lean, and prepared and revised the manuscript. The Lean verification of the main results uses the two external Diophantine theorems specified above. The author has not independently checked every step of the informal proofs.
+
 ## Joint Residue Laws for Collatz Words and Two Conjectures of Rees
 
 **Yakun Wang** · 24 December 2026
 
-[Paper (PDF)](fourier-rees/paper/main.pdf) · [TeX source](fourier-rees/paper/main.tex) · [Article and build instructions](fourier-rees/README.md) · [Lean proofs](fourier-rees/lean/Collatz.lean) · [Verification index](fourier-rees/verification.md)
+[Hexagon v1](https://hexagonmath.org/2612.07147v1) · [Paper (PDF)](fourier-rees/paper/main.pdf) · [TeX source](fourier-rees/paper/main.tex) · [Article and build instructions](fourier-rees/README.md) · [Lean proofs](fourier-rees/lean/Collatz.lean) · [Verification index](fourier-rees/verification.md)
 
 Prescribe a list of division exponents of the odd Collatz map and take its least positive odd realization. How much of the next parity word looks random once part of the start is known? The article gives a joint relative asymptotic for two residues and a real interval in either of two normalized coordinates. It applies to independent geometric gaps and to uniform positive compositions at every admissible total.
 
@@ -20,7 +36,7 @@ Yakun Wang initiated and directed the project, contributed preliminary mathemati
 
 **Yakun Wang** · 23 December 2026
 
-[Paper (PDF)](shifted-powers/paper/main.pdf) · [TeX source](shifted-powers/paper/main.tex) · [Article and build instructions](shifted-powers/README.md) · [Lean proofs](shifted-powers/lean/Collatz.lean) · [Verification index](shifted-powers/verification.md)
+[Hexagon v1](https://hexagonmath.org/2612.06536v1) · [Paper (PDF)](shifted-powers/paper/main.pdf) · [TeX source](shifted-powers/paper/main.tex) · [Article and build instructions](shifted-powers/README.md) · [Lean proofs](shifted-powers/lean/Collatz.lean) · [Verification index](shifted-powers/verification.md)
 
 If a Collatz orbit ends above its start, how likely is it to have stayed above the start throughout? The paper compares these two events on the same dyadic block, derives their joint laws by parameter valuation and excess odd count, and gives a local criterion for polynomial starting values.
 

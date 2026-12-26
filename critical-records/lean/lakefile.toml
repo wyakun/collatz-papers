@@ -1,0 +1,80 @@
+name = "collatz"
+version = "0.1.0"
+defaultTargets = ["Records"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The two earlier papers have a common module prefix. Assign the shared
+# sources to fourier-rees and the thirteen additional modules to shifted-powers.
+[[lean_lib]]
+name = "Collatz"
+srcDir = "../../fourier-rees/lean"
+roots = []
+globs = [
+  "Collatz.Barrier.+",
+  "Collatz.Basic.+",
+  "Collatz.BinaryExit.+",
+  "Collatz.Bridge.Binomial",
+  "Collatz.Bridge.Law",
+  "Collatz.Bridge.Line",
+  "Collatz.Conditioning.+",
+  "Collatz.Continuation.+",
+  "Collatz.Digits.+",
+  "Collatz.Exchange.+",
+  "Collatz.Fourier.+",
+  "Collatz.GapLaw.+",
+  "Collatz.IntegerWindow.+",
+  "Collatz.MarkSpacing.+",
+  "Collatz.Matching.+",
+  "Collatz.Moment.+",
+  "Collatz.NearbyTotals.+",
+  "Collatz.Opening.+",
+  "Collatz.Opportunities.+",
+  "Collatz.Powers.+",
+  "Collatz.Precision.+",
+  "Collatz.Rates.Atoms",
+  "Collatz.Rates.Barrier",
+  "Collatz.Rates.Blocks",
+  "Collatz.Rates.Moments",
+  "Collatz.Rates.Slope",
+  "Collatz.Rates.Words",
+  "Collatz.RealDecay.+",
+  "Collatz.RealGrid.+",
+  "Collatz.RealMarks.+",
+  "Collatz.RealWindow.+",
+  "Collatz.Rees.+",
+  "Collatz.RunCost.+",
+  "Collatz.Separation.+",
+  "Collatz.Sliding.+",
+  "Collatz.SparseBlocks.+",
+  "Collatz.SparseMoment.+",
+  "Collatz.Squares.+",
+  "Collatz.Subspace.+",
+  "Collatz.Watch.+",
+  "Collatz.Window.+",
+]
+
+[[lean_lib]]
+name = "Ballot"
+srcDir = "../../shifted-powers/lean"
+roots = [
+  "Collatz.Bridge.Cut",
+  "Collatz.Bridge.Endpoints",
+  "Collatz.Bridge.Entropy",
+  "Collatz.Bridge.Fold",
+  "Collatz.Bridge.Lattice",
+  "Collatz.Bridge.Local",
+  "Collatz.Bridge.Majorant",
+  "Collatz.Bridge.Pairs",
+  "Collatz.Bridge.Split",
+  "Collatz.Bridge.Stirling",
+  "Collatz.Rates.Ballot",
+  "Collatz.Rates.Minimum",
+  "Collatz.Rates.Rotations",
+]
+
+[[lean_lib]]
+name = "Records"
