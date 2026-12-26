@@ -66,8 +66,8 @@ tail estimate, exponential bounds for record survival up to the
 available precision and for failure of descent over a prescribed
 range of later odd steps, and a formula for the sum of logarithmic
 increments over a truncated range of least representatives.
-The Lean~4 formalization uses two explicit external Diophantine
-inputs.%
+The Lean~4 formalization covers all numbered results and takes two
+external Diophantine theorems as explicit inputs where needed.%
 \footnote{See \texttt{critical-records} in
 \url{https://github.com/wyakun/collatz-papers}.}
 
@@ -2658,129 +2658,72 @@ entering at depth $n+1$.
 
 \section*{Formal verification and reproducibility}
 
-The Lean~4 development accompanies the numbered results of this paper.
-The directory \texttt{critical-records} in
-\url{https://github.com/wyakun/collatz-papers} contains the sources,
-the proof index \texttt{verification.md}, the build instructions
-and independent finite checks. The three projects use Lean~4.36.0
-and the same revision of Mathlib~v4.36.0. The proof of the local
-ballot estimate uses the development for \cite{D}. The parity
-code, prescribed gap schedules and the conditional free-block
-estimate come from the development for \cite{B}.
+The Lean~4 project covers all 44 numbered statements in
+Sections~\ref{sec:results}--\ref{sec:energy}. A single result may
+combine several Lean theorems or follow by specialization from a
+more general statement. Conversely, the theorem
+\texttt{Collatz.B2.records} gives Theorems~\ref{thm:integer}--\ref{thm:orbits}
+and~\ref{thm:energy} with a common choice of the band and margin
+thresholds. The project uses the local ballot estimates from the
+formalization of \cite{D} and the parity code, geometric gap law
+and conditional block estimate from that of \cite{B}.
 
-\paragraph{Scope of the verification.}
-The recursion defining $H_n$ is finite. Lean proves that it bounds
-every path with arbitrary positive gaps and that a path attains it
-at each odd endpoint. The geometric gap law is a mixture over
-the excess $S-n$, with the independent product weights proved in
-\cite{B}. Its restriction to a duration agrees with the
-unconditioned Bernoulli mass of the corresponding bit strings,
-including the initial one. Lean identifies lists of positive gaps
-with the actual valuations on an accelerated orbit. It proves that
-the list count equals the bit count for every additional test on
-the input string. Each word is counted once, independently of the
-number of integer lifts.
-The numerical comparisons in Sections~\ref{sec:results},
-\ref{sec:history} and~\ref{sec:proxy} use finite certificates.
-One recursion bounds all competitors, with a monotone test for
-the last gap and every larger gap. Another verifies a path attaining
-the proposed value. All numerical decisions in these certificates
-are evaluated by the Lean kernel.
+Lean proves that the finite recursion for $H_n$ bounds the
+intercept of every inverse history of at most $n$ steps and that
+some history attains this bound at each odd endpoint. It identifies
+the gaps with the actual valuations along the accelerated orbit.
+For any additional test on the input bits, counting lists of gaps
+gives the same result as counting bit strings. Each word is counted
+once, independently of the number of integer lifts. For
+Theorem~\ref{thm:integer} the proof partitions $\mathcal P$ by
+duration and counts the starts in each part with prescribed
+future string $\omega$. Theorem~\ref{thm:orbits} uses the uniform
+distribution on the whole of $\mathcal P$, before any future
+string is prescribed.
 
-The band bounds of Theorem~\ref{thm:band}, the bridge estimates
-and the drift estimate of Lemma~\ref{lem:drift} require no
-external number-theoretic input. The theorem
-\texttt{Gaps.common\_survival} uses a single exponent in
-Theorem~\ref{lem:weak} and its two corollaries, with the change
-of units by $\log 3$. For the digit laws, Lean proves
-the conditional group estimate for signed weights and also proves
-the indicator estimate directly on the unconditioned bit space.
-The comparison event is implemented by requiring the screen
-on every element of the orbit. The equivalence with the
-representative test is proved.
+The written and formal proofs sometimes take different routes.
+In Lemma~\ref{lem:miss} and Proposition~\ref{prop:tail} we compare
+intercepts at corresponding gap endpoints. Lean compares the paths at
+shortcut times, starting an auxiliary trajectory at intercept
+$1/8$ as allowed by Theorem~\ref{lem:weak}. In the tail estimate
+the time-zero term in the occupation sum absorbs the extra $G/8$.
+The original history starts at intercept zero. Lean proves the bound of
+Lemma~\ref{lem:offset} with the factor $n/\beta_\ell$ for either
+sign of $r_0$, as well as the uniform bound used in the subsequent
+count. At the second replacement the proof enlarges the image
+to all strings with the prescribed count that pass the transformed
+tests. The product measure gives a bound for the mass of this
+enlarged set even though the choice of competitor may depend
+on the original word.
+The formal proof of \eqref{eq:V} uses the logarithmic choice of
+parameters in Section~\ref{sec:align}. The stronger cube-root
+drift estimate of Lemma~\ref{lem:drift} is verified separately.
 
-\paragraph{Two proofs of the selection bound.}
-For the enlarged orbits in Lemma~\ref{lem:miss} and
-Proposition~\ref{prop:tail}, the paper compares intercepts at
-corresponding gap endpoints. Lean works at shortcut times and
-starts the comparison trajectory at $1/8$. Theorem~\ref{lem:weak}
-allows this initial value. In the tail estimate the extra term
-$G/8$ is absorbed by the time-zero summand in the occupation bound.
-The original record always has initial intercept zero.
+As in \cite{B}, the Lean proofs take two external Diophantine
+theorems as explicit inputs where needed. The first,
+\texttt{Schlickewei23}, is a two-dimensional special case of
+Schlickewei's Subspace Theorem at the real, $2$-adic and
+$3$-adic places~\cite[Theorem 2.3]{bilu}. The second, \texttt{BLS},
+is the logarithmic lower bound of Bondareva, Luchin and
+Salikhov~\cite[Theorem 1]{bls}. The project accompanying \cite{B}
+formalizes both statements and proves the reductions used here.
+The two theorems themselves remain external. Neither is needed
+for Theorems~\ref{thm:band} and~\ref{lem:weak}, Lemma~\ref{lem:drift}
+or the exact identity in Proposition~\ref{prop:period}.
 
-The theorem \texttt{first\_displacement} gives Lemma~\ref{lem:offset}
-with its factor $n/\beta_\ell$ for either sign of $r_0$.
-For the subsequent counting argument Lean also proves the uniform
-bound used to define $D_*$. Cancellation holds up to the sum of
-the first $m$ actual gaps, including intervening even states.
-The terminal segment estimates allow count-dependent parameters
-and signed shifts. At the second replacement, after enlarging the
-image, we estimate the transformed tests under the independent
-product measure on the replacement strings. No independence of
-the selected competitor is assumed.
-The formal proof of \eqref{eq:V} uses the logarithmic choice
-at the end of Section~\ref{sec:align} and proves all bounds on the
-residual event. The stronger cube-root drift estimate used in
-the first proof is verified separately by \texttt{strong\_drift}.
-
-\paragraph{Integer counts and energy.}
-At fixed depth a separate discrepancy bound for complete residue
-classes gives the natural density, uniformly in the translation.
-For the integer law Lean first counts each future string at fixed
-duration and then takes a disjoint union of sets of actual starts.
-The probability estimates for later events use the uniform law on
-that union. The lifetime estimate includes arbitrary later depths.
-The theorem \texttt{Starts.translated} gives the main term directly
-as a sum over lists of gaps, with the relative error, the tail
-probability and the two orbit bounds in the normalization used here.
-For descent Lean proves a necessary condition on the observed
-prefix of the test string, allowing an arbitrary completion, and
-bounds its probability by a binomial tail.
-
-The energy calculation uses finite sums over distinct levels
-of the margin and of $\log(1+1/X)$. Lean proves the identity for
-the total margin on gap lists and verifies an algorithm for
-$C_n(D)$ using rational arithmetic. Its input is the finite set
-of durations. Some asymptotic scales in the statements use $(1+n)^{-3/2}$ and $\log n$ for
-large $n$. The index gives the correspondences and records
-differences in proofs and normalizations.
-
-\paragraph{External inputs.}
-As in \cite{B}, the formal development takes two statements as
-explicit proof arguments. The first, \texttt{Schlickewei23}, is a
-special case of Schlickewei's Subspace Theorem
-\cite[Theorem 2.3]{bilu}. For each integer $r\ge1$, the nonzero
-distinct integer coordinates $X,Y$ satisfying
-\[
- |X|\,|X-Y|\,|XY|_2\,|XY|_3
-     \le \max(|X|,|Y|)^{-1/r}
-\]
-lie on finitely many rational lines through the origin.
-Here $|p|_p=p^{-1}$. The second, \texttt{BLS}, is the bound
-of Bondareva, Luchin and Salikhov~\cite[Theorem 1]{bls}. For
-integers $a,b,h$ with $H=\max(|a|,|b|)$ sufficiently large,
-\[
-     |a\log 2+b\log 3+h|>H^{-4.116201}.
-\]
-The formalization of \cite{B} states these two results and proves
-the reductions used here. The two theorems themselves remain
-external. No further external result is assumed.
-
-\paragraph{Checks.}
-The file \texttt{Audit/Main.lean} lists the Lean statements for
-each numbered result. The audit runs \texttt{\#print axioms}
-on the named proofs, checks the visible declarations in the
-imported project modules and checks the outer premises of the
-main theorems separately. The joint statement
-\texttt{Collatz.B2.records} uses the same band and margin
-thresholds for Theorems~\ref{thm:integer}--\ref{thm:orbits}
-and Theorem~\ref{thm:energy}.
-The only permitted logical dependencies are
+The project fixes Lean~4.36.0 and Mathlib~v4.36.0. The file
+\texttt{verification.md} links each numbered statement to the
+corresponding Lean declarations and records the hypotheses and
+differences in proofs and normalizations. The build and audit
+commands are in \texttt{README.md}. The axiom audit permits only
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-The premise check is needed because explicit proof arguments
-are invisible to an axiom listing. The finite checks in Python
-use exact integer and rational arithmetic and are independent of
-the Lean proofs.
+Since this audit does not detect hypotheses passed as arguments,
+a separate check inspects the premises of 51 analytic theorems
+and compares the definitions of the two inputs with their
+expanded formulas. It takes human judgment to check that the
+formal statements express the results of the paper and that
+the two inputs agree with the cited theorems. Separate Python
+scripts reproduce the finite checks.
 
 \section*{Use of artificial intelligence}
 
