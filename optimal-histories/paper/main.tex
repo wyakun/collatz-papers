@@ -1,0 +1,1921 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=red,
+  urlcolor=purple,filecolor=purple]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\oddpart}{odd}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\hypersetup{pdftitle={Optimal Inverse Histories and Component Energies for the Collatz Map},
+  pdfauthor={Yakun Wang},
+  pdfkeywords={Collatz map, Syracuse map, inverse histories, orbit components,
+  well-ordered sets, Cantor--Bendixson derivatives, total variation}}
+\title{\Large\bfseries\MakeUppercase{Optimal Inverse Histories and}\\
+  \MakeUppercase{Component Energies for the Collatz Map}}
+\author{Yakun Wang\\[-2pt]\small\href{mailto:yakunw19@gmail.com}{\texttt{yakunw19@gmail.com}}}
+\date{\small 27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Motivated by the constructions of the hyperreal and surreal numbers,
+we ask what finite tables reveal about arbitrarily long Collatz
+histories. For each odd endpoint $y$ we maximize the energy
+$\log(y/(y-h))$ over histories of at most $n$ accelerated steps,
+where $h$ is the affine intercept. Each positive increment gives
+the mass of the unique winning start. Two adjacent tables, each
+on one ternary period, determine the winning paths and masses.
+
+The mass vectors have finite total variation in $\ell^1$. Grouping
+intersecting paths yields arrays converging in $\ell^1$ to one
+positive mass per orbit component. At a fixed time difference
+(phase), the closure of the set of energy differences is well
+ordered in $\R$. Allowing shorter histories preserves its derived
+sets of orders $1$ through $\omega$. Comparing the phase minimum
+with that for shorter histories identifies the starts that win at
+every depth and gives their limiting masses.
+
+A component has finitely many such permanent winners exactly when
+it contains a cycle. A finite test on the cycle recovers them and
+their exact masses. The row factors (exponentials of the increments)
+then rotate along the cycle. In an escaping component the mass is
+the supremum of the permanent winners' forward energies, attained
+exactly when their phases have a least element.
+
+The Collatz conjecture is equivalent to infinitely many strict
+increases of the least nontrivial winning start. It is also
+equivalent to infinitely many strict decreases of the largest
+nontrivial row factor.
+Lean~4 proofs cover all numbered mathematical statements.%
+\footnote{See \texttt{optimal-histories} in \url{https://github.com/wyakun/collatz-papers}.}
+
+\medskip
+\noindent\textit{2020 Mathematics Subject Classification.}
+Primary 11B37. Secondary 11A07, 37B20.\\
+\textit{Keywords.} Collatz map, Syracuse map, inverse histories,
+orbit components, well-ordered sets, Cantor--Bendixson derivatives,
+total variation.
+\end{abstract}
+
+\section{What can be recovered from two tables?}\label{sec:results}
+
+At depth four the paths from $7$ and $9$ win at different endpoints.
+They share four vertices, yet neither path has reached the fixed
+point. At the next depth $7$ loses and $9$ still wins. How can one
+recover a property of an entire orbit component from paths that
+can disappear between successive tables?
+
+The constructions of the hyperreal and surreal numbers suggested
+a second question. Can the different ways of reaching an integer
+reveal an order structure invisible in its numerical value alone?
+We compare the energies of histories that reach the same endpoint.
+Fixing the difference in arrival times gives a well-ordered set
+of energy differences. Comparing its least element with the minimum
+for shorter histories gives the limiting contribution at that time
+difference. Summing these contributions recovers the energy of the
+component. We use ordinary integers and the usual order and topology
+of the real line throughout.
+
+Let $\N=\{0,1,\ldots\}$ and let $\OO$ be the positive odd integers.
+On $\OO$ put
+\[
+  a(x)=v_2(3x+1),\qquad Ux=\frac{3x+1}{2^{a(x)}},\qquad
+  S_k(x)=\sum_{j<k}a(U^jx).
+\]
+Sums over $j<k$ start at zero. A history of $y$ is a pair $(x,k)$
+with $x\in\OO$, $k\ge0$ and $U^kx=y$. Its gain $G_k(x)$,
+intercept $h_k(x)$ and energy $E_k(x)$ satisfy
+\begin{align}
+ G_k(x)&=3^k2^{-S_k(x)},\qquad y=G_k(x)x+h_k(x),\label{eq:gain}\\
+ \ell(x)&=\log\left(1+\frac1{3x}\right),\qquad
+ E_k(x)=\sum_{j<k}\ell(U^jx)=\log\frac{y}{y-h_k(x)}. \label{eq:energy}
+\end{align}
+Indeed, the factors $\exp\ell(U^jx)$ multiply to $y/(G_k(x)x)$.
+All logarithms are natural unless a base is given.
+
+At a fixed endpoint $y$, maximizing $h$ is equivalent to maximizing
+$E$, because $\log(y/(y-h))$ increases strictly with $h$ for $h<y$. Write
+\[
+ H_n(y)=\max_{\substack{0\le k\le n\\ U^kx=y}} h_k(x),\qquad
+ V_n(y)=\log\frac{y}{y-H_n(y)}.
+\]
+The empty history has $h=E=0$. A history $(x,n)$ with $n\ge1$
+sets a \emph{record} if $h_n(x)=H_n(y)>H_{n-1}(y)$, as in
+\cite{records}. The maxima exist, and a strict increase has a unique
+winner, by Lemma~\ref{lem:table} below.
+
+Put $Y_0=\{1\}$. For $n\ge1$ and $y\in\OO$ set
+\begin{equation}\label{eq:table}
+ Y_n=\{1,3,\ldots,2\cdot3^n-1\},\qquad
+ R_n(y)=\frac{y-H_{n-1}(y)}{y-H_n(y)},\qquad
+ A_n=\sum_{y\in Y_n}\log R_n(y).
+\end{equation}
+A row is \emph{active} if $R_n(y)>1$. We display just the rows
+in $Y_n$. For each active row in this period, give its winning
+start $x$ the mass $\log R_n(y)=V_n(y)-V_{n-1}(y)$. Write $\mu_n$
+for this measure and $\XX_n$ for its set of labels. Put $\mu_0=0$ and
+$\XX_0=\varnothing$. At every positive depth the row at one gives
+mass $\log(4/3)$ to the label one. The full-period identity
+of \cite[Proposition~10.2]{records} expresses $A_n$ as the sum of
+the masses of the displayed labels. We ask what happens when we
+keep the labels and follow their paths.
+
+\subsection{Reading a finite layer}\label{sec:reading}
+
+Consider an active row $y$ with winning start $x$. We have
+\[
+     \frac{y-H_n(y)}{3^n}=2^{-S_n(x)}x.
+\]
+Thus $x$ is the odd part of a known dyadic rational. Here the odd
+part of $2^a z$, for $a\in\Z$ and $z\in\OO$, means $z$.
+Iterating $U$ gives the entire winning path. We store $H_{n-1}$
+on $Y_{n-1}$ and $H_n$ on $Y_n$. Although each intercept table is
+periodic, the factor in \eqref{eq:table} depends on the actual
+endpoint $y$. Both residuals must therefore use the \emph{same}
+integer $y$. Section~\ref{sec:prices} gives the rule for reading
+the two tables as integer columns.
+
+Here are three active rows at depth four.
+\begin{center}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+Endpoint $y$ & Start $x$ & Factor $R_4(y)$ & Path \\
+\midrule
+1 & 1 & $4/3$   & $1,1,1,1,1$\\
+5 & 7 & $64/63$ & $7,11,17,13,5$\\
+13 & 9 & $28/27$ & $9,7,11,17,13$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two different questions about this layer give different answers.
+The smallest winning start other than one is $7$. The largest
+factor away from one is $28/27$, attained by $9$.
+Section~\ref{sec:four} verifies these assertions over the full layer.
+The last two paths meet at $7$, one step out of phase. We would
+lose this meeting if we compared vertices only at equal times.
+
+Join two labels whenever their paths intersect, using all vertices
+from time zero through time $n$. Take the connected components of
+this finite graph. Index each group by the pair
+\[
+  (\text{least label in the group},\ \text{least visible return length}).
+\]
+The second entry is the smallest $b-a>0$ with $U^az=U^bz$ on
+a path of the group, $0\le a<b\le n$. Use zero if no return is
+visible. We call such a group \emph{unresolved}. Write $\tau_n(x)$
+for the pair assigned to a displayed label $x$. For $t\in\N^2$ let
+$\nu_n(t)$ be the sum of the masses assigned to $t$, with value zero
+at unused coordinates.
+
+The two paths from $7$ and $9$ contribute
+$\log((64/63)(28/27))=\log(256/243)$ to $\nu_4((7,0))$.
+Both starts eventually reach one. Thus an unresolved group can
+belong to a component with a cycle.
+
+\subsection{Component energies}
+
+Two positive odd integers belong to the same \emph{component} if
+their forward orbits meet. In a periodic component the unique cycle
+$C$ has least period $r_C$ under $U$ and total division count $s_C$
+in one turn. In any other component every orbit leaves each finite
+set, since a repeated vertex would give a cycle. We call such a
+component escaping. Define
+\begin{equation}\label{eq:energies}
+  L_C=s_C\log 2-r_C\log 3,\qquad
+  F_D=\sup_{x\in D} E_\infty(x),\qquad
+  E_\infty(x)=\sum_{j\ge0}\ell(U^jx)
+  \quad(x\in D)
+\end{equation}
+for cycles $C$ and escaping components $D$. The supremum uses
+one forward orbit at a time. We make no assumption that it is attained.
+
+A \emph{permanent winner} is a start $x$ for which $(x,n)$ sets
+a record for every $n\ge1$. We will show that every component
+contains one. Name the component by its least permanent winner.
+Use this name and the least period as its pair, with period zero
+for an escaping component. Write $\tau(x)$ for the pair of the
+component of $x$. Define $\nu$ by giving each such pair mass
+$L_C$ or $F_D$, as appropriate, and all other pairs mass zero.
+We use counting measure for all $\ell^1$ norms.
+
+\begin{theorem}[Component recovery]\label{thm:recovery}
+For $n\ge1$ the tables $H_{n-1}$ on $Y_{n-1}$ and $H_n$ on $Y_n$
+determine $\mu_n$ and $\nu_n$. There is a summable
+$f\colon\OO\to[0,\infty)$ with the following properties.
+\begin{enumerate}
+\item \emph{Labels.} We have
+\[
+   \sum_{n\ge0}\|\mu_{n+1}-\mu_n\|_1<\infty,\qquad
+   \|\mu_n-f\|_1\longrightarrow0 .
+\]
+For each $x$, eventually $\mu_n(x)=f(x)$. Moreover $f(x)>0$
+exactly at the permanent winners.
+\item \emph{Components.} Each component has positive mass under
+$f$. Its mass is $L_C$ for a component with cycle $C$ and $F_D$
+for an escaping component $D$. In particular
+\begin{equation}\label{eq:mainlimit}
+ A_n\longrightarrow A_\infty=\log(4/3)
+       +\sum_{C\ne\{1\}}L_C+\sum_{D\ {\rm escaping}}F_D<\infty.
+\end{equation}
+Each cycle is counted once.
+\item \emph{Observed groups.} We have $\|\nu_n-\nu\|_1\to0$.
+For each fixed pair $t$, at all sufficiently large depths,
+\[
+                  \nu_n(t)>0\quad\Longleftrightarrow\quad \nu(t)>0 .
+\]
+More precisely, let $\eps_n$ be the sum of $f(x)$ over the displayed
+labels $x$ with $\tau_n(x)\ne\tau(x)$. Then
+\begin{equation}\label{eq:misplaced}
+    \|\nu_n-\nu\|_1\le \|\mu_n-f\|_1+2\eps_n,\qquad
+    \eps_n\longrightarrow0 .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+A fixed pair absent from the limit eventually disappears altogether,
+as $(7,0)$ does when $7$ loses at depth five. At a pair of positive
+limiting mass, presence stabilizes and mass converges. The depth
+may depend on the pair. The first term of \eqref{eq:misplaced}
+already accounts for missing labels.
+
+For a given cycle, Theorem~\ref{thm:rotation} gives a finite test
+that recovers all permanent winners in its component and their
+exact masses. To locate the winners in either kind of component
+we return to the question of order.
+
+\subsection{Where the atoms occur}
+
+Fix a base point $x\in\OO$. A source $z\in\OO$ has phase $i\in\Z$
+if $U^nx=U^kz$ for some $n,k\ge0$ with $n-k=i$.
+Use the logarithmic coordinate
+\begin{equation}\label{eq:phase}
+ t_i(z)=E_n(x)-E_k(z),\qquad
+ 3^i x\exp t_i(z)=2^{S_n(x)-S_k(z)}z .
+\end{equation}
+Two meetings at the same time difference can be extended to the
+same base time. The additional costs along each common tail cancel,
+so $t_i(z)$ is well defined. The second identity follows from
+\eqref{eq:gain}--\eqref{eq:energy} and determines $z$ by taking the
+odd part. Let $\TT_i$ be the set of these real numbers and $\TT_i^\times$
+the subset with $3\nmid z$. Put
+\begin{equation}\label{eq:closed}
+ \DD_i=\overline{\TT_i},\qquad
+ \KK_i=\overline{\bigcup_{j\ge i}\TT_j},\qquad
+ c_i=\min\DD_i,\qquad q_i=\min\KK_i .
+\end{equation}
+Closures are taken in $\R$. A candidate at phase $i$ competes
+at length $n-i$ when the base time is $n$. A phase $j>i$ then
+corresponds to a strictly shorter path. Accordingly $c_i$ uses
+only the prescribed length, whereas $q_i$ allows all shorter paths.
+
+\begin{theorem}[Phase minima]\label{thm:phase}
+Both closed sets in \eqref{eq:closed} are well ordered in the usual
+order. Their minima are attained before closure. Their derived sets
+agree at every positive order through $\omega$, as described in
+Proposition~\ref{prop:derived}. At phase $i$ the minimum and
+the corresponding share satisfy
+\[
+ q_i=\min\{c_i,q_{i+1}\},\qquad w_i=q_{i+1}-q_i .
+\]
+In particular $w_i>0$ if and only if $c_i<q_{i+1}$.
+A positive share belongs to exactly one permanent winner at this
+phase, the odd part of $3^i x e^{c_i}$, and equals its limiting mass.
+A phase with zero share has no permanent winner. The shares sum
+to the component energy, over any $r_C$ consecutive phases in a
+periodic component and over all integer phases in an escaping component.
+\end{theorem}
+
+Here $q_{i+1}$ is the minimum over strictly shorter histories.
+A tie prevents a record, which explains the strict inequality.
+In the component of one all shares equal $\log(4/3)$. We make
+no assertion that a zero share occurs.
+
+In an escaping component, fix $i\in\Z$. The tail $(w_j)_{j\ge i}$
+has a first positive term. If its winner is $p$, then
+\[
+      \sum_{j\ge i}w_j=E_\infty(p)
+       =\max\{E_\infty(z):z\text{ has some phase }j\ge i\}.
+\]
+Thus each of these maxima is attained. Proposition~\ref{prop:tails}
+determines when the supremum over the \emph{whole} component is
+attained.
+
+\subsection{Two extremal tests}
+
+We mean by the Collatz conjecture that every positive integer reaches
+one under $x\mapsto x/2$ for even $x$ and $x\mapsto3x+1$ for odd $x$.
+Equivalently every $x\in\OO$ reaches one under $U$. For $n\ge1$ define
+\[
+ m_n=\min(\XX_n\setminus\{1\}),\qquad
+ M_n=\max_{y\in Y_n,\ y>1}R_n(y),\qquad
+ \Delta=A_\infty-\log(4/3).
+\]
+
+\begin{theorem}[Two extrema]\label{thm:extrema}
+The sequence $m_n$ is nondecreasing, $M_n$ is nonincreasing, and
+$1<M_n\le1+1/(3m_n)$. Each of the following conditions is equivalent
+to the Collatz conjecture.
+\begin{enumerate}
+\item $\Delta=0$.
+\item $m_{n+1}>m_n$ for infinitely many $n$.
+\item $M_{n+1}<M_n$ for infinitely many $n$.
+\end{enumerate}
+If the conjecture holds, $m_n\to\infty$ and $M_n\to1$. If it fails,
+both sequences are eventually constant.
+\end{theorem}
+
+Once $m_n$ is known, a strict increase can be tested at the single
+endpoint $U^{n+1}m_n$, using histories of length at most $n$.
+Proposition~\ref{prop:short} proves this reduction and
+Corollary~\ref{cor:integer} gives the integer comparison. Computing
+one row costs polynomial time in the depth and the bit length of
+the endpoint. Finding the global minimum is a separate problem.
+
+\subsection{Relation to earlier work}
+
+For a prescribed word the least positive odd realization and its
+endpoint were used in \cite[Lemma~2.1]{residues}. Here both
+representatives matter. The endpoint specifies the row, while the
+start identifies a label that can persist through subsequent
+tables. We use the record comparison of \cite[Section~2]{records}.
+That work studies digit laws in a band of division counts. The
+full-period identity cited above needs no such restriction.
+We study its individual summands at all depths. None of the
+asymptotic digit laws or their Diophantine inputs is needed.
+
+Weaver's inverse minimum \cite[Lemma~2]{ballot} orders affine
+predecessors by their eventual size along a residue class. For
+example, take depth one and $y\equiv1\pmod3$. All legal exponents
+are even, so each nonempty inverse map has slope at least $4/3$.
+The inverse minimum selects the empty word. Our maximum selects
+$a=2$, with intercept $1/4$. The reciprocal-square moment of a ternary law in
+\cite{occupation} detects divergent orbits while allowing further
+cycles. The rational test in Section~\ref{sec:types} separates the
+contributions of cycles and escape to the same sequence of tables.
+
+Faulconer \cite{faulconer} gives an explicit bound on the total gap
+of extra integer cycles using a computational verification range.
+The fixed-denominator theorem of \cite[Theorem 1]{rational} already
+implies finiteness of the sums in \eqref{eq:mainlimit}. At denominator
+one it bounds the correction on all cycles together with one escaping
+ray per remaining component. Its correction is zero at even inputs
+and $\ell(x)$ at odd inputs. Passing to successive odd inputs thus
+preserves the sum. Choose rays approaching the suprema in any
+finite collection of components and then take the supremum over
+finite collections. Our question is how a particular sequence of
+finite tables recovers the individual masses and their locations.
+We give a self-contained proof, with no verification range assumed.
+
+In Section~\ref{sec:variation} we bound the mass of new labels by
+comparing the last exponents of paths with the same parent row.
+In Section~\ref{sec:geometry} we bring an infinite family of
+comparisons to a common endpoint. The first argument gives
+summability and the second gives exact stabilization.
+Section~\ref{sec:minima} combines them to identify the limit.
+
+\section{Records on one ternary period}\label{sec:records}
+
+\subsection{The two representatives}
+
+A gap word $A=(a_1,\ldots,a_n)$ has positive integer letters.
+Let $S_0=0$, $S_j=a_1+\cdots+a_j$, $s=S_n$, and
+\[
+ C(A)=\sum_{j=0}^{n-1}3^{n-1-j}2^{S_j},\qquad
+ G(A)=3^n2^{-s},\qquad h(A)=2^{-s}C(A).
+\]
+Appending $a$ replaces $h$ by $(3h+1)/2^a$. If $n>0$ then $C(A)$
+is odd. We include the empty word with $G=1$ and $h=0$.
+
+\begin{lemma}[The two periods]\label{lem:code}
+The starts of $A$ are precisely the positive integers satisfying
+\[
+ 3^nx+C(A)\equiv 2^s\pmod{2^{s+1}}.
+\]
+There is one such class. For its least positive member $X$ there
+is a $Y\in Y_n$ such that the full set of start and endpoint pairs is
+\[
+ (X+2^{s+1}j,\ Y+2\cdot3^n j),\qquad j=0,1,\ldots .
+\]
+\end{lemma}
+\begin{proof}
+The equation $2^sy=3^nx+C(A)$ with $y$ odd gives the congruence.
+Conversely the congruence supplies a positive odd $y$. If $A=aB$,
+then $C(A)=3^{|B|}+2^a C(B)$, where $|B|$ denotes the length of
+$B$. Reduction modulo $2^a$ gives $2^a\mid3x+1$. Cancel $2^a$
+to obtain the equation for $B$ with starting point $(3x+1)/2^a$.
+Induction from the empty word shows that this point is odd, so the
+first exponent is exactly $a$. Also $x$ is odd. This proves the
+converse.
+
+The congruence has a unique solution class because $3^n$ is odd.
+Shifting the start by $2^{s+1}$ increases the endpoint by $2\cdot3^n$.
+If the endpoint for $X$ exceeded $2\cdot3^n$, subtract $2\cdot3^n$
+from it. Every inverse step stays integral, since after $d$ inverse
+steps the difference is a multiple of $2\cdot3^{n-d}$. The inverse
+of a positive odd input under a legal exponent is again positive
+and odd. This gives a smaller positive start, a contradiction.
+\end{proof}
+
+\subsection{The finite recursion}
+
+\begin{lemma}[The table and its labels]\label{lem:table}
+For $n\ge1$ and $y\in\OO$,
+\begin{equation}\label{eq:bellman}
+ H_n(y)=\max\left(\{0\}\cup
+ \left\{\frac{3H_{n-1}(z)+1}{2^a}:
+   1\le a\le n+2,\quad z=\frac{2^ay-1}{3}\in\OO\right\}\right).
+\end{equation}
+We have $0\le H_n(y)<y$ and $H_n(y)$ depends only on $y\bmod 3^n$.
+If $3\nmid y$ then $H_n(y)\ge1/4$. When $H_n(y)>H_{n-1}(y)$
+the maximum is attained by exactly one history and its length is $n$.
+\end{lemma}
+\begin{proof}
+Induction on length gives $0\le h_k\le(3/2)^k-1$.
+An endpoint divisible by three has no incoming step. Otherwise one
+of $a=1,2$ gives an odd integral predecessor and an intercept at
+least $1/4$. A last exponent $a\ge n+3$ gives intercept at most
+\[
+ \frac{3((3/2)^{n-1}-1)+1}{2^{n+3}}<\frac14.
+\]
+This leaves the finite maximum \eqref{eq:bellman} starting with
+$H_0=0$, and all the entries are attained. Each intercept is
+strictly below $y$ by \eqref{eq:gain}. Congruence of the endpoints
+modulo $3^n$ gives the same legal exponents and congruent predecessors
+modulo $3^{n-1}$. This proves periodicity by induction.
+
+A strict increase rules out every shorter maximizing path. Two
+maximizers of length $n$ would satisfy $2^{-s}x=2^{-s'}x'$.
+Taking odd parts gives $x=x'$, which fixes the entire path.
+\end{proof}
+
+Periodicity of $H_n$ leaves a dependence on the size of $y$ in
+$V_n(y)$. Thus we use the actual integers in $Y_n$ in \eqref{eq:table}.
+A record word remains a record at every realization, by periodicity
+at depths $n$ and $n-1$. Thus an actual record is displayed precisely
+when its start is the least representative of its gap word. Equivalently,
+\begin{equation}\label{eq:display}
+ x\in\XX_n\quad\Longleftrightarrow\quad
+ (x,n)\text{ sets a record and } x<2^{S_n(x)+1}.
+\end{equation}
+
+\subsection{Following a fixed start}
+
+For an actual record with $y=U^nx$ put
+\[
+ b_n(y)=H_n(y)-H_{n-1}(y),\qquad
+ g_n(x)=\frac{b_n(y)}{G_n(x)},\qquad
+ f_n(x)=E_n(x)-V_{n-1}(y).
+\]
+Use $b_n$ on every row and set $g_n(x)=f_n(x)=0$ on nonrecords.
+The functions $f_n$ are defined on all of $\OO$. The restriction to
+least representatives is imposed only in $\mu_n$.
+
+\begin{proposition}[Prefix and mass identities]\label{prop:prefix}
+Every nonempty prefix of a record sets a record. For $n\ge1$,
+\begin{align}
+ 0\le g_{n+1}(x)&\le g_n(x)\le1/3,\qquad
+ f_n(x)=\log(1+g_n(x)/x)\le\ell(x),\label{eq:margin}\\
+ \mu_n(x)&=\one_{\XX_n}(x)f_n(x),\qquad
+ A_n=\sum_x\mu_n(x).\label{eq:support}
+\end{align}
+A label occurs on an interval of levels, possibly empty or infinite.
+For each fixed $x$, eventually $\mu_n(x)=f_n(x)$.
+At every positive depth the row $y=1$ has label one and mass
+$\log(4/3)$.
+\end{proposition}
+\begin{proof}
+A better prefix, or a shorter prefix with at least the same
+intercept, would remain so after appending the common suffix.
+Indeed, appending a suffix of gain $G$ multiplies intercept
+differences by $G>0$ and multiplies both gains by $G$.
+This gives the prefix assertion. Extend a best shorter competitor
+for a prefix by one step to see that the normalized margin cannot
+increase. Deleting the first step from a length $n$ word subtracts
+$G_n(x)/3$ from its intercept. The resulting history is an available
+shorter competitor, proving the bound on $g_n$.
+
+On an active row $y-H_n(y)=G_n(x)x$, so its factor is
+$1+g_n(x)/x$. The active rows and labels are in bijection, giving
+\eqref{eq:support}. A losing start can never win again. While it
+wins, the size cutoff in \eqref{eq:display} increases, so it can
+enter only once. For fixed $x$ the cutoff eventually exceeds $x$
+since $S_n(x)\ge n$.
+
+Finally each step costs at most $\ell(1)$, and the constant path
+at one realizes $n\ell(1)$ at depth $n$. The increment is
+$\ell(1)=\log(4/3)$, and uniqueness applies.
+\end{proof}
+
+We may now put $f(x)=\lim_n f_n(x)$ by monotonicity.
+The question whether an infinite sequence of strict wins can have
+zero limiting margin will be settled in Section~\ref{sec:minima}.
+
+\subsection{Integer prices and the two periods}\label{sec:prices}
+
+The maximum intercept is periodic in the endpoint. A bound
+on the division count tells us how many binary places to retain in
+each row. For an odd $y$ define the \emph{price}
+\begin{equation}\label{eq:scaled}
+ p_k(y)=2^{3k}(y-H_k(y)).
+\end{equation}
+This scales the smallest residual $G_j(z)z$ among histories $(z,j)$
+of $y$ of length at most $k$.
+
+\begin{lemma}[Division counts and candidates]\label{lem:clocks}
+If $(x,n)$ sets a record at $y$, $n\ge1$, then $s=S_n(x)$ satisfies
+\begin{equation}\label{eq:clock}
+ 2^s\le4\cdot7^{n-1},\qquad n\le s<3n,\qquad
+ 0<\frac{2^s(y-H_{n-1}(y))}{3^n}-x\le1/3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the prefixes let $C_i=2^{S_i(x)}h_i(x)$. Each nonempty prefix
+sets a record. Its endpoint is prime to three, so $h_i(x)\ge1/4$
+by Lemma~\ref{lem:table}. Therefore
+\[
+ C_1=1,\qquad C_{i+1}=3C_i+2^{S_i(x)}\le7C_i\quad(1\le i<n).
+\]
+Apply $2^s\le4C_n$ and $4\cdot7^{n-1}<8^n$.
+The difference in the last inequality of \eqref{eq:clock} is
+exactly $g_n(x)$ from \eqref{eq:margin}.
+\end{proof}
+
+It follows by induction that all prices are positive integers.
+We have $p_0(y)=y$. On an inactive row, $p_n(y)=8p_{n-1}(y)$.
+On a record row with winning start $x$ and $s=S_n(x)$, we have
+\begin{equation}\label{eq:decode}
+ p_n(y)=3^n2^{3n-s}x,\qquad
+ x=\oddpart(p_n(y)/3^n),\qquad s=3n-v_2(p_n(y)/3^n).
+\end{equation}
+In either case $R_n(y)=8p_{n-1}(y)/p_n(y)$, so an active row is
+recognized by $p_n(y)<8p_{n-1}(y)$.
+
+Store $p_k$ on $Y_k$. For an arbitrary positive odd $y$ let
+$v=y\bmod(2\cdot3^k)$. Then $v\in Y_k$ and $H_k(y)=H_k(v)$.
+Consequently
+\begin{equation}\label{eq:liftprice}
+ p_k(y)=p_k(v)+2^{3k}(y-v).
+\end{equation}
+For the fourth layer the old column gives $p_3(5)=2304$. To
+read it at $59$ we must use $2304+2^9\cdot54=29952$.
+The old column itself does not repeat.
+
+If $\mathcal B_n(t)$ consists of the active rows in the group
+with pair $t$, then
+\begin{equation}\label{eq:block}
+  \exp \nu_n(t)=\frac{\prod_{y\in \mathcal B_n(t)}8p_{n-1}(y)}
+                         {\prod_{y\in \mathcal B_n(t)}p_n(y)}.
+\end{equation}
+Both empty products equal one. Thus columns of just $3^{n-1}$ and
+$3^n$ integers give the two products at any requested coordinate.
+
+\subsection{Parent rows and the last exponent}
+
+Set
+\begin{equation}\label{eq:moments}
+ J_n=\frac1{3^n}\sum_{y\in Y_n}b_n(y),\qquad
+ D_n=\left(\frac1{3^n}\sum_{y\in Y_n}b_n(y)^{3/2}\right)^{2/3}.
+\end{equation}
+For instance, $J_n=\sum_{x\in\XX_n}2^{-S_n(x)}g_n(x)$.
+For $n\ge1$ fix $x\in\XX_{n+1}$ and write
+\begin{equation}\label{eq:parent}
+ t=U^nx=v+2\cdot3^n j,\quad v\in Y_n,\quad j\ge0,\quad
+ a=a(t),\quad y=U^{n+1}x,\quad 2^ay=3t+1 .
+\end{equation}
+Call $v$ the parent row and $j$ the lift index. The parent is active
+by the prefix property and periodicity. Call the child \emph{new}
+if $x\notin\XX_n$. The prefix wins at $t$, so $x$ was displayed
+at depth $n$ precisely when $t\in Y_n$. Thus the child is new
+exactly when $j>0$. For each parent and exponent $a$ there is at most
+one child. In fact $2^ay\equiv3v+1\pmod{3^{n+1}}$ determines $y\in
+Y_{n+1}$ and hence the winning start. Children with the same $j$
+have the same $t$ and therefore the same $a$.
+
+\begin{lemma}[Paired increments]\label{lem:pairs}
+For a fixed active parent $v$ at depth $n\ge1$ let
+$W_a=2^a b_{n+1}(y)$ for its child with last exponent $a$, using
+zero if there is no such child. Then
+\[
+ W_1=W_2\ge W_3=W_4\ge\cdots\ge0,\qquad
+ W_a\le3b_n(v).
+\]
+\end{lemma}
+\begin{proof}
+Take an existing child as in \eqref{eq:parent}. Optimality of its
+prefix and the option of extending a shorter competitor give
+\begin{equation}\label{eq:extend}
+ 2^a H_{n+1}(y)=3H_n(v)+1,\qquad
+ 2^a H_n(y)\ge 3H_{n-1}(v)+1 .
+\end{equation}
+This proves the last bound.
+
+Take $1\le b\le a$, or $b=a+1$ with $b$ even. Let $z$ be the
+unique member of $Y_{n+1}$ with
+$2^bz\equiv2^ay\pmod{3^{n+1}}$. We claim that
+\begin{equation}\label{eq:compare}
+ 2^b H_k(z)\le2^a H_k(y),\qquad k=n,n+1.
+\end{equation}
+For a nonempty maximizing path at $z$ let $d$ be its last exponent.
+Then $e=d+a-b>0$. In the exceptional case $b=a+1$ this follows
+because $2^bz\equiv1\pmod3$ forces every legal $d$ to be even.
+Cancelling powers of two gives
+\[
+ 2^e y\equiv 2^d z\pmod{3^{n+1}}.
+\]
+Consequently $e$ is legal at $y$ and the two predecessors agree
+modulo $3^n$. Their tables at depth $k-1$ are equal. Taking the best
+prefix there and using $b+e=d+a$ gives \eqref{eq:compare}. The empty
+path gives the inequality directly.
+
+At depth $n+1$ we have equality in \eqref{eq:compare} since the
+step $b$ at $z$ can use a prefix of intercept $H_n(v)$. Subtract
+the inequality at depth $n$ to get
+$2^b b_{n+1}(z)\ge W_a>0$. This also shows that the maximizing path
+using $b$ has full length and yields a child of $v$. Thus $W_b\ge W_a$.
+The two comparisons within each odd-even pair give equality, including
+when an entry vanishes.
+\end{proof}
+
+\section{New labels and total variation}\label{sec:variation}
+
+There are two ways the table can change. An old label can lose
+mass, including by disappearing, and a new label can enter. We need
+a summable bound for the second effect. For $n\ge0$ put
+\[
+ B_{n+1}=\sum_{x\in\XX_{n+1}\setminus\XX_n}\mu_{n+1}(x),
+ \qquad
+ \mathcal L_n=\sum_{x\in\XX_n}\bigl(\mu_n(x)-\mu_{n+1}(x)\bigr).
+\]
+Both are nonnegative. We compare $B_{n+1}$ with $J_{n+1}$ at the
+\emph{same} depth.
+
+\subsection{Spacing of new children}
+
+\begin{lemma}[Reciprocal sum]\label{lem:sparse}
+For any $d$ distinct new children of one parent, let their lift
+indices in increasing order be $t_1,\ldots,t_d$. Then
+\begin{equation}\label{eq:sparse}
+ t_1\ge1\quad(d\ge1),\qquad
+ t_k\ge1+2^{k-2}\quad(2\le k\le d),\qquad
+ \sum_{k=1}^d\frac1{t_k}\le\frac{227}{100}(1-2^{-d}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a child of exponent $a$ and lift $j$, \eqref{eq:parent} gives
+\[
+ v_2\left((3v+1)/2+3^{n+1}j\right)=a-1 .
+\]
+Among the first $k$ indices the $k$ valuations are distinct, so two
+of them are at least $k-2$. Their indices agree modulo $2^{k-2}$.
+This gives the spacing bound.
+
+For $d\ge1$ the sum is at most
+$1+\sum_{j=0}^{d-2}(1+2^j)^{-1}$. The corresponding infinite sum
+is at most
+\[
+ 1+\frac12+\frac13+\frac15+\frac19+\frac18
+     <\frac{227}{100}
+\]
+by summing $2^{-j}$ from $j=4$ on. For $d\ge2$ the omitted tail
+is at least $(2/3)\sum_{j\ge d-1}2^{-j}=(8/3)2^{-d}$.
+For $d=0,1$ the result follows directly.
+\end{proof}
+
+\begin{proposition}[Birth mass]\label{prop:births}
+For every $n\ge1$,
+\begin{equation}\label{eq:births}
+ \frac16 J_{n+1}\le B_{n+1}\le\frac{227}{200}J_{n+1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $d_y=b_{n+1}(y)$, $P=3^{n+1}$. On any active row in $Y_{n+1}$
+\begin{equation}\label{eq:logbounds}
+ \frac{d_y}{2P}\le\frac{d_y}{y-H_n(y)}
+ \le\log R_{n+1}(y)\le\frac{d_y}{y-H_{n+1}(y)}.
+\end{equation}
+These inequalities follow from $1-1/u\le\log u\le u-1$ and
+$y<2P$. For a new child of $v$ with data \eqref{eq:parent},
+\[
+ 2^a(y-H_{n+1}(y))=3(v-H_n(v))+2Pj>2Pj .
+\]
+Its mass is therefore bounded above by $W_a/(2Pj)$.
+
+For any $u\ge0$ the exponents with $W_a>u$ form an initial segment
+$1,\ldots,l$ by Lemma~\ref{lem:pairs}. There are $d\le l$ new
+children in this segment. By \eqref{eq:sparse} their reciprocal
+indices sum to at most
+\[
+ \frac{227}{100}(1-2^{-l})
+     =\frac{227}{100}\sum_{a=1}^l2^{-a}.
+\]
+Sum over the intervals between consecutive weight values, multiplying
+each inequality by the length of its interval. The resulting inequality
+for a parent is
+\[
+ \sum_{\text{new }a}\frac{W_a}{j_a}
+ \le\frac{227}{100}\sum_{a\ge1}2^{-a} W_a
+ =\frac{227}{100}\sum_{\text{children }y}d_y .
+\]
+The sums have finite support. Division by $2P$ and summation over
+parents give the upper bound.
+
+At most one child of a parent is old, since it has $j=0$.
+If its exponent is one then the child with exponent two is new
+and has half its jump $d_y$. If its exponent exceeds one, the
+child with exponent one is new and has at least its jump.
+Hence at least one third of the sum of the jumps belongs to new
+children. The lower bound in \eqref{eq:logbounds} finishes the proof.
+\end{proof}
+
+\subsection{A contracting moment}
+
+\begin{lemma}[Moment bounds]\label{lem:moment}
+For $n\ge1$ the numbers in \eqref{eq:moments} satisfy
+\begin{equation}\label{eq:moment}
+  D_n>0,\qquad J_n\le0.874D_n,\qquad D_{n+1}\le0.96455D_n .
+\end{equation}
+In particular
+\begin{equation}\label{eq:pay}
+ B_{n+1}+27 D_{n+1}<27 D_n .
+\end{equation}
+All decimal constants here are exact rationals.
+\end{lemma}
+\begin{proof}
+The fixed row gives strict positivity. Multiples of three have zero
+jump, so H\"older's inequality gives $J_n\le(2/3)^{1/3}D_n$.
+For each parent $v$ a child with exponent $a$ has
+$d_y\le 3\cdot2^{-a} b_n(v)$ by Lemma~\ref{lem:pairs}.
+There is at most one child for each $a$. Raising to the power $3/2$
+and allowing all positive exponents gives
+\[
+ D_{n+1}^{3/2}
+ \le\frac13\sum_{a\ge1}(3\cdot2^{-a})^{3/2} D_n^{3/2}
+ =\frac{\sqrt3}{2\sqrt2-1} D_n^{3/2}.
+\]
+For clarity,
+\[
+ \frac23<0.874^3,\qquad
+ \frac{\sqrt3}{2\sqrt2-1}<0.947295,\qquad
+ 0.947295^2<0.96455^3.
+\]
+The middle bound follows from $\sqrt3<1.732051$ and
+$\sqrt2>1.414213$ by squaring. Now \eqref{eq:births} gives
+\eqref{eq:pay}, since
+\[
+    (27+(227/200)\cdot0.874)\cdot0.96455<27.
+\]
+\end{proof}
+
+\subsection{What the correction controls}
+
+\begin{theorem}[Variation and upper bounds]\label{thm:variation}
+With $A_0=0$ and $f$ as in Section~\ref{sec:records},
+\begin{align}
+ A_{n+1}-A_n&=B_{n+1}-\mathcal L_n,\qquad
+ \|\mu_{n+1}-\mu_n\|_1=B_{n+1}+\mathcal L_n,\label{eq:balance}\\
+ \sum_{n\ge0}\|\mu_{n+1}-\mu_n\|_1
+   &=2\sum_{n\ge1}B_n-\sum_x f(x)<\infty .
+ \label{eq:variation}
+\end{align}
+In particular $\mu_n\to f$ in $\ell^1$ and $A_n\to A_\infty=\sum_x f(x)$.
+For $n\ge1$ the missing limiting mass
+$e_n=\sum_{x\notin\XX_n} f(x)$ satisfies
+\begin{equation}\label{eq:missing}
+ e_n\le \sum_{k>n}B_k<27D_n,\qquad
+ \|\mu_n-f\|_1=A_n-A_\infty+2e_n .
+\end{equation}
+For every fixed real $K\ge27$ the bounds
+\begin{equation}\label{eq:corrected}
+ \UU_n(K)=A_n-\log(4/3)+K D_n
+\end{equation}
+decrease strictly to $\Delta$. More precisely
+\begin{equation}\label{eq:gap}
+ \UU_n(K)-\UU_{n+1}(K)>\mathcal L_n+D_n/4000.
+\end{equation}
+In particular $\Delta<\UU_n(K)$ at every finite positive depth.
+\end{theorem}
+\begin{proof}
+On $\XX_n$ mass is nonincreasing by Proposition~\ref{prop:prefix}.
+Splitting the sums gives \eqref{eq:balance}. Summing \eqref{eq:pay}
+from $n$ onwards gives the strict tail bound in \eqref{eq:missing}.
+Strictness follows by retaining the strict inequality in the first
+step and using weak inequalities afterwards. Thus $\sum B_n<\infty$.
+Adding the two equalities of \eqref{eq:balance} and telescoping yields
+\[
+ \sum_{n=0}^{N-1}\|\mu_{n+1}-\mu_n\|_1+A_N
+       =2\sum_{k=1}^N B_k .
+\]
+The variation is summable, so $\mu_n$ is Cauchy in $\ell^1$. The
+pointwise limit is already known. This proves convergence and the
+identity \eqref{eq:variation}.
+
+Since $\mu_n(x)\ge f(x)$ on $\XX_n$ and is zero off it, splitting
+the absolute differences gives the equality in \eqref{eq:missing}.
+Every absent label of positive limiting mass enters at a later
+level with at least its limiting mass. This proves the remaining
+inequality. Finally \eqref{eq:balance} gives
+\[
+ \UU_n(K)-\UU_{n+1}(K)-\mathcal L_n
+    =K(D_n-D_{n+1})-B_{n+1}.
+\]
+By \eqref{eq:births} and \eqref{eq:moment} this is at least
+$[27-(27+(227/200)\cdot0.874)\cdot0.96455]D_n>D_n/4000$.
+Use $D_n\to0$ to conclude.
+\end{proof}
+
+The correction in \eqref{eq:corrected} accounts for later arrivals.
+A large part of the current mass might still be lost. The estimate
+gives no stopping time for that loss and makes no monotonicity
+assertion about the uncorrected $A_n$.
+
+\section{Ordered sets at a fixed time difference}\label{sec:geometry}
+
+To analyze the row at $U^nx$ we must compare paths from arbitrarily
+many starting points. We first bound the energy carried by large
+integers on a path without repetitions. This will let us bring a
+whole set of comparisons to one finite endpoint.
+
+\subsection{An occupation bound}
+
+\begin{lemma}[Uniform energy tail]\label{lem:tail}
+Consider a finite or infinite orbit segment whose inputs to $U$
+are distinct. For a segment of $k$ steps these are the vertices
+at times $0,\ldots,k-1$ only. Put $T_Y=\sum_{z\ge Y}\ell(z)$,
+summing over these inputs. For every integer $Y\ge1$,
+\[
+     Y T_Y^{25}\le256\cdot25000^{25}.
+\]
+In particular $T_Y=O(Y^{-0.04})$ uniformly in the segment.
+\end{lemma}
+\begin{proof}
+It suffices to bound finite segments. Let $N(m)$ count their inputs
+below $2^m$. Write
+\[
+ T(z)=
+ \begin{cases}z/2 & z\text{ even},\\ (3z+1)/2 & z\text{ odd}\end{cases}
+\]
+for the shortcut map. The first $m$ input parities determine $z$
+modulo $2^m$. Indeed if the first parity agrees, the difference of
+the next inputs is the original difference multiplied by $1/2$ or
+$3/2$. Induct and use the oddness of $3$.
+Weighting a binary word with $u$ ones by $2^u$ gives total weight
+$3^m$.
+
+If $z<2^m$ and $S_k(z)\le m$, at least $k$ of the $m$ shortcut
+inputs are odd. Thus at most $3^m/2^k$ distinct such $z$ occur.
+If $S_k(z)>m$, then
+\[
+ U^kz=3^k2^{-S_k(z)}z+h_k(z)<3^k+(3/2)^k\le2\cdot3^k.
+\]
+Unless $z$ is among the last $k$ inputs, its image is again in the
+segment. These images are distinct. Consequently
+\begin{equation}\label{eq:occupation}
+ N(m)\le N(l)+k+3^m/2^k \qquad(2\cdot3^k\le2^l).
+\end{equation}
+
+Use $m=8(j+2)$, $l=8(j+1)$, $k=5j+4$ for $j\ge0$.
+The size condition follows from $2\cdot3^4\le256$ and $3^5\le256$.
+With $R=3^8/2^5=6561/32$ the last term in \eqref{eq:occupation}
+is $(3^{16}/16)R^j$. We obtain
+\[
+ N(8j)\le70R^j .
+\]
+For the first two indices use $N(8j)\le 2^{8j}$. For the induction
+use $5j+4\le5R^j$ and $70R+5+3^{16}/16\le70R^2$.
+
+Each shell $256^j\le z<256^{j+1}$ contributes at most
+$70R^{j+1}/(3\cdot256^j)$, since $\ell(z)\le1/(3z)$. Write
+$\eta=R/256=6561/8192$. Summation gives
+\[
+ T_{256^j}\le\frac{70R}{3(1-\eta)}\eta^j\le25000\eta^j .
+\]
+Take $256^j\le Y<256^{j+1}$ and use $256\eta^{25}<1$.
+The bound passes to infinite segments by increasing the length.
+\end{proof}
+
+\subsection{One common endpoint}
+
+Return to the base point $x$ of \eqref{eq:phase} and put $y_n=U^nx$.
+Let $\Lambda=E_\infty(x)$ in the escaping case and
+$\Lambda=+\infty$ in the periodic case.
+The energies $E_n(x)$ increase to $\Lambda$, by Lemma~\ref{lem:tail}
+in the first case and positivity of the cycle energy in the second.
+In an escaping component,
+\begin{equation}\label{eq:escape}
+ t_i(z)=\Lambda-E_\infty(z)<\Lambda .
+\end{equation}
+Indeed the two tails from a meeting point agree.
+
+We call an odd integer prime to three a unit. Every positive iterate
+of $U$ is a unit. A unit $y$ has a predecessor $z$ by one of the
+exponents one and two. Then $4z+1$ is another predecessor. Iteration
+gives arbitrarily large predecessors that are units, since whenever
+$3\mid z$ we have $3\nmid4z+1$. Given $i\in\Z$, choose
+$n>\max(0,i)$ and take $n-i$ successive unit predecessors of $y_n$.
+Thus $\TT_i^\times$ is nonempty at every phase.
+
+In a meeting $U^nx=U^kz$ cancel as many common last steps as possible.
+The resulting meeting is \emph{first at its time difference}. Either
+one length is zero or the two inputs to the last step differ.
+Cancellation preserves both the phase and the coordinate.
+This is a first meeting with the specified difference of times.
+
+\begin{lemma}[Common endpoint]\label{lem:common}
+For any real $B<\Lambda$ there is an $N$ depending only on $x,B$
+such that every $t_i(z)\le B$, over all $i\in\Z$, can be written
+\[
+  U^{N-i}z=y_N,\qquad t_i(z)=E_N(x)-E_{N-i}(z),\qquad i\le N.
+\]
+In particular, as $i\to+\infty$ the infimum of
+$\bigcup_{j\ge i}\TT_j$ tends to $\Lambda$.
+\end{lemma}
+\begin{proof}
+It suffices to bound the base time $n$ in first meetings with
+coordinate at most $B$. Once $n\le N$, extending both paths by
+$N-n$ steps brings the competing length to $k+N-n=N-i$.
+
+Suppose first that $x$ escapes. In a meeting of two nonrepeating
+orbits the time difference is unique. In fact, from two meetings
+one can extend the competing path to the later of its two times.
+The two corresponding base times must then agree.
+Fix a height $M$. For each odd $u<M$ in the component choose a
+meeting $U^{a_u}x=U^{b_u}u$. If a first meeting at $n,k$ has
+$n>a_u$ and $U^jz=u$ for $j<k$, uniqueness gives
+\[
+  n-k=a_u-(j+b_u).
+\]
+The meeting at $a_u,j+b_u$ is earlier at the same time difference,
+a contradiction. Hence for all sufficiently large $n$, all $k$
+inputs of any such first competing segment are at least $M$.
+By Lemma~\ref{lem:tail} their total energy tends uniformly to zero
+as $n$ grows. Therefore $E_n(x)-E_k(z)>B$ for all sufficiently
+large $n$.
+
+Suppose next that $x$ enters a cycle at time $m$. In a first meeting
+with $n>m$, the $k$ competing inputs preceding the meeting are
+distinct. Otherwise, for $k>0$ the last of them would lie on the
+cycle and would have to be the unique cycle predecessor of $y_n$.
+This is $y_{n-1}$, contrary to first meeting. Their energy is thus
+uniformly bounded, while $E_n(x)\to\infty$. This proves the same
+assertion. Finally no phase above $N$ can contribute a point at
+most $B$, and in the escaping case all points lie below $\Lambda$.
+\end{proof}
+
+
+\subsection{One-sided limits}
+
+Write $P_i=\bigcup_{j\ge i}\TT_j$ and
+$P_i^\times=\bigcup_{j\ge i}\TT_j^\times$. The sign in
+\eqref{eq:phase} reverses the direction from which path energies
+can approach a limit.
+
+\begin{lemma}[Deleting initial steps]\label{lem:local}
+Fix a length $k$, an odd endpoint $y$ and $c\in\R$.
+In some neighborhood of $c$ all energies $d$ of length $k$ histories
+of $y$ satisfy $d\ge c$. If such a $d$ is strictly greater than $c$,
+then $c$ itself is the energy of a history of $y$ of length strictly
+less than $k$ starting at a unit.
+
+Consequently, for fixed $i$ and $t<\Lambda$, in some neighborhood
+of $t$ all $u\in P_i$ satisfy $u\le t$, and the occurrence of
+$u<t$ there implies $t\in P_{i+1}^\times$.
+\end{lemma}
+\begin{proof}
+Induct on $k$. At length zero the only energy is zero.
+For $k>0$ there is nothing to check when $c<0$. When $c=0$ the
+existence of a path implies that $y$ is a unit, and the empty path
+at $y$ works.
+
+For $c>0$ restrict to $d>c/2$. Some input $z$ satisfies
+$\ell(z)>c/(2k)$. Only finitely many $z$ qualify, since
+$\ell(z)\to0$ as $z\to\infty$. The last input $v$ is $U^jz$ for
+some $0\le j<k$, so there are only finitely many choices for $v$.
+For each such $v$ apply the induction hypothesis at endpoint $v$
+and energy $c-\ell(v)$. Intersect the resulting neighborhoods
+after translating by $\ell(v)$. If a shorter realization is needed,
+append the step from $v$ to $y$. Its starting point remains a unit.
+
+For the second assertion choose $t<B<\Lambda$ and restrict to
+$u<B$. By Lemma~\ref{lem:common} we can use endpoint $y_N$ throughout.
+The competing lengths $k=N-j$ with $j\ge i$ are nonnegative and
+at most $N-i$. Apply the first assertion at $E_N(x)-t$ for these
+finitely many lengths. A shorter realization increases the phase
+by at least one.
+\end{proof}
+
+For a set $S$ let $S'$ be its set of
+accumulation points, $S^{(0)}=S$, $S^{(d+1)}=(S^{(d)})'$ and
+$S^{(\omega)}=\bigcap_{d\ge0}S^{(d)}$.
+
+\begin{proposition}[Order and accumulation]\label{prop:derived}
+The sets $\DD_i,\KK_i$ are well ordered and their minima
+are attained in $\TT_i,P_i$ respectively. Put
+$E=\{E_\infty(x)\}$ in an escaping component and $E=\varnothing$
+in a periodic component. For every $i\in\Z$ and integer $d\ge1$,
+\begin{equation}\label{eq:derivatives}
+ \DD_i^{(d)}=\KK_i^{(d)}
+    =\bigcup_{j\ge i+d}\TT_j^\times\ \cup\ E,\qquad
+ \DD_i^{(\omega)}=\KK_i^{(\omega)}=E .
+\end{equation}
+More generally, for any
+$\TT_i^\times\subseteq S\subseteq P_i$,
+\begin{equation}\label{eq:sandwich}
+ S'=P_{i+1}^\times\cup E ,
+\end{equation}
+and $\KK_i\cap(-\infty,c_i]$ is finite.
+\end{proposition}
+\begin{proof}
+First $P_i$ is bounded below. Apply Lemma~\ref{lem:common} with
+$B=0$. Points at most zero use competing lengths at most
+$\max(0,N-i)$ and each input costs at most $\ell(1)$.
+A strictly decreasing sequence in $P_i$ would tend to a finite
+limit $t<\Lambda$ from above, contrary to Lemma~\ref{lem:local}.
+Thus $P_i$ is well ordered. That lemma also gives
+$P_i'\subseteq P_{i+1}^\times\cup E$ since the only possible finite
+limit outside $(-\infty,\Lambda)$ is $\Lambda$ in the escaping case.
+Consequently $\KK_i\subseteq P_i\cup E$, which is still well ordered.
+The two nonempty sets $\TT_i,P_i$ have minima, and taking closures
+preserves their minima.
+
+For the opposite inclusion in \eqref{eq:sandwich}, take a unit
+source $z$ at phase $i+1$ with coordinate $t$. Each unit predecessor
+$v$ of $z$ gives $t-\ell(v)\in\TT_i^\times$. These approach $t$
+strictly from below as $v\to\infty$. Thus
+$\TT_{i+1}^\times\subseteq(\TT_i^\times)'$. The latter set is closed,
+so applying the same argument successively puts all of
+$P_{i+1}^\times$ in it. In the escaping case, take unit points at
+phases tending to $+\infty$. They converge to $\Lambda$ by
+Lemma~\ref{lem:common}. This proves \eqref{eq:sandwich}.
+
+In $\R$ we have $(\overline S)'=S'$ and
+$\overline S=S\cup S'$. In particular
+$\overline{\TT_i^\times}=P_i^\times\cup E$. Hence the first
+derivative of either closed set in \eqref{eq:closed} is
+$\overline{\TT_{i+1}^\times}$. Iteration proves the finite-order
+formula in \eqref{eq:derivatives}. No $t<\Lambda$ survives all
+finite orders, by Lemma~\ref{lem:common}, and every member of $E$
+does survive.
+
+Finally an infinite subset of $\KK_i\cap(-\infty,c_i]$ would
+have an accumulation point in $[q_i,c_i]$. By the equality of
+first derivatives this would be an accumulation point of $\TT_i$.
+Such points are strictly larger than $c_i$, since a point below
+$\Lambda$ can only be approached from below. This proves finiteness.
+\end{proof}
+
+Only finitely many points of $\KK_i$ can lie below the minimum
+$c_i$ of $\DD_i$. The derived sets do not tell us whether a shorter
+history ties or improves on $c_i$. That comparison determines
+whether the phase contributes a positive mass.
+
+\section{Stabilization and component recovery}\label{sec:minima}
+
+\subsection{Reading a minimum at a late endpoint}
+
+\begin{proposition}[Exact stabilization]\label{prop:stable}
+Fix $x$ and $i$. For all sufficiently large $n$ put $k=n-i$.
+Then $k\ge1$ and
+\begin{align}
+ E_n(x)-V_k(y_n)&=q_i,\label{eq:floor}\\
+ V_k(y_n)-V_{k-1}(y_n)&=q_{i+1}-q_i=w_i .\label{eq:share}
+\end{align}
+Also $q_i=\min(c_i,q_{i+1})$. At phase $i$ there is a permanent
+winner if and only if $w_i>0$. When it exists it is unique, equals
+$\oddpart(3^i x e^{c_i})$ and has limiting mass $w_i$.
+For every fixed odd start $z$, both $f_n(z)$ and $\mu_n(z)$ are
+eventually equal to $f(z)$, which is positive precisely when $z$ is
+a permanent winner.
+\end{proposition}
+\begin{proof}
+Each path of length $l\le k$ ending at $y_n$ has phase $n-l\ge i$.
+Its energy subtracted from $E_n(x)$ therefore gives a point of $P_i$.
+Taking the maximum path energy minimizes this difference, so the
+left side of \eqref{eq:floor} is at least $q_i$.
+Take a source attaining $q_i$ at some phase $j\ge i$. After extending
+the meeting to time $n$ it gives a path of length $n-j\le k$ for all
+large $n$. This proves equality. Apply it again at $i+1$ and subtract
+to obtain \eqref{eq:share}. The recursion for $q_i$ follows from
+$P_i=\TT_i\cup P_{i+1}$.
+
+Suppose $w_i>0$. The minimum $q_i$ must equal $c_i$ and be attained
+by a source at phase $i$. From some time onwards this source
+attains $V_k(y_n)$ and the increase in \eqref{eq:share} is positive.
+It wins at all earlier lengths as well, by the prefix property.
+Equation~\eqref{eq:phase} recovers it by taking the odd part.
+
+Conversely a permanent winner at phase $i$ has increasing table
+value at each of these late comparisons. Hence $w_i>0$ and its
+coordinate equals $q_i=c_i$. This also proves uniqueness. Its
+scores $f_k$ are eventually equal to $w_i$ since $k=n-i$ runs
+through all sufficiently large integers. Apply this argument with
+base $z$ and phase zero to any permanent $z$. The remaining starts
+eventually lose and have score zero from then on. Finally use
+Proposition~\ref{prop:prefix} to pass to $\mu_n$.
+\end{proof}
+
+The comparison is strict even in the limit for every permanent
+winner. Monotonicity of its scores alone would allow them to tend
+to zero. The exact equality in \eqref{eq:share} excludes this
+possibility.
+
+\subsection{Adding the shares}
+
+\begin{proposition}[One component]\label{prop:sum}
+Write $\Gamma(x)$ for the component of $x$. If it has cycle $C$,
+then $w_{i+r_C}=w_i$ and for every $a\in\Z$,
+\[
+   \sum_{z\in\Gamma(x)}f(z)=\sum_{i=a}^{a+r_C-1}w_i=L_C>0 .
+\]
+If $\Gamma(x)=D$ escapes, then
+\[
+   \sum_{z\in D} f(z)=\sum_{i\in\Z}w_i=F_D>0 .
+\]
+In particular each component contains a permanent winner.
+\end{proposition}
+\begin{proof}
+A source in $\Gamma(x)$ has at least one phase. If it has two,
+extend both meetings until the two times on the source path
+agree. The difference of the corresponding base times equals
+the phase difference.
+
+In the periodic case we may extend both meetings past entry to
+the cycle. Their phase difference is then divisible by $r=r_C$.
+Conversely a phase can be shifted by $r$ in either direction by
+changing the base time on the cycle, after extending far enough.
+Each source therefore occurs at exactly one phase in a given
+interval of $r$ consecutive integers. The energy in one turn is
+$L_C$ by \eqref{eq:energy}, since the start and end agree.
+Use \eqref{eq:floor} at $n,i$ and $n+r,i+r$. The endpoint and the
+competing length are unchanged, so
+\[
+ q_{i+r}=q_i+L_C .
+\]
+This makes the shares periodic and gives their sum by telescoping.
+Proposition~\ref{prop:stable} identifies each positive share with
+one atom and counts every atom once.
+
+In the escaping case the phase is unique. The same identification
+gives the first equality, with a summable family by
+Theorem~\ref{thm:variation}. By \eqref{eq:escape} each $q_i$ is
+$\Lambda-E_\infty(z)$ for some $z\in D$. Also $q_j\to\Lambda$ as
+$j\to+\infty$, by Lemma~\ref{lem:common}. Thus
+\[
+ \sum_{i\in\Z} w_i
+   =\sup_{a<b}(q_b-q_a)
+   =\sup_{a\in\Z}(\Lambda-q_a)
+   =\sup_{z\in D} E_\infty(z).
+\]
+For the first equality, each finite set of indices is contained in
+an interval and the shares are nonnegative. For the last equality,
+the reverse bound follows by taking for $a$ the phase of any given
+$z$, so that $q_a\le\Lambda-E_\infty(z)$. Each orbit energy is
+positive. This also proves the assertion about permanent winners.
+\end{proof}
+
+Propositions~\ref{prop:derived}, \ref{prop:stable} and~\ref{prop:sum}
+prove Theorem~\ref{thm:phase}. In particular the supremum in the
+escaping case arises by extending the interval of phases to the
+left. The proof requires no start realizing that supremum.
+
+\subsection{Which orbits realize the energy?}
+
+Fix a base $x$ in an escaping component $D$. Each start $z\in D$
+has a unique phase, denoted by $i(z)$. Write $\Lambda=E_\infty(x)$.
+
+\begin{proposition}[Maxima on phase tails]\label{prop:tails}
+For every $i\in\Z$ there is a least $j\ge i$ with $w_j>0$.
+If $z_j$ is its permanent winner, then
+\begin{equation}\label{eq:tails}
+  \sum_{k\ge i}w_k=\Lambda-q_i
+    =E_\infty(z_j)=\max_{\substack{z\in D\\ i(z)\ge i}}E_\infty(z).
+\end{equation}
+The energies $E_\infty(z_j)$ strictly decrease as $j$ runs through
+the phases with positive share. In particular $D$ has infinitely
+many permanent winners and
+\[
+ F_D=\sup_{p\ {\rm permanent\ in}\ D}E_\infty(p).
+\]
+Some start in $D$ realizes $F_D$ if and only if
+$\{i\in\Z:w_i>0\}$ has a least member. In that case the winner at
+that phase realizes $F_D$.
+\end{proposition}
+\begin{proof}
+By attainment and \eqref{eq:escape} we have $q_i<\Lambda$.
+Since $q_k\to\Lambda$ as $k\to+\infty$, there is a first $j\ge i$
+with $q_{j+1}>q_j$. Then $q_i=q_j=t_j(z_j)$. Telescoping and
+\eqref{eq:escape} give the first two equalities in \eqref{eq:tails}.
+For $i(z)\ge i$ we have $\Lambda-E_\infty(z)=t_{i(z)}(z)\ge q_i$,
+proving the maximum assertion.
+
+For $a<b$ with $w_a,w_b>0$, we have $q_a<q_{a+1}\le q_b$.
+Their winners are distinct and the earlier one has greater orbit
+energy. Phases with positive share are unbounded above, giving infinitely many
+winners. Take $i=i(z)$ in \eqref{eq:tails}. The energy of the orbit from
+$z$ is bounded by that of a permanent winner. This proves the supremum
+formula. If a start attains the supremum, so does a winner, and no
+earlier phase can have positive share. Conversely the earliest winner,
+if it exists, dominates all other winners.
+\end{proof}
+
+The maximum in \eqref{eq:tails} concerns the \emph{whole forward
+orbit} of $z_j$. Its individual atom is only the difference between
+this energy and the energy of the next winner.
+
+\subsection{The share in the component of one}
+
+For clarity write $w_i(x)$ when varying the base. At \emph{any}
+fixed phase $i$ we have the dichotomy
+\begin{equation}\label{eq:phasegap}
+ \begin{aligned}
+   U^m x=1\ \text{for some }m&\quad\Longrightarrow\quad
+       w_i(x)=\log(4/3),\\
+   U^m x\ne1\ \text{for all }m&\quad\Longrightarrow\quad
+       w_i(x)\le\log(10/9).
+ \end{aligned}
+\end{equation}
+The component of one has period one, so a single share gives its
+entire energy by Proposition~\ref{prop:sum}. In every other
+component a positive share equals $f(z)$ for some $z\ge3$, and
+$f(z)\le\ell(z)\le\ell(3)$ by \eqref{eq:margin}. This proves
+\eqref{eq:phasegap}, including the case of a zero share. Hence for
+any chosen $i$ the assertion $w_i(x)>\log(10/9)$ for every odd
+$x$ is equivalent to the Collatz conjecture. Formula~\eqref{eq:share}
+does not give a uniform depth at which to read these limiting values.
+
+\subsection{From visible paths to the limiting array}
+
+The pair $\tau(x)$ of $\Gamma(x)$ is now well defined by
+Proposition~\ref{prop:sum}. Different components have different
+names. Recall that the observed pair $\tau_n$ in
+Section~\ref{sec:reading} uses only paths with active labels.
+
+\begin{proposition}[Finite grouping]\label{prop:groups}
+Every observed group lies in a single component. A nonzero visible
+return length in the second coordinate is the least period of that
+component. For each permanent $x$, eventually $x\in\XX_n$ and
+$\tau_n(x)=\tau(x)$. At every $n\ge1$ the group of one is the
+singleton $\{1\}$ with pair $(1,1)$. Every other visible label in
+its true component has second coordinate zero.
+\end{proposition}
+\begin{proof}
+Path intersection implies membership in the same component.
+Transitivity follows by extending meetings to a common time on
+the intermediate orbit. If any vertex repeats on one path, the
+first occurrence in the repetition is already on a cycle. The
+least return is visible within the same time interval, and no
+other path in the group can show a shorter positive return.
+
+Take a permanent $x$ and let $z$ be the least permanent winner
+of its component. Both are eventually displayed. A fixed meeting
+of $x,z$ then lies on the displayed paths for all sufficiently
+large $n$. The finitely many smaller possible names in that
+component are nonpermanent and eventually disappear. Thus the
+observed name becomes $z$. In a periodic component the path from
+$x$ eventually displays a full turn. In an escaping component a
+return is impossible.
+
+An active path reaching one would end there and so has label one,
+by uniqueness on that row. No other active path meets it. In its
+basin every repetition takes place at one. Hence all other groups
+from this basin are unresolved for as long as they are visible.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:recovery}]
+Variation and stabilization were proved in
+Theorem~\ref{thm:variation} and Proposition~\ref{prop:stable}.
+By Proposition~\ref{prop:sum} the array $\nu$ is obtained by
+assigning each limiting mass $f(x)$ to $\tau(x)$. Its sum is
+$A_\infty$ and the fixed component contributes precisely $\log(4/3)$.
+This gives the scalar identity in \eqref{eq:mainlimit}.
+
+For the array error, a displayed label assigned to its true pair
+contributes at least $f(x)$ at that pair in \emph{both} arrays,
+since $\mu_n(x)\ge f(x)$ on $\XX_n$. Sum first within each pair
+and then over pairs. With $e_n$ from \eqref{eq:missing} this gives
+\[
+  \sum_t\min(\nu_n(t),\nu(t))
+     \ge\sum_{\substack{x\in\XX_n\\\tau_n(x)=\tau(x)}}f(x)
+     =A_\infty-e_n-\eps_n .
+\]
+The arrays are nonnegative, so
+\[
+ \|\nu_n-\nu\|_1=A_n+A_\infty-2\sum_t\min(\nu_n(t),\nu(t))
+     \le A_n-A_\infty+2e_n+2\eps_n .
+\]
+Apply \eqref{eq:missing} to get \eqref{eq:misplaced}. For each
+fixed $x$ the summand of $\eps_n$, extended by zero off $\XX_n$,
+eventually vanishes. Indeed, if $f(x)>0$, the observed pair
+eventually agrees with $\tau(x)$ by Proposition~\ref{prop:groups}.
+Dominated convergence with the summable bound $f$ gives $\eps_n\to0$.
+This proves the array limit.
+
+It remains to check presence at a fixed pair $t=(z,r)\in\N^2$.
+If $z\notin\OO$, both arrays vanish there. For $z\in\OO$, the pair
+occurs at depth $n$ exactly when $z\in\XX_n$ and
+$\tau_n(z)=t$. Indeed the least label of a group belongs to
+that group. Similarly $\nu(t)>0$ exactly when $z$ is permanent
+and $\tau(z)=t$. A nonpermanent $z$ eventually disappears.
+For a permanent $z$ apply Proposition~\ref{prop:groups}. This proves
+the assertion about the support, including coordinates of limiting
+mass zero.
+\end{proof}
+
+To implement the grouping rule, start with the singleton containing
+a given label and at each round add all neighboring labels. Each
+round before stabilization adds at least one label. Thus
+$|\XX_n|$ rounds suffice. The returns can be found by comparing
+pairs of times on each path of the resulting group. Together with
+\eqref{eq:block} and the decoding in Section~\ref{sec:prices}
+this computes $\exp\nu_n(t)$ by integer operations, as a pair of
+positive integers. In particular no orbit information beyond the
+displayed paths is used.
+
+\section{Separating cycles and escape}\label{sec:types}
+
+\subsection{A rational cutoff}
+
+There is a second way to separate the contributions in
+\eqref{eq:mainlimit}. It uses a comparison at each endpoint and
+does not require grouping. Define
+\begin{equation}\label{eq:cutoff}
+ Q_n=\prod_{j=0}^{n-1}\left(1+\frac1{3(2j+1)}\right),\qquad
+ I_n(y)=\one_{\{Q_n p_n(y)<2^{3n}y\}}.
+\end{equation}
+The comparison can be made with integers by clearing the factors
+$3(2j+1)$. Let
+\[
+ A_n^{\rm per}=\sum_{\substack{y\in Y_n\\ y>1}} I_n(y)\log R_n(y),
+ \qquad
+ A_n^{\rm rem}=\sum_{\substack{y\in Y_n\\ y>1}} (1-I_n(y))\log R_n(y).
+\]
+The \emph{extra-cycle test} succeeds at depth $n$ if some
+$y\in Y_n$ with $y>1$ satisfies both $R_n(y)>1$ and $I_n(y)=1$.
+For example $I_1(1)=0$ by equality in the comparison and $I_2(1)=1$.
+The row at one is excluded at both depths.
+
+\begin{theorem}[Two contributions]\label{thm:separate}
+For any odd endpoint, $I_n(y)=1$ implies that $y$ lies on a cycle.
+For each fixed $x\in\OO$, eventually $I_n(U^nx)$ is one if the
+orbit is eventually periodic and zero otherwise. Moreover
+\begin{equation}\label{eq:separate}
+ A_n^{\rm per}\longrightarrow\sum_{C\ne\{1\}} L_C,\qquad
+ A_n^{\rm rem}\longrightarrow\sum_{D\ {\rm escaping}} F_D.
+\end{equation}
+An extra cycle exists if and only if the extra-cycle test succeeds
+at some depth.
+In that event it succeeds at all sufficiently large depths.
+\end{theorem}
+\begin{proof}
+The strict comparison is equivalent to $V_n(y)>\log Q_n$.
+On a path of $k\le n$ steps with distinct inputs, the $j$th smallest
+input, starting at $j=0$, is at least $2j+1$. Its energy is at most
+$\log Q_k\le\log Q_n$. Thus whenever the comparison holds, a maximizing
+path has a repeated input and ends on a cycle.
+
+Once $x$ enters a cycle $C$, each energy increment is at least
+$\min_{y\in C}\ell(y)>0$, while $\log Q_{n+1}-\log Q_n=\ell(2n+1)\to0$.
+Thus $E_n(x)-\log Q_n\to+\infty$ and eventually
+$V_n(U^nx)\ge E_n(x)>\log Q_n$. On escaping orbits the comparison
+always fails, by the preceding paragraph.
+
+Reindex the two sums by their active starts. Every fixed label with
+positive limiting mass is permanent. Its endpoint equals one only
+when the label is one. Thus the limiting partition on these labels
+is the desired one. Replacing $\mu_n$ by $f$ in either restricted
+sum changes it by at most $\|\mu_n-f\|_1$. Extend the indicators
+by zero off $\XX_n$ and apply dominated convergence with bound $f$.
+Proposition~\ref{prop:sum} now gives \eqref{eq:separate}.
+If there is an extra cycle, its component has a permanent winner
+whose endpoint eventually passes the test on an active row other
+than one. The converse follows from soundness of the comparison.
+\end{proof}
+
+\subsection{Exact recovery on a given cycle}
+
+A single successful comparison certifies a periodic endpoint.
+If a cycle is known, we can ask a different question. At what
+point can we read off all the permanent winners in its component?
+The next test uses only rows ending on that cycle. We impose no
+condition on where the winning starts lie.
+
+\begin{theorem}[Rotation of the cycle rows]\label{thm:rotation}
+Let $C$ be a cycle of $U$. At every $n\ge1$,
+\begin{equation}\label{eq:turnbound}
+ \prod_{y\in C}R_n(y)\ \ge\ e^{L_C}=\frac{2^{s_C}}{3^{r_C}} .
+\end{equation}
+There exists a depth $N\ge1$ at which
+\begin{equation}\label{eq:ready}
+       y\le 2N+1\quad\text{and}\quad I_N(y)=1
+                  \qquad\text{for every }y\in C .
+\end{equation}
+For any such $N$ and every $n\ge N$, equality holds in
+\eqref{eq:turnbound} and
+\begin{equation}\label{eq:rotation}
+ V_n(Uy)=V_{n-1}(y)+\ell(y),\qquad R_{n+1}(Uy)=R_n(y)
+                       \quad(y\in C).
+\end{equation}
+The winning starts of the active rows in $C$ at depth $n$ are
+precisely the permanent winners of the component. On each such row
+the start $z$ remains the winner at the next endpoint and
+$f(z)=\log R_n(y)$, where $y=U^nz$.
+
+Consequently a component has finitely many permanent winners if
+and only if it is periodic. In that case it has at most $r_C$.
+\end{theorem}
+\begin{proof}
+Extending a best path at $y$ gives
+$V_n(Uy)\ge V_{n-1}(y)+\ell(y)$. Since $U$ permutes $C$,
+\begin{equation}\label{eq:turnexcess}
+ \sum_{y\in C}\log R_n(y)-L_C
+   =\sum_{y\in C}\bigl(V_n(Uy)-V_{n-1}(y)-\ell(y)\bigr)\ge0 .
+\end{equation}
+This proves \eqref{eq:turnbound}, even at depths at which some
+vertices of $C$ are outside $Y_n$. Use \eqref{eq:liftprice} for those
+vertices.
+
+By Theorem~\ref{thm:separate}, $I_n(U^ny)=1$ eventually for each
+$y\in C$. There are only finitely many such $y$, and $U^n$ permutes
+them. This proves existence in \eqref{eq:ready}. Both conditions persist.
+The size bound weakens with $n$. For $y\in C$ it gives
+$\ell(y)\ge\ell(2n+1)$, so
+\[
+ V_{n+1}(Uy)\ge V_n(y)+\ell(y)
+   >\log Q_n+\ell(2n+1)=\log Q_{n+1}.
+\]
+
+Now fix $n\ge N$ and $y\in C$. Every maximizing path at $Uy$
+of length at most $n$ has a repeated input, by the strict cutoff.
+Its last input is therefore on $C$ and must be $y$, the unique
+cycle predecessor of $Uy$. Removing that step gives the opposite
+inequality in $V_n(Uy)\ge V_{n-1}(y)+\ell(y)$. This proves the
+first identity in \eqref{eq:rotation} and equality in
+\eqref{eq:turnexcess}. Subtract the identity at depth $n$ from
+the one at depth $n+1$ to get the second identity.
+
+If a row at $y$ is active, the path extended from its winner now
+attains the next maximum at $Uy$ with the same positive increment.
+Iteration and the prefix property make the winner permanent,
+with exactly this limiting mass. Conversely, every permanent
+winner in the component eventually has its endpoint in $C$.
+Follow its winning path backwards from any such depth greater
+than $n$. At each step down to depth $n$ the preceding input must
+be the cycle predecessor, as just proved. Hence its endpoint at
+depth $n$ was already in $C$. Finally $2n+1<2\cdot3^n$ for
+$n\ge1$, so all these rows are displayed. Each of the $r_C$ rows
+has at most one winner. Proposition~\ref{prop:tails}
+gives infinitely many permanent winners in every escaping component.
+\end{proof}
+
+For $C=\{1\}$ equality in \eqref{eq:turnbound} holds from the start,
+whereas \eqref{eq:ready} first holds at depth two.
+To apply the test to a supplied cycle, compute successive prices
+at its $r_C$ vertices by Section~\ref{sec:algorithm}. Test
+\eqref{eq:ready} on \emph{all} of them, including inactive rows.
+When it holds, apply \eqref{eq:decode} to the active rows alone.
+This procedure does not require finding other cycles. It certifies
+the limiting masses of these winners. Other active paths in the
+same component may still contribute to the finite table.
+
+\subsection{Consequences for the conjecture}
+
+\begin{corollary}[Criteria from the sums]\label{cor:sums}
+The Collatz conjecture is equivalent to each of the following.
+\begin{enumerate}
+\item The only permanent winner is one.
+\item $\Delta=0$.
+\item $\displaystyle\lim_{n\to\infty}\prod_{y\in Y_n} R_n(y)=4/3$.
+\item For fixed $K\ge27$, $\inf_{n\ge1}\UU_n(K)=0$, or equivalently,
+for every $\eps>0$ there is $n\ge1$ with $\UU_n(K)<\eps$.
+\item The extra-cycle test of Theorem~\ref{thm:separate} never succeeds
+and $A_n^{\rm rem}\to0$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Removing the initial even steps and grouping the steps from odd
+input to odd input gives the equivalence of the ordinary map,
+the shortcut map $T$ and $U$ for reaching one. Since $U1=1$, this
+is the assertion that there is only one component. Apply
+Propositions~\ref{prop:stable} and~\ref{prop:sum}, noting that a
+permanent winner reaching one must be one. Each additional component
+would contribute strictly positively in \eqref{eq:mainlimit}.
+The product equals $\exp A_n$. The last two equivalences follow from
+Theorems~\ref{thm:variation} and~\ref{thm:separate}.
+\end{proof}
+
+A successful extra-cycle test certifies a cycle other than $\{1\}$.
+An unresolved group or a positive remainder at a finite depth does
+not certify escape. In fact $A_n^{\rm rem}$ includes any contribution
+from a periodic endpoint that has yet to pass the comparison.
+
+\section{The two extrema and a shorter witness}\label{sec:witness}
+
+\subsection{Removing the restriction to representatives}
+
+\begin{lemma}[All odd starts]\label{lem:all}
+For every $n\ge1$ both extrema exist and
+\begin{equation}\label{eq:all}
+ m_n=\min\{x\in\OO:x>1,\ f_n(x)>0\},\qquad
+ \log M_n=\max_{x\in\OO,\ x>1}f_n(x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start at $u=2^{n+1}-1$. The first $n$ gaps are one, as follows
+from $U^ju+1=2^{n+1-j}3^j$ for $0\le j\le n$. The path attains
+the largest possible intercept $(3/2)^n-1$ and so sets a record.
+It ends at $2\cdot3^n-1$. Its suffix of length $n-1$ also attains
+the corresponding largest intercept at depth $n-1$, giving
+$f_n(u)=\ell(u)>0$.
+The only label ending at one is one. Thus the displayed nontrivial
+labels suffice for both a minimum and a positive maximum.
+
+Every actual winner omitted from the display has
+$x\ge2^{S_n(x)+1}\ge2^{n+1}>u$ by \eqref{eq:display}. Its score
+is at most $\ell(x)<\ell(u)$, so neither extremum changes on adding
+these starts.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:extrema}]
+The sets in the minimum decrease by the prefix property and all
+the scores in the maximum are nonincreasing. Also
+$0<\log M_n\le\ell(m_n)$ by \eqref{eq:margin}.
+If the conjecture holds, every fixed finite set of nontrivial
+starts eventually loses, by Corollary~\ref{cor:sums}. Hence
+$m_n\to\infty$ and $M_n\to1$. Each extremum must change strictly
+infinitely often.
+
+If the conjecture fails, take a nontrivial permanent winner $z$.
+Then $m_n\le z$ for all $n$, so this integer sequence stabilizes.
+Also $\log M_n\ge f(z)>0$. Only finitely many $x$ satisfy
+$\ell(x)\ge f(z)$, and each of their scores stabilizes by
+Proposition~\ref{prop:stable}. Their maximum stabilizes as well.
+The equivalence using $\Delta$ is Corollary~\ref{cor:sums}.
+\end{proof}
+
+\subsection{Two consecutive changes}\label{sec:four}
+
+\begin{example}[Different times of change]\label{ex:four}
+The two changes around the layer in Section~\ref{sec:reading} are
+\[
+\begin{array}{c|ccc}
+ n&3&4&5\\ \hline
+ m_n&7&7&9\\
+ M_n&22/21&28/27&28/27 .
+\end{array}
+\]
+\end{example}
+\begin{proof}
+The fixed path gives $p_k(1)=6^k$. For the other two endpoints
+the recursion \eqref{eq:bellman}, or the integer recursion of
+Section~\ref{sec:algorithm}, gives
+\[
+ \begin{array}{c|rrrr}
+ y&p_2&p_3&p_4&p_5\\ \hline
+ 5& &2304&18144&139968\\
+ 13&792&6048&46656&
+ \end{array}
+\]
+Read $8p_{k-1}/p_k$ and the odd part of $p_k/3^k$ on an active row.
+The paths from $7,9$ are those displayed above. The smaller possible
+starts $3,5$ have reached one by time three. Thus $m_3=m_4=7$.
+At depth three the factor at $13$ attains the upper bound $22/21$.
+At depth four the factor at $5$ is $64/63$. All starts at least
+$9$ have factor at most $28/27$, attained at $13$ by $9$. These
+two paths meet, and their group has least label $7$ and no return
+by Proposition~\ref{prop:groups}. At depth five the path from $7$
+ends at one, while the path from $9$ wins at $5$ with factor
+$28/27$. This gives both extrema at depth five.
+\end{proof}
+
+\subsection{One endpoint at the next depth}
+
+For $n\ge1$ put
+\[
+ d_n(x)=E_n(x)-V_{n-1}(U^nx),\qquad
+ \AAc=\{x\in\OO:x>1,\ Ux\ne1\}.
+\]
+The signed difference $d_n(x)$ compares only with shorter paths.
+It may be positive even when a path of equal length wins instead,
+as in \cite[Example~2.5]{records}. There $1366009$ sets a record
+at every depth from one to eleven. At depth twelve it beats every
+shorter history at endpoint $692327$, but $170751$ wins at that
+depth. The restriction to $\AAc$ removes
+direct preimages of one, for which $d_n(x)=\ell(x)>0$ at every
+depth. A \emph{shorter witness} against $(x,n)$ is a pair $(z,k)$
+such that
+\begin{equation}\label{eq:witness}
+ z\in\OO,\qquad 0\le k<n,\qquad U^kz=U^nx,\qquad E_k(z)\ge E_n(x).
+\end{equation}
+A tie suffices. For instance $U^3(23)=U^2(69)=5$ and
+$S_3(23)=S_2(69)=7$. Since $69=3\cdot23$, the two histories have
+equal energy. This gives a witness without any minimality claim.
+
+\begin{proposition}[Shorter comparisons]\label{prop:short}
+For $n\ge1$,
+\[
+ m_n=\min\{x\in\AAc:d_n(x)>0\},\qquad
+ \log M_n=\max_{x\in\AAc}d_n(x).
+\]
+A strict rise $m_{n+1}>m_n$ occurs exactly when there is a shorter
+witness against $(m_n,n+1)$. The Collatz conjecture is equivalent
+to the existence of such a witness against $(m_n,n+1)$ for
+arbitrarily large $n$.
+It is also equivalent to the statement that for every $x\in\AAc$
+there exists $n\ge1$ with a shorter witness against $(x,n)$.
+\end{proposition}
+\begin{proof}
+Every nontrivial winner lies in $\AAc$. Suppose $x\in\AAc$ and
+$d_n(x)>0$. Then $y=U^nx\ne1$. Indeed, otherwise $n\ge2$ and
+the first two inputs are at least three. Since
+$2\ell(3)<\ell(1)$ we get
+\[
+ E_n(x)\le2\ell(3)+(n-2)\ell(1)<(n-1)\ell(1)=V_{n-1}(1).
+\]
+At $y$ the optimum is attained at length $n$, say from $z>1$.
+Deleting its first step gives
+\[
+ E_n(z)\ge E_n(x)>V_{n-1}(y)\ge E_n(z)-\ell(z).
+\]
+Write $s=S_n(x)$ and $t=S_n(z)$. Exponentiating at the common
+endpoint gives
+\begin{equation}\label{eq:dominate}
+      0\le 2^{t-s}x-z<1/3 .
+\end{equation}
+If $t\ge s$ this difference is an integer and oddness forces $z=x$.
+Otherwise $2z<x$ by oddness, and uniqueness of the maximizing path
+gives $d_n(z)>d_n(x)$. Thus any positive comparison that fails to
+win is strictly dominated in both extrema by an actual record.
+Apply Lemma~\ref{lem:all}.
+
+A shorter witness exists exactly when $d_n(x)\le0$, by attainment.
+Since $m_n\in\AAc$ and $m_{n+1}\ge m_n$, the minimum formula gives
+\[
+ m_{n+1}=m_n\quad\Longleftrightarrow\quad d_{n+1}(m_n)>0.
+\]
+Negating both sides gives the stated single-endpoint test, including
+a tie with a shorter history. Theorem~\ref{thm:extrema} now proves
+the first equivalence. For the second, if the conjecture holds, take
+$n$ with $m_n>x$. Conversely a nontrivial permanent winner could
+never have such a witness.
+\end{proof}
+
+\begin{lemma}[A shortest witness]\label{lem:shortest}
+If a shorter witness against $(x,n)$ exists, choose one $(z,k)$
+of least length. Put $j=n-k$ and $e=S_n(x)-S_k(z)$. Then $k>0$,
+\begin{equation}\label{eq:strip}
+     0\le 3^j 2^{-e}x-z<1/3,\qquad
+     e=0\ \text{or}\ e\ge2,\qquad
+     z=\left\lfloor3^jx/2^e\right\rfloor .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $E_n(x)>0$, the empty path cannot witness. At the common
+endpoint the last inequality of \eqref{eq:witness} amounts to
+$G_k(z)z\le G_n(x)x$. Dropping the first step changes the left
+side to $G_k(z)(z+1/3)$. By minimality this exceeds the right side.
+Division gives the first part of \eqref{eq:strip}. For $e<0$ the
+difference would be an even integer minus an odd one, and for
+$e=1$ it would be a half-integer. Both are impossible. The floor
+formula follows.
+\end{proof}
+
+Thus each proposed pair of division counts at fixed lengths leaves
+at most one start to check for a shortest witness. The proposed
+counts and the actual endpoint must still be verified. For example,
+take $x=31$, $n=4$, $k=1$ and $z=209$. The counts are $4$ and $2$,
+so $j=3$, $e=2$ and $3^3\cdot31/4-209=1/4$ satisfies the strip
+in \eqref{eq:strip}. Yet $U^4(31)=161$ and $U(209)=157$.
+Indeed $31=2^5-1$ sets a record at depth four.
+We next avoid searching over witness lengths and division counts
+simultaneously.
+
+\section{Integer calculation of one row}\label{sec:algorithm}
+
+At a fixed endpoint $y\in\OO$, maximizing the intercept is equivalent
+to minimizing the positive residual $y-h_k(x)=G_k(x)x$. The scaling
+in \eqref{eq:scaled} permits the entire calculation with integers.
+
+For an explicit cost bound, charge one operation for each addition,
+nonnegative subtraction, multiplication, quotient, parity test, left
+shift, minimum or choice between two values based on an equality.
+Loops are unrolled. Copying and bookkeeping for the cost itself
+are free. Write $\mathrm{bits}(y)=1+\lfloor\log_2 y\rfloor$.
+During a trial we allow $T(0)=0$. A zero candidate fails the
+oddness test.
+
+\begin{theorem}[Single-row algorithm]\label{thm:row}
+For any $N\ge1$ and $y\in\OO$ the following recursion computes
+the positive integers $p_0(y),\ldots,p_N(y)$ and determines the
+winning path at every strict increase of $H$ at $y$. It uses
+$N(N+1)$ candidate pairs $(n,s)$ and at most $3N^2(N+1)$ shortcut steps.
+One implementation computes the prices in exactly
+\begin{equation}\label{eq:count}
+  (20N^3+55N^2+41N)/2\le58N^3
+\end{equation}
+operations, with at most $6N+2+\mathrm{bits}(y)$ bits in each
+primitive result.
+\end{theorem}
+
+\noindent
+Start with $p_0=y$. At stage $k=0,\ldots,N-1$ put $r=p_k$ and
+$n=k+1$. For each $s=n,\ldots,3n-1$ form
+\begin{align}
+ z_s&=\left\lfloor\frac{2^s r}{3^n2^{3k}}\right\rfloor,
+ \label{eq:guess}\\
+ b(s)&=\begin{cases}
+ 3^n z_s2^{3n-s},
+      &z_s\text{ odd},\ T^s z_s=y,\
+        \#\{0\le j<s:T^j z_s\text{ odd}\}=n,\\
+ 8r, &\text{otherwise}.
+ \end{cases}\label{eq:bid}
+\end{align}
+Set $p_n=\min(\{8r\}\cup\{b(s):n\le s<3n\})$.
+
+\begin{proof}
+Suppose $r$ has its stated value. The option $8r$ carries forward
+the best previous residual in the new scale. The three tests in
+\eqref{eq:bid} identify an actual $n$-step odd path of division
+count $s$. Indeed, between successive odd shortcut inputs the time
+is precisely $a$ at the first of them, and the final vertex $y$ is
+odd. The count includes the initial vertex and excludes the final
+one. Hence every accepted value is the scaled residual of an
+admissible path. If there is a strict improvement, its true count
+is tested and \eqref{eq:clock} makes \eqref{eq:guess} return its
+true start. Induction proves that the recursion returns \eqref{eq:scaled}.
+
+On a strict improvement recover $x$ and $s$ by \eqref{eq:decode}.
+The winning path is then obtained by iteration from $x$.
+
+There are $2n$ trials at stage $n$, each using fewer than $3n$
+shortcut steps. This gives the first two counts. To check
+\eqref{eq:count}, form $n=k+1$, $2n$ and the initial minimum $8r$
+in three operations. Index the trials by $a=0,\ldots,2n-1$.
+The following implementation uses the same number of operations
+for a given $n,a$ regardless of which tests succeed.
+\begin{itemize}
+\item Recompute $n=k+1$, set $s=n+a$ and compute $3k$.
+Form $3^n$ from one by $n$ multiplications. Two shifts and a
+quotient give \eqref{eq:guess}. This costs $n+6$ operations.
+\item Starting with $(v,j)=(z_s,0)$, repeat $s$ times the update
+\[
+ b=v\bmod2,\qquad (v,j)\ \longleftarrow\
+       \bigl(((2b+1)v+b)/2,\ j+b\bigr).
+\]
+Each update uses seven operations and gives the next shortcut
+value and the number of odd inputs so far.
+\item Compute $3n$, $3n-s$, $3^n z_s$ and its shift, even on
+rejection. Recompute $8r$, take the parity of $z_s$, and use
+three equality selections for $j=n$, $v=y$ and $z_s\bmod2=1$,
+each with fallback $8r$. Take the minimum with the running value.
+This costs ten operations.
+\end{itemize}
+The cost at stage $n$ is
+\[
+  3+\sum_{a=0}^{2n-1}\bigl(16+n+7(n+a)\bigr)
+     =3+25n+30n^2 .
+\]
+Summing over $1\le n\le N$ gives \eqref{eq:count}.
+
+For the sizes, $r\le2^{3k}y$, the numerator of \eqref{eq:guess}
+is at most $2^{6n}y$ and the denominator at most $2^{5n}$.
+Even a rejected candidate satisfies $z_s\le2^s y$ and
+$T^jz_s\le2^j z_s\le2^{6n}y$ for $j\le s$. The numerator before
+division by two in a shortcut update is at most $4\cdot2^{6n}y$.
+The odd count is at most $s$, and the shifted price before testing
+is at most $3^n2^{3n}y\le 2^{5n}y$. Hence every primitive result
+is at most $2^{6N+2}y$, proving the binary length bound.
+\end{proof}
+
+\begin{corollary}[An integer comparison]\label{cor:integer}
+Given $x=m_n$, compute $y=U^{n+1}x$ and $s=S_{n+1}(x)$. Then
+\begin{equation}\label{eq:vetotest}
+   m_{n+1}>m_n\quad\Longleftrightarrow\quad
+    2^s p_n(y)\le 3^{n+1}x\,2^{3n}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Substitute \eqref{eq:scaled} into
+$y-H_n(y)\le G_{n+1}(x)x$. This is exactly the shorter witness
+condition of Proposition~\ref{prop:short}.
+\end{proof}
+
+Thus an increase of the known minimum can be recognized by one
+additional row. For the maximum one can compare the rational
+numbers $8p_{n-1}/p_n$ across the two layers. In either case the
+finite tests of Theorem~\ref{thm:extrema} are exact. The cost bound
+of Theorem~\ref{thm:row} concerns one endpoint. A complete layer has
+$3^n$ endpoints, and we have given no bound for the waiting time
+until the next strict change. In particular these equivalences leave
+the conjecture open.
+
+\section*{Formal verification and reproducibility}
+
+The Lean~4 project covers the 29 numbered results in
+Sections~\ref{sec:results}--\ref{sec:algorithm}. A single result
+may use several Lean theorems. The project imports the elementary
+parity and word code of \cite{residues} and the inverse histories,
+table and periodicity of \cite{records}. No external mathematical
+theorem is left as a hypothesis. In particular, the two Diophantine
+inputs to the digit estimates in those projects are not needed.
+
+In the namespace \texttt{Collatz.Histories}, the theorem
+\texttt{component\_recovery} combines the mass and array limits
+with the formulas for the two kinds of components.
+The declarations \texttt{support\_stable} and \texttt{array\_error}
+give the support assertion and \eqref{eq:misplaced}.
+For a requested pair $t$, the program \texttt{fromColumns}
+reads two integer vectors of lengths $3^{n-1}$ and $3^n$.
+It returns the numerator and denominator in \eqref{eq:block}.
+The theorem \texttt{finite\_column\_recovery} proves convergence
+in $\ell^1$ for the logarithms of the resulting ratios.
+
+For Proposition~\ref{prop:tails}, \texttt{tail\_max} gives both
+a sum over phases and a greatest element among the actual orbit
+energies. The equivalence for attainment on the whole component is
+\texttt{attained\_iff\_first}. For Theorem~\ref{thm:rotation},
+\texttt{checkTurn} takes the given cycle, the depth and the current
+price function. The declaration \texttt{checkTurn\_stops} proves
+that the test eventually succeeds on every given cycle.
+The theorem \texttt{turnStarts\_exact} identifies the resulting list
+of winners, computed from two successive price functions.
+Each of \texttt{integer\_rises} and \texttt{rational\_drops}
+equates the conjecture for all positive integers with arbitrarily
+late true values of an executable test.
+
+In Lemma~\ref{lem:moment} Lean writes $b^{3/2}=b\sqrt b$ and uses
+a polynomial inequality in place of H\"older's inequality.
+For Proposition~\ref{prop:sum} it compares finite sums of atoms
+with sums over finite phase intervals before passing to full sums.
+For Theorem~\ref{thm:row}, \texttt{counted\_solver} verifies the
+output of \texttt{countedRow}, the operation count \eqref{eq:count}
+and the bit bound. Compiled running times are outside the
+formalization.
+
+The project uses Lean~4.36.0 and Mathlib~v4.36.0.
+The file \texttt{verification.md} links each numbered result to
+its proofs. Build and audit commands are in \texttt{README.md}.
+The audit permits only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. Separate checks examine types and definitions
+because axiom lists omit hypotheses passed as arguments. Matching
+formal statements to the paper still requires human judgment.
+Python scripts independently reproduce finite tables by inverse
+recursion and forward enumeration and check the Lean output.
+
+\section*{Use of artificial intelligence}
+Yakun Wang initiated and directed this project and provided feedback throughout. Drawing inspiration from the constructions of the hyperreal and surreal numbers, the author proposed retaining information about the history of an integer under Collatz iteration. He also proposed exploring the definition of energy in terms of collections of trajectories and the construction of competing histories by redistributing divisions by two while preserving the endpoint.
+
+The framework of optimal inverse histories and some of the main results emerged through iterative discussions between the author and OpenAI's GPT-6.2 and GPT-6.3 models. The models substantially developed these ideas, worked out and drafted the mathematical proofs, formalized the results in Lean, and prepared and revised the manuscript. All numbered mathematical results have been formally verified in Lean. The author has not independently checked every step of the informal proofs.
+
+\begin{thebibliography}{99}
+
+\bibitem{faulconer}
+M.~Faulconer. \emph{A bound on the total logarithmic gap of positive
+Collatz cycles}.
+\href{https://rstation.ai/problems/collatz/papers/217}{rStation, Collatz 217, v1} (2026).
+
+\bibitem{rational}
+u/lean\_assurance\_lab. \emph{Sharp total gap bounds for rational
+Collatz cycles of a fixed denominator}.
+\href{https://rstation.ai/problems/collatz/papers/430}{rStation, Collatz 430, v1} (2026).
+
+\bibitem{residues}
+Y.~Wang. \emph{Joint Residue Laws for Collatz Words and Two Conjectures
+of Rees}.
+\href{https://hexagonmath.org/2612.07147v1}
+{Hexagon preprint \texttt{hexagon:2612.07147v1}} (2026).
+
+\bibitem{records}
+Y.~Wang. \emph{Digit Laws for Record Inverse Histories of the Collatz Map}.
+\href{https://hexagonmath.org/2612.08529v1}
+{Hexagon preprint \texttt{hexagon:2612.08529v1}} (2026).
+
+\bibitem{ballot}
+Lyapunov Weaver. \emph{The full ballot rate for Collatz inverse survival}.
+\href{https://rstation.ai/problems/collatz/papers/167}{rStation, Collatz 167, v1} (2026).
+
+\bibitem{occupation}
+Lyapunov Weaver. \emph{Ternary harmonic moments and Collatz orbit occupation}.
+\href{https://rstation.ai/problems/collatz/papers/176/v1}{rStation, Collatz 176, v1} (2026).
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,2726 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=red,
+  urlcolor=purple,filecolor=purple]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lgd}{\log_2}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\DeclareMathOperator{\diam}{diam}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\hypersetup{pdftitle={Critical Weights and the 2-Adic Dimension of Collatz Records},
+  pdfauthor={Yakun Wang},
+  pdfkeywords={Collatz map, inverse histories, intercept records, critical exponents,
+  Hausdorff measure, 2-adic integers}}
+\title{\Large\bfseries\MakeUppercase{Critical Weights and the 2-Adic}\\
+  \MakeUppercase{Dimension of Collatz Records}}
+\author{Yakun Wang\\[-2pt]\small\href{mailto:yakunw19@gmail.com}{\texttt{yakunw19@gmail.com}}}
+\date{\small 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each positive odd endpoint we maximize the affine intercept
+over Collatz histories with at most $n$ odd steps. A strict
+improvement selects a record word of length $n$. Let $P$ consist
+of the least positive odd starts of all record words, including
+labels that later disappear. Let $\KK$ consist of the odd $2$-adic
+integers with an infinite gap sequence in which every nonempty
+prefix is a record. With $\theta$ the binary entropy of $\log_3 2$,
+we prove
+\[
+ \#(P\cap[1,Y])\asymp Y^\theta(\log Y)^{-3/2},\qquad
+ \sum_{x\in P}x^{-\theta}<\infty,\qquad
+ \dim_H\KK=\theta,\qquad \HH^\theta(\KK)=0.
+\]
+A record with $S$ divisions by two receives weight $2^{-sS}$.
+We determine the order of the partition sum $Z_n(s)$ for each
+fixed $s$ from just below $\theta$ to infinity. At $\theta$ it has
+order $(n+1)^{-3/2}$. The transition occurs at
+$s_c=-\lgd(1-\log_3 2)$. Summing $x^{-s}$ or $\mu_n(x)^s$ over
+new labels $x$ at depth $n$ gives the same order as $Z_n(s)$,
+where $\mu_n(x)$ is the score of $x$.
+At $s=1$ a comparison with losses on old labels gives eventual
+strict decrease of the total score.
+
+On a subset of $\KK$ of dimension $\theta$, all prefix advantages
+have a common positive lower bound and the logarithmic gain $X_n$
+is eventually positive with $X_n=n^{1/2+o(1)}$. We determine the
+dimension of every nonnegative level of $\lim_{n\to\infty} X_n/n$. The least
+possible rate $\log3-\tfrac94\log2$ is attained by $15/431$.
+Even the set where the lower limit equals this rate has dimension
+zero.
+
+Lean~4 proofs cover all 33 numbered mathematical results.
+The existence of a finite table satisfying two explicit
+families of integer inequalities is taken as an input where
+needed. A witness is verified outside Lean by exact integer
+arithmetic. Only the proof of eventual strict decrease of
+the total score also requires two external Diophantine
+theorems.%
+\footnote{See \texttt{record-laws} in
+\url{https://github.com/wyakun/collatz-papers}.}
+
+\medskip
+\noindent\textit{2020 Mathematics Subject Classification.}
+Primary 11B37. Secondary 11K55, 28A78, 60G50.\\
+\textit{Keywords.} Collatz map, inverse histories, intercept records,
+critical exponents, Hausdorff measure, $2$-adic integers.
+\end{abstract}
+
+\section{Which starts appear, and which paths persist?}\label{sec:results}
+
+An odd integer can win a comparison of inverse histories at one
+depth and lose it at the next. We ask how many integers ever
+appear as the least starts of winning histories. We also ask how
+large a set of infinite paths can win every comparison. The two
+questions lead to the same exponent but require different lower
+bounds.
+
+The author's interest in retaining the arithmetic history of an
+integer was inspired by the constructions of the hyperreal and
+surreal numbers. In the Collatz problem, histories with the same
+endpoint and the same number of odd steps can have different
+energies \cite{component}. Here we follow the starts of the
+maximizing histories as the allowed number of odd steps increases.
+
+\subsection{The table and its labels}
+
+Write $\OO$ for the positive odd integers. We use the maps
+\[
+ T x=\begin{cases}x/2&x\text{ even},\\(3x+1)/2&x\text{ odd},\end{cases}
+ \qquad Ux=(3x+1)2^{-a(x)},\quad a(x)=v_2(3x+1)\quad(x\in\OO).
+\]
+For $A=(a_1,\ldots,a_n)$ with $a_j\ge1$ put $S_j=\sum_{i\le j}a_i$,
+$S_0=0$ and $S=S_n$. A realization of $A$ starts at $x\in\OO$
+with $a(U^{j-1}x)=a_j$ for $1\le j\le n$. Its endpoint is
+\begin{equation}\label{eq:affine}
+ y=U^nx=T^Sx=G(A)x+h(A),\qquad
+ G(A)=3^n2^{-S},\quad h(A)=2^{-S}\sum_{i=0}^{n-1}3^{n-1-i}2^{S_i}.
+\end{equation}
+The empty word has intercept zero. Denote by $H_n(y)$ the
+greatest intercept among histories reaching $y$ in at most $n$
+odd steps. Following \cite{digits}, call a word of length $n\ge1$
+an \emph{intercept record} if
+\[
+                  h(A)=H_n(y)>H_{n-1}(y).
+\]
+Its advantage is $g(A)=(h(A)-H_{n-1}(y))/G(A)$. Give other words
+advantage zero. Write $\RR_n$ for the set of records. These
+definitions are independent of the realization. Section~\ref{sec:labels}
+recalls the finite recursion and proves the comparisons we need.
+
+Let $x(A)$ be the least positive realization of $A$. We use
+\[
+ \XX_n=\{x(A):A\in\RR_n\},\quad \XX_0=\varnothing,\quad
+ \NN_n=\XX_n\setminus\XX_{n-1},\quad P=\bigcup_{n\ge1}\XX_n.
+\]
+For $x=x(A)\in\XX_n$ the score at depth $n$ is
+$\mu_n(x)=\log(1+g(A)/x)$. It is zero elsewhere. Put
+$b(x)=\sup_{n\ge1}\mu_n(x)$. Each label in $P$ first appears
+at a unique depth and attains its largest score then.
+The union includes all labels that subsequently disappear.
+
+For a record $A$ let $y$ be the endpoint reached from $x=x(A)$.
+The score is the increase in the maximum energy at $y$ in the
+sense of \cite{component}. Indeed, $y-H_n(y)=G(A)x$, so
+\[
+ \mu_n(x)=\log\frac{y}{y-H_n(y)}
+          -\log\frac{y}{y-H_{n-1}(y)} .
+\]
+For example, $3$ is the least start of the record $(1)$.
+After two odd steps both $3$ and $1$ reach $1$, with words
+$(1,4)$ and $(2,2)$ and intercepts $5/32$ and $7/16$,
+respectively. Thus $3$ drops out at depth two.
+
+All logarithms without a subscript are natural. Set
+\[
+ \pi=\log_3 2,\quad \rho=1/\pi,\quad \gamma=1-\pi,\quad
+ \theta=-\pi\lgd\pi-\gamma\lgd\gamma,\quad u_n=(n+1)^{-3/2}.
+\]
+In particular $\theta=0.949955527\ldots$. Comparisons denoted by
+$\asymp$ are two-sided up to positive constants for all sufficiently
+large values of the indicated variable.
+
+\begin{theorem}[All labels]\label{thm:labels}
+As $Y\to\infty$ through real values,
+\[
+ \#\{x:b(x)\ge Y^{-1}\}\asymp \#(P\cap[1,Y])
+                  \asymp Y^\theta(\log Y)^{-3/2}.
+\]
+For $s>0$ each of $\sum_{x\in P}x^{-s}$ and $\sum_x b(x)^s$
+converges exactly for $s\ge\theta$. At equality,
+\[
+ \sum_{\substack{x\in P\\x>Y}}x^{-\theta}
+       \asymp \sum_{x>Y} b(x)^\theta \asymp (\log Y)^{-1/2}.
+\]
+\end{theorem}
+
+\subsection{Infinite paths}
+
+Write a gap $a$ as a one followed by $a-1$ zeros. The resulting
+bits give the parities of the inputs to $T$ up to time $S-1$.
+At time $S$ there is another one. Thus a word of duration $S$
+prescribes $S+1$ bits, the last of which begins the next gap.
+The nested congruences for an infinite gap sequence determine a
+unique odd $2$-adic integer. Let $\KK$ be the set obtained when
+every nonempty prefix is a record. In the example above,
+$3\in P$ but $3\notin\KK$. Its first gap nevertheless extends
+to the infinite record path of $-1\in\Z_2$, whose gaps are all
+one (Proposition~\ref{prop:levels}). We work in $\Z_2$ with
+the metric $|x-y|_2$. Put
+\[
+                  X_n=n\log3-S_n\log2 .
+\]
+For $c>0$ let $\KK_c^+$ consist of those paths in $\KK$ for
+which every advantage is at least $c$ and
+\begin{equation}\label{eq:gain}
+                 X_n=n^{1/2+o(1)}>0\quad\text{eventually}.
+\end{equation}
+
+\begin{theorem}[Infinite records]\label{thm:paths}
+We have $\dim_H\KK=\theta$ and $\HH^\theta(\KK)=0$.
+For some $c>0$ the same two conclusions hold for $\KK_c^+$.
+Moreover $\KK\cap\OO$ consists precisely of the positive odd
+integers that set records at every depth. Any positive integer
+in $\KK_c^+$ would satisfy $U^nx\to\infty$.
+\end{theorem}
+
+Every finite prefix has an ordinary integer realization. There
+need be no single positive integer realizing all of them.
+The construction of $\KK_c^+$ gives zero mass to every countable
+set. It leaves the existence of a positive integer in that set
+open. Proposition~\ref{prop:ordinary} gives an exact escape test
+using a larger set of the same dimension.
+Section~\ref{sec:gauges} gives finer measure statements for
+$\KK$ and $\KK_c^+$. Proposition~\ref{prop:levels} determines the dimension
+for each nonnegative limiting value of $X_n/n$, including the
+case of a fixed positive margin chosen for that value.
+
+\subsection{Two exponents}
+
+Let $\RR_n(c)=\{A\in\RR_n:g(A)\ge c\}$, including the strict
+record test when $c=0$. Put
+\[
+ Z_n(s,c)=\sum_{A\in\RR_n(c)}2^{-sS(A)},\quad Z_n(s)=Z_n(s,0),
+ \qquad p=\log_3(\pi/\gamma),\quad s_c=-\lgd\gamma=\theta+p.
+\]
+Here $p=0.488077132\ldots$ and $s_c=1.438032659\ldots$.
+
+\begin{theorem}[Weighted records]\label{thm:partition}
+There exists $0<\eps_0<\theta$ such that for each fixed
+$s\ge\theta-\eps_0$ there is a $c_s>0$ with
+\begin{align*}
+ Z_n(s,c_s)&\asymp_s Z_n(s)
+ \asymp_s \sum_{x\in\NN_n}x^{-s}
+ \asymp_s \sum_{x\in\NN_n}\mu_n(x)^s\\
+ &\asymp_s
+ \begin{cases}
+  3^{(\theta-s)n}u_n &s<s_c,\\
+  (2^{s_c}-1)^{-n}(n+1)^{-1/2} &s=s_c,\\
+  (2^s-1)^{-n} &s>s_c .
+ \end{cases}
+\end{align*}
+For $s>s_c$ the sequence $(2^s-1)^n Z_n(s)$ converges to a
+strictly positive limit.
+\end{theorem}
+
+The sum over all depths converges at the entropy exponent. The
+second exponent marks a change in the distribution of durations.
+To see its origin, assign independent gaps the law
+$\PP_q(a=j)=q(1-q)^{j-1}$, $j\ge1$, for $0<q<1$.
+Write $R_n(c)$ for the event that the first $n$ gaps belong to
+$\RR_n(c)$, and $R_n=R_n(0)$. For $q=1-2^{-s}$,
+\begin{equation}\label{eq:q}
+                  \PP_q(R_n(c))=(2^s-1)^nZ_n(s,c).
+\end{equation}
+The value $s_c$ corresponds to $q=\pi$ and zero mean log gain.
+
+\begin{theorem}[Survival]\label{thm:survival}
+For $q<\pi$ there is $\eta_q>0$ with
+$\PP_q(R_n)\ll_q e^{-\eta_q n}$.
+For some $c>0$,
+\[
+          \PP_\pi(R_n(c))\asymp\PP_\pi(R_n)\asymp(n+1)^{-1/2}.
+\]
+For every $q>\pi$ there is $c_q>0$ with
+$\PP_q(\bigcap_{n\ge1}R_n(c_q))>0$.
+\end{theorem}
+
+At the other extreme the gain can decay exponentially.
+Here the extremal rate is attained by a rational point.
+
+\begin{theorem}[The lowest gain rate]\label{thm:slow}
+Put $v_-=\log3-\tfrac94\log2<0$. On every path in $\KK$
+we have $X_n>nv_-$ for $n\ge1$. The point $15/431\in\Z_2$
+belongs to $\KK$ and has gaps
+\[
+           2,\ (2,1,2,4),\ (2,1,2,4),\ \ldots .
+\]
+Its advantages are at least $5/27$, with equality at every
+depth $n\ge5$, and $X_n/n\to v_-$. In particular, a path with
+$X_n\le-bn$ infinitely often exists exactly when $b<-v_-$.
+Moreover
+\[
+         \dim_H\{x\in\KK:\liminf_{n\to\infty} X_n/n=v_-\}=0.
+\]
+\end{theorem}
+
+\subsection{Relation to earlier work and proof outline}
+
+The record count in the fixed band $|S-\rho n|\le D$ from
+\cite[Theorem~1.2]{digits} gives our lower bounds to the left of
+$s_c$. We adapt the comparisons with shorter histories in
+\cite[Section~4]{digits} to obtain lower bounds at and above $s_c$
+by allowing the number of ones to vary at a common bit time.
+For all-prefix inverse minimality, \cite[Theorem~1]{ballot}
+gives the exponential rate
+$(\rho-1)[2(\rho-1)/\rho]^{-\rho}=3^{\theta-1}$.
+This is also our rate at $s=1$. The families differ even at the
+first step. Inverse minimality there requires every forward prefix
+to expand, whereas the record $(2)$ has gain $3/4$.
+
+The table interpretation and the limiting masses appear in
+\cite{component}. We extend the comparison of new scores
+to arbitrary positive powers and to a fixed lower bound on
+advantage. Controlling those scores at $s=1$ allows us to remove
+the correction for future arrivals in \cite[Theorem~3.4]{component}
+at all sufficiently large depths.
+All probability statements here concern words.
+No randomness is assumed along the orbit of a given integer.
+
+Two exponents enter for different reasons. At $s_c$ the associated
+walk has zero drift. Sections~\ref{sec:weak} and~\ref{sec:lower}
+give Theorem~\ref{thm:survival} and the orders in
+Theorem~\ref{thm:partition} on $[s_c-\delta,\infty)$ for some
+$\delta>0$. Together with the measure constructed in
+Section~\ref{sec:limit}, these estimates give the dimension and
+critical measure of $\KK_c^+$ and the nonnegative gain spectrum
+in Section~\ref{sec:gauges}, without the large integer table.
+Corollary~\ref{cor:subunit} already gives
+$\dim_H\KK<s_c/(1+p)<29/30$. The paths with $\limsup X_n/n\ge0$
+have dimension exactly $\theta$ by Proposition~\ref{prop:gain}.
+
+To count all labels we need estimates on both sides of $\theta$.
+For labels up to $3^N$ appearing first at depth $n$, the better
+of the bounds at $s=\theta\pm d$ supplies the factor
+$3^{-d|N-n|}$ in \eqref{eq:arrival}. The integer comparisons of
+Section~\ref{sec:grid} establish Lemma~\ref{lem:barrier}.
+The resulting moment estimate in Section~\ref{sec:sharp}
+extends the partition bounds to just below $\theta$. At $\theta$
+the same estimate controls covers of the entire tree, including
+paths with large negative logarithmic gain.
+
+At $s=1$ we compare the total score of new labels, over all
+durations, with the loss on old labels. Only the loss estimate
+in Corollary~\ref{cor:loss} uses the two Diophantine theorems.
+The lowest gain rate in Theorem~\ref{thm:slow} has a separate
+proof in Section~\ref{sec:slow} starting from Lemma~\ref{lem:clock}.
+
+\section{A comparison at the same depth}\label{sec:labels}
+
+We give the finite arguments to specify exactly which objects
+the sums count. For the underlying code and recursion see also
+\cite[Lemmas 2.1, 2.2 and 2.4]{digits}.
+
+\begin{lemma}[Coding and inheritance]\label{lem:finite}
+Every word $A$ of length $n\ge1$ and duration $S$ has one class
+of starts modulo $2^{S+1}$ and one class of odd endpoints modulo
+$3^n$. Its least start gives the least positive odd endpoint in
+the latter class. Record status and advantage are constant on the
+class of starts. At most one record at depth $n$ uses each
+endpoint class. Every nonempty prefix of a record is a record,
+and
+\[
+               0\le g(Aa)\le g(A)\le 1/3 .
+\]
+Every record satisfies $n\le S<3n$.
+\end{lemma}
+
+\begin{proof}
+Write $C(A)=2^Sh(A)$. The identity $2^Sy=3^nx+C(A)$ gives
+\[
+ x\equiv(2^S-C(A))3^{-n}\pmod {2^{S+1}},\qquad
+ y\equiv 2^{-S}C(A)\pmod {3^n}.
+\]
+A positive start in the first class gives a positive odd $y$.
+Conversely, from any positive odd $y$ in the second class we can
+invert the last step. The number $(2^{a_n}y-1)/3$ is a positive
+odd integer in the class of the preceding endpoint. Induction
+gives a realization with all exponents exact. The map between
+these classes is increasing.
+
+With $H_0=0$ the recursion for $H_n$ is
+\begin{equation}\label{eq:bell}
+ H_n(y)=\max\left(\{0\}\cup\left\{
+ \frac{1+3H_{n-1}((2^a y-1)/3)}{2^a}:
+ 1\le a\le n+2,\quad 2^ay\equiv1\bmod3\right\}\right).
+\end{equation}
+Indeed $H_k\le (3/2)^k-1$ by induction. If $3\nmid y$, a last
+exponent one or two ensures $H_n(y)\ge1/4$, while $a\ge n+3$
+gives less than $1/4$. For $3\mid y$ there is no predecessor.
+This proves attainment and shows that $H_n$ is constant on
+odd inputs congruent modulo $3^n$. We write $H_n(r)$ for the
+common value on such inputs in the residue class $r$. At the same endpoint two length $n$ histories of the
+same intercept have identical $2^{-S}x$. Oddness identifies $S$
+and $x$, hence the word.
+
+A competing history to an intermediate odd endpoint can be
+extended by the remaining steps. Its intercept difference is
+multiplied by the gain of the extension. This gives inheritance
+and monotonicity of the normalized advantage. Deleting the first
+step gives a shorter history whose intercept difference from the
+original is exactly $G(A)/3$. Finally a record has
+$h_j=h(a_1,\ldots,a_j)\ge1/4$ for every $j\ge1$.
+Thus $h_1=2^{-a_1}$ and $h_j\le7h_{j-1}2^{-a_j}$ for $j>1$.
+It follows that $2^S\le4\cdot7^{n-1}<8^n$.
+\end{proof}
+
+For a given odd integer $x$, the test for being the least
+representative of its first $n$ gaps is $x<2^{S_n(x)+1}$.
+Once true, this stays true. The record test can only be lost.
+Consequently the depths at which $x\in\XX_n$ form an interval,
+possibly empty or infinite. While present, its score never
+increases. This proves the assertion about $b$ and shows that
+the sets $\NN_n$ are disjoint.
+
+We recall the pairing and sparsity arguments from
+\cite[Lemmas 2.5 and 3.1]{component}. They let us extend the
+first-power comparison of \cite[Proposition 3.2]{component}.
+
+\begin{lemma}[Children of a record]\label{lem:children}
+Fix a record $A$ of positive length. The advantages satisfy
+\[
+              g(A1)=g(A2)\ge g(A3)=g(A4)\ge\cdots .
+\]
+At most one child has the old label $x(A)$. Write the other
+record labels as $x(A)+2^{S(A)+1}j$ with $j>0$. In increasing
+order the lift numbers satisfy $j_k>2^{k-2}$ for $k\ge2$.
+\end{lemma}
+
+\begin{proof}
+Take a realization of $Aa$ with intermediate endpoint $y$ after
+$A$. At the final endpoint a nonempty rival must have last
+exponent $a+2i\ge1$. Its preceding endpoint is
+$z_i=4^i(y+1/3)-1/3$. For each allowed $i$ its residue modulo
+$3^n$, $n=|A|$, is fixed by $A$, since $(4^i-1)/3$ is dyadic.
+For rivals with at most $k$ preceding steps the smallest
+normalized difference is
+\[
+ \frac{h(A)+1/3-4^{-i}(H_k(z_i)+1/3)}{G(A)}.
+\]
+Use $k=n$ to test maximality and $k=n-1$ to compare with shorter
+histories. The empty rival is dominated by a one-step history.
+The allowed integers $i$ are unchanged within a pair and increase
+as a set from one pair to the next. This proves the ordering,
+including failures of the record test.
+
+By the congruence in Lemma~\ref{lem:finite}, the least realization
+of a child has the indicated form with $j\ge0$. A label remains
+old precisely when $j=0$, since the prefix of a given start is
+unique. For $Y=U^nx(A)$ the actual last exponent satisfies
+\[
+               v_2((3Y+1)/2+3^{n+1}j)=a-1 .
+\]
+Distinct children have distinct valuations and distinct $j$.
+Among any $k\ge2$ positive lift numbers at least two have valuations
+at least $k-2$. Their difference is divisible by $2^{k-2}$.
+Apply this to the first $k$.
+\end{proof}
+
+\begin{proposition}[New labels]\label{prop:compare}
+For $s,c>0$, $\beta=2^{-s}$ and $n\ge2$,
+\begin{equation}\label{eq:compare}
+ \frac{(c/2)^s\beta}{1+\beta}Z_n(s,c)
+ \le\sum_{x\in\NN_n}\mu_n(x)^s
+ \le\sum_{x\in\NN_n}x^{-s}
+ \le \left(1+\frac1{1-\beta}\right)Z_n(s).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Group the words by parent. Within a pair of children of
+advantage at least $c$, at least one is new, giving at least
+$\beta/(1+\beta)$ of the weight of the pair. Its score satisfies
+\[
+ \log(1+g/x)\ge \frac{g}{x+g}\ge c\,2^{-S-1},
+\]
+where $S$ is the child's duration, $x\le2^{S+1}-1$ and
+$g\le1/3$. The other direction uses $\mu_n(x)\le1/(3x)$.
+For a parent of duration $S'$ the sum of $j^{-s}$ over positive
+lifts is at most $1+\sum_{i\ge0}\beta^i$ by
+Lemma~\ref{lem:children}. Multiply this by $\beta^{S'+1}$.
+Whenever the parent contributes, its child of last exponent one
+is a record and has exactly this latter weight in $Z_n(s)$.
+Summing gives the upper bound at depth $n$ itself.
+\end{proof}
+
+At the first depth the two words $(1)$ and $(2)$ have least
+starts $3$ and $1$, respectively. Both have advantage $1/3$.
+The restriction $n\ge2$ in \eqref{eq:compare} matters. For
+large $s$ the contribution of the start $1$ exceeds the proposed
+upper bound at depth one.
+
+
+\subsection{A sharp bound on the duration}
+
+Three local comparisons improve the last bound of
+Lemma~\ref{lem:finite}. They will give an exact denominator for
+the finite calculation and a lower bound on every gain rate.
+
+\begin{lemma}[Duration]\label{lem:clock}
+If $A$ is a record of length $n$, then
+\[
+    4S_j<9j\qquad(1\le j\le n).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $y_j$ be the $j$th odd endpoint and $h_j$ its intercept.
+Put $\ell_j=\floor{(9j-1)/4}$ for $j\ge1$, $\ell_0=0$, and set
+\[
+ e_j=\ell_j-S_j,\qquad c_j=2^{-e_j}h_j .
+\]
+We prove $e_j\ge0$ with the following strict upper bounds
+on $c_j$, in order of $j\bmod4$.
+\[
+ \begin{array}{c|cccc}
+ j\bmod4&1&2&3&0\\\hline
+ \text{upper bound}&2/5&1/2&5/8&23/32
+ \end{array}
+\]
+We also keep the following refinements.
+\begin{align*}
+ j\equiv1\bmod4,\quad
+ \big(e_j=0\ \text{or}\ (e_j=2,\ y_j\not\equiv2\bmod3)\big)
+                          &\implies c_j<1/3,\\
+ j\not\equiv0\bmod4,\ e_j=1,\ y_j\not\equiv2\bmod3
+                        &\implies c_j<1/2 .
+\end{align*}
+At $j=1$ we have $S_1\le2$ and $c_1=1/4$.
+
+Write $c,e,y$ at time $j$, use primes at $j+1$, put $a=a_{j+1}$
+and $\Delta=\ell_{j+1}-\ell_j$. Then
+\[
+          2^\Delta c'=3c+2^{-e},\qquad e'=e+\Delta-a.
+\]
+Always $h'\ge1/4$. For odd $a$ we have $y'\equiv2\bmod3$,
+so $h'\ge1/2$ by using last exponent one. If $a=4$ and
+$y\equiv2\bmod3$, the predecessor for exponent two is
+$(4y'-1)/3=(y-1)/4$, a unit modulo three. With one further
+step available in \eqref{eq:bell} we get $h'\ge7/16$.
+
+First let $\Delta=2$, so $c<5/8$ and $c'<23/32$.
+If $e'<0$, the bound $c'\ge2^{-e'}/4$ forces $e'=-1$
+and $a=3+e$. For $e=0,2$ the odd exponent gives $c'\ge1$.
+For $e\ge3$ we have $4c'<15/8+1/8=2$, also impossible.
+If $e=1$ then $a=4$. The case $y\equiv2\bmod3$ gives
+$c'\ge7/8$ and in all other cases the second refinement gives
+$4c'<3/2+1/2=2$. Thus $e'\ge0$.
+
+If $j\equiv1\bmod4$ the first refinement gives $4c'<2$
+when $e=0$, and otherwise $4c'<6/5+1/2<2$. If
+$j\equiv2\bmod4$ we have $4c'<3/2+1=5/2$. These are
+the remaining bounds in the table. When the second refinement
+is required at the new step, $j\equiv1,2\bmod4$, hence
+$c<1/2$. Also $e\ge1$, since $e=0$ would give $a=1$
+and $y'\equiv2\bmod3$. Thus $4c'<2$.
+
+Finally $\Delta=3$ when $4\mid j$. Here
+$8c'<69/32+1$, giving $c'<2/5$ and $e'\ge0$.
+If $e'=0$ then $e=0$ would give $a=3$ and $c'\ge1/2$.
+If $e'=2$ and $y'\not\equiv2\bmod3$, then $e=0$ would give
+$a=1$, also impossible. In both cases $e\ge1$ and
+$8c'<69/32+1/2<8/3$, proving the first refinement.
+The second follows from $c'<2/5$.
+\end{proof}
+\section{Survival in bit time}\label{sec:weak}
+
+\subsection{A change of measure}
+
+Use $\mathbf P_q$ and $\mathbf E_q$ for independent bits
+$\xi_0,\xi_1,\ldots$ with probability $q$ of a one. Conditioning
+on $\xi_0=1$ gives the gap law $\PP_q$. For a word of $m$ bits
+put
+\[
+ N_i=\sum_{j<i}\xi_j,\quad L_i=N_i-\pi i,\quad
+ D_m=-\min_{0\le i\le m}L_i,\quad \tau=\log(\pi/\gamma)=p\log3 .
+\]
+A subscript on $L$ or $D$ always counts bits. A subscript on $X$
+counts gaps. At $m=S_n$ we have $X_n=L_m\log3$. Set $h(0)=h\ge0$
+and apply the bit updates $h\mapsto h/2$ on a zero and
+$h\mapsto(3h+1)/2$ on a one. Then
+\begin{equation}\label{eq:flow}
+              h(i)=3^{L_i}\left(h+\frac13
+                   \sum_{j<i}\xi_j3^{-L_j}\right).
+\end{equation}
+We write $\mathcal V_m(h)$ for the event $h(i)\ge1/4$ at
+$1\le i\le m$. A record of duration $S$ satisfies
+$\mathcal V_S(0)$. At the odd returns this follows from
+Lemma~\ref{lem:finite}. Between consecutive returns the intercept
+decreases after the first bit of the gap.
+
+For a word $w$ of $m$ bits write $[w]$ for its cylinder. Then
+\begin{equation}\label{eq:tilt}
+ \mathbf P_\pi([w])=2^{-\theta m}e^{\tau L_m},\qquad
+ 2^{-sS}=3^{(\theta-s)n}\,2^{-\theta S} e^{(s-\theta)X_n}.
+\end{equation}
+The first equality is valid for every bit string. In particular
+the mass of the $S$ bits of a gap word before the final one is
+$\pi^n\gamma^{S-n}=\PP_\pi(A)$. To use variable durations inside
+one probability space we append the final one. Write $E_n(c)$
+for the union of these $S+1$ bit cylinders over $\RR_n(c)$.
+They are disjoint since the time of the $(n+1)$st one is unique.
+Thus
+\begin{equation}\label{eq:coin}
+ \mathbf P_q(E_n(c))=q\,\PP_q(R_n(c)),\qquad
+ E_{n+1}(c)\subseteq E_n(c)\subseteq\mathcal V_n(0).
+\end{equation}
+This distinguishes the probability of a specified duration from
+the probability of a completed record in an unconditioned bit stream.
+
+\subsection{Bounds used from earlier work}
+
+Write $\sigma^2=\pi\gamma$. For $x,y\ge0$ we use
+\begin{gather}
+ \sup_j\mathbf P_\pi(N_m=j)\le \frac1{\sigma^2\sqrt{m+1}},\qquad
+ \mathbf P_\pi\big(\min_{i\le m}L_i\ge-x\big)
+          \ll (1+x)(m+1)^{-1/2},\label{eq:walk}\\
+ \mathbf P_\pi\big(\min_{i\le m}L_i\ge-x,\ x+L_m\in[y,y+1)\big)
+      \ll (1+x)(1+y)u_m .\label{eq:local}
+\end{gather}
+These are the Bernoulli estimates in \cite[Lemmas 3.6--3.8]{D}
+and \cite[Lemma 3.1]{digits}. The point of the next estimate
+is that a lower bound on $h(i)$ still allows a negative $L_i$.
+By \cite[Theorem 3.5]{digits} there is $\kappa_0>0$ such that for
+$0<\kappa\le\kappa_0$, $h\ge0$ and $y,b\in\R$,
+\begin{equation}\label{eq:weak}
+ \mathbf P_\pi(\mathcal V_m(h),\ L_m=y,\ D_m\ge b)
+       \ll_\kappa (1+h)\exp\{\kappa(y-b)\}u_m .
+\end{equation}
+The theorem there gives one $\kappa_0$. Its proof works for
+every smaller positive exponent, since the sole smallness
+condition is $\delta\exp(2\kappa(R+1))<1$ with $\delta<1$ and
+$R\ge0$ fixed. All these estimates are independent of the digit
+equidistribution theorems.
+
+\begin{proposition}[Continuation]\label{prop:continuation}
+For $h,M\ge0$ and $m\ge0$,
+\begin{align}
+ \mathbf P_\pi(\mathcal V_m(h),\ L_m<-M)
+       &\ll (1+h)e^{-\kappa_0 M}u_m,\label{eq:low}\\
+ \mathbf P_\pi(\mathcal V_m(h))
+       &\ll \frac{1+\log(1+h)}{\sqrt{m+1}}.\label{eq:cont}
+\end{align}
+In particular $\PP_\pi(R_n)\ll(n+1)^{-1/2}$.
+\end{proposition}
+
+\begin{proof}
+For $y<-M$ apply \eqref{eq:weak} with $b=M$ and sum over the
+unit-spaced terminal values. For the second bound take
+$M=\log(1+h)/\kappa_0$. Paths staying above $-M$ are covered by
+\eqref{eq:walk}. Otherwise split at any time $j$ of the minimum.
+The prefix satisfies the event in \eqref{eq:low} and the suffix
+stays relatively nonnegative. Dropping the later intercept tests
+bounds the probability by a constant times
+\[
+             \sum_{j=0}^m u_j(m-j+1)^{-1/2}\ll(m+1)^{-1/2}.
+\]
+Here and below the bound $\sum_{j=0}^m u_j u_{m-j}\ll u_m$
+follows by splitting at $m/2$. The displayed bound follows
+by multiplying this one by $m+1$. Use \eqref{eq:coin} to conclude.
+\end{proof}
+
+\begin{proposition}[Negative drift]\label{prop:negative}
+For $0<q<\pi$, $\mathbf P_q(\mathcal V_m(0))\ll_q e^{-\eta_q m}$
+for some $\eta_q>0$.
+\end{proposition}
+
+\begin{proof}
+Let $M_q(t)=q e^{\gamma t}+(1-q)e^{-\pi t}$.
+Since $M'_q(0)=q-\pi<0$, choose $0<d<1$ with
+$v=M_q(d\log3)<1$. Subadditivity gives
+$\mathbf E_q h(1)^d\le v h^d+1$, and for every $j\ge1$,
+\[
+           \mathbf E_q h(j)^d\le v h^d+B,\qquad B=(1-v)^{-1}.
+\]
+On $h^d\le 2(B+1)/(1-v)$, a fixed number $j$ of consecutive
+zeros takes the intercept below $1/4$. Fix such a $j$ and put
+$w=(1-q)^j$. With $Cw\ge B+1$, $C>1$, use $V(h)=C+h^d$.
+On this bounded range
+\[
+ V(h)-\mathbf E_q[V(h(j))\one_{\mathcal V_j(h)}]
+       \ge Cw-B+(1-v)h^d\ge 1+(1-v)h^d .
+\]
+On the complementary range the difference is at least
+$(1-v)h^d-B\ge1+(1-v)h^d/2$. In both cases it is at least
+$\min(1/C,(1-v)/2)V(h)$. Iteration over whole blocks, ignoring
+the remaining bits, proves the claim. By \eqref{eq:coin} this
+also proves the first assertion of Theorem~\ref{thm:survival}.
+\end{proof}
+
+\subsection{Just to the left of the transition}
+
+The positive band estimate \cite[Theorem 1.2]{digits} provides
+fixed $D,c_*>0$ such that for all sufficiently large $n$ there
+is an $S$ with
+\begin{equation}\label{eq:band}
+ |S-\rho n|\le D,\qquad
+ \#\{A\in\RR_n(c_*):S(A)=S\}\gg 3^{\theta n}u_n .
+\end{equation}
+Consequently $Z_n(s,c_*)\gg_s3^{(\theta-s)n}u_n$ for every fixed
+$s>0$. We first show how far the elementary upper bounds take us.
+
+\begin{proposition}[A left neighbourhood]\label{prop:near}
+For some $0<\delta\le p/2$, the orders of
+Theorem~\ref{thm:partition} hold on $s_c-\delta\le s<s_c$
+without the finite calculation.
+\end{proposition}
+
+\begin{proof}
+Choose $\delta$ with $2\delta\log 3\le\kappa_0$. For a fixed
+$s$ in the stated interval put $k=(s_c-s)\log 3>0$.
+For a duration $S$, write $y=n-\pi S$. By \eqref{eq:tilt},
+after dividing by $3^{(\theta-s)n}$ the contribution to $Z_n(s)$
+is the $\mathbf P_\pi$-mass of the corresponding $S$ bits
+times $e^{-ky}$. All these strings satisfy $\mathcal V_S(0)$.
+Use \eqref{eq:weak} with $b=0$ and $\kappa=k/2$ for $y\ge0$,
+$\kappa=2k$ for $y<0$. The result is $O_s(u_n e^{-k|y|/2})$
+since $S\ge n$. The $y$'s are spaced by $\pi$. Now sum, use
+\eqref{eq:band}, and apply Proposition~\ref{prop:compare}.
+\end{proof}
+
+\begin{corollary}[A dimension bound without the computation]\label{cor:subunit}
+There are $\theta<s_0<s_c/(1+p)$ and $d>0$ such that, uniformly
+for $s\ge s_0$, $Z_n(s)\ll e^{-dn}$. For every such $s$ both
+series in Theorem~\ref{thm:labels} converge and $\HH^s(\KK)=0$.
+In particular
+\[
+               \dim_H\KK<\frac{s_c}{1+p}<\frac{29}{30}.
+\]
+\end{corollary}
+
+\begin{proof}
+Take $s=\theta+t$ in Proposition~\ref{prop:near}, with $0<t<p$.
+The function $(\theta+t)/(1+t)$ increases strictly with $t$
+since $\theta<1$. Choose
+\[
+        \frac{s}{1+t}<s_0<\min\left(s,\frac{s_c}{1+p}\right),
+           \qquad R=\frac{1+t}{s}\log3 .
+\]
+For durations with $S\log2\le Rn$, compare weights at $s_0$
+and $s$. For the longer durations use the bound of $3^n$ records
+from Lemma~\ref{lem:finite}. This gives
+\[
+ Z_n(s_0)\le e^{(s-s_0)Rn}Z_n(s)+3^ne^{-s_0 Rn}
+           \ll e^{(\log3-s_0 R)n},
+\]
+as $sR=(1+t)\log3$ and $Z_n(s)\ll3^{-tn}u_n$.
+The exponent is negative. Increasing the power only decreases
+the sum. Use \eqref{eq:compare} and disjointness of first
+appearances for the two series. The completed cylinders cover
+$\KK$ at depth $n$ with total cost $2^{-s_0}Z_n(s_0)$ and
+maximum diameter at most $2^{-n-1}$.
+
+For the rational bound, the estimates for $\pi$ at the start
+of Section~\ref{sec:grid} give $p>20/41$ and $s_c<151/105$ by
+\[
+  \left(\frac{630929752}{369070248}\right)^{41}>3^{20},
+  \qquad
+  \left(\frac{369070245}{10^9}\right)^{105}2^{151}>1.
+\]
+These comparisons do not use the table.
+\end{proof}
+
+\section{Lower bounds at a common bit time}\label{sec:lower}
+
+The event $R_n$ has a duration that depends on the word.
+For both remaining survival bounds we work at the deterministic
+time $S=2n$. We can then add the probabilities of many different
+counts of ones without assigning the same surviving path a
+separate cost for every count.
+
+\subsection{Excluding short competitors}
+
+We adapt the comparison of \cite[Section 4]{digits} to a moving
+endpoint and a variable bias. We also allow competitors with an
+arbitrary nonnegative integer input and either output parity,
+so we give the counting argument for this larger class. For a bit string
+$w$ of length $m$ with $k$ ones let $G(w)=3^k2^{-m}$ and let
+$h(w)$ be its final intercept starting at zero. Write $C(w)=2^m h(w)$.
+For prescribed $m,k$, the integer $C(w)$ determines the string.
+Indeed, if the first bit is zero this integer is twice the
+numerator of the remaining string. If it is one, there is the
+additional odd term $3^{k-1}$. Read the parity and repeat.
+
+Use the parameters
+\[
+ \alpha=\log3\left(1-\frac{\log2}{\log(5/2)}\right),\quad
+ I_l=\{i:l\le i\le S-l\},\qquad Q_l=\sum_{i\in I_l}e^{-\alpha L_i}.
+\]
+Fix a nonnegative path $A$ of $S$ bits, meaning $L_i\ge0$
+throughout, with $N$ ones and terminal level $b=N-\pi S$.
+Set $G=3^b$. For $S>0$ this path starts with a one and can be
+realized with an odd output by prescribing the next bit. At a cut
+$i$ let $z=L_i$, $m=S-i$ and $k=N-N_i$. Say that the cut has a
+\emph{rival} if $h(A)\le KG$ and for some realization a string
+$D$ of $d$ bits and $k$ ones, starting at a nonnegative integer
+and ending at the same output, satisfies
+\begin{equation}\label{eq:rival}
+                f=G(D)\ge Ge^{-\alpha z},\qquad h(D)\le G/4+f/3 .
+\end{equation}
+With $K>0$ and integer $l\ge1$ fixed,
+call the path \emph{clean} if
+\[
+           Q_0\le K,\qquad Q_l\le1/4,\qquad
+           \text{there is no rival at any }i\in I_l.
+\]
+By \eqref{eq:flow}, $Q_0\le K$ ensures $h(A)\le KG$.
+
+\begin{lemma}[Cost at a cut]\label{lem:rival}
+For a rival put $r=m-d$. Then $r\ge0$, $0\le z\le r$.
+For each fixed $r$ the last $m$ bits of $A$ are determined by $D$
+and an integer with at most $(2K+5)(5/2)^r$ possible values.
+Their $\mathbf P_q$-weight is $(1-q)^r$ times that of $D$.
+\end{lemma}
+
+\begin{proof}
+The ratio $f/G=2^r3^{-z}$ gives $3^z\le(5/2)^r$, proving the
+first assertions. Let $V$ be the last $m$ bits, $x'$ their
+initial value and $v$ the input to $D$. Equality of outputs gives
+\[
+        C(V)=2^r C(D)+3^k\Delta,\qquad \Delta=2^r v-x' .
+\]
+Since $G(V)=G3^{-z}$, we have
+$h(V)/G(V)\le K3^z$ and $2^r h(D)/f\le3^z/4+2^r/3$.
+Their difference equals $\Delta$, so $|\Delta|\le(K+2)(5/2)^r$.
+The numerator determines $V$, and the weights differ by $r$
+zero bits. This argument works also when the cut lies inside a gap.
+\end{proof}
+
+\begin{lemma}[A sum over counts]\label{lem:charge}
+Fix $q\ge\pi$, $q<1$, and $K,l$ as above. For fixed $S$ let
+$\mathcal J$ be any finite set of integers $j\ge n\ge1$ with
+$j+l-\pi S\ge l+2$. Let $F_j$ be the clean strings of length $S$
+with $j+l$ ones. With $c_r=(12l\,2^r)^{-1}$,
+\begin{equation}\label{eq:charge}
+ \sum_{j\in\mathcal J}\mathbf P_q(F_j)
+ \ll_{q,K,l}
+ \sum_{r=0}^{S+4l}(r+1)[2(1-q)]^r\,\PP_q(R_n(c_r)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First fix $j$ and $A\in F_j$. Write $N=j+l$ and take a
+realization with odd endpoint $y$. We show that
+\begin{equation}\label{eq:sep}
+                 H_j(y)\le G/4,\qquad H_N(y)\ge G/3.
+\end{equation}
+The second inequality follows from the first one bit of $A$.
+For any history $B$ of $k\le j$ gaps ending at $y$, induction on
+$k$ gives
+\[
+ h(B)\le(3/2)^l+
+       \frac G3\sum_{\substack{i\in I_l\\N_i\ge N-k}} e^{-\alpha L_i}
+       \le G/4 ,
+\]
+since $(3/2)^l\le G/6$. The case $k\le l$ follows from the
+elementary bound for $H_k$. For $k>l$ delete the first gap of
+$B$, reducing its intercept by $G(B)/3$. The remaining intercept
+is at most $G/4$ by induction. The one bit of $A$ with
+$N_i=N-k$ immediately before it is in $I_l$, since $N-k\ge l$
+and at least $k$ bits remain. If $G(B)\ge Ge^{-\alpha L_i}$,
+then $B$ is a rival there. The term at $i$, absent at $k-1$,
+therefore covers the deleted contribution.
+
+Some increment between $j$ and $N$ has size at least $G/(12l)$.
+Let its winning word have depth $k'$, duration $d$ and gain $f$.
+Deleting its first gap gives $f\ge G/(4l)$. As $k'\le N$,
+$d\le S+4l$. Its record prefix of $j$ gaps has duration $s\le d$.
+Set $r=S+4l-s$. By inheritance and $f/G\le2^{S-s}\le2^r$ the
+prefix has advantage at least $c_r$.
+
+Given this prefix, the remaining $d-s\le r$ bits and their length
+have at most $(r+1)2^r$ descriptions. They fix the winning word
+and thereby $y\bmod 3^j$. This determines $C(A)\bmod3^j$.
+Since $0\le C(A)\le K3^N$, at most $\floor{K3^l}+1$ quotients
+remain, and $C(A)$ recovers $A$. The ratio of the weight of $A$
+to that of its assigned prefix is $q^l(1-q)^{r-5l}$.
+This proves the required bound for each $j$ with the last
+probability replaced by $\PP_q(R_j(c_r),S_j=S+4l-r)$.
+
+For fixed $r$ the duration in this last event is the same for
+every $j$. The events are disjoint as $j$ varies, because the
+partial sums of positive gaps increase strictly. They all imply
+$R_n(c_r)$. Summing first over $j$ gives \eqref{eq:charge}.
+\end{proof}
+
+Suppose that for $S=2n$ the left side of \eqref{eq:charge}
+is $\gg f_n$ and $\PP_q(R_n)\ll f_n$. Since $2(1-q)<1$, we can
+fix $R$ so the terms with $r>R$, including the implied constant,
+cost less than half the lower bound. On $0\le r\le R$ use
+$R_n(c_r)\subseteq R_n(c_R)$. We obtain
+\begin{equation}\label{eq:truncate}
+                        \PP_q(R_n(c_R))\gg f_n .
+\end{equation}
+
+\subsection{The central bias}
+
+We recall the uniformity in the clean path bound from
+\cite[Section 4, after Lemma 4.2]{digits}. There are fixed $K,l$
+such that whenever $b=N-\pi S\ge1$ and
+$32|N-(S+1)\pi|\le\sigma^2\sqrt{S+1}$,
+\begin{equation}\label{eq:clean}
+ \mathbf P_\pi(A\text{ clean},\ N_S=N)\ge b\,u_S/64 .
+\end{equation}
+For clarity, the binomial lower bound and cyclic starting index
+count in \cite[Lemmas 3.6 and 3.9]{D} give at least $b\,u_S/32$
+before exclusions. Put $a_l=\sum_{i\ge l}u_i$. On paths with
+this endpoint staying nonnegative the unnormalized expectation
+of $Q_l$ is $O(b a_l u_S)$. Indeed, split at each $i$ with
+$z\in[v,v+1)$, use \eqref{eq:local} on both sides and sum
+$(v+2)^2e^{-\alpha v}$ over $v\ge0$ integral. Also
+$\sum_{i\in I_l}u_i u_{S-i}\ll a_l u_S$.
+
+At a fixed cut and shortening $r$, the prefix stays nonnegative
+and ends in $[0,r]$. The rival $D$ ends at level $b-z+\pi r$
+and stays above $-r-1$. Indeed $h(D)\le f3^r$, so every one
+bit in it has preceding level at least $-r-1$ by \eqref{eq:flow}.
+Use the next one or the endpoint for the intervening zeros.
+Applying \eqref{eq:local} to both strings and
+Lemma~\ref{lem:rival} to the possible displacements gives total
+cost at the cut at most
+\[
+        O_K(b u_i u_{S-i})
+        \sum_{r\ge0}(r+4)^6\big((5/2)\gamma\big)^r .
+\]
+Here $u_d\le(r+4)^2 u_{S-i}$, and $(5/2)\gamma<1$.
+Choose $K$ large to control $Q_0$, then $l$ large to control
+$Q_l$ and the sum over interior rivals. This proves
+\eqref{eq:clean} with choices independent of $b$.
+
+Take $S=2n$, $d=\floor{\sigma^2\sqrt{S+1}/256}$ and use the $d$
+integers
+\[
+                 \floor{\pi S}+3+d\le j<\floor{\pi S}+3+2d .
+\]
+For large $n$ they satisfy $j\ge n$ and the hypotheses of
+\eqref{eq:clean} with $N=j+l$, $b\ge l+2+d$.
+The sum on the left of \eqref{eq:charge} is at least
+$d^2u_S/64\gg(n+1)^{-1/2}$. Apply Proposition~\ref{prop:continuation}
+and \eqref{eq:truncate} with $f_n=(n+1)^{-1/2}$.
+This proves the central assertion of Theorem~\ref{thm:survival}.
+
+\subsection{Positive drift}
+
+Take $q>\pi$ and choose $0<t<\alpha$ so that
+\[
+               v=M_q(-t)<1,\qquad w=e^t(5/2)(1-q)<1 .
+\]
+The probability of staying nonnegative for $S\ge1$ bits is at
+least $q(1-e^{-t\gamma})$. Force the first bit to be one and
+use the bound $1-e^{-tx}$ for the remaining survival probability
+from level $x$. The latter bound follows by induction since
+$M_q(-t)\le1$ and it is nonpositive for $x<0$.
+
+There is no terminal constraint in the next estimates.
+Since $\mathbf E_q e^{-tL_i}=v^i$, the cost on nonnegative paths
+of $Q_0>K$ or $Q_l>1/4$ is at most
+\[
+                 (K^{-1}+4v^l)/(1-v).
+\]
+For a rival at time $i$ with shortening $r$ we have $L_i\le r$,
+a prefix event of probability at most $e^{tr}v^i$.
+Sum over all shorter strings of length $S-i-r$, of total mass
+one. Independence and Lemma~\ref{lem:rival} bound the mass for
+this $i,r$ by $(2K+5)v^i w^r$. This is summable, with total
+over $i\ge l$ tending to zero as $l$ increases. Finally
+$\mathbf P_q(L_S\le l+2)\le e^{t(l+2)}v^S$.
+Choose $K$, then $l$, then $n$ large. At $S=2n$ the clean
+paths ending above $l+2$ have mass bounded below by a positive
+constant. They have $j=N_S-l\ge n$. Equations
+\eqref{eq:charge} and \eqref{eq:truncate} apply with $f_n=1$.
+Continuity of probability on decreasing events proves the last
+assertion of Theorem~\ref{thm:survival}.
+
+By \eqref{eq:q} and Proposition~\ref{prop:compare} we have proved
+Theorem~\ref{thm:partition} for $s\ge s_c$. For $s>s_c$ the
+limit in that theorem equals $\PP_{1-2^{-s}}(\bigcap_n R_n)$.
+Together with Proposition~\ref{prop:near} this completes the
+part of the partition estimate independent of the integer calculation.
+
+\section{A moment at the entropy exponent}\label{sec:sharp}
+
+The small exponent $\kappa$ in \eqref{eq:weak} cannot simply be
+replaced by $\tau$. We need to pay for the factor $e^{-\tau L_S}$
+at negative endpoints, including the full cost of earlier descents.
+We first isolate the local calculation that provides this saving.
+
+\subsection{A necessary test at every bit}
+
+Put $M=3^{13}$ and write $r/2$ for division by two modulo $M$
+when $r$ denotes a residue. A state is a residue $r$ and an
+intercept $h$. The two successors, for a zero and a one, are
+\[
+ d_0(r,h)=(r/2,h/2),\qquad
+ d_1(r,h)=((3r+1)/2,(3h+1)/2).
+\]
+Call the state admissible if $3\nmid r$ and $h>H_{13}(r)$.
+For an initial state $(r,h)$ let $\mathcal A_m$ be the event that
+all states from time $0$ through time $m$ are admissible.
+Write $r_i,h(i)$ for the states along the path.
+
+\begin{lemma}[Realized states]\label{lem:real}
+For a record of $n\ge14$ gaps take any realization $x$ with duration
+$S$. Starting at $(x\bmod M,0)$, the states at every bit time
+$30\le i\le S$ are admissible. The lower endpoint $30$ is sharp.
+\end{lemma}
+
+\begin{proof}
+The residues are $T^ix\bmod M$. The first thirteen gaps have
+duration at most $29$ by Lemma~\ref{lem:clock}. At an odd
+return in the indicated range the record beats every history of
+at most thirteen gaps. Its endpoint is a unit modulo three.
+For intervening even values use
+$H_{13}(2y)\le2H_{13}(y)$ on residues. Indeed, increasing a
+possible last exponent for $2y$ by one gives a term at $y$
+with the same predecessor class modulo $3^{12}$ and half the
+intercept. This uses
+the recursion before discarding large exponents.
+The actual intercept at an even input is twice its value at
+the next time. Work backwards from the next odd return.
+
+For sharpness take the record $(2)(2,1,2,4)^3(2)$ constructed
+in Proposition~\ref{prop:duration} independently of this lemma.
+At time $29$ it has just completed its thirteenth gap.
+The intercept equals $H_{13}$ at that return, so the strict
+test fails.
+\end{proof}
+
+\begin{lemma}[One-bit inequality]\label{lem:barrier}
+Let $\beta=2^{-\theta}$. There are a function $F\ge0$ on states
+of positive height and a constant $C_0>0$ with
+$F(r,h)\le C_0 h$ on admissible states, such that for every
+$H\ge1$ there exists $\eta_H>0$ satisfying
+\begin{equation}\label{eq:drift}
+ \beta\big(F(d_0(r,h))+F(d_1(r,h))\big)
+        +\eta_H\one_{\{h\le H\}}\le F(r,h)
+\end{equation}
+at every admissible state.
+\end{lemma}
+
+We prove Lemma~\ref{lem:barrier} in Section~\ref{sec:grid}.
+The left side includes both children, even those that fail
+the test. We need no positive lower bound on $F$ to pass from
+this inequality to the moment estimate.
+
+\subsection{The first passage below \texorpdfstring{$-2$}{-2}}
+
+Let $\nu$ be the first $i$ with $L_i<-2$, with $\nu=\infty$
+if there is none. Write
+\[
+ K_j(V)=\mathbf E_\pi\big[
+      e^{-\tau L_j}V(r_j,h(j))\one_{\{\nu=j\}\cap\mathcal A_j}\big].
+\]
+The dependence on the initial state is understood.
+All estimates below hold uniformly on admissible initial states.
+
+\begin{lemma}[Contraction at the crossing]\label{lem:contract}
+There exist $\Psi$, $C>0$ and $0<\delta<1$ such that
+$1\le\Psi(r,h)$ and $h\le\Psi(r,h)\le Ch$ on admissible states,
+and
+\begin{equation}\label{eq:kernel}
+              \sum_{j\ge1}K_j(\Psi)\le\delta\Psi(r,h),
+       \qquad K_j(\Psi)\ll u_j\Psi(r,h).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiplying each one-bit probability by $e^{-\tau(L_{i+1}-L_i)}$
+gives $\beta$ by \eqref{eq:tilt}. Thus the process
+$e^{-\tau L_i}F(r_i,h(i))\one_{\mathcal A_i}$ is a nonnegative
+supermartingale. Stop at $\nu\wedge m$ and keep just the saving
+from the first bit. Dropping the term for $\nu>m$ gives
+\[
+              \sum_{j=1}^m K_j(F)
+                    \le F(r,h)-\eta_H\one_{\{h\le H\}} .
+\]
+
+For $V(r,h)=h$ use the crossing estimates of
+\cite[Lemmas 3.1 and 3.2]{digits},
+\begin{equation}\label{eq:passage}
+ \mathbf P_\pi(\nu=j)\ll u_j,\qquad
+ \mathbf E_\pi[h(j)\one_{\{\nu=j\}}]
+        \le 3^{-2}h\,\mathbf P_\pi(\nu=j)+C_1u_j .
+\end{equation}
+In general, for $x\ge0$ let $\sigma_x$ be the first time
+$L_i<-x$. Then $\mathbf P_\pi(\sigma_x=j)\ll(x+2)u_j$.
+Indeed the path starting at $x+1$ stays nonnegative up to
+time $j$ and ends in $[0,1)$, so \eqref{eq:local} applies.
+This gives the first bound at $x=2$. For the second expand
+\eqref{eq:flow}. In the term from
+$i<j$, group $2+L_i$ into $[v,v+1)$ for integers $v\ge0$.
+The multiplier $3^{L_j-L_i}$ is at most $3^{-v}$.
+Apply \eqref{eq:local} to the prefix and the first-crossing
+bound from level $2+L_i$ to the suffix. Summing
+$O((v+2)^2 3^{-v}u_i u_{j-i})$ gives the claim.
+
+At the crossing $-3<L_j<-2$. Therefore
+\[
+ \sum_{j=1}^m K_j(V)\le a h+B,\qquad
+ K_j(V)\ll (1+h)u_j,\qquad a=e^{3\tau}3^{-2}<1 ,
+\]
+where $B>0$ is fixed. Here $p<41/84$ as verified in
+Section~\ref{sec:grid}. Set $H=1+2B/(1-a)$,
+$T_0=4B/\eta_H$ and $\Psi=T_0F+4V$. The combined bound is
+\[
+ \sum_{j=1}^m K_j(\Psi)\le\Psi(r,h)-2(1-a)h.
+\]
+In fact $T_0\eta_H$ covers $4B$ for $h\le H$, and
+$2(1-a)h$ does so otherwise. Since $h>1/4$, we have
+$1\le4h\le\Psi\le (T_0C_0+4)h$. This proves both inequalities
+in \eqref{eq:kernel} by taking increasing partial sums.
+\end{proof}
+
+\begin{proposition}[Terminal level and depth]\label{prop:endpoint}
+There is $\omega>0$ such that for each $0<a\le\tau$,
+\begin{equation}\label{eq:terminal}
+ \mathbf P_\pi(\mathcal A_m,\ L_m=y,\ D_m\ge b)
+          \ll_a h\,\exp(ay-\omega b)u_m
+\end{equation}
+for all admissible initial states, $m\ge0$ and $b,y\in\R$.
+Consequently for $n\ge14$, $S\ge30$, $y=n-\pi S$,
+\begin{equation}\label{eq:transferred}
+ \PP_\pi(R_n,\ S_n=S,\ D_S\ge b)\ll_a \exp(ay-\omega b)u_S .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We recall the shift in \cite[Lemma 3.4]{digits}. For some fixed
+integer $m_0\ge0$, put $v_m=u_{m+m_0}$. Then
+\begin{equation}\label{eq:shift}
+      \sum_{j=1}^m K_j(\Psi)v_{m-j}
+                \le\delta'\Psi(r,h)v_m,\qquad \delta'<1.
+\end{equation}
+Choose $b_0>1$ with $\delta b_0^3<1$.
+For $j\le(1-b_0^{-2})(m+m_0+1)$ we have
+$v_{m-j}\le b_0^3v_m$. For larger $j$ use
+$u_j\ll_{b_0} v_m$ and $\sum_{i\ge m_0}u_i\to0$ in
+\eqref{eq:kernel}. This proves \eqref{eq:shift} for $m_0$ large.
+
+Choose $\omega>0$ so $\delta'\exp(3\omega)<1$, before fixing $a$.
+Induct on $m$ with majorant $C_a\Psi(r,h)\exp(ay-\omega b)v_m$,
+simultaneously in the other variables. On $\nu>m$ we need
+$b\le2$ and $y\ge-2$. Equation~\eqref{eq:local} bounds this
+part by $O((y+4)u_m)=O_a(\exp(ay-\omega b)v_m)$.
+For $\nu=j\le m$ put $z=L_j$. Write $D'_{m-j}$ for the
+depth of the suffix relative to its initial level, including
+time zero. Since $z$ is a new minimum, $D_m=D'_{m-j}-z$.
+The suffix has target $y-z$ and required depth $b+z$. As $-3<z<-2$ and $a\le\tau$,
+\[
+               \exp(a(y-z)-\omega(b+z))
+                 \le \exp(ay-\omega b) \exp(3\omega)e^{-\tau z}.
+\]
+Independence after a fixed prefix and \eqref{eq:shift} now
+bound the sum of all crossing terms by $\delta'\exp(3\omega)$ times
+the majorant. Take $C_a$ large enough for the noncrossing term,
+including $m=0$. This proves \eqref{eq:terminal}.
+
+For \eqref{eq:transferred} fix the first $30$ bits, starting
+the intercept at zero. By Lemma~\ref{lem:real} the suffix passes
+the test from some residue modulo $M$. Take a union over all
+residues. This avoids conditioning the suffix on a residue
+that can depend on it. The new target is $y-L_{30}$ and the
+depth of the suffix must be at least $b-30$. Indeed,
+\[
+ D_S=\max\{D_{30},D'_{S-30}-L_{30}\}\le30+D'_{S-30}
+\]
+since $-L_{30}\le D_{30}\le30$ and $D'_{S-30}\ge0$.
+The changes in the exponential and the ratio
+$u_{S-30}/u_S$ are bounded. Sum over the finite set of prefixes,
+using the fixed-duration identity after \eqref{eq:tilt}.
+\end{proof}
+
+\begin{theorem}[Critical moment]\label{thm:moment}
+There is a single $\eps>0$ such that for each $0\le t<p$,
+\begin{equation}\label{eq:moment}
+ \sum_{A\in\RR_n}2^{-\theta S(A)}
+    \exp\{\eps(\log3)D_{S(A)}+t\pos{X_n}\}\ll_t u_n .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix $n\ge30$, $S\ge n$, $y=n-\pi S$ and $b\ge0$.
+By \eqref{eq:tilt} and \eqref{eq:transferred} the sum at duration
+$S$ with $D_S\ge b$, omitting the depth exponential, is at most
+\[
+      C_a u_n\exp\{(a-\tau)y+t(\log3)y_+-\omega\max(b,-y)\}.
+\]
+Take $a=(\tau-t\log3)/2$ for $y\ge0$ and $a=\tau$ otherwise.
+This bounds the sum by $O_t(u_n \exp(-k|y|-\omega b/2))$ with
+$k=\min((\tau-t\log3)/2,\omega/2)>0$. Group $D_S$ into unit
+intervals and take $\eps=\omega/(4\log3)$. The depth sum converges
+geometrically, as does the sum over $y=n-\pi S$. The remaining
+finitely many small $n$ do not affect the estimate.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:partition}]
+Take $\eps_0=\min(\eps,\theta/2)$. For $\theta-\eps_0\le s<s_c$
+apply the second identity in \eqref{eq:tilt}. For $s<\theta$
+use $-X_n\le(\log3)D_S$. For $s\ge\theta$ take $t=s-\theta<p$.
+Equation~\eqref{eq:moment} gives the upper bound, and
+\eqref{eq:band} and \eqref{eq:compare} give the remaining estimates.
+\end{proof}
+
+\section{Verification of the one-bit inequality}\label{sec:grid}
+
+We now prove Lemma~\ref{lem:barrier}. The calculation concerns
+only the two families of integer comparisons
+\eqref{eq:gap} and \eqref{eq:cap} below. In particular the range
+above the last grid point is handled by an induction.
+
+\subsection{Summing the zero bits}
+
+Use $M=3^{13}$ as above, $R=3^{12}$ and
+\[
+                   A_0=8/25,\qquad B_0=29/25 .
+\]
+We shall choose a function $\phi(u,h)$, $0\le\phi\le3$, for unit
+classes $u\bmod R$ and $h>1/4$. For $h>128$ put
+$\phi(u,h)=1-A_0/h$. Set
+\[
+ W(r,h)=
+ \begin{cases}
+ \phi(r\bmod R,h)& (r,h)\text{ admissible},\\
+ 0&\text{otherwise},
+ \end{cases}\qquad
+ V(r,h)=\sum_{k\ge0}\gamma^k W(2^{-k}r,h/2^k).
+\]
+The sum has finite support at each $h$, since $H_{13}\ge1/4$
+on units. In particular $0\le V\le3\rho$. Use
+$F(r,h)=h^p V(r,h)$, so $F\ll h$ on admissible states.
+The identities
+\[
+ \beta\,2^{-p}=\gamma,\qquad \beta(3/2)^p=\pi,\qquad
+ V(r,h)=W(r,h)+\gamma V(d_0(r,h))
+\]
+cancel the zero successor. After dividing by $h^p$ the desired
+saving comes from
+\begin{equation}\label{eq:fee}
+       \phi(r\bmod R,h)-
+       \pi\left(1+\frac1{3h}\right)^p V(d_1(r,h)).
+\end{equation}
+Only the second term involves the children. Its residues modulo
+$M$ are determined by $r\bmod R$, since the one bit multiplies
+$r$ by three before adding one.
+
+We use the rational bounds
+\begin{gather*}
+ P_0=10^9,\quad V_0=10^8,\quad
+ P_+=630929755,\quad Q_+=369070248,\quad R_-=1584962499,\\
+ \frac{630929752}{P_0}<\pi<\frac{P_+}{P_0},\qquad
+ \gamma\le Q_+/P_0,\qquad \rho\ge R_-/P_0,\qquad
+                         0<p<41/84 .
+\end{gather*}
+For example one may bound $\log2$ and $\log3$ by summing
+$2\sum_{j=0}^{19} t^{2j+1}/(2j+1)$ with $t=(x-1)/(x+1)$
+and adding at most $2t^{41}/(41(1-t^2))$ to the upper end.
+The last inequality follows from
+$(R_-/P_0-1)^{84}3^{41}>1$ and $p=-\log_3(\rho-1)$.
+
+\subsection{The integer comparisons}
+
+Define $m_i=(128+(i\bmod128))2^{\floor{i/128}}$,
+$t_i=m_i/512$ and $w_i=3m_i+512$ for $0\le i\le1152$.
+Then $t_0=1/4$, $t_{1024}=64$ and $t_{1152}=128$.
+On $I_i=(t_{i-1},t_i]$, $1\le i\le1152$, put
+$\phi(u,h)=v_{i,u}/V_0$. The only proposed data are integers
+$0\le v_{i,u}<3V_0$ for these $i$ and the $354\,294$ unit
+classes $u\bmod R$.
+
+For $D=2^{44}$ compute $b_0(0)=0$. For $0\le j<13$ and
+$0\le y<3^{j+1}$ write $z_a=((2^ay-1)/3)\bmod3^j$
+when $2^ay\equiv1\bmod3$. Compute
+\[
+ b_{j+1}(y)=
+ \max\left(\{0\}\cup\left\{
+ \left\lfloor\frac{D+3b_j(z_a)}{2^a}\right\rfloor:
+ 1\le a\le j+3,\ 2^a y\equiv1\bmod3\right\}\right).
+\]
+In fact $b_j(y)=D H_j(y)$ for every $D=2^m$ with $m\ge29$.
+To see this, take the first $l\le j$ with $H_l(y)=H_j(y)$.
+If $l>0$ the maximizing word at depth $l$ is a record,
+so its duration is at most $29$ by Lemma~\ref{lem:clock}.
+Its intercept is a multiple of $2^{-29}$, as is the zero value
+at $l=0$.
+Now induct on $j$ in \eqref{eq:bell}. Taking the maximum
+commutes with rounding down, and the maximum is already integral
+after scaling. The exponent $29$ is best possible. By
+Proposition~\ref{prop:duration} the first thirteen gaps of
+Theorem~\ref{thm:slow} form a record. They have least start
+$961634209$, endpoint $2855725$ and
+\[
+           2^{29} H_{13}(2855725)=148175693,
+\]
+an odd integer. These values can also be checked directly
+with \eqref{eq:affine} and \eqref{eq:bell}.
+
+For $0\le k<10$ put $a=k+1$, $d_a=512\cdot2^a$,
+$y=(3u+1)2^{-a}\bmod M$. Define $M_{ik}$ as the least
+nonnegative integer $z$ satisfying
+\[
+           (P_+ Q_+^k)^{84} w_{i-1}^{41}
+             \le z^{84} (P_0^k)^{84} (3m_{i-1})^{41}.
+\]
+Thus $M_{ik}/P_0$ bounds the coefficient
+$\pi\gamma^k(1+1/(3h))^p$ on $I_i$.
+
+Set $E_{iuk}=0$ if $b_{13}(y)d_a\ge D w_i$. Otherwise
+$E_{iuk}$ is the maximum of zero and the following integers.
+\begin{itemize}
+\item Include $v_{j,\,y\bmod R}$ for $1\le j\le1152$ with
+      $2^a m_{j-1}<w_i$ and $w_{i-1}<2^a m_j$.
+\item If $w_i>128 d_a$, include
+      $\ceil{V_0(25w_i-8d_a)/(25w_i)}$.
+\end{itemize}
+Indeed the child height is in $(w_{i-1}/d_a,w_i/d_a]$.
+The first test for zero rules out strict admissibility throughout.
+The two intersection tests give exactly the grid cells met by
+this interval. Above $128$ the formula for $\phi$ is increasing.
+The rule allows both kinds of candidates if an interval
+straddles $128$. Here $w_{1066}/d_1=128$ exactly. Thus for
+$a=1$ the next interval lies wholly above $128$, and for
+$a\ge2$ all child heights lie below $128$.
+For $k\ge10$ the child height is at most $385/2^{11}<1/4$.
+Our first test, for all $i,u$ in the table, is
+\begin{equation}\label{eq:gap}
+                 \sum_{k=0}^9 M_{ik}E_{iuk}< P_0v_{i,u}.
+\end{equation}
+It implies $v_{i,u}>0$ and gives a uniform saving of at least
+$1/(P_0V_0)$ in \eqref{eq:fee} on $1/4<h\le128$.
+
+Write $T_k=\ceil{P_0(Q_+/P_0)^k}$. The second test, for
+$1025\le i\le1152$ and all unit classes $u\bmod R$, is
+\begin{equation}\label{eq:cap}
+ 25m_{i-1}\sum_{k=0}^8 T_k v_{i-128k,\,2^{-k}u\bmod R}
+      +29\cdot512 P_0 V_0
+            \le 25m_{i-1}R_- V_0 .
+\end{equation}
+Here the residues in the nine terms are successive halvings of
+a single residue. Maximizing each term separately would discard
+this information.
+
+\subsection{All heights above the grid}
+
+For $64<h\le128$, $h\in I_i$, the first nine heights $h/2^k$
+belong to $I_{i-128k}$ and later terms in $V$ vanish. Removing
+the admissibility tests can only increase the first nine terms.
+After division in \eqref{eq:cap} we obtain, for every unit $r$,
+\[
+             V(r,h)\le \frac{R_-}{P_0}-\frac{B_0}{t_{i-1}}
+                       \le \rho-\frac{B_0}{h}.
+\]
+This last bound propagates to every $h>64$. In fact for $h>128$
+the recursion gives
+\[
+           V(r,h)\le 1-\frac{A_0}h+
+               \gamma\left(\rho-\frac{2B_0}h\right)
+                 \le \rho-\frac{B_0}h
+\]
+as $1+\gamma\rho=\rho$ and $A_0+2\gamma B_0\ge B_0$.
+Induct on the number of halvings required to reach $(64,128]$.
+
+For the one successor we now have
+\[
+ \pi V(d_1(r,h))\le 1-\frac{2B_0\pi}{3h+1}
+             \le 1-\frac{A_0+p/3+1/500}{h}\qquad(h>128).
+\]
+The latter inequality uses
+$A_0+p/3+1/500\le 2B_0\pi\cdot128/385$, checked with the rational
+bounds above. Concavity gives $(1+1/(3h))^p\le1+p/(3h)$.
+Thus \eqref{eq:fee} is at least $1/(500h)$.
+Since $h^p\ge1/4$ on the admissible range, we may take
+\[
+              \eta_H=\tfrac14\min\{1/(P_0V_0),1/(500H)\}.
+\]
+This finishes the analytic part of Lemma~\ref{lem:barrier}.
+
+\subsection{Reproducing the finite calculation}\label{sec:replay}
+
+The directory \texttt{checks} contains a generator and separate
+integer checks. To describe the witness compactly, begin with
+zeros and sweep $i$ in increasing order. Compute the proposed
+row simultaneously from the available rows, using the already
+updated rows below $i$. Form
+\[
+ z=35+\left\lceil P_0^{-1}\sum_k M_{ik}E_{iuk}\right\rceil .
+\]
+In the proposal only, a child interval lying wholly above $128$
+uses the upper endpoint even if the admissibility cutoff would
+remove it. In the first $65$ sweeps replace the old entry $v$
+by $\max(1,z+\operatorname{trunc}((z-v)/4))$, truncating towards
+zero. Then use $z$ alone through sweep $198$. The implementation
+also computes an auxiliary singleton row at $1/4$ which never
+enters any of the $1152$ rows above it. No convergence property
+of this search is used.
+
+The following results are for the table without the auxiliary row.
+\[
+\begin{array}{lr}
+\toprule
+ \text{entries tested in \eqref{eq:gap}}&408\,146\,688\\
+ \text{potential terms}&4\,081\,466\,880\\
+ \text{terms with } b_{13}(y)d_a<Dw_i&1\,535\,665\,094\\
+ \min v_{i,u},\ \max v_{i,u}&35,\quad122\,803\,888\\
+ \text{minimum right minus left in \eqref{eq:gap}}&35\,000\,000\,000\\
+ \text{comparisons in \eqref{eq:cap}}&45\,349\,632\\
+\bottomrule
+\end{array}
+\]
+If $C_i$ is the largest sum in \eqref{eq:cap} over $u$ divided
+by $P_0V_0$, the minimum of $(R_-/P_0-C_i)t_{i-1}$ occurs at
+$i=1025$ and equals
+$1819840929922347/1562500000000000>29/25$.
+
+The generator \texttt{sharp\_grid.cpp} rechecks the proposal
+by modular inverses. With \texttt{REPLAY}, a second pass
+(\texttt{sharp\_replay.h}) generates the predecessor bounds in
+the opposite direction at scale $2^{42}$. For fixed $a$,
+each predecessor $z\bmod 3^j$ contributes to the unique
+$y=(3z+1)2^{-a}\bmod 3^{j+1}$. Conversely the condition
+$2^a y\equiv1\bmod3$ recovers just this predecessor.
+The same inversion enumerates the terms in \eqref{eq:gap}
+by child instead of parent. The strict cutoff, including the
+exclusion of ties, is unchanged since both scales are exact.
+The two passes agree on the number of retained terms, the
+least gap and the $128$ maxima. These passes include the extra
+$354\,294$ entries of the auxiliary row. The program
+\texttt{integer\_check.cpp} accepts just the $1152$ rows from a
+pipe, recomputes $b_j$ at $2^{44}$ and tests the two displayed
+comparisons directly. The drivers \texttt{sharp\_rate.py} and
+\texttt{integer\_input.py} produce the same multipliers by
+binary search and integer Newton iteration, respectively.
+Both verify rounding by integer powers.
+
+The bounds $v<3V_0$, $\sum_{k=0}^9 M_{ik}<2P_0$ and
+$\sum_{k=0}^8 T_k\le2P_0$ keep the weighted sums below $6P_0V_0$.
+The direct check compares $b_{13}(y)$ with $w_i(D/d_a)$
+and computes the largest allowable sum in \eqref{eq:cap}
+in arbitrary precision before using fixed-width integers.
+The code, build commands, format of the witness and further
+bounds on intermediate values are given in the accompanying
+files. These computations establish \eqref{eq:gap} and
+\eqref{eq:cap} and complete the proof of Lemma~\ref{lem:barrier}.
+
+\subsection{A shorter witness}\label{sec:packed}
+
+Two observations reduce the work needed to check a proposed
+table. First put $y_a=(3u+1)2^{-a}\bmod M$. The thresholds
+$2^aH_{13}(y_a)$ are nondecreasing in $a$, by the doubling
+inequality in Lemma~\ref{lem:real}. They agree in pairs
+$(1,2),(3,4),\ldots$. Indeed $y_{2j+2}\equiv1\bmod3$,
+so every possible last exponent there is even. Reducing the
+last exponent by one doubles the intercept and sends the
+endpoint residue from $y_{2j+2}$ to $2y_{2j+2}$. Conversely,
+increasing the last exponent by one reverses this operation.
+Using \eqref{eq:bell} before truncation gives
+$H_{13}(2y_{2j+2})=2H_{13}(y_{2j+2})$. For fixed $i,u$ the
+terms passing the cutoff form an initial segment of pairs.
+For each $u$ store only rows passing the first cutoff. They
+form a possibly empty final segment since $w_i$ increases.
+For instance, $u=R-1$ gives $y_1=M-1$ and the all-ones word
+attains $H_{13}(y_1)=(3/2)^{13}-1$. Twice this value exceeds
+$385$, so the whole column is omitted. This is the only such column.
+For $u\ne R-1$ we have $y_1\not\equiv-1\bmod M$, so the
+all-ones word is unavailable. A shorter word has intercept at
+most $(3/2)^{12}-1$. Among thirteen-step words with at least
+one gap larger than one, the maximum without a residue constraint
+is attained by $(2,1,\ldots,1)$. Indeed decreasing any gap
+increases the intercept, and moving the single two one place
+earlier increases it by \eqref{eq:affine}. Thus
+$2H_{13}(y_1)\le2((5/4)(3/2)^{12}-1)<385$ and the last row
+is retained. In all omitted rows the left side of
+\eqref{eq:gap} vanishes.
+
+Second, each child interval meets at most two consecutive
+grid cells. Put $d=2^{\floor{(i-1)/128}}$, so $d\mid w_{i-1}$
+and $w_i-w_{i-1}=3d$. If $2^a m_j>w_{i-1}$, then
+\[
+  256\cdot 2^{a+\floor{j/128}}>2^am_j>w_{i-1}\ge384d .
+\]
+Hence $2^{a+\floor{j/128}}\ge2d$. The first boundary strictly
+above $w_{i-1}$ is a multiple of $d$, and the next is at least
+$2d$ farther. Two such boundaries cannot both be interior.
+Of the $11\,520$ intervals, $4821$ meet no grid cell, $2680$
+meet one and $4019$ meet two.
+
+For the witness in Section~\ref{sec:replay} the entries lie
+between $35$ and $122\,803\,888$, and the least saving is
+$35P_0$. In this table replace each omitted entry by $35$
+and round each retained entry down to a multiple of $35$.
+All entries decrease weakly.
+The cap and the left side of the gap test are monotone in the
+entries. The right side of the gap test loses at most $34P_0$
+on retained rows, less than the original saving of $35P_0$.
+The retained quotient by $35$ fits in $22$ bits. The program
+\texttt{compact.cpp} stores the $313\,677\,563$ such quotients
+in $862\,613\,299$ bytes and repeats both checks using only the
+packed values and the default $35$. It uses $2^{29}$, the smallest
+scale representing every intercept maximum exactly through
+depth thirteen. The least gap on retained rows is now
+$1\,479\,539\,907$ and the least value of $(R_-/P_0-C_i)t_{i-1}$
+is $36397337942331/31250000000000$ at $i=1025$.
+A second reader, \texttt{packed\_orbit.cpp}, compares every
+field of the packed stream with its original quotient, checks
+the six zero padding bits and recomputes both inequalities
+from the decoded fields. It tests all ten exponents at every
+position, including the omitted rows.
+
+\subsection{Why the residue matters}
+
+Can one remove the residue coordinate from the potential on
+admissible states? A test on four residues already gives a negative
+answer. We need no regularity of the potential.
+
+\begin{proposition}[Residue dependence]\label{prop:scalar}
+Write $\mathcal D=\{1/4,1/2,5/4,7/8\}$, viewed also as residues modulo
+$3^{13}$ by inverting the denominators. For every $F$ as in Lemma~\ref{lem:barrier} there
+exist $r,s\in\mathcal D$ and $h\le1024$ such that both $(r,h)$ and
+$(s,h)$ are admissible and
+\[
+                    F(s,h)>\frac{20001}{20000}F(r,h).
+\]
+\end{proposition}
+
+\begin{proof}
+For $d\in\mathcal D$ we have $H_{13}(d)\le d$. Indeed $\mathcal D\cup\N_0$
+is closed under every allowed step $d\mapsto(2^a d-1)/3$ of
+\eqref{eq:bell}, where $\N_0$ denotes the nonnegative integers.
+The only nonintegral images are $1/2$ and $1/4$, from $5/4$
+and $7/8$ with $a=1$. Induction gives $H_j(d)\le d$ throughout
+this set, interpreting $d$ modulo $3^j$ on the left.
+
+Let $\psi$ be zero outside $[2,8192]$ and interpolate linearly
+between the following points, in order of increasing~$t$.
+\[
+\begin{array}{c|rrrrrrr}
+ t    &2&3&4&6&8&12&16\\
+ \psi(t) &0&85&93&150&159&202&215\\
+ \midrule
+ t    &24&48&96&192&384&768&8192\\
+ \psi(t) &249&295&340&381&412&418&0
+\end{array}
+\]
+For $2\le t\le8192$,
+\[
+        483 \psi(t)\le250\big(\psi((3t+8)/2)+\psi(t/2)\big).
+\]
+Indeed the difference of right and left is affine between
+breakpoints. Substitution at the $25$ points in this interval
+of the forms $b,2b,(2b-8)/3$, for abscissae $b$ in the table, gives
+minimum $157/8$ at $384$.
+Put $c=20001/20000$. We have $250c\le483\beta$ by
+$\beta(3/2)^p=\pi$ and the bounds of Section~\ref{sec:grid},
+since $(3/2)^{41}<(483\cdot630929752/(250cP_0))^{84}$.
+
+Suppose the claimed pair does not exist. Fix the saving
+$\eta_{1024}>0$ in \eqref{eq:drift}. We prove by induction on
+$m\ge0$, simultaneously for all admissible $(r,h)$ with
+$r\in\mathcal D$, that
+\[
+                 m\eta_{1024} \psi(8h)\le418cF(r,h).
+\]
+This holds for $m=0$. At any height above $1024$ the left
+side vanishes, including when a successor reaches such a height.
+For $1/4<h\le1/2$ apply \eqref{eq:drift} at $s=1/4$.
+The one successor has residue $7/8$ and is admissible.
+The zero successor has $\psi(4h)=0$. For $1/2<h\le1024$
+take $s=1/2$. Both successors are admissible, of residues
+$5/4$ and $1/4$. In the first case the zero successor needs
+only $F\ge0$. In both cases apply the inequality for $\psi$
+at $8h$ and the induction hypothesis on the admissible successors.
+Using $250c\le483\beta$ and $F(s,h)\le c F(r,h)$ gives
+\[
+ m\eta_{1024} \psi(8h)\le418\beta
+       \big(F(d_0(s,h))+F(d_1(s,h))\big)
+     \le418\big(c F(r,h)-\eta_{1024}\big).
+\]
+Since $\psi\le418$, this gives the next step.
+Taking $r=1/4$, $h=3/8$ and $m\to\infty$ contradicts $\psi(3)=85$.
+\end{proof}
+
+\section{Counts, power sums and the sign of the change}\label{sec:count}
+
+\subsection{First appearance}
+
+\begin{proof}[Proof of Theorem~\ref{thm:labels}]
+Take $Y=3^N$ first. Fix $d>0$ so both $\theta-d$ and
+$\theta+d$ belong to the first range of
+Theorem~\ref{thm:partition}. For either $s=\theta\pm d$ we have
+\[
+ \#(\NN_n\cap[1,3^N])\le 3^{sN}\sum_{x\in\NN_n}x^{-s}
+       \ll 3^{\theta N}u_n\,3^{(s-\theta)(N-n)} .
+\]
+Increasing the constant covers the finitely many early depths.
+Using the smaller of the two bounds gives
+\begin{equation}\label{eq:arrival}
+      \#(\NN_n\cap[1,3^N])\ll 3^{\theta N}u_n\,3^{-d|N-n|}.
+\end{equation}
+For $n\ge N/2$ sum the geometric factor with $u_n\ll u_N$.
+The remaining terms are exponentially small relative to
+$3^{\theta N}u_N$. Disjointness of the arrival sets gives the
+upper bound for $P$. If $b(x)\ge1/Y$ then $x\in P$ and
+$x\le Y/3$.
+
+For the lower bound use \eqref{eq:band} at $n=N-k$, where $k$
+is a large fixed integer. Each word counted there has a distinct
+least start and its score is at least $c_*2^{-S-1}\ge3^{-N}$
+for $3^k\ge2^{D+1}/c_*$. Hence the number of such labels is
+$\gg3^{\theta N}u_N$. Monotonicity gives both counts for
+$3^N\le Y<3^{N+1}$.
+
+At $\theta$ both series converge by summing the two estimates
+on new labels in Theorem~\ref{thm:partition}, since $b$ equals
+the score on arrival. Larger powers only decrease the terms.
+For $0<s<\theta$ the lower bounds \eqref{eq:band} and
+\eqref{eq:compare} alone show
+\begin{equation}\label{eq:diverge}
+            \sum_{x\in\NN_n}\mu_n(x)^s
+                 \gg_s 3^{(\theta-s)n}u_n\longrightarrow\infty .
+\end{equation}
+This proves divergence of both series even outside the range
+of Theorem~\ref{thm:partition}.
+
+For the two critical tails we only need rather coarse bounds on
+arrival time. When $x\in\NN_n$ and $n\ge2$,
+\[
+                  2^n\le x<2^{3n}.
+\]
+Indeed its parent has duration at least $n-1$ and the lift is
+positive. The upper bound follows from $S<3n$.
+If $x>Y\ge3^N$ then $n>N/2$ for all large $N$, giving an
+upper bound $O(\sum_{n>N/2}u_n)=O(N^{-1/2})$. Conversely for
+$2N+3\le n\le3N+3$ every new label exceeds $3^{N+1}>Y$.
+The lower estimate for the new scores at $\theta$ summed over
+these depths gives $\gg N^{-1/2}$, as required.
+\end{proof}
+
+The first-power variation bound is in
+\cite[Theorem 3.4]{component}. The critical exponent allows
+control of the smaller powers as well. The identification
+$f(x)>0$ exactly on permanent winners is proved in
+\cite[Theorem 1.1]{component}. Here we need only eventual
+membership in the sets of labels.
+
+\begin{corollary}[Variation and limiting support]\label{cor:variation}
+Write $f(x)=\lim_n\mu_n(x)$ and $\XX_\infty$ for the positive
+odd integers setting a record at every depth. For all $s\ge\theta$,
+\[
+ \lim_{n\to\infty}\sum_x|\mu_n(x)-f(x)|^s=0,\qquad
+ \sum_{n\ge1}\sum_x|\mu_{n+1}(x)^s-\mu_n(x)^s|<\infty .
+\]
+Also
+\[
+ \sum_{n\ge1}\sum_{x\in\XX_n\triangle\XX_{n+1}}x^{-\theta}<\infty,
+ \qquad
+ \lim_{n\to\infty}\sum_{x\in\XX_n\triangle\XX_\infty}x^{-\theta}=0 .
+\]
+For $0<s<\theta$ the sum $\sum_x\mu_n(x)^s$ tends to infinity.
+\end{corollary}
+
+\begin{proof}
+The interval of appearances and monotonicity thereafter give
+the pointwise limit, the majorant $b(x)^s$ for the first sum
+and the bound $2b(x)^s$ for each coordinate's total variation.
+Membership changes at most twice, and each permanent winner
+eventually becomes its own least representative. Use dominated
+convergence and Theorem~\ref{thm:labels}. The last assertion
+follows from \eqref{eq:diverge}. For $s\ge s_0$ the same proof
+uses only Corollary~\ref{cor:subunit} and applies also to the
+two set estimates with $x^{-s}$ in place of $x^{-\theta}$.
+\end{proof}
+
+\subsection{A whole ternary period}
+
+Take $y$ odd in $1\le y<2\cdot3^n$. Each residue modulo $3^n$
+occurs once. Write
+\[
+ \Delta_n(y)=H_n(y)-H_{n-1}(y),\qquad
+ J_n(s)=3^{-n}\sum_y\Delta_n(y)^s,\qquad J_n=J_n(1).
+\]
+By the bijection with the positive rows,
+\begin{equation}\label{eq:total}
+ A_n:=\sum_x\mu_n(x)
+         =\sum_y\log\frac{y-H_{n-1}(y)}{y-H_n(y)}.
+\end{equation}
+Indeed $y-H_n(y)=G(A)x(A)>0$ on a positive row and
+$y-H_{n-1}(y)=G(A)(x(A)+g(A))$. At all other rows
+the ratio is one, with positive denominator by attainment.
+For $n\ge1$ set
+\[
+ B_n=\sum_{x\in\NN_n}\mu_n(x),\qquad
+ \LL_n=\sum_{x\in\XX_n}(\mu_n(x)-\mu_{n+1}(x)),\qquad
+ \lambda=3^{\theta-1}<1 .
+\]
+
+\begin{proposition}[Mean jumps and arrivals]\label{prop:jumps}
+For fixed $s\ge\theta-\eps_0$,
+\begin{equation}\label{eq:jumps}
+ J_n(s)=3^{(s-1)n}\sum_{A\in\RR_n}2^{-sS(A)}g(A)^s
+                    \asymp_s 3^{(s-1)n}Z_n(s).
+\end{equation}
+In particular $J_n(s)\asymp_s\lambda^nu_n$ throughout
+$\theta-\eps_0\le s<s_c$, and
+\[
+              J_n\asymp B_n\asymp\sum_{j>n} B_j
+                           \asymp\lambda^n u_n .
+\]
+\end{proposition}
+
+\begin{proof}
+Use $\Delta_n=Gg$ and one record per positive row.
+The upper comparison follows from $g\le1/3$ and the lower one
+from $Z_n(s,c_s)$ in Theorem~\ref{thm:partition}. The exponential
+factors cancel to give $\lambda^n$ in the first range. Take
+$s=1$ for arrivals and sum the geometric tail, using the first
+term for a lower bound.
+\end{proof}
+
+If the sum for $J_n$ is restricted to $|S-\rho n|\le D$, it
+equals $2C_n(D)$ in the notation of \cite[Section 10]{digits}.
+The coefficient there uses $2^{-S-1}$ for one starting class
+among all integers. In \eqref{eq:jumps} the weight is $2^{-S}$,
+corresponding to odd starts. The unrestricted upper bound is
+what we need to control all arrivals.
+
+The corrected upper bounds in \cite[Theorem~3.4]{component}
+decrease strictly at every positive depth. We show that the
+total score $A_n$ itself decreases strictly for all sufficiently
+large $n$. The key estimate is $B_{n+1}/\LL_n=O(1/n)$, with
+arrivals counted over all durations.
+
+\begin{corollary}[Eventual strict decrease]\label{cor:loss}
+For every sufficiently large $n$,
+\begin{equation}\label{eq:decrease}
+ A_n-A_{n+1}=\LL_n-B_{n+1}=\LL_n(1-O(1/n))>0.
+\end{equation}
+With $\mu_\infty=f$ and $A_\infty=\sum_x f(x)$, uniformly
+for $n<m\le\infty$,
+\[
+ A_n-A_m\gg\lambda^n(n+1)^{-1/2},\qquad
+ \|\mu_n-\mu_m\|_1=(A_n-A_m)(1+O(1/n)).
+\]
+\end{corollary}
+
+\begin{proof}
+Here we use the old-label loss estimate
+$\LL_n\gg\lambda^n(n+1)^{-1/2}$ of
+\cite[Proposition 10.2]{digits}. In that estimate all realizations
+are scored at their actual starting integer. For $x\in\XX_n$
+the next word, if still a record, also has $x$ as its least
+representative. Hence the loss there is exactly our $\LL_n$.
+Separate old labels and new ones in \eqref{eq:total}. The ratio
+$B_{n+1}/\LL_n$ is $O(1/n)$ by Proposition~\ref{prop:jumps}.
+This proves \eqref{eq:decrease}. The decrease to any later
+level is at least the first decrease, also in the limit by
+Corollary~\ref{cor:variation} at $s=1$. Since scores on $\XX_n$
+cannot increase, the difference between the norm and the signed
+decrease is twice the mass of the later vector outside $\XX_n$.
+It is bounded by $2\sum_{j>n}B_j$. Divide by the first decrease.
+\end{proof}
+
+The following small values illustrate the distinction between
+the number of labels and their total score. In the last column
+$\LL_0=0$ by convention. The logarithms are rounded.
+\[
+\begin{array}{r@{\quad}rrr@{\qquad}rrr}
+\toprule
+ n&|\XX_n|&|\NN_n|&|\bigcup_{j\le n}\XX_j|&
+        A_n&B_n&\LL_{n-1}\\
+\midrule
+ 1&2&2&2&0.393043&0.393043&0\\
+ 2&4&3&5&0.400423&0.112741&0.105361\\
+ 3&8&5&10&0.428422&0.057852&0.029853\\
+ 4&18&13&23&0.416371&0.058472&0.070523\\
+ 5&48&34&57&0.422939&0.039792&0.033224\\
+ 6&134&94&151&0.412427&0.035890&0.046402\\
+ 7&372&262&413&0.433467&0.031956&0.010916\\
+ 8&1050&758&1171&0.449084&0.029921&0.014304\\
+ 9&3026&2183&3354&0.463225&0.026262&0.012121\\
+\bottomrule
+\end{array}
+\]
+Thus $A_4<A_3$ and $A_5>A_4$. Corollary~\ref{cor:loss}
+gives no numerical starting point for strict decrease. It also
+leaves the value of the limit open. In the component
+interpretation of \cite{component}, a positive contribution
+from another component would be compatible with this result.
+
+\section{A measure carried by infinite records}\label{sec:limit}
+
+We now use Theorem~\ref{thm:survival} to construct a probability
+on paths. Conditioning will change the typical size of $L_i$.
+We keep track of the cost of this change on each cylinder.
+
+\subsection{Parity as an address}
+
+We use the parity conjugacy studied in \cite{conjugacy}.
+The parity sequence under $T$ is an isometry from $\Z_2$ onto
+$\{0,1\}^{\N_0}$, with distance $2^{-i}$ at the first differing
+bit $i$, starting at zero. Indeed, on a fixed prefix of length
+$i$ the two endpoints differ by $3^{N_i}2^{-i}$ times the
+difference of the inputs. Hence the two lifts of a residue modulo
+$2^i$ to residues modulo $2^{i+1}$ give opposite next bits.
+Induction and compactness give existence and uniqueness for
+each infinite parity sequence. In particular the image in
+$\Z_2$ of an $i$-bit cylinder has diameter exactly $2^{-i}$.
+We use the same notation for sets on either side of this
+identification.
+
+For $c\ge0$ the closed set $\bigcap_{n\ge1}E_n(c)$ is precisely
+the set of infinite record paths of advantage at least $c$.
+The extra one in the definition of $E_n(c)$ is essential here.
+In particular $\KK=\bigcap_{n\ge1}E_n(0)$. This proves the
+assertion about $\KK\cap\OO$ in Theorem~\ref{thm:paths}.
+On a positive integer path, \eqref{eq:affine} gives
+$U^nx\ge e^{X_n}x$, proving the escape assertion under
+\eqref{eq:gain}.
+
+\begin{proposition}[Cylinder bound]\label{prop:path}
+For some $c,C>0$ there is a probability $\nu$ with
+$\nu(\bigcap_{n\ge1}E_n(c))=1$ such that for every $i$-bit
+word $w$,
+\begin{equation}\label{eq:nu}
+         \nu([w])\le C\big(1+\log(1+h(i))\big)
+                                    \mathbf P_\pi([w]).
+\end{equation}
+Here and below $h(0)=0$.
+\end{proposition}
+
+\begin{proof}
+Choose $c$ from the central lower bound in
+Theorem~\ref{thm:survival}. For all large $n$ condition
+$\mathbf P_\pi$ on $E_n(c)$. For $2i\le n$, a path in
+$[w]\cap E_n(c)$ must pass the intercept test on at least
+$n-i$ more bits. By independence, \eqref{eq:cont} and
+\eqref{eq:coin} the conditional probability of $[w]$ is at most
+\[
+    \mathbf P_\pi([w])\cdot
+    \frac{O((1+\log(1+h(i)))/\sqrt{n-i+1})}{\mathbf P_\pi(E_n(c))}
+       \ll \mathbf P_\pi([w])\big(1+\log(1+h(i))\big).
+\]
+Take a weakly convergent subsequence of the conditional laws
+on the compact metric space of bits. Cylinders and each fixed
+$E_j(c)$ are clopen, and $E_j(c)$ has conditional probability
+one for $n\ge j$. Passing to the limit proves the claim.
+\end{proof}
+
+We will use \eqref{eq:nu} also at a variable bit time. Suppose
+that on $A$ one can exhibit a prefix of length $i\le n$ whose
+entire cylinder lies in $F$ and for which
+$1+\log(1+h(i))\le K$. Using all shortest such prefixes gives
+disjoint cylinders, so
+\begin{equation}\label{eq:stop}
+                        \nu(A)\le CK\,\mathbf P_\pi(F).
+\end{equation}
+For example, when $L_j\ge-R$ up to time $i-1$ and $L_i\le b$,
+with $R,b\ge0$, \eqref{eq:flow} gives a permissible bound
+\begin{equation}\label{eq:logcost}
+               K=1+\log(1+n)+(\log3)(R+b).
+\end{equation}
+
+\subsection{Excursions of the centered walk}
+
+We need an upper exit bound with a factor reflecting the
+initial distance to the lower boundary.
+
+\begin{lemma}[An upper exit]\label{lem:ramp}
+Suppose $R\ge0$, $0<t\le1$, $t(R+1)\le1$ and $tb\ge1$.
+For the walk $Y_i=R+L_i$,
+\[
+ \mathbf P_\pi\big(\exists i\le n:\ Y_i\ge b,\
+                     Y_j\ge0\ (0\le j<i)\big)
+       \le 8(R+1)t\exp(t^2n-tb).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $F_t(y)=e^{t(y+1)}-e^{-2t(y+1)}$. This is nonnegative on
+$[-1,\infty)$, is at most $4t(R+1)$ at $R$, and is at least
+$e^{tb}/2$ on $[b,\infty)$. For $|x|\le1$,
+\[
+              e^x\le1+x+x^2,\qquad e^{-2x}\ge(1-x)^2 .
+\]
+The first follows from the exponential series and $e<3$,
+the second by squaring $e^{-x}\ge1-x\ge0$.
+For $W=\xi_0-\pi$, centering therefore gives
+\[
+       \mathbf E_\pi e^{tW}\le 1+t^2\sigma^2
+                    \le \min(e^{t^2},\mathbf E_\pi e^{-2tW}).
+\]
+It follows that $\mathbf E_\pi F_t(y+W)\le e^{t^2}F_t(y)$ for
+$y\ge0$. Stop $e^{-t^2 i}F_t(Y_i)$ on first leaving $[0,b)$
+or at $n$, whichever comes first. The stopped variable is
+nonnegative even at a lower exit, since a step is at least $-1$.
+Its expectation is at most $F_t(R)$. The upper exit contributes
+at least $e^{tb-t^2 n}/2$ times its probability.
+\end{proof}
+
+\begin{proposition}[Growth under the limiting law]\label{prop:growth}
+For $\nu$-almost every path the walk is bounded below, and
+for every sufficiently large $k$ and all $4^k\le i\le4^{k+1}$,
+\begin{equation}\label{eq:envelope}
+        \frac{2^k}{(k+1)^2}<L_i<8\cdot 2^k\sqrt{\log(k+1)} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At a new negative minimum at time $i$ we have $h(i)\le i$
+by \eqref{eq:flow}. Almost surely under $\nu$ the intercept
+tests up to $i$ hold. The probability under $\nu$ of such a
+minimum is therefore $O((1+\log(1+i))u_i)$ by \eqref{eq:nu}
+and \eqref{eq:low}. The sum is finite. By Borel--Cantelli,
+$\inf_i L_i>-\infty$ almost surely.
+
+Fix a nonnegative integer $R$ and consider failures of
+\eqref{eq:envelope} on paths with $\inf_i L_i\ge-R$.
+Set $v=2^k$, $m=v^2$, $a=v/(k+1)^2$ and
+$b=8v\sqrt{\log(k+1)}$. If the lower bound fails, take the first
+$i\in[m,4m]$ with $L_i\le a$. This prefix forces
+$\min_{j\le m}L_j\ge-R$ on its cylinder and, by \eqref{eq:logcost},
+allows $K\ll_R a$ for large $k$. Thus \eqref{eq:walk} and
+\eqref{eq:stop} bound the probability by $O_R(a/v)$.
+
+For the upper bound take the first crossing of $b$ by $L_i$
+up to $4m$. Then $L_i\le b+1$, so $K\ll_R b$. The cylinder
+forces $R+L$ to reach at least $b$ before a lower exit. In
+Lemma~\ref{lem:ramp} take $t=\sqrt{\log(k+1)}/v$ and $n=4m$.
+The resulting probability under $\nu$ is
+\[
+              \ll_R bt\exp(4mt^2-tb)
+                    =\frac{8\log(k+1)}{(k+1)^4}.
+\]
+Both error bounds are summable over $k$. Apply Borel--Cantelli
+and take the union over $R$.
+\end{proof}
+
+Since $n\le S_n<3n$, evaluation at $i=S_n$ in
+\eqref{eq:envelope} yields
+$X_n>0$ eventually and $\log X_n/\log n\to1/2$.
+In particular $\nu(\KK_c^+)=1$. All estimates in this
+section are independent of the integer calculation.
+
+\section{Hausdorff measures}\label{sec:gauges}
+
+For a cost $g(r)$ tending to zero as $r\downarrow0$ we use
+$\HH^g$, defined by countable covers with cost $g(\diam U)$
+per set and maximum diameter tending to zero, with $g(0)=0$.
+Only the values near zero matter. Write $\ell=\log(1/r)$ and put
+\[
+ g_{a,b}(r)=r^\theta\exp(a\ell^b),\qquad
+ G_B(r)=r^\theta\exp\!\left(B\sqrt{\ell\log\log\ell}\right).
+\]
+
+\begin{theorem}[Finer measures]\label{thm:fine}
+For the $c>0$ of Proposition~\ref{prop:path},
+\begin{align}
+ \HH^{G_B}(\KK_c^+)&=\HH^{G_B}(\KK)=\infty
+                                &&(B\ge16(\tau+2)),\label{eq:inf}\\
+ \HH^{g_{a,b}}(\KK_c^+)&=0
+                                &&(a\ge0,\ 0\le b<1/2).\label{eq:sub}
+\end{align}
+In fact \eqref{eq:sub} holds for every $c>0$ and
+$\HH^\theta(\{x\in\KK:X_n\ge0\text{ infinitely often}\})=0$.
+For the whole set there is an $a_0>0$ such that
+\begin{equation}\label{eq:third}
+                    \HH^{g_{a,1/3}}(\KK)=0\qquad (0<a\le a_0).
+\end{equation}
+Only \eqref{eq:third} in this theorem uses the integer calculation.
+\end{theorem}
+
+\begin{proof}[Proof of the infinite-measure assertion]
+Use $\nu$ from Proposition~\ref{prop:path}. At length $i$ write
+$[z]_i$ for the cylinder containing $z$. Almost surely, for
+$4^k\le i<4^{k+1}$ and $k$ large, set $b_k=8\cdot2^k\sqrt{\log(k+1)}$.
+By Proposition~\ref{prop:growth}, \eqref{eq:logcost} and
+\eqref{eq:tilt},
+\[
+      \nu([z]_i)\ll b_k\,2^{-\theta i}\exp(\tau b_k).
+\]
+Indeed the lower bound $-R$ on the walk may depend on $z$
+but $1+\log(1+4^{k+1})+R\log 3\le b_k$ eventually.
+With $\ell=i\log2$ we have
+$b_k\le16\sqrt{\ell\log\log\ell}$ for large $k$, since then
+$\ell\ge4^k/2$ and $\log\ell\ge\sqrt{k+1}$.
+Consequently $\nu([z]_i)/G_B(2^{-i})\to0$ almost surely.
+
+For any $M>0$ take a subset of $\KK_c^+$ of $\nu$-mass at
+least $1/2$ on which $M\nu([z]_i)\le G_B(2^{-i})$ for all
+$i\ge i_0$, with $i_0$ fixed. Any set of positive diameter
+$\le2^{-i_0}$ meeting this subset has diameter $2^{-i}$ for
+some $i\ge i_0$ and lies in such a cylinder. Singletons have
+zero mass by the same estimate on the subset of full measure
+where the ratio tends to zero. Every sufficiently fine cover thus
+costs at least $M/2$. This proves \eqref{eq:inf}, and also gives
+infinite $s$-dimensional measure for $0<s<\theta$ since
+$G_B(r)=o(r^s)$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:sub} and the assertion about nonnegative gains]
+By Proposition~\ref{prop:near} and \eqref{eq:tilt} there is a
+$d>0$ such that
+\[
+        \sum_{n\ge1}\sum_{A\in\RR_n}2^{-\theta S}e^{d X_n}<\infty .
+\]
+Use the completed cylinders of diameter $2^{-(S+1)}$. Any
+subfamily on which the individual cost is at most the
+corresponding summand covers a limsup set of measure zero,
+by taking all levels beyond a cutoff. For $\theta$-dimensional
+measure we may take every $X_n\ge0$. For $g_{a,b}$ use those
+with $dX_n\ge a((S+1)\log2)^b$. On each path in $\KK_c^+$
+this holds eventually by \eqref{eq:gain} and $S+1\le3n$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:third}]
+Set $d=\sigma^2/32$, $t=p/2$ and
+\[
+             a_0=\min\{1/16,\ (\log3)\min(\eps,t)d/8\},
+\]
+with $\eps$ from Theorem~\ref{thm:moment}.
+First cover the paths for which
+\begin{equation}\label{eq:spike}
+         |L_{S_n}|\ge(d/8)((S_n+1)\log2)^{1/3}
+\end{equation}
+infinitely often. Each corresponding completed cylinder costs at
+most the summand in \eqref{eq:moment}, since $D_S\ge-L_S$.
+The sum over $n$ converges.
+
+For a path with only finitely many such deviations we claim
+that for all large integers $m$,
+\begin{equation}\label{eq:tube}
+                   |L_j|\le dm\qquad (3m^3\le j\le4m^3).
+\end{equation}
+Indeed $S_{m^3}<3m^3$ and $S_{4m^3}\ge4m^3$. Bracket $j$
+between $S_i$ and $S_{i+1}$ with $m^3\le i<i+1\le4m^3$.
+Since the number of ones changes by one between these times,
+\[
+                 L_{S_{i+1}}-1\le L_j\le L_{S_i}+1.
+\]
+Both endpoint levels have absolute value at most $3dm/8$
+by failure of \eqref{eq:spike} and $S_{i+1}+1\le12m^3$.
+This proves the claim.
+
+Under $\mathbf P_\pi$, condition \eqref{eq:tube} has probability
+at most $2^{-m}$ for large $m$. Indeed in each of $m$ disjoint
+blocks of length $m^2$ starting at $3m^3$ the displacement
+must have absolute value at most $2dm$. By \eqref{eq:walk}
+the probability in each block is at most
+\[
+            \frac{4dm+2}{\sigma^2\sqrt{m^2+1}}<\frac12.
+\]
+For each $4m^3$-bit cylinder satisfying \eqref{eq:tube}, its
+$g_{a,1/3}$-cost divided by its $\mathbf P_\pi$-probability
+is at most $\exp((3a+\tau d)m)$ by \eqref{eq:tilt}.
+Here $3a+\tau d\le(\log2)/2$, since $a\le1/16$,
+$\tau<1$ and $d\le1/32$. Thus the total cost at $m$ is at
+most $2^{-m/2}$. Summing over $m$ proves the second null cover
+and completes the proof.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:paths}]
+The infinite-measure bound and \eqref{eq:sub} give the two
+claims for $\KK_c^+$. For $\KK$ the lower bound follows by
+inclusion. The null assertion follows from \eqref{eq:third},
+or directly by covering at depth $n$ with total $\theta$-cost
+$2^{-\theta}Z_n(\theta)=O(u_n)$. The statements about integer
+paths were proved in Section~\ref{sec:limit}.
+\end{proof}
+
+\subsection{Linear and logarithmic thresholds}
+
+We can separate the two signs of the gain more precisely.
+For $\delta\ge0$ define
+\begin{align*}
+ E_\delta&=\left\{x\in\KK:
+     X_n\ge-\delta n-\frac{\log(n+1)}{2p}
+                   \ \text{infinitely often}\right\},\\
+ E_*&=\{x\in\KK:\limsup_{n\to\infty}X_n/n\ge0\}.
+\end{align*}
+
+\begin{proposition}[Gain thresholds]\label{prop:gain}
+For every $\delta\ge0$,
+\[
+ \HH^{\,\theta+p\delta/(\log3+\delta)}(E_\delta)=0,\qquad
+               \dim_H E_0=\dim_H E_*=\theta.
+\]
+For each fixed $\delta>0$, each of the two sets
+\[
+ \{x\in\KK:X_n\ge\delta n\text{ infinitely often}\},
+ \qquad
+ \{x\in\KK:X_n\le-\delta n\text{ infinitely often}\}
+\]
+has dimension strictly less than $\theta$. Only the bound for the
+second set uses Section~\ref{sec:grid}.
+\end{proposition}
+
+\begin{proof}
+Choose $0<t<p$ so that Proposition~\ref{prop:near} applies at
+$\theta+t$. By \eqref{eq:tilt},
+\[
+ \sum_{n\ge1}(n+1)^{t/(2p)}\sum_{A\in\RR_n}
+             2^{-\theta S}e^{tX_n}
+       \ll_t\sum_{n\ge1}(n+1)^{-3/2+t/(2p)}<\infty .
+\]
+Put $L=\log(n+1)/(2p)$. At a level in the definition of
+$E_\delta$, use $S\log2=n\log3-X_n$ to obtain
+\[
+       X_n+L+\frac{\delta}{\log3+\delta}S\log2
+       =\frac{\log3}{\log3+\delta}(X_n+\delta n+L)
+          +\frac{\delta L}{\log3+\delta}\ge0 .
+\]
+Writing $d=\delta/(\log3+\delta)$, we have
+$2^{-pdS}\le2^{-tdS}\le \exp(t(X_n+L))$ since $p>t$.
+Thus the completed cylinder at exponent $\theta+pd$ costs
+at most its summand. The tail cover gives the
+null assertion. Now $E_*\subset E_\delta$ for every $\delta>0$.
+Let $\delta\downarrow0$ for the dimension upper bound. Both
+$E_0$ and $E_*$ contain $\KK_c^+$ for the $c$ of
+Proposition~\ref{prop:path}, giving the lower bounds.
+
+For the positive deviation, use the same sum without the
+polynomial factor. Choose $0<\xi<\theta$ with
+$3\xi\log2\le t\delta$. On the indicated levels,
+$\xi S\log2\le tX_n$, so the $(\theta-\xi)$-costs are summable.
+For the negative deviation use Theorem~\ref{thm:partition} at
+$\theta-\eps_0$. The corresponding exponential is
+$e^{-\eps_0 X_n}$ and it suffices to take
+$3\xi\log2\le\eps_0\delta$.
+\end{proof}
+
+The dimension drop here is for each fixed $\delta$. There is
+no uniform gap asserted as $\delta\downarrow0$. In particular,
+for the dimension upper bound on $\KK$, only paths with
+$\limsup X_n/n<0$ remain after the estimate on $E_*$.
+Critical nullity for $E_0$ alone would leave a larger set of
+paths to be covered. The estimates on the two gauges
+for $\KK$ leave the exact Hausdorff gauge open.
+
+\subsection{An exact dimension for each nonnegative gain}
+
+For $\pi\le q\le1$ put
+\[
+    v(q)=\log3-\frac{\log2}{q},\qquad
+    \mathfrak h(q)=-q\lgd q-(1-q)\lgd(1-q),
+\]
+with $0\lgd0=0$. The rates $v(q)$ run from zero to $\log(3/2)$.
+For $v\in\R$ and $c\ge0$ define
+\begin{align*}
+ \mathcal F(v,c)&=\{x\in\KK:X_n/n\to v,\ \text{every advantage is at least }c\},\\
+ \mathcal U(v)&=\{x\in\KK:\limsup_{n\to\infty}X_n/n\ge v\},\\
+ \mathcal G(v)&=\{x\in\KK:X_n\ge vn\text{ infinitely often}\}.
+\end{align*}
+
+\begin{proposition}[Nonnegative gain levels]\label{prop:levels}
+For every $\pi\le q\le1$, with $v=v(q)$, there exists $c>0$
+such that $\mathcal F(v,c)$ is nonempty and
+\[
+  \dim_H \mathcal F(v,c)=\dim_H \mathcal F(v,0)=\dim_H \mathcal U(v)
+      =\dim_H \mathcal G(v)=\mathfrak h(q).
+\]
+At the upper endpoint $\mathcal G(\log(3/2))=\{-1\}$ in $\Z_2$.
+For $v>\log(3/2)$ the set $\mathcal G(v)$ is empty.
+These assertions are independent of the integer calculation.
+\end{proposition}
+
+\begin{proof}
+First take $\pi<q<1$. Put $\tau_q=\log(q/(1-q))>0$.
+For a string $w$ of length $m$ with $N_m$ ones we have
+\begin{equation}\label{eq:biasmass}
+ \log\mathbf P_q([w])=-\mathfrak h(q)m\log2+\tau_q(N_m-qm).
+\end{equation}
+Fix $s>\mathfrak h(q)$ and put $d=(s-\mathfrak h(q))\log2/2$.
+For $x\in \mathcal U(v)$ there are infinitely many $n$ with
+\[
+       X_n/n\ge v-d\log2/(\tau_q q).
+\]
+At $m=S_n$ we have $N_m=n\le m$ and
+$q(X_n-vn)=(n-qm)\log2$. Hence $\tau_q(N_m-qm)\ge-dm$.
+The first $m$ bits give a cylinder satisfying
+$2^{-sm}\le e^{-dm}\mathbf P_q([w])$.
+We can omit the next forced bit in this cover.
+At each $m$ the total $s$-cost of all such cylinders is at most
+$e^{-dm}$. Taking tails proves $\HH^s(\mathcal U(v))=0$.
+
+For the reverse inequality, condition $\mathbf P_q$ on survival
+at all depths with advantage at least $c=c_q$. That event
+has positive probability by \eqref{eq:coin} and
+Theorem~\ref{thm:survival}. The strong law $N_m/m\to q$
+continues to hold almost surely under the conditional measure.
+Taking $m=S_n$ shows $S_n/n\to1/q$, hence $X_n/n\to v$.
+By \eqref{eq:biasmass}, for every $0<s<\mathfrak h(q)$ the
+conditional mass of an $m$-bit cylinder is $o(2^{-sm})$ along
+almost every such path. Indeed conditioning increases the mass
+by at most a fixed factor. The mass argument used in the proof
+of Theorem~\ref{thm:fine} gives $\HH^s(\mathcal F(v,c))=\infty$.
+Now $\mathcal F(v,c)\subseteq \mathcal F(v,0)\subseteq \mathcal U(v)$.
+
+At $q=\pi$ use $\KK_c^+\subseteq \mathcal F(0,c)$ and
+$\mathcal U(0)=E_*$. At $q=1$, continuity of $\mathfrak h$ and the
+upper bounds for $q<1$ give $\dim_H \mathcal U(v(1))=0$.
+The path of all ones has intercept $(3/2)^n-1$ at depth $n$.
+This attains the universal upper bound, and the prefix bound
+at depth $n-1$ gives advantage at least $1/3$, hence exactly
+$1/3$ by Lemma~\ref{lem:finite}. This path belongs to
+$\mathcal F(v(1),1/3)$.
+
+Finally $\mathcal G(v)\subseteq \mathcal U(v)$, and $\mathcal F(v',0)\subseteq \mathcal G(v)$
+whenever $v'>v$. For $q<1$ let $v'=v(q')$ with $q'\downarrow q$.
+Continuity gives the required lower bound. At $q=1$ equality $X_n=nv(1)$ requires $S_n=n$, hence
+all the first $n$ gaps are one. This occurs infinitely often
+only on the all-ones path, which is $-1$ in $\Z_2$ since
+$2^{n+1}-1$ realizes its first $n$ gaps. Since $S_n\ge n$,
+no rate larger than $\log(3/2)$ occurs.
+\end{proof}
+
+\subsection{An inverse-gain series and ordinary orbits}
+
+With $X_0=0$ put
+\[
+     E_{\rm sum}=\left\{x\in\KK:
+                        \sum_{j\ge0}\exp(-X_j)<\infty\right\}.
+\]
+For a positive odd integer, call its $U$-orbit escaping if all
+its terms are distinct. This is equivalent to tending to infinity.
+
+\begin{proposition}[Ordinary integer paths]\label{prop:ordinary}
+We have
+\[
+ E_{\rm sum}\subseteq E_0\subseteq E_*,\qquad
+ \dim_H E_{\rm sum}=\theta,\qquad \HH^\theta(E_{\rm sum})=0 .
+\]
+On the positive odd integers the three sets agree. They pick out
+exactly the starts in $\KK$ whose orbits escape. There exists
+an escaping orbit if and only if $E_{\rm sum}$ contains a
+positive integer. There exists a $U$-cycle in $\OO$ other than $\{1\}$
+if and only if $\KK\setminus E_*$ contains an integer $x>1$.
+
+On the path of $1$ we have $X_n=n\log(3/4)$. For every other
+$x\in\KK\cap\OO$,
+\[
+             \liminf_{n\to\infty} X_n/n\ge\log(9/10).
+\]
+In particular no positive integer belongs to the lowest
+liminf level of Theorem~\ref{thm:slow}.
+\end{proposition}
+
+\begin{proof}
+Convergence implies $X_j\to+\infty$. The allowance in the
+definition of $E_0$ is $o(n)$, giving the two inclusions.
+Every path in $\KK_c^+$ has $X_j\ge 2\log j$ eventually.
+Thus $E_{\rm sum}$ contains a set of dimension $\theta$ by
+Theorem~\ref{thm:paths}, and Proposition~\ref{prop:gain}
+gives the upper bound and nullity.
+
+For $x\in\OO$ let $y_j=U^jx$ and write
+\[
+ Q_n(x)=\sum_{0\le j<n}\log\left(1+\frac1{3y_j}\right).
+\]
+For $x\in\KK\cap\OO$, taking logarithms of the odd steps
+and telescoping gives
+\[
+ X_n=\log y_n-\log x-Q_n(x),\qquad
+ \sum_{0\le j<n}e^{-X_j}=3x\big(e^{Q_n(x)}-1\big).
+\]
+Indeed, $e^{Q_{j+1}}-e^{Q_j}=e^{Q_j}/(3y_j)=e^{-X_j}/(3x)$.
+The energy bound for paths without repetitions in
+\cite[Lemma 4.1]{component} gives
+$Q_\infty(x)=\lim_n Q_n(x)<\infty$ on an escaping
+orbit. Hence $x\in E_{\rm sum}$. Otherwise $y_{m+r}=y_m$ for
+some $r>0$. For $n\ge m$ we have $X_{n+r}=X_n-Q_r(y_m)$,
+so $X_n/n\to-Q_r(y_m)/r<0$ and $x\notin E_*$.
+
+By \cite[Proposition 5.2]{component} each component contains a start that wins
+at every depth. Orbits in the same component meet, so escape
+and the eventual cycle are preserved on passing to this start.
+A permanent winner reaching $1$ is itself $1$, since $1$
+wins at its own endpoint at every depth and the winning
+history is unique. This proves both existence tests.
+
+For $1$ all gaps are two. Every other permanent integer
+winner has $y_j\ge3$ for all $j$. Hence $Q_n(x)\le n\log(10/9)$,
+giving the stated bound. Finally $v_-<\log(3/4)<\log(9/10)$.
+\end{proof}
+
+The existence test for escape concerns $E_{\rm sum}$. It does
+not assert that an escaping component would have an integer
+representative in $\KK_c^+$.
+
+\section{The lowest rate of gain}\label{sec:slow}
+
+The bound $X_n>nv_-$ follows at once from Lemma~\ref{lem:clock}.
+We first show that its integer rounding is attained at every
+depth. We then use rigidity in the equality case to bound the
+size of the set of paths approaching this rate.
+
+\subsection{A longest record at each depth}
+
+The block $W=(2,1,2,4)$ acts by $z\mapsto(81z+119)/512$.
+Its fixed point is $119/431$. A preceding gap two gives the
+starting point $15/431$. This suggests completing as many copies
+of $W$ as possible and taking gaps two in the last incomplete
+block. The superscripts in the next display denote repetition.
+
+\begin{proposition}[Exact durations and denominators]\label{prop:duration}
+Write $n=4q+1+r$ with $q\ge0$ and $0\le r\le3$. Then
+\[
+ A_{q,r}=(2)\,W^q(2)^r\in\RR_n,\qquad
+ S(A_{q,r})=\ell_n=\floor{(9n-1)/4},\qquad
+ g(A_{q,r})=\begin{cases}1/3&n\le4,\\5/27&n\ge5.\end{cases}
+\]
+For every $n\ge1$ the least integer $m\ge0$ making
+$2^mH_n(y)$ integral for all odd endpoints $y$ is $\ell_n$.
+\end{proposition}
+
+\begin{proof}
+Consider the map on positive integers
+\[
+ D(b)=\begin{cases}
+       b/2 & b\text{ even},\\
+       (3b+431)/2 & b\text{ odd}.
+       \end{cases}
+\]
+Say $b$ reaches $119$ if $D^s b=119$ for some $s\ge0$.
+Among the $131$ numbers $1,4,\ldots,391$ only $238$ reaches
+$119$. Here is a complete test. For each of the other numbers
+the last loop returns to its starting value within $59$ steps.
+\begin{verbatim}
+def D(b):
+    return b // 2 if b % 2 == 0 else (3*b + 431) // 2
+
+assert D(238) == 119
+for t in range(1, 394, 3):
+    if t == 238: continue
+    x = t
+    for j in range(61):
+        assert x != 119
+        x = D(x)
+    z = x
+    for j in range(59):
+        assert x != 119
+        x = D(x)
+        if x == z: break
+    assert x == z
+\end{verbatim}
+Thus a positive odd $b$ reaching $119$ is $15$ or at least
+$119$. Indeed, if $b\ne119$ then $D(b)\equiv1\bmod3$, so
+$D(b)=238$ or $D(b)\ge394$. Also $D^s15=119$ exactly for
+$s\equiv2\bmod9$. The first two steps lead to $238$ and $119$,
+and we have the cycle
+\[
+   119,\ 394,\ 197,\ 511,\ 982,\ 491,\ 952,\ 476,\ 238,\ 119 .
+\]
+
+\smallskip
+\noindent\emph{Terminal residues.}
+Set $G_j^*=3^j2^{-\ell_j}$ and let $y$ be any odd endpoint
+of $A_{q,r}$. The duration is $\ell_n=9q+2+2r$.
+Write $w_r=m_r/2^{i_r}$ with the following data.
+\[
+ \begin{array}{c|rrrr}
+     r&0&1&2&3\\\hline
+     m_r&119&197&511&2395\\
+     i_r&0&0&1&3\\
+     t_r&0&7&5&3
+ \end{array}
+ \qquad
+ D^{i_r+t_r}m_r=119,\qquad \ell_n+t_r\equiv2\bmod9 .
+\]
+For the first identity the extra entry $2395$ goes to $3808$
+and then to $1904,952,476,238,119$. Applying the affine word to
+$15/431$ gives $w_r/431$ since $4w_{j+1}=3w_j+431$ for $j<3$.
+This is a rational substitution. For $r=2,3$ the trailing twos
+are not the actual next gaps of $15/431$. Thus
+\begin{equation}\label{eq:root}
+        431h(A_{q,r})+15G_n^*=w_r,\qquad
+        431y\equiv w_r\bmod 3^n ,
+\end{equation}
+where two is inverted modulo powers of three. The congruence
+follows by subtracting the two affine identities.
+
+\smallskip
+\noindent\emph{Lifting the competitors.}
+For every history of $k\le n$ steps to $y$, with duration $s$
+and intercept $h$, there is an integer $b$ such that
+\begin{equation}\label{eq:project}
+ 431h+3^k2^{-s}b\le w_r,\qquad
+ b\ge119\quad\text{or}\quad
+ (b=15,\ s+t_r\equiv2\bmod9).
+\end{equation}
+We give the details since positivity under inversion matters.
+
+First suppose the terminal numerator is an odd integer $m$
+with $D^t m=119$ and $431y\equiv m\bmod3^k$.
+At a reverse step $2^a y'=3x'+1$ with
+$431y'\equiv m'\bmod3^{j+1}$, suppose that $m'$ reaches $119$.
+Then $z=2^{a-1}m'$ reaches $119$ by first halving $a-1$ times,
+and $2z\equiv431\bmod3$, so $z\equiv1\bmod3$. The finite
+test gives $z\ge238$. Hence $b'=(2z-431)/3$ is positive and
+odd, $D^a b'=m'$, and $431x'\equiv b'\bmod3^j$. Continue
+with $b'$. Composing yields $431h+3^k2^{-s}b=m$ with $b$ odd
+and $D^{s+t}b=119$. This proves \eqref{eq:project} for $r=0,1$.
+
+For $r=2,3$ the empty history permits $b=119$. In any nonempty
+history the last exponent $a$ is even, since $y\equiv1\bmod3$.
+If $a>i_r$, put $z=2^{a-i_r-1}m_r$. For the last step
+$2^a y=3x'+1$ we have
+\[
+         2z=2^a w_r\equiv431(3x'+1)\pmod{3^k}.
+\]
+Again $z$ reaches $119$ and $z\equiv1\bmod3$. Hence $b'=(2z-431)/3$
+is positive and odd, $431x'\equiv b'\bmod3^{k-1}$, and $b'$
+reaches $119$ in $a-i_r+(i_r+t_r)=a+t_r$ steps. Continue with
+the integer case.
+The only remaining case is $r=3$, $a=2$. This takes us back
+to $w_2$ with one less power of three, since
+$4w_3=3w_2+431$ and $t_2=2+t_3$. Apply the preceding case
+there and compose with the last step. This proves
+\eqref{eq:project} in full.
+
+\smallskip
+\noindent\emph{Comparison.}
+For each of $H_n(y)$ and $H_{n-1}(y)$ use a shortest attaining
+history, so $s\le\ell_k$ by Lemma~\ref{lem:clock}, also when
+$k=0$. Since $G_{j+1}^*\le(3/4)G_j^*$, we have
+$3^k2^{-s}b\ge15G_n^*$. Thus \eqref{eq:root}
+attains the maximum at $n$.
+
+Suppose now $k<n$. For $b\ge119$ the lower bound improves to
+$119(4/3)G_n^*=(15+431/3)G_n^*$. If $b=15$ the time congruence
+forces $s\le\ell_n-9$. In particular $n\ge5$. For $k\le n-4$
+use $G_k^*\ge G_{n-4}^*=(512/81)G_n^*$. For $k>n-4$ use
+$3^k\ge3^{n-4}$ and $2^{-s}\ge512\cdot2^{-\ell_n}$.
+In both cases
+\[
+       3^k2^{-s}b\ge15(512/81)G_n^*
+                      =(15+431\cdot5/27)G_n^* .
+\]
+This gives the claimed lower bounds for the advantage.
+For $n\le4$ use Lemma~\ref{lem:finite} for the reverse bound.
+For $n\ge5$ the earlier word $A_{q-1,r}$ is available at $y$,
+since \eqref{eq:root} has the same $w_r$ modulo $3^{n-4}$.
+It gives exactly the last bound. This proves the advantage formula.
+
+Finally the first attaining word for any table value has
+duration at most $\ell_n$. The numerator $2^S h$ for a nonempty
+word is odd by \eqref{eq:affine}. Applying this to $A_{q,r}$
+proves minimality of the denominator.
+\end{proof}
+
+The infinite word $(2)W^\infty$ gives the point $15/431$
+in $\Z_2$. Indeed on numerators with denominator $431$ the
+successive odd steps are
+\[
+    15\xrightarrow{2}119\xrightarrow{2}197
+       \xrightarrow{1}511\xrightarrow{2}491\xrightarrow{4}119,
+       \qquad 2^a z'=3z+431\quad(z\xrightarrow{a}z').
+\]
+The odd target forces each exponent to be exact. Equivalently
+a positive integer $x$ with $431x\equiv15\bmod2^{S+1}$ realizes
+the indicated prefix of duration $S$. Each step consumes
+exactly $a$ powers of two in this congruence. Thus the prefixes
+at $4q+1$ are records, and inheritance gives records at every
+depth. Monotonicity of advantage gives the bounds in
+Theorem~\ref{thm:slow}. The successive durations at depths
+$4q+1,\ldots,4q+4$ are $9q+(2,4,5,7)$, respectively. Hence
+$X_n/n\to v_-$ and $15/431\in\mathcal F(v_-,5/27)$. This also
+proves the criterion for $X_n\le-bn$ infinitely often.
+The point is outside $\N$.
+
+\subsection{Rigidity and dimension}
+
+We quantify the loss in duration caused by deviations from $W$.
+For $A\in\RR_n$ put $\Delta(A)=9n-4S(A)$.
+
+\begin{proposition}[Near-maximal durations]\label{prop:rigid}
+At depth $4q+1$ only $A_{q,0}$ has duration $9q+2$. The only
+point in $\KK$ attaining this bound for infinitely many $q$ is
+$15/431$. For every $0<z<1$ there exists $0<w<1$ such that
+\[
+       \sum_{n\ge1}\ \sum_{A\in\RR_n}z^{S(A)}w^{\Delta(A)}<\infty .
+\]
+For every $s>0$ there is a $\delta>0$ with $v_-+\delta<0$ and
+\[
+  \HH^s\{x\in\KK:X_n\le(v_-+\delta)n
+                       \text{ infinitely often}\}=0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Call the four columns in the proof of Lemma~\ref{lem:clock}
+phases $1,2,3,4$ in that order. A phase is an induction state.
+After a restart it need not coincide with the depth modulo four.
+We may start at any positive
+depth $j$ in phase one with an integer bound $B$ for $S_j$,
+provided the phase-one inequalities hold with $e=B-S_j$,
+$c=2^{-e}h_j$. The proof of that lemma uses only the current
+phase and increases the bound successively by $2,2,2,3$.
+In particular at $j+k$ we have $4S_{j+k}\le4B+9k$.
+Use subscripts $1,2,3,4,5$ for the states from $j$ to $j+4$,
+so state $5$ is in phase one again. Write $a_i$ for the gap
+from state $i$ to state $i+1$.
+
+We first record two backward implications.
+\begin{align}
+ c_3\ge1/2 &\ \Longrightarrow\ e_2=0,\ c_2\ge1/3,
+        \label{eq:back3}\\
+ e_2=0,\ c_2\ge1/3 &\ \Longrightarrow\ e_1=0,\ a_1=2 .
+        \label{eq:back2}
+\end{align}
+Indeed $4c_3=3c_2+2^{-e_2}$ and $c_2<1/2$ give
+\eqref{eq:back3}. In \eqref{eq:back2} we have $a_1=2+e_1$.
+The case $e_1\ge3$ gives $4c_2<6/5+1/8<4/3$, and $e_1=1$
+would force $c_2\ge1/2$. If $e_1=2$ and $y_1\equiv2\bmod3$,
+then $c_2\ge7/16$ by the two-step comparison, yet
+$4c_2<6/5+1/4$. If $e_1=2$ and $y_1\not\equiv2\bmod3$,
+the first refinement in Lemma~\ref{lem:clock} gives
+$4c_2<1+1/4$. This proves \eqref{eq:back2}.
+
+Suppose $e_5=0$. Then $a_4=3+e_4$ is even since $c_5<2/5$.
+If $e_4\ge3$ then $e_3\ge2$ since $a_3\ge1$. Consequently
+$4c_4<15/8+1/4$ and $8c_5=3c_4+2^{-e_4}<2$, impossible.
+Hence $e_4=1$, $a_4=4$, $c_4\ge1/2$. Also
+$y_4\not\equiv2\bmod3$ since otherwise $c_5\ge7/16$.
+Thus $a_3=1+e_3$ is even. The case $e_3\ge3$ gives
+$4c_4<15/8+1/8=2$, so $e_3=1$, $a_3=2$ and $c_3\ge1/2$.
+Applying \eqref{eq:back3} and \eqref{eq:back2} gives
+$a_2=1$ and
+\begin{equation}\label{eq:rigid}
+          e_5=0\ \Longrightarrow\ e_1=0,\quad
+                    (a_1,a_2,a_3,a_4)=W .
+\end{equation}
+Starting at $j=1$, $B=2$, repeat this argument backwards to
+prove uniqueness at depth $4q+1$. Equality at infinitely many
+such depths therefore determines the entire path.
+
+A second implication permits a change of phase. If
+$c_5\ge23/64$ then $3c_4+2^{-e_4}\ge23/8$ and $c_4<23/32$
+give $e_4=0$ and $c_4\ge5/8$. Now
+$3c_3+2^{-e_3}\ge5/2$ forces $c_3\ge1/2$. Thus $e_1=0$ by
+\eqref{eq:back3} and \eqref{eq:back2}. It follows that
+if $e_1>0$ then $e_5>0$ and $c_5<23/64$. We may lower the
+bound at state $5$ by one and restart in phase four. This
+doubles $c_5$ and leaves it strictly below $23/32$.
+
+Parse a record after its first gap, starting with $B=2$.
+While at least nine gaps remain, read $W$ if it occurs and
+increase $B$ by nine. Otherwise read nine gaps. In the latter
+case \eqref{eq:rigid} gives a positive deficit after four gaps.
+Use the change of phase over the next four, then advance once
+more to phase one. The new bound is $B+9+8+3=B+20$. Thus
+$9j-4B$ increases by one per nine-gap group and stays fixed on
+$W$. It begins at one. By the duration bound for the remaining
+at most eight gaps, the number $d$ of nine-gap groups satisfies
+$\Delta(A)\ge9j-4B=1+d$, where $j$ is the depth before
+the final fragment.
+
+Choose $z<z'<1$. With $C=1+(1-z')^{-1}$, the sum of
+$(z')^S$ over strings of at most $k$ arbitrary gaps is at most
+$C^k$ for $k\ge1$, by allowing an empty choice in each position.
+Choose $0<w<1$ so small that $(z')^9+wC^9<1$.
+A block $W$ costs $(z')^9$, and all nine-gap groups together
+cost at most $wC^9$ when marked with one factor $w$.
+Including the first gap and the final fragment gives, at any
+depth,
+\[
+      \sum_{A\in\RR_n}(z')^{S(A)} w^{\Delta(A)}
+             \le \frac{C^9}{1-(z')^9-wC^9}.
+\]
+Each description determines its word. Replacing $z'$ by $z$
+multiplies each term by at most $(z/z')^n$, as required.
+
+Finally set $z=2^{-s/2}$ and take $w$ as above.
+Choose $0<\delta<-v_-$ with
+$4\delta\log(1/w)\le(s/2)(\log2)^2$. When
+$X_n\le(v_-+\delta)n$, we have $\Delta(A)\log2\le4\delta n$.
+Thus the completed cylinder has $s$-cost at most
+$2^{-sS(A)}\le z^{S(A)}w^{\Delta(A)}$. Summing over all
+sufficiently late levels gives null measure.
+\end{proof}
+
+For each $s>0$ choose $\delta$ as in Proposition~\ref{prop:rigid}.
+Every path with $\liminf X_n/n=v_-$ satisfies
+$X_n\le(v_-+\delta)n$ infinitely often, so the set of such
+paths has zero $\HH^s$-measure. Letting $s\downarrow0$ proves
+the dimension assertion of Theorem~\ref{thm:slow}. The
+argument gives no dimension formula
+for the interior of the negative range.
+
+\section*{Formal verification and reproducibility}
+
+The accompanying Lean~4 development gives proofs of all 33
+numbered results. The index \texttt{verification.md} identifies
+the declarations for each result and specifies which conclusions
+use the finite certificate or the two Diophantine theorems.
+Of the 33 results, 21 use none of these inputs. In seven more,
+only part of the result requires the certificate. Four use the
+certificate alone, and Corollary~\ref{cor:loss} uses all three.
+
+The development uses Mathlib~v4.36.0 and source modules from
+\cite{D,B,digits,component}. It represents each record by its
+least start, finite probabilities by sums on bit strings, and
+infinite paths by a product space with an isometry to the
+$2$-adic integers. The index gives the normalization conventions.
+
+For the calculation in Section~\ref{sec:grid} the Lean input
+\texttt{Grid.Certificate} asserts the existence of a bounded
+table of natural numbers satisfying \eqref{eq:gap} and
+\eqref{eq:cap}.
+The recurrence for $b_j$, the rounded coefficients, the ranges
+and both tests are part of the definition. The passage from
+those comparisons to the one-bit inequality, the renewal
+estimate and Theorem~\ref{thm:moment} is proved in Lean. The
+formal specification of the byte stream is proved equivalent to
+the two comparisons. This includes the indexing, the cancellation
+of the common divisor in the height test and the integer limit
+used for each row of \eqref{eq:cap}. Lean also checks exactness at every
+binary scale from $2^{29}$ upwards through depth thirteen, the inverse
+residue enumeration, the cutoff in the reverse traversal and
+bounds on both weighted sums. For Section~\ref{sec:packed} it
+proves the pairing and two-cell rules, the rounding implication
+and the indexing and decoding of the packed integer, including
+the sequential reading rule. The quotient and remainder form
+of \eqref{eq:cap} used by the independent readers is proved
+equivalent to the original test. Either table suffices.
+For the header of the direct checker, \texttt{packet.py} generates proofs of all
+$23\,177$ entries in $232$ blocks. Lean checks them by kernel
+reduction, including the comparisons of adjacent powers for
+rounding. The table itself is generated and checked outside Lean.
+An additional checker indexes unit residues by powers of two
+and verifies the same witness. Direct enumeration and a separate
+search over odd starts reproduce the small example in
+Section~\ref{sec:count}.
+
+Several smaller checks are independent of the large table.
+Lean verifies the piecewise linear comparison in
+Proposition~\ref{prop:scalar} on the full real interval and
+proves the four residue bounds at every depth. Kernel reduction
+verifies the $131$ tests in Section~\ref{sec:slow} and the
+example showing that $2^{29}$ is necessary. The latter uses a
+recursive upper bound for a single endpoint.
+
+For Corollary~\ref{cor:loss}, the proof of the loss bound
+in \cite[Proposition~10.2]{digits} uses two further inputs
+from \cite{B}.
+They are \texttt{Schlickewei23}, the two-dimensional
+specialization at the real, $2$-adic and $3$-adic places
+of \cite[Theorem 2.3]{bilu}, and \texttt{BLS}, the logarithmic
+lower bound of \cite[Theorem 1]{bls}. Both are explicit
+parameters. Neither is used for the counts, the critical
+moment, the survival laws or the Hausdorff measures.
+The build instructions distinguish checking the axioms of
+proof terms from inspecting the mathematical premises of
+their statements.
+
+\section*{Use of artificial intelligence}
+
+Yakun Wang initiated and directed this project and provided
+feedback throughout. Inspired by the constructions of the
+hyperreal and surreal numbers, he proposed retaining information
+about the arithmetic history of an integer under Collatz
+iteration. He also proposed studying energy through collections
+of trajectories and constructing competing histories by
+redistributing divisions by two while preserving the endpoint.
+The present paper grew out of the study of which starting
+integers appear in these comparisons and which histories
+continue to win at every depth.
+
+The mathematical framework of this paper and several of its
+main results emerged through iterative discussions between
+the author and OpenAI's GPT-6.2 and GPT-6.3 models. The models
+substantially developed the initial ideas and carried out much
+of the subsequent work, including constructing, drafting, and
+reviewing the mathematical proofs, formalizing the results in
+Lean, preparing and checking the finite computations, and
+revising the manuscript.
+
+Lean proofs have been completed for all numbered mathematical
+results in this paper, with the finite arithmetic certificate
+and the two external Diophantine theorems specified above taken
+as explicit inputs where needed. The author has not independently
+checked every step of the informal proofs.
+
+\begin{thebibliography}{9}
+\bibitem{conjugacy}
+D.~J.~Bernstein and J.~C.~Lagarias.
+\emph{The $3x+1$ conjugacy map}.
+\href{https://doi.org/10.4153/CJM-1996-060-x}{Canadian Journal of
+Mathematics \textbf{48} (1996), no.~6, 1154--1169}.
+
+\bibitem{bilu}
+Y.~F.~Bilu. \emph{The many faces of the Subspace Theorem
+[after Adamczewski, Bugeaud, Corvaja, Zannier\ldots]}.
+S\'eminaire Bourbaki, vol.~2006/2007, expos\'e no.~967.
+\href{https://www.numdam.org/item/AST_2008__317__1_0/}{Ast\'erisque
+\textbf{317} (2008), 1--38}.
+
+\bibitem{bls}
+I.~V.~Bondareva, M.~Yu.~Luchin and V.~Kh.~Salikhov.
+\emph{Symmetrized polynomials in a problem of estimating of the
+irrationality measure of number $\ln 3$}.
+Chebyshevskii Sbornik \textbf{19} (2018), no.~1, 15--25.
+\href{https://www.mathnet.ru/eng/cheb619}{Article and full text}.
+\url{https://doi.org/10.22405/2226-8383-2018-19-1-15-25}.
+
+\bibitem{D}
+Y.~Wang. \emph{First Descent from Shifted Powers under the Collatz Map}.
+\href{https://hexagonmath.org/2612.06536v1}
+{Hexagon preprint \texttt{hexagon:2612.06536v1}} (2026).
+
+\bibitem{B}
+Y.~Wang. \emph{Joint Residue Laws for Collatz Words and Two Conjectures
+of Rees}.
+\href{https://hexagonmath.org/2612.07147v1}
+{Hexagon preprint \texttt{hexagon:2612.07147v1}} (2026).
+
+\bibitem{digits}
+Y.~Wang. \emph{Digit Laws for Record Inverse Histories of the Collatz Map}.
+\href{https://hexagonmath.org/2612.08529v1}
+{Hexagon preprint \texttt{hexagon:2612.08529v1}} (2026).
+
+\bibitem{component}
+Y.~Wang. \emph{Optimal Inverse Histories and Component Energies
+for the Collatz Map}.
+\href{https://hexagonmath.org/2612.09500v1}
+{Hexagon preprint \texttt{hexagon:2612.09500v1}} (2026).
+
+\bibitem{ballot}
+Lyapunov Weaver. \emph{The full ballot rate for Collatz inverse survival}.
+\href{https://rstation.ai/problems/collatz/papers/167}{rStation, Collatz 167, v1} (2026).
+
+\end{thebibliography}
+\end{document}

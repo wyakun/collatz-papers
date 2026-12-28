@@ -2,7 +2,7 @@
 
 **Yakun Wang** · yakunw19@gmail.com · 23 December 2026
 
-[Paper (PDF)](paper/main.pdf) · [Source (TeX)](paper/main.tex) · [Lean project](lean/Collatz.lean) · [Statement index](verification.md)
+[Hexagon v1](https://hexagonmath.org/2612.06536v1) · [Paper (PDF)](paper/main.pdf) · [Source (TeX)](paper/main.tex) · [Lean project](lean/Collatz.lean) · [Statement index](verification.md)
 
 An orbit ends above its start after $t$ steps. What fraction of such orbits stayed above the start throughout? The parameter $m$ is uniform on the integers in $[2^t,2^{t+1})$. Each odd step of the shortcut Collatz map includes one division by two.
 
@@ -94,6 +94,10 @@ The [audit driver](checks/audit.py) also works without `--all` for just the two 
 The build used Lean 4.36.0 and the nine locked dependencies, including Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Local caches were reused. A fresh network installation was not tested. The two paper audits check 485 distinct names. With all subject audits the total is 1,135 reports for 931 distinct names. The closure scan covers 2,818 visible declarations in 231 modules. Only the three standard axioms listed above occurred.
 
 For general polynomials, nonpositive integer inputs are replaced by zero. This convention affects only finitely many initial blocks. Survival at zero holds forever and the strict endpoint event fails. The limiting frequency assumptions of Theorem 8.1 and Proposition 8.3 are explicit in the [scope notes](verification.md#scope).
+
+## Related papers on Hexagon
+
+[Critical Weights](https://hexagonmath.org/2612.10504v1) · [Last Crossings](https://hexagonmath.org/2612.10223v1) · [Optimal Inverse Histories](https://hexagonmath.org/2612.09500v1) · [Digit Laws](https://hexagonmath.org/2612.08529v1) · [Joint Residue Laws](https://hexagonmath.org/2612.07147v1)
 
 ## Use of artificial intelligence
 

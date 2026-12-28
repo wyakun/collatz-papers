@@ -2,7 +2,7 @@
 
 **Yakun Wang** · yakunw19@gmail.com · 24 December 2026
 
-[Paper (PDF)](paper/main.pdf) · [Source (TeX)](paper/main.tex) · [Lean project](lean/Collatz.lean) · [Statement index](verification.md) · [Internal blocks](blocks.md)
+[Hexagon v1](https://hexagonmath.org/2612.07147v1) · [Paper (PDF)](paper/main.pdf) · [Source (TeX)](paper/main.tex) · [Lean project](lean/Collatz.lean) · [Statement index](verification.md) · [Internal blocks](blocks.md)
 
 Prescribe $s$ successive division exponents of the odd Collatz map $\mathrm{Syr}(x)=(3x+1)/2^{v_2(3x+1)}$. Let $N_{\ast}$ be the least positive odd realization, let $y=\mathrm{Syr}^s(N_{\ast})$, and let $T$ be the shortcut map with one division by two at an odd step. Once part of $N_{\ast}$ is known, how much can we predict about the next parity word?
 
@@ -136,6 +136,10 @@ The [statement index](verification.md) covers all **58 numbered mathematical sta
 The closure audit permits only `propext`, `Classical.choice` and `Quot.sound`. The axiom report does not list the two external Diophantine theorems because the proofs take them as explicit inputs.
 
 The build used Lean 4.36.0 and all nine locked revisions, including Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Existing dependency caches were reused. A fresh network installation was not tested.
+
+## Related papers on Hexagon
+
+[Critical Weights](https://hexagonmath.org/2612.10504v1) · [Last Crossings](https://hexagonmath.org/2612.10223v1) · [Optimal Inverse Histories](https://hexagonmath.org/2612.09500v1) · [Digit Laws](https://hexagonmath.org/2612.08529v1) · [First Descent](https://hexagonmath.org/2612.06536v1)
 
 ## Use of artificial intelligence
 

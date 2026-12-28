@@ -1,0 +1,2936 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=red,
+  urlcolor=purple,filecolor=purple]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Ss}{\mathcal S}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\htp}{\mathrm h}
+\newcommand{\Lg}{\log_2}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\OO}{\mathcal O}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\hypersetup{pdftitle={Algebraic Independence at the Last Crossings of Collatz Trajectories},
+  pdfauthor={Yakun Wang},
+  pdfkeywords={Collatz map, algebraic independence, ultrapowers,
+  Subspace Theorem, parity words, rational approximation}}
+\title{\Large\bfseries\MakeUppercase{Algebraic Independence at the}\\
+  \MakeUppercase{Last Crossings of Collatz Trajectories}}
+\author{Yakun Wang\\[-2pt]\small\href{mailto:yakunw19@gmail.com}{\texttt{yakunw19@gmail.com}}}
+\date{\small 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Which features of a Collatz trajectory's arithmetic history
+survive rescaling? Over $O(H)$ shortcut steps from logarithmic
+height $O(H)$, sample the last input at or below each
+intermediate level. In an ultrapower of $\Q$, let $K$ consist
+of elements of logarithmic height $o(H)$. Discard open
+intervals whose intervening affine maps send an element of
+$K$ into $K$. Also remove the discontinuities of the limiting
+crossing-time function.
+
+When the scaled minimum is zero and the scaled endpoint
+positive, at least $1/\log_2 3$ of the levels below each
+cutoff survive, and more at almost every cutoff. With a
+minimum of $N+O(1)$ bits in $N$ steps, every relatively closed
+survivor set occurs with the same linear profile and two odd
+inputs per aligned triple.
+
+Adjoin any fixed countable list of parameters to $K$. For
+any product of $k$ finite atomless Borel measures on the
+surviving set, almost every tuple gives $2k$ algebraically
+independent inverse prefix coefficients over this field.
+The $k$ states remain algebraically independent after further
+adjoining powers of fixed primes with arbitrary integer
+exponent sequences.
+
+At scale $H=N$ for $N$ steps, count $k$-tuples of integer
+levels avoiding sparse polynomial relations of bounded degree
+under perturbations of levels and dates.
+At tolerance $\beta$ each rational coefficient has logarithmic
+height at most $\beta N$. Only state tests allow additional
+powers of primes from a fixed finite list containing $2,3$.
+Take the ultralimit of the count divided by $N^k$, then let
+$\beta\downarrow0$. Without parameters, four terms suffice
+for the $k$-th roots to recover the surviving width in bits
+per step as $k$ grows. Three terms fail in general at every
+fixed degree, yet force zero counts for large $k$ at fixed
+positive tolerance.
+
+The Lean~4 proofs cover all numbered results with the rational
+Subspace Theorem and Newton--Puiseux as explicit inputs where
+needed.%
+\footnote{See \texttt{last-crossings} in \url{https://github.com/wyakun/collatz-papers}.}
+
+\medskip
+\noindent\textit{2020 Mathematics Subject Classification.}
+Primary 11B37. Secondary 11J68, 11J87.\\
+\textit{Keywords.} Collatz map, algebraic independence,
+ultrapowers, Subspace Theorem, parity words, rational approximation.
+\end{abstract}
+
+\section{Results for finite trajectories}\label{sec:first}
+At the end of a long rise, look back to the last time the
+trajectory was at or below each intermediate level. A change
+of one bit in the level can move this date by many steps.
+A property shared by most dates may fail at every one of the
+selected dates.
+
+The constructions of the hyperreal and surreal numbers
+suggested a question about long finite trajectories. Can a
+scaling limit retain information about how a trajectory
+reached a given state after a given number of steps?
+We take real limits of normalized heights while retaining
+states and the coefficients of inverse prefix maps in an
+ultrapower of $\Q$. We test algebraic independence separately
+for these two families of observations.
+
+The limiting height profile alone cannot determine the answer.
+Even with two odd inputs in every aligned triple, the same
+linear profile can occur with every intermediate level surviving
+or with none surviving (Theorem~\ref{th:prescribe}).
+
+We begin with a finite question. How many tuples of observations
+escape all short polynomial descriptions, even if we allow
+errors in the observations' dates? The equations may vary from
+tuple to tuple but must share one list of auxiliary parameters.
+Algebraic independence enters in the limit. Each finite tuple
+of integers by itself satisfies polynomial equations over $\Q$.
+
+\paragraph{The sampling rule.}
+Let $n_{i+1}=T(n_i)$ for a positive integer $n_0$, where
+\[
+     T(2m)=m,\qquad T(2m+1)=3m+2 .
+\]
+Write $H(n)=\Lg(n+1)$, $\gamma=\Lg3$. An odd step gains exactly
+$\gamma-1$ bits, and no step loses more than one bit. In a
+window of $N$ steps write $H_i=H(n_i)$. For a real bit level
+$\min_{0\le i\le N}H_i\le m<H_N$, its last crossing date is
+\[
+              J_m=\max\{i\le N:H_i\le m\}.
+\]
+Thus $J_m<N$, the step at $J_m$ is odd, and every later
+height through time $N$ exceeds $m$. Since $\gamma-1<1$,
+different integer levels have different last crossings.
+
+For example, start at $7$ and take eight steps. The states are
+\[
+    7,\ 11,\ 17,\ 26,\ 13,\ 20,\ 10,\ 5,\ 8 .
+\]
+At time $5$ the endpoint is $20$. The crossings at bit heights
+$3.1$ and $4$ are at dates $0$ and $4$. Extending to time $8$
+changes the last crossing at $3.1$ to date $7$, and $4$ is now
+above the endpoint. The horizon is part of the sampling rule.
+
+\paragraph{The two observations.}
+Unspecified logarithms are natural. Put $\htp(a/b)=\log\max(|a|,b)$
+for a reduced rational with $b>0$. Write $u_i$ for the number
+of odd inputs before $i$ and put
+\[
+             x_i=2^i/3^{u_i},\qquad s_i=x_i n_i-n_0 .
+\]
+The state $n_i$ and the inverse prefix pair $(x_i,s_i)$
+are the two observations at date $i$. For example,
+$T(7)=T(22)=11$. After one step the two trajectories have
+the same state and the same step count. Their inverse prefix
+pairs are $(2/3,1/3)$ and $(2,0)$, respectively. The maps
+$y\mapsto(2y-1)/3$ and $y\mapsto2y$ recover the two different
+starting values from $11$.
+
+We must distinguish the two families since the combined
+observations at any two dates satisfy
+$x_i n_i-s_i=x_j n_j-s_j$. The pair depends only on the first
+$i$ parity bits. Indeed the two single-bit maps above generate
+all the pairs. For words $V,W$ the rule is
+\begin{equation}\label{eq:product}
+           x_{VW}=x_Vx_W,\qquad s_{VW}=s_V+x_Vs_W .
+\end{equation}
+The inverse word map is $y\mapsto x_Wy-s_W$. Its coefficients
+and those of its inverse have height $O(|W|)$ by multiplication
+of fixed two by two matrices.
+
+\paragraph{Tests and perturbations.}
+Fix integers $k,d,M\ge1$, $s\ge0$, and a finite prime list
+$\mathcal P$. Take arbitrary common parameters $\mathbf b\in\C^s$.
+A test on $k$ states is a polynomial
+\begin{equation}\label{eq:test}
+ \sum_{\nu=1}^m c_\nu U_\nu
+       \mathbf b^{\alpha_\nu}\mathbf Y^{\delta_\nu},
+ \quad m\le M,\quad |\alpha_\nu|,|\delta_\nu|\le d,\qquad
+ c_\nu\in\Q^\times ,
+\end{equation}
+where $U_\nu$ is a product of powers of primes in $\mathcal P$
+with arbitrary signed integer exponents. A test on $k$ pairs
+uses the $2k$ coordinates and requires $U_\nu=1$. We require
+nonnegative multi-indices, with total degrees as indicated.
+The term bound and the height bound on each rational coefficient
+apply to the displayed expansion. Repeated observation monomials
+are allowed. After substituting $\mathbf b$, we collect like terms
+to check that the resulting polynomial in the observations is
+nonzero. The tests can be chosen after seeing the observations.
+
+For a window of $N$ steps call an ordered tuple of distinct
+indices in $[0,N)$ robust at tolerance $\beta\ge0$ if neither test
+with $\htp(c_\nu)\le\beta N$ vanishes, even after independent
+moves of the indices by at most $\beta N$ steps within $[0,N)$.
+The tests are applied to every resulting tuple, including
+any with coincident dates. In the lower bounds below we can
+in fact keep the dates distinct throughout the allowed moves.
+Write $z_+=\max(z,0)$.
+
+\begin{theorem}[Finite windows]\label{th:shortfinite}
+Fix the test data $k,d,M,s,\mathcal P$ and $0<\epsilon<1$.
+For every $\tau>0$ there are $\beta>0$ and $N_0$ such that
+the following bounds hold for every window of $N\ge N_0$ steps
+and every common parameter vector in $\C^s$.
+\begin{enumerate}
+\item \emph{Sampling by level.}
+For $\min_{0\le i\le N}H_i\le a<b\le H_N$, at least
+\[
+                         (b/\gamma-a-\tau N)_+^k
+\]
+ordered $k$-tuples of integers in $(a,b)$ give robust tuples
+of last crossing dates. We may require each level $m$ to satisfy
+$[m-\beta N,m+\beta N]\subset(a,b)$ and independently replace
+$J_m$ by any date in $[J_{m-\beta N},J_{m+\beta N}]$ before
+the allowed moves. For part~1 alone the constants can be chosen
+independently of $\epsilon$.
+\item \emph{Sampling by date.}
+If $H_0\le(1-\epsilon)N$ and
+$H_N\ge(\gamma-1)\epsilon N$, at least
+\[
+                    (\epsilon/\gamma-\tau)_+^k N^k
+\]
+ordered $k$-tuples of dates in $[0,N)$ are robust.
+\end{enumerate}
+\end{theorem}
+
+The number of parameters is fixed before $N$ grows. The
+bounds and thresholds are uniform in the vector, but the
+tuples counted may depend on it. A lower bound $L^k$ on the
+number of tuples need not give $L$ positions all of whose
+distinct $k$-tuples work. For $k,M\ge2$, two dates at distance at most
+$2\lfloor\beta N\rfloor$ may be moved to the same date,
+where the test $Y_1-Y_2$ vanishes.
+
+The interval version tolerates errors of at most $\beta N$
+in every measured bit length used to select a date. Indeed
+the last date selected using the noisy data lies between the
+two extreme crossings. The input at the selected date can be
+even. The tests still use the actual observations.
+
+The general level bound becomes positive only for a sufficiently
+large rise.
+We make no assertion about the existence of arbitrarily long
+rises in that range. The second part applies, for
+example, to $n_0=2^{\lfloor3N/4\rfloor}-1$ and $\epsilon=1/4$
+for large $N$. The first $\lfloor3N/4\rfloor$ steps are odd
+and subsequent steps lose at most one bit each. At the boundary
+$n_0=2^N-1$ we have $n_i=2^{N-i}3^i-1$ through time $N$.
+Each state then has a three-term description using $2,3$.
+The same example reaches $H(n_N)=\gamma H(n_0)$ from a minimum
+at the start, explaining the threshold in part 1.
+
+\paragraph{Starts near odd powers.}
+There is an improvement for starts $n_0=m_0^N+O(1)$ with
+fixed odd $m_0>1$. For these starts take $a$ to be the minimum
+bit length in part 1. Then one may replace $b/\gamma-a$ by
+$(b-a)/\gamma$. In particular a linear rise from the minimum
+suffices, if it occurs. For the same starts the count in
+part 2 can be replaced unconditionally by
+$(1/\gamma-\tau)_+^k N^k$, dropping both endpoint conditions.
+This applies, for example, to $3^N-1$ for every sufficiently
+large $N$. Both improvements also hold with a shift
+$n_0=m_0^N-c_N$ where $|c_N|\le m_0^{(1-\rho)N}$ for
+fixed $\rho>0$ and $c_N$ is a sum of a bounded number of
+signed products of fixed primes with nonnegative exponents
+bounded by $C N$. For example one can use $3^N-2^N$.
+The constants may depend on all the fixed data of the start.
+
+\paragraph{Which levels survive?}
+Theorem~\ref{th:shortcross} identifies an open set of
+exceptional levels by a condition on the intervening parity
+words. It counts the gain from even steps inside those
+intervals, including steps in excursions skipped by the
+sampling rule. Off this open set and a countable set of jumps,
+almost every tuple gives algebraic independence for the states
+and, separately, for the prefix coordinates.
+
+Theorem~\ref{th:exact} recovers the surviving width in bits
+per step from the minimum counts over parameter vectors.
+Allow powers of $2$ and $3$ and take $M\ge3$. First take a
+window ultralimit and then send the tolerance to zero. For
+fixed $k$, increasing the number of parameters gives the
+$k$-th power of the width. With four terms available, one
+can use no parameters at all and take $k$-th roots as $k$
+grows. Four is the smallest term bound that works in general
+without parameters. In Theorem~\ref{th:three}, three terms
+give the full width of a band in which no level survives.
+At fixed positive tolerance, however, three terms already
+make both growth limits zero.
+
+Corollary~\ref{cor:speed} gives a finite test on parity words.
+At the other extreme, Theorem~\ref{th:prescribe} realizes every
+relatively closed set of surviving levels with two odd inputs in
+every aligned triple. In particular, for each $z\in[0,1]$ there
+are such windows in which the minimum robust fraction over just
+one parameter tends to $z^k$, even at zero tolerance for a
+fixed three-term test format.
+
+\paragraph{Sampling by time.}
+The coefficient height can also be
+measured relative to the smallest observed bit length. This
+allows the last state to be small. Theorem~\ref{th:shortcycles}
+gives a lower limiting proportion $\gamma^{-k}$ on each of
+the shortcut and odd clocks, for distinct inputs starting
+at $o(N)$ bits. When the final height is also $o(N)$, at
+least one of the clocks gives the larger base
+$\gamma/(2\gamma-1)$ in each window, up to a vanishing error.
+The ordinary map, which sends odd $n$ to $3n+1$, gives a third
+base exceeding $1/\gamma$ in this case. Both improvements
+follow from Corollary~\ref{cor:clocks}.
+These assertions apply in particular to any sequence of
+primitive positive cycles of increasing length read from a
+minimum. They imply no existence or finiteness assertion
+for such cycles.
+
+\paragraph{Background and method.}
+The small-coefficient argument in Section~\ref{sec:arith}
+uses the rational Subspace Theorem \cite{Sch,Bilu} and the
+method of enlarging the space of forms in moving-target
+problems \cite{RV,GW}. Related work on Collatz words includes
+the concentration estimate of \cite[Theorem~2]{LW} for a
+fixed number of the longest groups of consecutive rising
+odd steps. The fraction $1/\gamma$ already occurs there.
+See also \cite{CM} for effective results on those groups.
+For related uses of affine coordinates and the Subspace
+Theorem see \cite{LWc,LAw}. In particular, the proof in
+\cite{LAw} uses multiplication by slope monomials and a
+minimum rule for unit sums. Results on repeated blocks
+and filtered digit lists appear in \cite{LAr,LAf}.
+Theorem~2 of \cite{LA} studies polynomial separation at
+prescribed digit positions under shifted-power hypotheses.
+We compare with integer targets in Proposition~\ref{prop:shortpower}.
+These comparisons concern the distribution of rises and the
+choice of observations. The proofs below are independent of the
+Collatz estimates just cited.
+
+\paragraph{Guide to the proof.}
+A reader interested in sampling can start with
+Theorem~\ref{th:shortcross} in Section~\ref{sec:cross} and
+then turn to Sections~\ref{sec:applications} and~\ref{sec:examples}.
+The first arithmetic question is how small an integral
+generator of a proper finite extension of the prime-power
+field can be, with integrality as in Section~\ref{sec:gap}.
+Section~\ref{sec:gap} answers this by counting monomials
+and differentiating in independent prime-power variables.
+Second, what happens when a common polynomial description
+recurs at many dates? Section~\ref{sec:cross} reduces such
+dates to classes of intercepts. A basis exchange charges
+each intervening interval at most once, including when
+their intercepts are dependent. At the last crossings a
+monomial separation argument identifies the exceptional
+intervals exactly. The sampling thresholds are ineffective.
+
+Table~\ref{tab:samples} gives lower bounds for $k$-th roots.
+For fractions the denominator is the $k$-th power of the
+sample size.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Sample and hypothesis & Quantity & Root bound & Result\\
+\midrule
+Integer levels in $(a,b)$ & count & $(b/\gamma-a)_+$ & \ref{th:shortfinite}\\
+Dates under the endpoint bounds & count & $\epsilon N/\gamma$ & \ref{th:shortfinite}\\
+Dates from $3^N-1$ & count & $N/\gamma$ & \S\ref{sec:first}\\
+$D\supseteq R$, $H_0=o(N)$ & fraction & $1/\gamma$ & \ref{th:shortcycles}\\
+Both ends small, better clock & fraction & $\gamma/(2\gamma-1)$ & \ref{cor:clocks}\\
+Both ends small, ordinary map & fraction & $1-2(\gamma-1)/(\gamma(\gamma+1))$ & \ref{cor:clocks}\\
+\bottomrule
+\end{tabular}
+\caption{Lower bounds up to losses of $\tau N$ for counts
+and $o(1)$ for fractions, after taking roots. In the last three
+rows the shortcut inputs are distinct and $\beta\to0$.
+We then use the minimum original height in each tuple for the
+coefficient allowance. In row four, $R$ consists of dates
+$i<N$ with $n_i,n_{i+1}$ both odd. The last two rows require
+$H_0,H_N=o(N)$. The better clock is the better of the shortcut
+and odd samples.}
+\label{tab:samples}
+\end{table}
+
+\section{Rational sequences and the Subspace Theorem}\label{sec:arith}
+
+Fix a nonprincipal ultrafilter $\U$ on the positive integers and
+a positive scale $H=[H_j]$ tending to infinity along $\U$.
+The scale $H$ without an argument is distinct from the bit
+length function $H(n)$. Brackets denote classes of sequences,
+and equality and inequalities of these classes are understood
+on a set in $\U$. Write ${}^*\C$ for the complex ultrapower.
+Inside the ultrapower ${}^*\Q$ put
+\[
+ L=\{[z_j]:\htp(z_j)=O_\U(H_j)\},\qquad
+ K=\{[z_j]:\htp(z_j)=o_\U(H_j)\}.
+\]
+Both are fields by the height inequalities. Integers in
+these fields mean classes represented by integers. The field $K$ is
+relatively algebraically closed in ${}^*\Q$. Indeed a polynomial
+relation has fixed degree. Clear denominators of its coefficients
+and divide out a common power of the variable. At a nonzero rational
+root the numerator and denominator are bounded by the resulting
+constant and leading coefficients. For a polynomial over $K$ these
+bounds have logarithms $o_\U(H_j)$. The same argument with $O_\U$
+applies to $L$.
+
+For each place $v$ of $\Q$, define on $L^\times$
+\[
+ w_v(z)=\lim_\U -H_j^{-1}\log|z_j|_v .
+\]
+These finite real valuations are trivial on $K^\times$.
+At infinity the extra $\log 2/H_j$ in the triangle inequality
+disappears. We put $w_v(0)=+\infty$.
+For a finite set $\Ss$ containing $\infty$, call $z\in L^\times$
+a unit at this scale outside $\Ss$ if
+\[
+ E_\Ss(z_j)=\sum_{\ell\notin\Ss}|\log|z_j|_\ell|=o_\U(H_j).
+\]
+For such elements $\sum_{v\in\Ss}w_v(z)=0$, and all these values
+vanish exactly when $z\in K^\times$. The latter assertion follows
+from the height formula.
+
+\begin{lemma}[Change of basis]\label{lem:transport}
+Suppose $z_1,\ldots,z_l\in L$ are independent over $K$.
+For each $v\in\Ss$ let $b_{v,1},\ldots,b_{v,l}$ be a $K$-basis
+of their span. Then
+\begin{equation}\label{eq:transport}
+ \sum_{v\in\Ss}\sum_{i=1}^l w_v(b_{v,i})
+ \le l\,\lim_\U\frac{1}{H_j}
+         \sum_{\ell\notin\Ss}\log\|\mathbf z_j\|_\ell ,
+\end{equation}
+where the norm is the maximum of the coordinate absolute values.
+\end{lemma}
+\begin{proof}
+The normalized sum on the right is bounded, by the heights of the
+coordinates for an upper bound and by any one coordinate for a
+lower bound. Suppose there is a strict reverse inequality.
+Let $B_t$ be the $\Q$-span of the monomials in the finitely
+many change-of-basis coefficients with each exponent at most
+$t$, and $b_t=\dim_\Q B_t$. For $r$ coefficients we have
+$1\le b_t\le(t+1)^r$, so $\liminf b_{t+1}/b_t=1$.
+With a rational basis $(g_a)$ of $B_{t+1}$ form the vector with
+coordinates $g_a z_i$, of dimension $D=lb_{t+1}$. These elements
+are independent over $\Q$. For each $v$ multiply the $b_{v,i}$ by
+a rational basis of $B_t$. The resulting $lb_t$ elements are
+independent over $\Q$ and are values of fixed rational linear forms
+on the enlarged vector. Complete to $D$ independent forms by
+coordinate projections.
+
+At $v$ the first forms have sum of valuations
+$b_t\sum_i w_v(b_{v,i})$. The remaining sum is bounded in absolute
+value by $l(b_{t+1}-b_t)\max_i|w_v(z_i)|$. The normalized outside
+cost for the enlarged vector is unchanged in the limit, since its
+local norm is the old norm times $\max_a|g_a|_\ell$ and $g_a\in K$.
+Choose $t$ once with $b_{t+1}/b_t$ sufficiently close to one.
+The strict reverse inequality persists for the enlarged vector
+with factor $D$ in place of $l$. More explicitly, if the
+original excess is $e_0>0$ and the original outside limit is $A$,
+the new excess is at least
+\[
+ b_t e_0-l(b_{t+1}-b_t)
+            \left(|A|+\sum_{v\in\Ss}\max_i|w_v(z_i)|\right).
+\]
+The choice of $t$ precedes the limit along $\U$.
+
+After primitive integral scaling, the log product of these forms
+over $\Ss$ equals the unscaled log product plus $D$ times the
+outside log norm sum, by the product formula. It is at most
+$-cH_j$ for a fixed $c>0$ along $\U$, while the logarithmic
+projective height is $O_\U(H_j)$. We use the rational case
+of Schlickewei's theorem as stated in \cite[Theorem~2.3]{Bilu}.
+For a quantitative number field version see \cite{Sch}.
+For $D$ independent rational forms at each place of $\Ss$
+it puts the nonzero integer solutions of
+\[
+        \prod_{v\in\Ss}\prod_{a=1}^D|L_{va}(X)|_v
+                              <\|X\|_\infty^{-\delta}
+\]
+in finitely many proper rational subspaces for every fixed
+$\delta>0$ and $D\ge2$. Choose $\delta$ small in terms of $c$
+and the projective height bound. In dimension one the primitive vector is
+$\pm1$ and the product is a fixed positive constant, excluding
+the exponential upper bound. In larger dimension a single subspace contains
+the vectors along $\U$, contradicting rational independence.
+\end{proof}
+
+\begin{lemma}[Monomials]\label{lem:monomials}
+Units at this scale outside $\Ss$ in distinct classes modulo
+$K^\times$ are linearly independent over $K$. On any linear
+combination of such units with nonzero coefficients in $K$,
+each $w_v$, $v\in\Ss$, takes the minimum of their values.
+\end{lemma}
+\begin{proof}
+In a minimal relation each proper subset is independent. At each
+$v$ omit one term of smallest valuation to obtain a basis of the
+span. The sum in \eqref{eq:transport} is then minus the sum of
+the minima. This is strictly positive, since any one term has
+sum zero and the valuation vectors are distinct. The outside
+cost is zero in the limit. This proves independence.
+For the second assertion replace, at just one place, a term of
+minimum valuation by the combination. Any strict increase gives
+the same contradiction.
+\end{proof}
+
+\subsection{Removing the size restriction on exponents}
+Write $K_H,L_H$ for the fields $K,L$ at scale $H$.
+For a finite set $\Ss$ containing $\infty,2,3$ set
+\[
+ \begin{split}
+ B_{H,\Ss}&=K_H(p^a:p\in\Ss\text{ finite},\
+              a\in{}^*\Z,\ |a|=O_\U(H)),\\
+ \widehat B_H&=K_H(p^a:p\text{ any standard prime},\
+              a\in{}^*\Z).
+ \end{split}
+\]
+The latter field is taken in ${}^*\Q$ with no size restriction.
+A rational product of finitely many of the indicated prime powers
+will be called a prime-power product. The primes in one expression
+form a fixed finite set. Exponents alone vary along the ultrafilter.
+
+\begin{lemma}[Unrestricted exponents]\label{lem:unrestricted}
+Prime-power products in distinct classes modulo $L_H^\times$
+are linearly independent over $L_H$. For $y\in L_H$, algebraicity
+over $\widehat B_H$ is equivalent to algebraicity over some
+$B_{H,\Ss}$. The latter can be taken with just the primes used
+in a given equation, together with $2,3,\infty$.
+\end{lemma}
+\begin{proof}
+In a minimal relation divide by one of the products and let $M$
+be the maximum of the logarithmic heights of all resulting
+products, one of which is $1$. We have $H=o_\U(M)$. The
+coefficients are in $K_M$. Group terms in the same class modulo
+$K_M^\times$. There are at least two classes by the definition
+of $M$. All these products have height $O_\U(M)$ and
+outside cost zero for a single finite set of places.
+Lemma~\ref{lem:monomials} at scale $M$ forces each group
+to give a relation, contradicting minimality.
+
+Clear denominators in an equation over $\widehat B_H$. Group
+the product terms of its coefficients modulo $L_H^\times$.
+The ratios within one group have all exponents $O_\U(H)$
+after like primes are collected. Independence shows that each
+group gives an equation for $y$, and at least one of these is
+nonzero as a polynomial. This proves the claim.
+\end{proof}
+
+Put $B=\bigcup_\Ss B_{H,\Ss}$ and let $B'$ be its relative
+algebraic closure in $L$. The same grouping shows that for
+tuples in $L$ independence over $B$ and over $\widehat B_H$
+are equivalent. We shall have to adjoin arbitrary parameters
+as well. These are handled by a separate argument.
+
+\section{Integral elements and a gap in finite extensions}\label{sec:gap}
+
+For $z\in L^\times$ put $\bar h(z)=\lim_\U\htp(z_j)/H_j$,
+and let $e(z)$ be the part of the denominator outside the
+standard places, defined by the iterated limit
+\[
+   e(z)=\lim_{\Ss\uparrow\mathcal V}\lim_\U
+        H_j^{-1}\sum_{p\notin\Ss}\log^+ |z_j|_p
+       =\bar h(z)-\sum_{v\in\mathcal V}(-w_v(z))_+ .
+\]
+Here $\mathcal V$ is the set of standard places and finite sets
+$\Ss$ contain infinity. Set $e(0)=\bar h(0)=0$.
+The formula follows by subtracting a finite sum from the height.
+For $z\ne0$, the height formula also gives
+$\sum_{v\in\mathcal V}|w_v(z)|\le2\bar h(z)$. Write
+\[
+ \OO=\{z:e(z)=0\},\qquad R_F=F\cap\OO
+ \quad(K\subseteq F\subseteq L).
+\]
+The ring $\OO$ contains $K$ and the integers of $L$ and is
+integrally closed in $L$. Indeed, at each outside prime, the
+log denominator of a root of a monic polynomial is bounded by
+the sum of those of the coefficients. The same estimate for
+sums and products proves the ring assertion. Apply these
+inequalities to representatives before taking either limit.
+For example, at an outside prime $p$ a monic equation
+$z^d+\sum_{i<d}a_i z^i=0$ with $|z|_p>1$ gives
+$|z|_p^{d-i}\le |a_i|_p$ for some $i<d$. This explains
+why the degree does not enter the denominator bound.
+For $0\ne z\in\OO$ write
+\[
+        \lambda(z)=e(1/z)=-\sum_v w_v(z)\in[0,\bar h(z)] .
+\]
+Set $\lambda(0)=0$. If $z\in\OO$ and all $w_v(z)\ge0$, then
+$z\in K$. We shall use the following consequence of
+Lemma~\ref{lem:transport}. For a fixed finite list in $\OO$,
+choose at each $v$ a basis of its $K$-span from the list.
+Then
+\begin{equation}\label{eq:integralbasis}
+                \sum_v\sum_{Y\text{ in the basis at }v}w_v(Y)\le0 .
+\end{equation}
+Use one of the bases as the original vector. The outside cost
+is bounded above by the sum of its denominator costs, which
+tends to zero as $\Ss$ increases. The sum on the left converges
+absolutely because the list is finite.
+
+Call prime-power products in $L$ bounded products. Their classes
+modulo $K^\times$ form a rational vector space $\Gamma$ in
+multiplicative notation. There is no torsion by the valuation
+vectors. To divide by a positive integer, round each exponent
+after division, leaving a bounded correction in $K^\times$.
+Every finitely generated subgroup is free abelian. Lifts of a
+basis are algebraically independent over $K$ by
+Lemma~\ref{lem:monomials}.
+
+\begin{lemma}[Integral dependence]\label{lem:unit}
+The ring $R_B$ consists of finite $K$-linear combinations of
+bounded products. If $z\in B'\cap\OO$, the monic minimal
+polynomial of $z$ over $B$ has coefficients in $R_B$.
+For every nonzero $z\in B'$ and every standard place $v$,
+all the $B$-conjugates of $z$ have value $w_v(z)$ in any
+extension to an algebraic closure of $B$ of the valuation
+on $B'$.
+\end{lemma}
+\begin{proof}
+First take $z\ne0$ in $B'\cap\OO$. Choose lifts
+$\mathbf x=(x_1,\ldots,x_s)$ as above so that $K(\mathbf x)$
+contains the coefficients of the monic minimal polynomial.
+It stays minimal over this smaller field. Represent it after
+clearing denominators by a primitive polynomial
+$P(\mathbf X,Y)$ over $K[\mathbf X]$, of $Y$-degree $b$ and
+partial $X_i$-degrees $d_i$. Put
+\[
+ \omega_v=\min_{(\alpha,j)\in\operatorname{supp}P}
+          (w_v(\mathbf x^\alpha)+j w_v(z)),\qquad
+ \sigma=\sum_v w_v(z).
+\]
+In the box $\mathbf x^\alpha z^j$, $0\le\alpha_i<n$,
+$0\le j\le l$, take $l\ge b$ and $n>d_i$ for all $i$.
+All $K$-relations are spanned by the translates
+$\mathbf X^\beta Y^hP$ with $0\le\beta_i<n-d_i$,
+$0\le h\le l-b$. Indeed, after identifying $\mathbf X$ with $\mathbf x$,
+minimality gives divisibility over $K(\mathbf X)$. Gauss's
+lemma gives polynomial divisibility, and partial degrees add
+under multiplication.
+
+At each place order the monomials by increasing valuation
+with lexicographic tie breaking. This order is invariant under
+translation, so the first terms of the translates are distinct
+and eliminating these pivots leaves a basis. Arbitrary choices
+among tied terms could fail. For example the middle terms of
+$1+Y+Y^2$ and $Y+Y^2+Y^3$ give the singular two by two
+minor of ones. The full box has total value
+$n^s\binom{l+1}2\sigma$ summed over all places. The pivot for
+$(\beta,h)$ contributes $\sum_v\omega_v+h\sigma$, because
+each bounded product has total value zero. Thus
+\eqref{eq:integralbasis} gives
+\[
+ n^s\binom{l+1}2\sigma
+ \le\prod_i(n-d_i)
+    \left((l-b+1)\sum_v\omega_v+\binom{l-b+1}2\sigma\right).
+\]
+Divide by $n^s$ and let $n\to\infty$ with $l$ fixed. On
+subtracting the second triangular number we obtain
+\[
+  b\left(l-\frac{b-1}{2}\right)\sigma
+               \le (l-b+1)\sum_v\omega_v .
+\]
+Here the difference is
+$\binom{l+1}{2}-\binom{l-b+1}{2}$.
+Dividing by $l$ and letting $l\to\infty$ now gives
+$b\sigma\le\sum_v\omega_v$.
+Any term of $Y$-degree $b$ gives the opposite inequality,
+hence minimizes at every place. Two such terms would have
+quotient in $K$ by their identical valuations. Thus the top
+coefficient is a monomial. Dividing by it gives the asserted
+integrality and, for each coefficient $a_j$ of the monic
+polynomial,
+\[
+                      w_v(a_j)\ge(b-j)w_v(z).
+\]
+The degree-one case proves the description of $R_B$, the
+reverse inclusion following from the ring property.
+
+No root can have smaller value than $z$, since its highest
+power would then dominate. For arbitrary $z\in (B')^\times$
+choose a common $0\ne c\in R_B$ such that $cz,c/z$ are both
+integral over $R_B$, by clearing the two monic equations.
+This is possible since $B=\operatorname{Frac} R_B$. They are
+in $\OO$. The two lower bounds in the same valuation extension
+give opposite inequalities for each conjugate of $z$.
+\end{proof}
+
+\begin{lemma}[Gap for generators]\label{lem:algshort}
+Let $B\subseteq E\subseteq B'$ be a fixed finite extension.
+There is an $\eta_E>0$ such that
+\[
+          z\in R_E,\quad \lambda(z)<\eta_E
+                                  \quad\Longrightarrow\quad z\in B .
+\]
+In particular this holds with $\bar h$ in place of $\lambda$.
+\end{lemma}
+\begin{proof}
+There are finitely many intermediate fields by separability.
+If the assertion fails, replace $E$ by one of these intermediate fields, of degree greater than
+one over $B$, generated by integral elements $z$ with arbitrarily small
+$\lambda(z)$, each a simple generator. Put $d=[E:B]$.
+
+\paragraph{Preservation of integrality by derivations.}
+For any rational linear functional $\chi:\Gamma\to\Q$ use
+the $K$-derivation $D$ on $B$ given on bounded products by
+$D(U)=\chi([U])U$. Changing the lift of a class only scales it by a constant
+in $K^\times$. Lemma~\ref{lem:monomials} gives a well-defined
+operator on sums, additivity of $\chi$ gives the product rule,
+and the quotient rule extends it to the fraction field. It preserves
+$R_B$ by Lemma~\ref{lem:unit} and extends uniquely to $E$.
+We show that it preserves $R_E$.
+
+Take any such generator $z$ with monic minimal polynomial
+$P$, and put $t=P'(z)\ne0$. By Lemma~\ref{lem:unit} and its
+coefficient estimates, $t\in R_B[z]$ and
+$w_v(t)\ge(d-1)w_v(z)$ for every $v$, whence
+\[
+              0\le\lambda(t)\le(d-1)\lambda(z).
+\]
+For each $y\in R_E$ we have $ty\in R_B[z]$. Indeed in a
+normal closure form
+\[
+        \sum_{\sigma}\sigma(y)
+             \prod_{\tau\ne\sigma}(X-\tau(z)),
+\]
+where $\sigma,\tau$ run over the $B$-embeddings of $E$.
+The coefficients are integral over $R_B$ and fixed by the
+Galois group, so they lie in $R_B$, which is integrally
+closed in $B$. The value at $z$ is $ty$.
+
+Differentiating $P(z)=0$ gives $tDz=-(DP)(z)\in R_B[z]$,
+with $D$ acting on the coefficients of $P$. Thus
+$tD(u)\in R_B[z]$ for every $u\in R_B[z]$. Apply this to
+$ty$ and $t$ to get $t^2Dy=tD(ty)-ytD(t)\in R_E$. Hence
+\[
+ e(Dy)\le e(t^2Dy)+2e(1/t)=2\lambda(t)\le 2(d-1)\lambda(z).
+\]
+As the generator $z$ varies, $D$ on the fixed field $E$ is
+unchanged by uniqueness. Thus for fixed $y$ we can let
+$\lambda(z)$ tend to zero to obtain $Dy\in R_E$.
+
+\paragraph{Finite-dimensionality in independent variables.}
+Fix an integral primitive element $y$ of $E/B$ and independent
+lifts $\mathbf x$ for its equation as in Lemma~\ref{lem:unit}.
+Write $F=K(\mathbf x)$, $E_0=F(y)$. We have
+\[
+           R_B\cap F=K[x_1^{\pm1},\ldots,x_s^{\pm1}].
+\]
+This is the degree-one case of the box argument above,
+applied over $F$ with these particular variables. The leading
+coefficient of the primitive equation is a monomial.
+
+Choose functionals giving the coordinate forms on the span
+of the $[x_i]$, and extend to $\Gamma$. The corresponding
+$D_i$ restrict on $F$ to $x_i\partial/\partial x_i$. They preserve $E_0$ by implicit differentiation. Their commutator
+is a derivation zero on $F$, so it vanishes on $E_0$.
+Put $R_0=E_0\cap\OO$. For each fixed $z\in R_0$ and $i$, all
+\[
+      \Tr_{E_0/F}(y^jD_i^n z),\qquad 0\le j<d,\quad n\ge0,
+\]
+are Laurent polynomials over $K$. Indeed $y$ has the same
+degree $d$ over $F$ and $B$. The argument for
+Lemma~\ref{lem:unit} over $F$ gives Laurent coefficients in
+the minimal equation of any element of $R_0$. Its trace
+is an integer multiple of the negative of the next-to-leading
+coefficient. Apply this to $y^jD_i^n z\in R_0$.
+
+We bound the exponents of each $x_h$, uniformly in $n$.
+Let $k$ be an algebraic closure of $L$. For each sign
+$\varepsilon=\pm1$, embed $F$ into $k((T))$ by
+\[
+             x_h\longmapsto x_hT^\varepsilon,\qquad
+             x_a\longmapsto x_a\quad(a\ne h)
+\]
+over $K$. This keeps the original variables in the coefficient
+field, so terms of the same $T$-order in a Laurent polynomial
+cannot cancel. In the monic equation for $y$, scale the unknown by a
+common denominator of the coefficients to obtain a monic
+equation over
+$k[[T]]$. The transformed equation is separable over $k((T))$,
+since its discriminant is nonzero. By Newton--Puiseux
+\cite[Theorem~1.9]{NP}, after $T\mapsto T^m$ for some $m>0$
+this equation splits over $k[[T]]$. Dividing back gives all
+$d$ embeddings of $E_0$ over the ramified copy of $F$ and
+therefore the Laurent expansions of $y,z$ on every branch.
+
+On this copy of $F$ the operator $D_h$ is
+$(\varepsilon/m)T\,\partial/\partial T$. For $i\ne h$ extend
+$D_i$ from $F$ to $k$ using a transcendence basis and
+separability, and let it act on the coefficients, fixing $T$.
+In particular it kills the coefficient $x_h$. Uniqueness on
+separable algebraic extensions gives the prescribed action
+on each branch. Both operations preserve supports in the sense
+of inclusion and cannot decrease the order.
+If all images of $y,z$ have orders at least $-M$, $M\ge0$,
+then the trace, a sum of $d$ conjugate products, has order
+at least $-dM$. Each nonzero term of exponent vector $\alpha$
+in the Laurent polynomial for the trace contributes to the
+nonzero coefficient at order $\varepsilon m\alpha_h$.
+The two signs bound $\alpha_h$ on both sides. Doing this for
+all $h$ gives a fixed finite box for all the traces.
+By nondegeneracy of the trace pairing, the map
+$u\mapsto(\Tr_{E_0/F}(y^j u))_{0\le j<d}$ is injective.
+Its values on $D_i^n z$ belong to $d$ copies of a fixed
+finite-dimensional Laurent polynomial space. Thus the
+$K$-span of the iterates is finite-dimensional.
+
+\paragraph{Recovering the generator.}
+Expand at $x_i=0$. On the cyclic space spanned by the
+$D_i^n z$, extraction of a nonzero coefficient of weight
+$r\in\Q$ gives, after composition with a $K$-linear functional
+nonzero on that coefficient, an eigenvector of the dual
+operator with eigenvalue $r$. A finite-dimensional operator
+has only finitely many eigenvalues. Hence the expansion of
+$z$ has finite support in this variable.
+
+For two distinct weights $r,s$ in the support, both
+$(D_i-r)z$ and $(D_i-s)z$ have strictly smaller support.
+Their difference is $(s-r)z$. By induction $z$ is a sum of
+eigenvectors, and they still lie in $R_0$. Any eigenconditions
+for other $D_j$ survive both operations by commutativity.
+Apply this argument successively to $y$ and its summands
+for all the variables.
+For a nonzero summand $u$ with eigenvalues $r_i$, take
+$N\ge1$ with all $Nr_i$ integral. Then
+\[
+                    u^N\prod_i x_i^{-Nr_i}\in R_0
+\]
+is killed by every $D_i$. The Laurent coefficients of its monic
+minimal equation over $F$ are killed by all $D_i$ as well, by
+differentiation and minimality. Only the constant monomial has
+this property, so the coefficients are in $K$. Relative algebraic
+closedness puts the displayed element in $K$. The divisibility
+of $\Gamma$ gives a bounded product $U$ with
+$[U]^N=\prod_i[x_i]^{Nr_i}$. Thus $(u/U)^N\in K$ and $u/U\in K$.
+Consequently $y\in B$, a contradiction. For $s=0$ this follows
+directly from relative algebraic closedness.
+\end{proof}
+
+In particular, a fixed finite extension inside $B'$ admitting
+integral bases of arbitrarily small normalized height is $B$
+itself. Here a basis means a vector space basis consisting of
+elements of $\OO$. The gap may depend on the field. We shall
+apply it only after proving local constancy on a stratum of
+fixed degree.
+
+\section{The crossing theorem}\label{sec:cross}
+Take $J=O_\U(H)$ steps of a shortcut
+trajectory, with initial log height $O_\U(H)$. For
+$0\le t\le T_0=\lim_\U J/H$ use any index $I$ in $[0,J]$
+with $I/H\to_\U t$, writing $x(t),s(t)$ for its prefix.
+Put
+\[
+              p(t)=\lim_\U \log(n_I+1)/H .
+\]
+This is Lipschitz with slopes between $-\log2$ and
+$\log(3/2)$. On a subinterval its minimum is the limiting
+scaled minimum, by taking the ultralimit of minimizing dates.
+Here and below a prefix at a real time is represented by
+one such index, chosen once when several formulas refer to
+the same time. Changing a representative changes a state by an invertible
+affine map over $K$ and an entire prefix pair by an invertible
+linear map over $K$, by \eqref{eq:product}. It changes an
+intercept by addition of an element of $B$.
+
+Put $h_0=\min p$ and $\theta=p(T_0)$. For $h_0<h<\theta$ define
+\[
+ I(h)=\max\{i\le J:\log(n_i+1)\le hH\},\qquad
+ q(h)=\lim_\U I(h)/H .
+\]
+For $h_0<c<d<\theta$ write $(x_{cd},s_{cd})$ for the pair of
+the word from $I(c)$ to $I(d)$. We include the input at the left
+cut and exclude the one at the right cut. Define the open set
+\begin{equation}\label{eq:shadow}
+ U=\bigcup\{(c,d):h_0<c<d<\theta,\quad s_{cd}\in K+x_{cd}K\}.
+\end{equation}
+The condition says exactly that the forward affine map of
+the word sends some rational in $K$ to another rational in
+$K$. The affine map is evaluated without imposing parity
+conditions on its rational input. Write $G$ for the complement
+of $U$ in $(h_0,\theta)$ with the discontinuities of $q$ removed.
+We call the points of $G$ surviving levels. The function $q$
+is monotone, so the extra deletion is countable. We use $|E|$
+for Lebesgue measure. Levels here are in natural logarithms,
+so a bit level $m$ corresponds to $m\log 2/H$.
+
+For $c<d$ let $e(c,d)$ be the limiting number of even inputs
+from $I(c)$ to $I(d)$ divided by $H$. For $h_0\le a<b\le\theta$
+write $\mathcal E(a,b)$ for the supremum of $\sum_i e(c_i,d_i)$
+over finite families of closed intervals in $U\cap(a,b)$ with
+disjoint interiors. The empty family is allowed.
+
+\begin{theorem}[Last crossings]\label{th:shortcross}
+Suppose $h_0<\theta$.
+\begin{enumerate}
+\item \emph{Measure.} For $h_0\le a<b\le\theta$,
+\begin{align}
+   |G\cap(a,b)|&\ge b/\gamma-a+(\log2)\mathcal E(a,b),
+                                             \label{eq:gain}\\
+   |q(G\cap(a,b))|&\ge (|q((a,b))|-a/\log2)/\gamma .
+                                             \label{eq:crossrangemass}
+\end{align}
+The second inequality uses the actual range of crossing times,
+excluding gaps at jumps. For each fixed $a$, we have
+$|G\cap(a,b)|>b/\gamma-a$ for almost every $b\in(a,\theta)$.
+In particular, when $h_0=0$, at least $1/\gamma$ of $(0,b)$
+survives for every $0<b\le\theta$, and more survives for almost
+every $b$. Equality requires $|U\cap(0,b)|=(1-1/\gamma)b$
+and $e(c,d)=0$ on every closed subinterval of $U\cap(0,b)$.
+
+\item \emph{Independence.} Fix any countable list $\mathbf b$
+in ${}^*\C$ and $k\ge1$. For any product of $k$ finite atomless
+Borel measures on $G$, almost every tuple in $G^k$ gives
+both of the following conclusions.
+\begin{itemize}
+\item The $k$ states are algebraically independent over
+$\widehat B_H(\mathbf b)$.
+\item The $2k$ coordinates of the inverse prefix pairs are
+jointly algebraically independent over $K(\mathbf b)$.
+\end{itemize}
+For each fixed list, every uncountable Borel subset of $G$
+contains a Cantor set on which both conclusions hold for
+\emph{every} finite tuple of distinct levels. Its image under
+$q$ is also a Cantor set.
+
+All these conclusions hold simultaneously for any dates
+between the crossings at thresholds $hH\pm o_\U(H)$,
+followed by independent moves of $o_\U(H)$ steps within
+the window.
+
+\item \emph{Maximality.} Inside one component of $U$, any two
+distinct levels give dependent states and dependent pairs
+over the respective fields, even without parameters.
+More precisely, let $E\subseteq(h_0,\theta)$ be Borel.
+At the exact crossings take $k=2$ and the empty parameter
+list. If for every product of two finite atomless Borel
+measures on $E$ the two independence conclusions in part~2
+hold almost everywhere, then $E\setminus G$ is countable.
+If they hold almost everywhere for Lebesgue measure on $E^2$,
+then $E\setminus G$ is null.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Classes of times}
+Use the two equivalence relations given by $s(t)-s(u)\in B$
+and $s(t)-s(u)\in B'$, respectively. Write $B$-classes and
+$B'$-classes for the resulting sets. A change of time origin
+within the window preserves both relations by \eqref{eq:product},
+since the common slope belongs to $B^\times$.
+
+\begin{lemma}[Algebraic intercepts]\label{lem:timeclass}
+For any countable list of parameters, the intercepts algebraic
+over $\widehat B_H$ with this list adjoined occur in at most
+countably many $B'$-classes. Each $B'$-class is Borel and is
+a countable union of $B$-classes relatively closed in it.
+\end{lemma}
+\begin{proof}
+We give one diagonal argument for two issues that arise with
+arbitrary parameters. Dependence must be measurable in the
+times, and algebraic values of a single observation must be
+confined to countably many classes. The same argument will show
+that only countably many times give $x(t)$ algebraic over $K$
+with a fixed countable list adjoined.
+
+\paragraph{Diagonals.}
+Write $A={}^*\C$ and take a second ultrapower $D=A^{\mathbb N}/\U$.
+We regard $A$ as the constant subfield in $D$. Represent
+$z\in D$ by an array $(z_{ij})$ of complex numbers, with
+$i$ the outer index. A diagonal is $[z_{d(j),j}]\in A$.
+We say a property holds for typical $d$ if there is a countable
+family of requirements such that every $d$ meeting them has
+the property. Each requirement has the following form. For a
+set $P$ of pairs with
+\[
+       \{i:\{j:(i,j)\in P\}\in\U\}\in\U
+\]
+require $(d(j),j)\in P$ along $\U$. Any countable collection
+can be met. In column $j$ take a row meeting the longest initial
+segment of the first $j$ requirements that can be met together.
+For each fixed finite initial segment one row works along $\U$,
+so the lengths tend to infinity along $\U$. A countable
+conjunction of typical properties is typical, by taking the
+union of their requirements. In particular, typical diagonals
+respect changes of representatives, field
+operations and nonvanishing for any prescribed countable
+collection of elements and identities. They fix each prescribed
+element of $A$.
+
+For $F\subseteq A$ a subfield, let $D(F)$ consist of the
+elements of $D$ whose typical diagonals belong to $F$.
+This is a field. A finite list in $A$ linearly independent
+over $F$ stays independent over $D(F)$, since taking a typical
+diagonal of a nontrivial relation would contradict independence.
+The same holds for algebraic independence by applying this
+observation to monomials.
+
+Let $F_0$ be $K$ or $\widehat B_H$, and put
+\[
+ M=D(F_0)\cap (F_0^{\mathbb N}/\U),\qquad P=M(A)\subseteq D .
+\]
+If $z=[z_i]\in D(F_0)$ is algebraic over $P$, then
+$z_i$ is algebraic over $F_0$ along $\U$. Indeed, clear a
+common denominator in the polynomial over $P$ and expand the
+coefficients in finitely many elements of $A$ linearly
+independent over $F_0$, with multipliers in $M$. Such an
+expansion exists by taking a basis of the $F_0$-span of the
+finitely many constants that occur after clearing. These basis
+elements stay independent over $D(F_0)$. Hence each resulting
+polynomial over $M$ vanishes at $z$ and at least one is nonzero.
+Read this last equation at the outer indices, keeping a nonzero
+coefficient. This proves the assertion.
+
+\paragraph{Uniformity in the coefficients.}
+Let $F=F_0(\mathbf b)$, where the list is countable. Cover
+$F$ by countably many sets of coefficients, called formats,
+such that any sequence within a single format gives an element
+of $D(F)\cap P$. Begin with $K$ as one format. For $z_i\in L$
+with $\bar h(z_i)\to0$, a typical diagonal belongs to $K$ by
+requiring rational entries of height at most $H_j/r$ for
+each fixed positive integer $r$. This applies in particular to
+an arbitrary sequence in $K$. For $\widehat B_H$ also take
+one set of powers for each fixed prime, since any diagonal
+of such powers is again a power of that prime. Sequences in
+these generating sets give elements of $M$. Take each parameter
+as a singleton. Close the collection under the field operations
+on sets, allowing only nonzero denominators. This gives the
+required cover.
+
+Fix a monomial support and one format for each coefficient
+in a nontrivial relation over $F$. For $F_0=K$ use the slopes
+$x(t)$ as variables, and for $F_0=\widehat B_H$ use the
+intercepts $s(t)$. We may also subtract a fixed constant
+from the latter. If tuples of times satisfying such relations
+converge, the equations give a nontrivial relation in $D$
+with coefficients in $D(F)\cap P$, by retaining a nonzero
+coefficient position along $\U$. For $t_i\to t$ we have
+\[
+ \left[\frac{x(t_i)}{x(t)}\right]\in D(K)^\times,\qquad
+ [s(t_i)-s(t)]\in D(\widehat B_H).
+\]
+In fact the ratio and the intercept difference divided by
+$x(t)$ have normalized height $O(|t_i-t|)$ by
+\eqref{eq:product}, and $x(t)\in\widehat B_H^\times$.
+Thus the variables of the relation in $D$ differ from the
+limiting observations by invertible coordinatewise affine
+maps over $D(F)$. Independence at the limit over $F$ would
+persist over $D(F)$, a contradiction. Consequently the closure
+of each fixed set of failures lies in the dependence set.
+Taking the countable union of these closures shows that the
+dependence set is $F_\sigma$. In particular each $B'$-class
+is Borel, by testing $s(t)-s(t_*)$ over $\widehat B_H$
+and using Lemma~\ref{lem:unrestricted}.
+
+For a single observation the relation in $D$ shows that the
+displayed ratio or difference is algebraic over $P$, which
+contains the limiting observation. By the assertion about $M$,
+along $\U$ the individual ratios are algebraic over $K$ or the
+differences are algebraic over $\widehat B_H$, respectively.
+In the first case the ratios belong to $K$ and
+$w_2(x(t_i)/x(t))=(t_i-t)\log2$ gives $t_i=t$. In the second
+case $t_i$ is in the $B'$-class of $t$. Hence at every $t$
+all sufficiently near occurrences of the fixed relation format
+are in its class, using singleton classes for slopes. Otherwise
+take a sequence approaching $t$ outside its class. Compactness
+of $[0,T_0]$ gives only finitely many classes per format.
+This proves both countability assertions.
+
+\paragraph{Splitting a class by trace.}
+In one $B'$-class fix $t_*$ and put $r_t=s(t)-s(t_*)$,
+$E_t=B(r_t)$. For each $t$, all sufficiently close $u$ in
+the class satisfy $E_t\subseteq E_u$. Otherwise take
+$u_j\to t$ violating inclusion. Let $\pi_j$ be the trace
+from $E_{u_j}(r_t)$ to $E_{u_j}$ divided by the degree.
+The differences $r_t-\pi_j(r_t)$ are nonzero and take only
+finitely many values, since each trace average uses a subset
+of the fixed $B$-conjugates of $r_t$. Pass to one value
+$\delta\ne0$.
+
+Now $z_j=(r_t-r_{u_j})/x(t)$ belongs to $\mathcal O$, with
+$\bar h(z_j)\to0$. By Lemma~\ref{lem:unit} all conjugates are integral over $R_B$
+and have the same value at each place. Hence
+$\delta/x(t)=z_j-\pi_j(z_j)$ is integral over $R_B$ and
+belongs to $L$, so is in $\mathcal O$. At every standard
+place its value is at least $w_v(z_j)\to0$, since nonzero
+rational trace denominators have value zero. Thus $w_v(\delta/x(t))\ge0$ separately for every
+standard $v$. Integrality in $\OO$ then gives $\delta/x(t)\in K$,
+so $\delta\in B$. This forces $r_t\in E_{u_j}$, a contradiction.
+
+For clarity, the bound on $\bar h(z_j)$ comes from an
+intervening word of normalized length $|u_j-t|$. Its relative
+intercept, or the intercept of its inverse, has only powers
+of two and three in the denominator. This is also the
+integrality assertion used above.
+
+On the stratum $[E_t:B]=b$ the field $E_t$ is locally constant.
+Only countably many fields arise by second countability.
+For a fixed field, nearby members of this stratum have
+$(r_t-r_u)/x(t)\in B$ by the small-height assertion of
+Lemma~\ref{lem:algshort}. Thus there are only countably many
+$B$-classes there, again by second countability. To see relative
+closedness of one $B$-class, choose $t_*$ in it. At a limit
+$t$ inside the $B'$-class, $E_t$ is contained in each
+sufficiently near $E_u$ along the approaching class, hence
+in $B$. This proves the lemma.
+\end{proof}
+
+\subsection{A simultaneous length estimate}
+Assume throughout a subwindow that $\min p>0$, translating
+the left end to zero. Let $\mathcal I$ be a finite family of
+subintervals with disjoint interiors, each with endpoints in
+one $B$-class, possibly different classes for different
+intervals. Let $\mathcal J$ consist of the closed intervening
+pieces, including end pieces.
+
+\begin{proposition}\label{prop:shortpack}
+On this window one has
+\begin{equation}\label{eq:shortpack}
+  \log2\sum_{I\in\mathcal I}|I|+w_2(n_J)
+        \le p(0)+\sum_{[l,r]\in\mathcal J}
+                                  \left(p(r)-\min_{[l,r]}p\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+First consider nonzero $Y,Z\in\mathcal O$ related by
+\[
+            Z=Y+f+\sum_j G_j,\qquad
+               f\in R_B,\qquad G_j\in\mathcal O ,
+\]
+with $w_\infty(f),w_\infty(G_j)>w_\infty(Y)$. Omit zero
+errors. We claim
+\begin{equation}\label{eq:shorterr}
+              w_2(Z)-w_2(Y)\le\lambda(Y)+\sum_j\lambda(G_j).
+\end{equation}
+Expand $f$ by Lemma~\ref{lem:unit}, collecting terms modulo
+$K^\times$. Each nonzero term has $\lambda=0$ and has
+real-place value strictly larger than $w_\infty(Y)$ by
+Lemma~\ref{lem:monomials}. Call these terms and the nonzero
+$G_j$ the error columns.
+
+Take any basis $S$ of the span of the error columns from
+these columns. Their span is contained in
+$\{V:w_\infty(V)>w_\infty(Y)\}$, a $K$-subspace since the
+valuation is trivial on $K^\times$. In particular $Y$ is
+outside the span. Since $Z-Y$ belongs to it, $(Y,S)$ and
+$(Z,S)$ are bases of the same space. Use $(Z,S)$ at two and
+$(Y,S)$ elsewhere in \eqref{eq:integralbasis}. This gives
+\[
+       w_2(Z)-w_2(Y)\le \lambda(Y)+\sum_{V\in S}\lambda(V).
+\]
+It proves \eqref{eq:shorterr}. One can even minimize the
+right side over independent sublists of error columns whose
+span contains $Z-Y$, by the very same argument.
+
+Take $Y=n_0$, $Z=x_J n_J$ and consistent representatives of
+all cuts. Each piece $[l,r]$ contributes $x(l)s_{[l,r]}$
+to $Z-Y$ by \eqref{eq:product}. Here $s_{[l,r]}$ denotes the
+relative intercept. The selected pieces sum to an element
+$f\in R_B$. Take the remaining contributions as $G_j$.
+The ratio $x_{i+1}n_{i+1}/(x_i n_i)$ is one at an even
+input and $1+1/(3n_i)$ at an odd input. Thus
+\[
+     \log\frac{x_j n_j}{x_i n_i}
+       =\sum_{\substack{i\le t<j\\ n_t\ \mathrm{odd}}}
+                    \log\left(1+\frac1{3n_t}\right).
+\]
+If $n_i$ and $n_j$ are odd, this is precisely the energy
+$E_{u_j-u_i}(n_i)$ of the accelerated history in
+\cite[\S1, (2)]{OH}. Here the formula also applies to pieces cut
+at even states. Since the window has
+$O_\U(H)$ steps at positive scaled height, each nonzero
+contribution has strictly larger value at infinity than $Y$.
+
+More precisely with $m=\min_{[l,r]}p$ the same products give
+$w_\infty(s_{[l,r]})\ge m-p(l)$. Indeed their relative error
+is at most $O_\U(H)\exp(-mH+o_\U(H))$. Only three occurs in
+the denominator, with exponent at most the number of odd steps
+of the piece. That number times $\log3/H$ has limit
+$(r-l)\log2+p(r)-p(l)$ by the same ratio formula. Since
+$x(l)$ is a unit,
+\[
+       \lambda(x(l)s_{[l,r]})\le(r-l)\log2+p(r)-m
+\]
+for each nonzero error. Finally $w_2(Z)=T_0\log2+w_2(n_J)$
+and $w_2(Y)+\lambda(Y)\le p(0)$. Insert in
+\eqref{eq:shorterr} and cancel the lengths of the intervening
+pieces to obtain \eqref{eq:shortpack}.
+\end{proof}
+
+\subsection{Levels and times}
+\begin{proof}[Proof of Theorem~\ref{th:shortcross}]
+The crossing input is odd, with log height within $\log(3/2)$
+of the threshold. Hence $p(q(h))=h$ and
+\[
+       (q(d)-q(c))\log2\ge (d-c)/(\gamma-1)
+                  \qquad(h_0<c<d<\theta).
+\]
+In particular $q$ is strictly increasing. We can and do use
+$I(h)$ as the representative of $q(h)$ for every level $h$.
+On the entire time interval $[q(c),q(d)]$ the minimum of $p$ is $c$, by the
+last-crossing condition.
+
+\paragraph{The intervals that must be discarded.}
+Use coordinates relative to $I(c)$. At $c<h<d$ put
+$T_h=(q(h)-q(c))\log2$, $L_h=T_h+h-c$, and write
+\[
+          P=s_{cd}=P_h+Q_h,\qquad
+          P_h=s_{ch},\quad Q_h=x_{ch}s_{hd}.
+\]
+The bit gain identity at positive scaled height in the proof
+of Proposition~\ref{prop:shortpack} gives
+\[
+        (w_2,w_3,w_\infty)(x_{ch})=(T_h,-L_h,h-c).
+\]
+The denominator of $P_h$ divides the power of three contributed
+by the prefix. The real value of $s_{hd}$ is nonnegative
+in valuation, since the minimum on the intervening piece is
+$h$. Consequently
+\begin{equation}\label{eq:splitbounds}
+ w_3(P_h)\ge-L_h,\qquad
+ w_2(Q_h)\ge T_h,\qquad w_\infty(Q_h)\ge h-c .
+\end{equation}
+At primes other than two and three both pieces have nonnegative
+valuation.
+
+Suppose first $P=u+x_{cd}v$ for $u,v\in K$. Then
+$(P_h-u)/x_{ch}$ belongs to $\OO$. Its value at three is
+nonnegative by the prefix bound. Rewriting its numerator as
+$x_{cd}v-Q_h$ gives nonnegative values at two and at infinity.
+All other values are nonnegative as well, so this quotient
+is in $K$. In global coordinates this means that on the
+interval, including the two endpoints, one has
+\begin{equation}\label{eq:common}
+                 s(q(h))=C+x(q(h))k_h,\qquad k_h\in K
+\end{equation}
+with one common $C$. Indeed $C=s(q(c))+x(q(c))u$ works, with $k_c=-u$,
+$k_d=v$. The constant is unique on any open
+subinterval since two horizontal coordinates at distinct levels
+have different two-adic values. Constants agree on overlaps,
+so \eqref{eq:common} holds on each component of $U$.
+For $i=I(h)$ and $j=I(h')$ in that component this gives
+\[
+ s_i-s_j=k_hx_i-k_{h'}x_j,\qquad
+ x_i(n_i-k_h)=x_j(n_j-k_{h'})=n_0+C.
+\]
+The first identity is linear in the two pairs over $K$.
+The second gives a linear relation between the states over
+$B$, since the slopes are nonzero elements of $B$. In particular the whole component is in one
+$B$-class in time coordinates.
+
+Conversely, take the levels in one $B$-class outside $U$.
+Write $s_h=s(q(h))$, $x_h=x(q(h))$ in global coordinates,
+and expand $s_h$ minus a fixed reference intercept from the class
+in the monomial basis of $R_B$. These differences are integral
+because the denominators of the prefixes are powers of three.
+Use one lift for each monomial class throughout. Write $a_h(V)$
+for the coefficient of $V$, taking zero when absent. Set
+$\rho(V)=-w_3(V)$ and let $X_h$ be the class of $x_h$.
+
+If $u<v$ and $a_u(V)\ne a_v(V)$, the term occurs in
+$s_v-s_u=x_u s_{uv}$. Here $w_2(s_{uv})\ge0$,
+$w_3(s_{uv})\ge w_3(x_{uv})$ by the denominator bound, and
+$w_\infty(s_{uv})\ge0$ because the minimum is $u$.
+Consequently
+\[
+  w_3(V)\ge w_3(x_v),\quad w_2(V)\ge w_2(x_u),\quad
+  w_\infty(V)\ge w_\infty(x_u).
+\]
+Other finite places give nonnegative values. These are
+termwise inequalities by Lemma~\ref{lem:monomials}. The
+product formula now gives
+\begin{equation}\label{eq:termsupport}
+  \rho(X_u)\le\rho(V)\le\rho(X_v),\qquad
+  \rho(V)=\rho(X_u)\ \Longrightarrow\ V=X_u .
+\end{equation}
+Indeed equality on the left forces agreement at every place.
+Each of the other prime valuations is nonnegative on every
+term occurring in a difference, so if their sum is zero then
+each vanishes. Also $\rho(X_v)-\rho(X_u)$ equals
+$(q(v)-q(u))\log2+v-u>0$.
+
+Fix two of our levels $c<d$ and let $S$ be the finite support
+of $s_d-s_c$. Associate to each of our levels $h\in[c,d]$ the set
+\[
+       S_h=\{V\in S:\rho(V)\le \rho(X_h)\}.
+\]
+These sets are nested. We claim that among three of our levels
+$u<h<v$ in $[c,d]$ we must have $S_u\ne S_v$. Otherwise
+consider any term of $s_v-s_u$ apart from $X_u,X_v$.
+Its weight is strictly above $\rho(X_u)$ and at most
+$\rho(X_v)$. It cannot cancel against a term of $s_u-s_c$
+by the upper bound in \eqref{eq:termsupport}. Nor can it
+cancel against $s_d-s_v$, even in case of equality at the
+right cut, by the equality rule in \eqref{eq:termsupport}.
+It therefore lies in $S_v\setminus S_u$. With no such term
+we would have $s_v-s_u\in x_u K+x_v K$, putting $h$ in $U$.
+
+Thus at most $2(|S|+1)$ of these levels lie in $[c,d]$,
+where $|S|$ denotes cardinality here. This includes ties and
+the case of zero total intercept. Exhaust the class outside
+$U$ by taking its endpoints towards its infimum and supremum,
+including any attained extrema. The result is countable.
+The assertion is immediate for a class with at most one level.
+
+\paragraph{Counting the even steps.}
+On any $[a,b]\subset(h_0,\theta)$ take
+finitely many intervals $[c_i,d_i]$ with disjoint interiors,
+each pair of endpoints mapping into the same $B$-class.
+Apply \eqref{eq:shortpack} between $I(a)$ and $I(b)$ with the
+selected time intervals $[q(c_i),q(d_i)]$ after translation.
+Each intervening increase is just the difference of its
+endpoint levels, even across a jump of $q$. Consequently
+\begin{equation}\label{eq:shortmass}
+ \frac{\gamma}{\gamma-1}\sum_i(d_i-c_i)
+      \le\sum_i\big((q(d_i)-q(c_i))\log2+d_i-c_i\big)\le b .
+\end{equation}
+
+For intervals in $U\cap(a,b)$ the middle sum is exactly
+\begin{equation}\label{eq:evencost}
+     \frac{\gamma}{\gamma-1}\sum_i
+                       \big(d_i-c_i+(\log2)e(c_i,d_i)\big).
+\end{equation}
+Indeed the number of odd inputs divided by $H$ tends to
+$((q(d_i)-q(c_i))\log2+d_i-c_i)/\log3$.
+To exhaust $U\cap(a,b)$, first fix any admissible family
+in the definition of $\mathcal E(a,b)$. Cover arbitrarily
+much of the rest by finitely many closed subintervals in
+the gaps. The added even counts are nonnegative. Thus one
+can approach the full open length while preserving any
+chosen lower bound on the even count. Taking suprema and
+then limits at $h_0,\theta$ gives \eqref{eq:gain}. For fixed $a$, the
+nonnegative function $b\mapsto |G\cap(a,b)|-b/\gamma+a$
+has derivative $\mathbf1_G(b)-1/\gamma$ almost everywhere.
+At an interior zero where the derivative exists it must
+vanish. Thus its zero set is null. The stated necessary
+condition for equality follows from \eqref{eq:gain}.
+
+On Borel level sets put $\nu(E)=|q(E)|$ and
+$\mu(E)=|E|+\log2\,\nu(E)$. Indeed $q(E)$ is Borel since it
+consists of times $t$ with $p(t)\in E$ and $q(p(t))=t$.
+By injectivity $\nu$ is a finite nonatomic measure.
+On this range $p$ is Lipschitz with constant $\log(3/2)$
+by the crossing inequality. Hence
+\[
+           \frac{\gamma}{\gamma-1}|E|
+                \le\mu(E)\le\gamma\log2\,\nu(E).
+\]
+The $\mu$-measure of any closed interval in $U\cap(a,b)$
+is at most its summand in the middle of \eqref{eq:shortmass},
+as the time range lies between its two endpoint dates.
+Thus $\mu((a,b)\setminus G)\le b$ and
+$\mu(G\cap(a,b))\ge(\log2)\nu((a,b))-a$.
+The upper comparison gives \eqref{eq:crossrangemass}.
+At each continuity level, sandwiching by crossings at two
+nearby fixed levels shows that all dates allowed in the theorem
+have the same normalized limit. They therefore differ by
+$o_\U(H)$ steps and the changes of coordinates preceding the
+theorem apply.
+
+There is a useful refinement. Suppose $p$ has positive minimum
+$h_0$ and $n_0+c$ is a positive odd integer unit of $\mathcal O$
+for some $c\in R_B$ with $w_\infty(c)>w_\infty(n_0)$.
+In \eqref{eq:shorterr} start with $Y=n_0+c$ and replace $f$
+by $f-c$. More generally, for any such $c$ with $Y$ a
+positive integer, the term $p(0)$ in \eqref{eq:shortpack}
+can be replaced by
+\[
+    w_2(Y)+\lambda(Y)=p(0)-
+                  \sum_{\ell\text{ odd prime}} w_\ell(Y).
+\]
+This discounts every fixed odd prime factor at its actual
+normalized multiplicity. For an odd integer unit both
+$w_2(Y)$ and $\lambda(Y)$ vanish, so the initial term can be
+set to zero when starting at the original time zero.
+Pack the selected intervals from zero to the crossing of $b<\theta$, then take limits.
+The minimum on the first intervening piece is at least $h_0$,
+and the other increases telescope as before. The right side of
+\eqref{eq:shortmass} is now $b-h_0$. Keeping the even term gives
+\begin{equation}\label{eq:shortodd}
+            |G\cap(h_0,b)|\ge (b-h_0)/\gamma+(\log2)\mathcal E(h_0,b) .
+\end{equation}
+The upper comparison also gives
+$|q(G\cap(h_0,b))|\ge |q((h_0,b))|/\gamma$.
+This uses the same set $G$. Again the lower bound
+$(b-h_0)/\gamma$ for level measure is strict for almost
+every $b$, by the same derivative argument.
+
+\paragraph{Independence and maximality.}
+For a fixed countable list of parameters, include also $n_0$.
+By the countability just proved and Lemma~\ref{lem:timeclass},
+only countably many levels of $G$ give an intercept algebraic
+over $\widehat B_H(\mathbf b,n_0)$. Thus for any finite atomless
+Borel measure on $G$ almost every level gives a transcendental
+intercept over that field.
+Choose successively, adjoining
+the previously chosen intercepts. Fubini's theorem gives
+independence for almost every tuple. More explicitly, after fixing an independent prefix,
+dependence of the next observation is algebraicity over the
+field enlarged by that prefix. Its section is countable, hence
+null for the next marginal. The exceptional sets
+in time coordinates are countable unions of closed sets by the
+diagonal argument in the lemma, and we pull them back by the
+Borel map $q$.
+
+By the proof of Lemma~\ref{lem:timeclass} the slope $x(t)$
+is algebraic over $K$ with any fixed countable list adjoined
+at only countably many times.
+Since $q$ is injective, the same measurable induction gives
+independence of the slopes almost everywhere. Put
+$R=K(\mathbf b)$ and $S=\widehat B_H(\mathbf b,n_0)$.
+The $x(t)$ lie in $S$. On the intersection of the two
+full-measure sets we have independent $x_i$ over $R$ and
+independent $s_i$ over $S$. This gives joint independence over
+$R$ by first regarding a putative relation as a polynomial in
+the $s_i$. Moreover, for \emph{all} $a_i\in R^\times$ and
+$b_i\in R$ the same argument applies to
+\[
+       X_i=x_i a_i,\qquad Y_i=s_i+x_i b_i .
+\]
+The states $(Y_i+n_0)/X_i$ are independent over $S$ by an
+invertible affine substitution in each $Y_i$. In particular
+this proves the asserted conclusion for the smaller state
+field $\widehat B_H(\mathbf b)$. All word changes allowed
+above are included in these simultaneous substitutions.
+
+An uncountable Borel subset of the line carries a diffuse
+probability, for instance by a Borel isomorphism with
+$[0,1]$ \cite{Kec}. On the given uncountable Borel subset of $G$ take
+such a probability and restrict it to a compact subset of
+positive measure. There $q$ is a homeomorphism onto its
+image. On the support of the restricted measure every closed
+exceptional set pulled back to a finite power has empty
+interior, since it has product measure zero.
+
+We adapt the construction in \cite[Theorem~1]{My}.
+Enumerate the closed exceptional sets of all arities together.
+Form a binary tree of nested compact sets of positive measure
+with disjoint siblings and diameters tending to zero. At a
+stage choose two points in each parent, in the support of
+the measure restricted to that parent. Almost every such
+choice gives distinct points and avoids the first finitely
+many exceptional sets on every ordered tuple of distinct
+chosen points, by absolute continuity of the restricted
+products. Small disjoint closed balls about these points,
+intersected with their parents, retain positive measure and
+preserve all these avoidances by closedness. Increase the
+number of conditions at each stage. Distinct infinite paths
+separate at finite depth, so the limiting Cantor set has all
+the required properties.
+
+Finally any Borel set containing uncountably many points of
+$U$ contains uncountably many in a single component, hence
+supports there an atomless probability on dependent pairs.
+For a subset meeting $U$ in positive measure, ordinary
+Lebesgue measure suffices. This proves both maximality claims.
+\end{proof}
+
+\begin{corollary}[Independent times]\label{cor:shorttime}
+With $H=J$ and $\epsilon>0$, suppose
+\[
+     H_0\le(1-\epsilon)J,\qquad H_J\ge(\gamma-1)\epsilon J .
+\]
+There is a Borel subset of $(0,1)$ of measure at least
+$\epsilon/\gamma$ on which almost every finite tuple
+in time coordinates (for Lebesgue measure) has both independence
+properties with any fixed countable list adjoined. The Borel
+set is independent of the list. For each such list one may
+select a single Cantor set for all finite tuples of distinct times.
+\end{corollary}
+\begin{proof}
+Discard all $B$-classes of positive time measure. They are
+Borel by Lemma~\ref{lem:timeclass} and countable in number.
+Every $B'$-class has null intersection with the remainder, so
+the preceding Fubini and Cantor arguments apply with the
+identity map, using the support of Lebesgue measure restricted
+to a positive-measure compact subset of the remainder.
+
+On any subwindow of normalized length $T$ with positive minimum
+one can estimate the discarded measure by \eqref{eq:shortpack}.
+Take finitely many discarded classes, approximate each from
+inside by a compact set and use a finite mesh finer than the
+separation of these disjoint compact sets. In each closed cell
+join the extreme points of the set meeting it, if any. These
+intervals have disjoint interiors and cover the compact sets.
+Pass to the supremum over the compact approximations and
+the finite lists. For selected intervals of total length
+$L_0$ we have
+\[
+                L_0\log2\le p_{\rm start}+(T-L_0)\log(3/2).
+\]
+Consequently the remaining measure there is at least
+$(T\log2-p_{\rm start})/\log3$. Globally discarded classes
+of null intersection with this subwindow remove no additional
+measure. Taking $T=1$ proves the result for positive minimum.
+For minimum zero take the suffix from the last crossing of a
+small positive log level $a$ to the endpoint. It has initial
+rate $a$ and length at least $(p(1)-a)/\log(3/2)$. Letting
+$a\downarrow0$ gives at least $p(1)/((\gamma-1)\log3)$,
+which is at least $\epsilon/\gamma$ by the endpoint hypothesis.
+\end{proof}
+
+The positive slack matters for the Cantor conclusion.
+For $n_0=2^J-1$ all $J$ inputs are odd, so
+$n_i+1=2^{J-i}3^i$ and $s_i+x_i=1$. With $\epsilon=0$ the
+endpoint conditions hold but even a single time fails both
+independence tests.
+
+\begin{proof}[Proof of Theorem~\ref{th:shortfinite}]
+Take a counterexample sequence to one part with $N\to\infty$
+and $\beta\to0$. Use scale $H=N$ and include the common
+parameters as a fixed tuple in the ultrapower. For the general bound in part 1 a
+failure requires $b/\gamma-a>\tau N$, while $b-a\le(\gamma-1)N$.
+Thus $a<N$, $b<\gamma N$ and $H(n_0)\le a+N<2N$. Put
+$\alpha=\lim_\U a/N$ and $\delta=\lim_\U b/N$. Apply
+Theorem~\ref{th:shortcross} on
+$(\alpha\log2,\delta\log2)$ and divide the levels by $\log2$
+to use bit units. The rescaled surviving set has measure at least
+$R=\delta/\gamma-\alpha$. At each of its points $h$ the function
+$u\mapsto q(u\log2)$ is continuous. Thus if $m/N$ tends to $h$,
+then $J_m/N$ tends to $q(h\log2)$ by sandwiching. The whole interval
+$[m-\beta N,m+\beta N]$ stays inside $(a,b)$ along $\U$,
+and both extreme dates have this same normalized limit.
+For the refinement with odd $m_0$, including the indicated
+sums of prime-power products,
+the initial bound $H(n_0)=O(N)$ is given, the minimum is at
+least $(\Lg m_0-1)N-O(1)$, and failure requires
+$b-a>\gamma\tau N$. Use \eqref{eq:shortodd} with
+$c=m_0^N-n_0\in R_B$ and $R=(\delta-\alpha)/\gamma$.
+Indeed each summand of $c$ is a bounded product up to sign,
+and the relative error gives the strict real-place inequality.
+For part 2 simply use
+Corollary~\ref{cor:shorttime}, with $R=\epsilon/\gamma$.
+For the odd-power variant of part 2 take the same $c$ as
+above. The minimum is positive on the normalized scale, and
+the argument for \eqref{eq:shortodd} sets $p_{\rm start}=0$
+in the proof of Corollary~\ref{cor:shorttime} on the full
+window. This gives $R=1/\gamma$ regardless of the final
+height.
+
+In either case $R\ge\tau$. Almost every tuple in the $k$-th
+power of the set has distinct normalized times and satisfies
+both independence conclusions. Around each such tuple there
+is a fixed open box in which all normalized grid tuples are
+robust along $\U$. The grids are $m/N$ and $i/N$, respectively.
+Otherwise take failing grid tuples converging to the prescribed
+tuple by a diagonal choice. Even after the allowed moves the
+indices differ from its representatives by $o_\U(N)$.
+Both independence assertions therefore persist. But fixing
+the test type, monomial pattern and a nonzero collected
+coefficient position along $\U$ yields a nonzero relation.
+The rational coefficients belong to $K$ and the prime products
+to $\widehat B_H$, giving a contradiction.
+
+Cover a compact subset of such tuples of measure greater than
+$(R-\tau/2)^k$ by finitely many of these boxes with closures
+inside the limiting open domain. For an interval of length $l$ the grid count is $Nl+O(1)$.
+Taking products and inclusion--exclusion for the finite union
+gives its volume after division by $N^k$ and passage to the
+limit. The finite intersection of the corresponding sets in
+$\U$ still belongs to $\U$. Along $\U$ these grid tuples are admissible
+and robust, contradicting the proposed upper count with
+normalized limit $(R-\tau)^k$.
+\end{proof}
+
+\section{Applications to integer trajectories}\label{sec:applications}
+
+\subsection{A separated value at specified dates}
+The length estimate has no hypothesis on the arithmetic form
+of the start. With a special start there is also information
+at dates specified in advance. In the next proposition $N$ is
+the exponent in the starting value. The allowed dates can extend
+beyond the first $N$ steps.
+
+\begin{proposition}\label{prop:shortpower}
+Fix $k,d,M,\mathcal P$, positive $\delta,\rho,\epsilon$ and
+an odd integer $m>1$. There exist $\eta>0$ and $N_0$ such
+that the following holds for every $N\ge N_0$. Suppose
+\[
+       |n_0-m^N|\le m^{(1-\rho)N},\qquad
+          \delta N\le i_j\le(\Lg m-\delta)N\quad(1\le j\le k).
+\]
+Let $P\in\Q[\mathbf Y]$ be nonconstant of degree at most $d$.
+Assume for distinct nonconstant monomials in its support that
+\[
+                  |(\alpha-\alpha')\cdot\mathbf i|\ge\delta N .
+\]
+If all coefficients of $P$ have height at most $\eta N$, then
+\[
+ \left|P(\mathbf n)-b\right|
+ \ \ge\ e^{-\epsilon N}\max\left\{|b|,\
+        \max_{\alpha\in\operatorname{supp}P}\mathbf n^\alpha\right\},
+               \qquad \mathbf n=(n_{i_1},\ldots,n_{i_k}),
+\]
+for every integer $b$ satisfying a nonzero one-state test
+\eqref{eq:test} without parameters, with bounds $d,M,\mathcal P$
+and rational coefficient heights at most $\eta N$.
+\end{proposition}
+\begin{proof}
+On a counterexample sequence with $\eta\to0$ take $H=N$.
+The support can be fixed and $P$ now has coefficients in $K$.
+All intervening states have log height bounded below by a
+positive multiple of $N$ since a step loses at most one bit.
+Write $U_j=m^N/x_{i_j}$. The ratio argument in
+Proposition~\ref{prop:shortpack} gives
+\[
+      w_\infty(n_{i_j}-U_j)>w_\infty(U_j)=w_\infty(n_{i_j})<0 .
+\]
+Let $l$ be the smallest real-place value of the monomials.
+It is negative. Put $T=P(\mathbf U)-P(\mathbf0)$. Each
+nonconstant monomial changes by a term of value strictly
+greater than its own when $\mathbf n$ is replaced by
+$\mathbf U$. Thus $w_\infty(P(\mathbf n)-T)>l$.
+The terms of $T$ have strictly negative and pairwise distinct
+two-adic values by the separation assumption and oddness of
+$m$. In particular they lie in distinct classes modulo
+$K^\times$.
+
+Write $M_0$ for the largest observed monomial in absolute
+value, so $\log M_0/H\to_\U-l$. The failed estimate implies
+$|b|\le 2(|P(\mathbf n)|+M_0)$ for large $N$ by absorbing
+$e^{-\epsilon N}|b|$. Hence $b$ is of height $O_\U(N)$ and
+$w_\infty(b-P(\mathbf n))>l$. Hence $w_\infty(b-T)>l$.
+The test on $b$ places it in $B'$ by
+Lemma~\ref{lem:unrestricted}. In a finite extension $E/B$
+containing $b$ take the trace divided by $[E:B]$, obtaining
+$b_0\in B$. Apply Lemma~\ref{lem:unit} to $b$ and
+$b-T$. Integrality and the valuation bounds pass to normalized
+traces, giving
+$b_0\in R_B$, $w_2(b_0)\ge0$ and $w_\infty(b_0-T)>l$.
+
+Write $b_0$ as a finite sum of bounded products with
+coefficients in $K$, by the same lemma.
+In this sum for $b_0$ collect products modulo $K^\times$.
+Take a term of $T$ of real-place value $l$. It must occur
+in $b_0$ with the same coefficient by the minimum rule at
+infinity. Its negative two-adic value contradicts $w_2(b_0)\ge0$
+by the minimum rule at two.
+\end{proof}
+
+In particular the case $k=1$ applies to the untruncated
+state at every date in the indicated range, without a running
+minimum condition. For larger $k$ the date separation is
+needed only among the monomials being compared. This
+conclusion concerns polynomials over small rationals. It gives
+no joint independence over $\widehat B_H$ at arbitrary dates.
+
+\subsection{Changing the scale from one observation to the next}
+The next assertion needs no lower bound on the final state.
+
+\begin{theorem}[Sampling on the scale of the observations]\label{th:shortcycles}
+Fix $k,d,M,s,\mathcal P$ as in Section~\ref{sec:first}.
+Suppose $N\to\infty$ through windows of distinct inputs with
+$H_0=o(N)$. In each window choose any set $D$ of input dates
+satisfying
+\[
+    R=\{0\le i<N:n_i,n_{i+1}\text{ both odd}\}
+               \ \subseteq\ D\ \subseteq\ \{0,\ldots,N-1\}.
+\]
+Use the two tests of Section~\ref{sec:first}, with coefficient
+height at most $\beta\min_j H_{i_j}$ and independent moves of
+each $i_j$ by at most $\beta H_{i_j}$ steps. The original
+dates belong to $D$. Moved dates may leave $D$ but must
+remain in $[0,N)$.
+For any nonnegative $\beta$ tending to zero, the lower limit
+of the fraction of robust tuples in $D^k$ is at least
+$\gamma^{-k}$, uniformly in the common parameters.
+
+In particular we may sample all inputs, just the odd inputs,
+or only $R$. The result applies to any sequence of primitive
+positive cycles of increasing length read from a minimum.
+\end{theorem}
+\begin{proof}
+Put $a_i=(\gamma-1)\mathbf 1_R(i)$, $\sigma_i=1+a_i$.
+We first bound the weight of positions detected by a test
+in just one observation. A slightly enlarged test makes
+this reduction work even when the other observations move
+on different scales.
+
+Record a position by $(n,x,s)$, its state and its inverse
+prefix. A change of cost at most $l$ takes the form
+\[
+             (n,x,s)\longmapsto
+             ((n+v)/u,xu,s+xv),\qquad
+   u\in\Q^\times,\quad v\in\Q,\quad
+   \max(\htp(u),\htp(v))\le l .
+\]
+In this auxiliary test both the original and the transformed
+triples belong to $\Z_{\ge0}\times\Q^2$. Moving $j$ steps in
+either direction costs $O(j)$ by \eqref{eq:product}. Fix a
+sufficiently large absolute constant $A$ and put
+$l_i=A(1+\beta H_i)$. Fix a common list of bounded size for
+the entire window. In the enlarged test all parameter factors
+in \eqref{eq:test} must come from this list, with repetitions
+allowed and the same total degree bound $d$. In either type
+of $k$-position test, with coefficient heights at most $l_i$,
+leave one observation free. Fill each other scalar coordinate
+with a member of the list or a coordinate obtained by a change
+of cost at most $l_i$ from a triple of members of the list.
+Require the resulting
+polynomial in the free observation to be nonzero.
+Put $i\in B_1$ if such a polynomial vanishes after a change
+of cost at most $l_i$ at $i$. This definition is monotone
+under enlargement of the list. We claim, uniformly for
+every fixed bound on its size, that
+\begin{equation}\label{eq:shortweight}
+             \sum_{i\in B_1}\sigma_i
+                       \le H_0+\sum_{i<N}a_i+o(N).
+\end{equation}
+
+\paragraph{One block.}
+Fix $C>1$ and $\xi>0$. In a block with starting height $h$,
+length $J\le Ch$ and all heights including the output in
+$[h/C,Ch]$, we claim
+\[
+            \sum_{B_1\text{ in block}}\sigma_i
+                          \le h+\sum_{\rm block}a_i+\xi h
+\]
+for all sufficiently large $h$ and sufficiently small $\beta$.
+On a counterexample sequence with $h\to\infty$ and $\beta\to0$
+use scale $H=h$ and local normalized time $t$. Let $\nu$ be
+the limiting measure of the masses $a_i/h$ at these times.
+Indeed the ultralimit of the cumulative sums is Lipschitz,
+so $0\le\nu\le(\gamma-1)\,dt$. On $[l,r]$ one has
+\[
+       p(r)-\min_{[l,r]}p\le \log2\,\nu([l,r]).
+\]
+Pair each odd input followed by an even one with its successor.
+Their combined effect is $(3n+1)/4\le n$. From a minimum to
+the right end only marked steps and possibly the last step
+can contribute to a gain.
+
+Write $E$ for the union of the $B$-classes of positive time
+measure in this block. Using the last display in
+\eqref{eq:shortpack} and approximating by compact sets for
+$dt+\nu$ as before yields
+\[
+                 |E|+\nu(E)\le 1+\nu([0,T_0]).
+\]
+The set of ultralimits of normalized positions from $B_1$
+in this block is compact by diagonal selection. More precisely,
+for each point of a convergent sequence take approximating
+positions within $1/l$ for its $l$-th member along $\U$,
+then choose the largest available $l\le j$ in column $j$.
+Except for a null set these limits lie in $E$, by
+Lemma~\ref{lem:timeclass} and the singleton argument for
+Theorem~\ref{th:shortcross}. To see this, adjoin the common
+list, the state at the block start and both preceding prefix
+coordinates. In this block $l_i=o_\U(h)$, so every rational
+used in a change belongs to $K$. The fixed coordinates of
+the test belong to the enlarged coefficient field, and the
+free observation is obtained from the local one by invertible
+affine transformations over that field. One collected
+coefficient stays nonzero along $\U$, by the finite degree
+and number of slots. Thus a failure gives a genuine relation
+over the appropriate enlarged field. The bad times lie in
+countably many classes, of which the null ones cost nothing.
+Every finite open interval cover
+of the compact set covers the normalized bad positions along
+$\U$, since otherwise a missed position has a limit outside
+the cover. By regularity and absence of atoms their limiting
+weight divided by $h$ is at most $|E|+\nu(E)$. This contradicts
+the fixed slack. If $T_0=0$ the claim is immediate.
+
+\paragraph{Subdivision.}
+Use the clock $t_i=\sum_{j<i}1/H_j$. Starting at zero,
+take consecutive strips $[b,j)$, each stopping at the first
+$j$ with $t_j-t_b\ge L_0$, until the remaining length is
+less than $L_0$. Here $L_0>2$ is fixed. In each full strip
+cut at a position of least height. The cut costs at most
+$(j-b)/L_0$ since $\sum_{b\le i<j}1/H_i\ge L_0$.
+The interior cuts thus cost at most $N/L_0$ in total.
+Include $0,N$ as boundaries. Each block between cuts has
+clock length at most $L=2(L_0+1)$. Since
+$|\log H_{i+1}-\log H_i|\le2/H_i$, all its heights are
+within a factor $\exp(2L)$ of the starting height $h$,
+and it has at most $L\exp(2L)h$ steps. Use this last
+multiplier for $C$. Blocks starting below the threshold have
+bounded heights throughout, so together they contribute only
+$O_{L_0,\xi}(1)$ positions by distinctness. Sum the block
+bounds and let first $N$ and then $L_0$ tend to infinity
+with $\xi$ fixed. Since $H_0=o(N)$ this proves
+\eqref{eq:shortweight}.
+
+\paragraph{Tuples.}
+Fix $\eta>0$. If some list of at most $s+d+1+3k$ parameters
+detects more than $\eta N$ remaining positions in the sense
+of $B_1$, discard all it detects. Repeat until no such list
+exists. There are at most $\lceil1/\eta\rceil$ rounds.
+Concatenate the lists and use \eqref{eq:shortweight} once.
+This bounds the entire discarded weight by
+$(\gamma-1)|R|+o(N)$. Write $S$ for the remaining set.
+It is common to all parameters and all admissible samples $D$.
+For any allowed $D$ the weight of $D$
+before deletion is $|D|+(\gamma-1)|R|$. The remaining
+weight in $D$ is at least $|D|-o(N)$, so
+$|D\cap S|\ge |D|/\gamma-o(N)$.
+
+For a given common list suppose a test vanishes after
+allowed moves from a tuple in $S^k$. After specialization
+at the list it takes a nonzero value somewhere on the grid
+$\{0,\ldots,d\}$ in each scalar coordinate, by the univariate
+root bound applied successively. Starting there, substitute
+the moved observations one at a time in order of increasing
+original height, breaking ties by position. For pairs replace
+both coordinates together. At the first zero the polynomial
+in the current observation was nonzero just before substitution.
+If its original position was $i$, all earlier changes cost at
+most $l_i$ and the coefficient budget is at most $l_i$.
+Hence $i$ is detected by the original list augmented with
+$0,\ldots,d$ and the three original coordinates at every
+\emph{other} position.
+
+Fix the slot of this first zero and all other positions.
+The enlarged list is fixed, even though the order and the
+moves may vary. By construction there are at most $\eta N$
+choices for the remaining position. This excludes at most
+$k\eta N^k$ tuples. We also exclude tuples with two positions
+within $2\beta\max_i H_i$ of one another, at a cost of
+$O_k((1+\beta\max_i H_i)N^{k-1})=o(N^k)$ since
+$\max_i H_i=O(N)$. The remaining positions stay distinct
+under all allowed moves.
+
+If $Q$ counts odd inputs, distinctness gives
+$H_N=H_0+\gamma Q-N+O(\log(2N))$ by summing the $O(1/n_i)$
+errors at even steps. Thus $|R|\ge2Q-N-1\ge(2/\gamma-1)N-o(N)$.
+Now let $\eta\downarrow0$ to obtain the fraction claimed.
+
+Finally on primitive cycles the minimum has $H_0=o(N)$.
+Otherwise along a subsequence with $H_0\ge cN$, $c>0$,
+the step ratios give $2^N/3^Q=1+O(N2^{-cN})$. This contradicts
+Lemma~\ref{lem:monomials} at scale $N$ applied to $1,2^N/3^Q$,
+whose two-adic values differ.
+\end{proof}
+
+For instance, fix $d,M,s,\mathcal P$ and $\epsilon>0$. On
+every sufficiently long primitive positive cycle, no list of
+$s$ common parameters describes a fraction $1-1/\gamma+\epsilon$
+or more of the odd states by single-state tests with
+$c_\nu=\pm1$. If there are infinitely many such cycles their
+periods are unbounded. Indeed, each word of length $N$ with
+$Q$ odd inputs gives an affine map of slope $3^Q/2^N\ne1$,
+hence at most one fixed point. Conversely, finitely many cycles
+can be covered by linear equations by including all their states
+among the parameters. This criterion leaves finiteness open.
+
+\begin{corollary}[All last crossing dates]\label{cor:shortrecords}
+In an arbitrary window let $D=\{i<N:H_i<\min_{i<j\le N}H_j\}$.
+With the allowances of Theorem~\ref{th:shortcycles}, for fixed
+test data and any $\tau>0$, some $\beta>0$ works in all
+sufficiently long windows so that the number of robust ordered
+tuples in $D^k$ is at least
+\[
+        \gamma^{-k}\big(|D|-\min_{0\le i\le N}H_i-\tau N\big)_+^k .
+\]
+The original set $D$ consists precisely of the dates which
+occur as last crossings of some real bit level below $H_N$,
+before any moves. No distinctness of the entire window is
+assumed. One may enlarge $D$ by input dates $0\le i<N$ with
+$H_i-\min_{i\le j\le N}H_j\le\beta H_i$, provided the states
+on the enlarged set are distinct, and use its new size in
+the bound.
+\end{corollary}
+\begin{proof}
+Put $m_i=\min_{i\le j\le N}H_j$. The levels selecting $i$
+form $[H_i,m_{i+1})$ for the original dates in $D$.
+Allow the enlargement from now on. On $D$ use weights
+$b_i=1+m_{i+1}-m_i\le\gamma$. They sum to $|D|+H_N-m_0$
+since $m$ increases only on $D$. We claim that in the
+one-position estimate the failing weight on $D$ is at most
+$H_N+o(N)$ as both the test allowance and the relative
+tolerance defining the enlargement tend to zero. They can
+tend to zero at different rates.
+
+It suffices to consider $D\ne\varnothing$ and $m_0\le N$.
+Start at $\min D$, of height at most $m_0/(1-\beta)$,
+since no strict increase of the suffix minimum has been
+skipped. In a block of the preceding
+proof with initial and final heights $h,h'$ and block minimum
+$m$, replace the block estimate there by
+$h+h'-m+\xi h$. Indeed let $\nu$ be the limiting measure of
+$b_i/h$ on $D$ in the block. At two limits $l<r$ of such dates,
+\[
+             \nu([l,r])\le r-l+(p(r)-p(l))/\log2
+\]
+by telescoping, since $H_i-m_i\le\beta H_i=o(h)$ on $D$
+in the block as $\beta\to0$.
+The measure has no atoms since the weights are bounded.
+Inside the compact set of limits of failing dates the endpoints
+of selected intervals have limiting heights no greater
+than any subsequent height by the same estimate.
+More explicitly, the compact set of limits of failures lies,
+up to a Lebesgue null set, in the union of the positive-measure
+classes, as in the one-block argument. Since $\nu\le\gamma\,dt$,
+approximate its intersections with finitely many such classes
+from inside by compact sets for $\nu$. Join extreme points in
+each sufficiently fine mesh cell, so both endpoints are limits
+of failures in one class. After the first selected interval
+every intervening minimum is therefore the left height. The first intervening minimum is
+at least the block minimum. Apply \eqref{eq:shortpack}, adding
+the selected height increases to both sides. The preceding
+compact approximation bounds the limiting failing weight by
+$(p(0)+p(T_0)-\min p)/\log2$, as claimed.
+
+In the sum the very first $h-m$ is at most
+$\beta m_0/(1-\beta)=o(N)$.
+Each interior cut costs at most twice its height, and the
+bounded-height blocks contain just $O(1)$ members of $D$,
+since these states are distinct. The same strip subdivision,
+letting $L_0$ grow and $\xi$ decrease, now proves
+the claim. Repeat the concatenation and substitution
+argument on $D$, using the original word maps for moves
+anywhere inside the window. The remaining positions have
+weight at least $|D|-m_0-o(N)$, each of weight at most $\gamma$.
+Letting $\eta$ decrease gives the result, by contradiction
+along any failing sequence with $\beta\to0$.
+\end{proof}
+
+\paragraph{A fixed starting value.}
+There is a distinction between finding a level and passing a
+test there. For a fixed positive integer $n_0$ let $c_N$ indicate that the
+\emph{open} interval $(\min_{0\le i\le N}H_i,H_N)$ contains
+an integer. Then the orbit reaches $1$ if and only if
+\[
+         \liminf_{L\to\infty}\frac1L\sum_{N=1}^L c_N
+                      \le \frac17 .
+\]
+Indeed after reaching $1$ the indicator vanishes. Otherwise
+each odd input is at least $3$. With $Q$ odd inputs before
+$L$ we have $2^L\le 2^L n_L\le n_0(10/3)^Q$.
+Among these $L$ inputs at least $2Q-L-1$ adjacent pairs are
+both odd, since the even inputs separate at most $L-Q+1$
+runs. Each pair gains $2(\gamma-1)>1$ bits and gives a
+different endpoint with indicator one. The lower frequency
+is thus at least $2/\Lg(10/3)-1>1/7$, using $(10/3)^4<2^7$.
+This criterion says nothing about the complexity of an equation
+at the selected date.
+
+\subsection{Simultaneous bounds for three clocks}
+Write $Q$ for the number of odd inputs, $g=\gamma-1$.
+For the ordinary map $n\mapsto 3n+1$ on odd inputs and
+$n\mapsto n/2$ on even inputs, insert $3n_i+1$ just after
+each odd $n_i$. This gives $N+Q$ inputs. At an inserted input
+use the inverse prefix $(x_i/3,s_i+x_i/3)$.
+Apply the tests and height allowances of
+Theorem~\ref{th:shortcycles} in this longer window, with
+moves counted in ordinary steps. For odd sampling we continue
+to count moves in shortcut steps.
+
+\begin{corollary}\label{cor:clocks}
+Under the hypotheses of Theorem~\ref{th:shortcycles}, fix
+the test data and write $f_{\rm all}, f_{\rm odd}, f_{\rm ord}$
+for the infima over common parameters of the robust fractions
+on the shortcut, odd and ordinary inputs, respectively. Then
+\begin{align}
+ N f_{\rm all}^{1/k}+g Q f_{\rm odd}^{1/k}&\ge N-o(N),
+                                                     \label{eq:trade}\\
+ \max(f_{\rm all},f_{\rm odd})^{1/k}
+                  &\ge \frac{N}{N+gQ}-o(1),\notag\\
+ f_{\rm ord}^{1/k}&\ge 1-\frac{2gQ}{\gamma(N+Q)}-o(1).
+                                                     \label{eq:ord}
+\end{align}
+If $H_N=o(N)$, the last two lower bounds tend to
+$\gamma/(2\gamma-1)=0.73042\ldots$ and
+$1-2g/(\gamma(\gamma+1))=0.71444\ldots$, respectively.
+\end{corollary}
+\begin{proof}
+Use the same remaining set $S$ in all counts. We may take
+$\eta\to0$ sufficiently slowly in its construction, since the
+weight bound holds for each fixed $\eta$ and the number of
+excluded tuples divided by $N^k$ is $O_k(\eta)+o(1)$.
+Write $b,a,r$ for the total, odd and $R$ counts
+discarded. Since $a-r\le Q-|R|$,
+\[
+           b+gr\le g|R|+o(N),\qquad b+ga\le gQ+o(N).
+\]
+Thus $f_{\rm all}^{1/k}\ge1-b/N-o(1)$ and
+$f_{\rm odd}^{1/k}\ge1-a/Q-o(1)$ give \eqref{eq:trade}
+and the maximum bound.
+
+Keep the inserted inputs attached to $S$ as well.
+Inserted heights differ by $O(1)$ from those of the projected
+inputs. Moving from an attachment to a requested observation
+uses an invertible word map of length $O(1+\beta H_i)$ from
+the projected position. Choose $A$ large enough from the
+start to cover both its cost and the required coefficient
+height. Order by projected height in the grid substitution.
+Each projected position has at most two lifts. Thus after
+fixing the other slots there are at most $2\eta N$ choices
+for the slot where a test first vanishes. Tuples with repeated
+projections cost $O_k(N^{k-1})$, and pairs within twice the
+maximum move in ordinary time again cost $o(N^k)$ tuples.
+Now $a\le b$ and $g<1$ give
+\[
+                 \gamma(b+a)\le2(b+ga)\le 2gQ+o(N).
+\]
+This proves \eqref{eq:ord}. The final assertion follows
+from $Q/N\to1/\gamma$ by the height identity above.
+\end{proof}
+
+\section{Optimal counts and improved proportions}\label{sec:examples}
+
+\subsection{Recovering the measure from finite counts}
+Consider a sequence of windows as in Theorem~\ref{th:shortfinite}(1),
+with $H_0=O(N)$ and $N\to\infty$. Use scale $H=N$. Write
+\[
+ \alpha=\lim_\U a/N,\quad \delta=\lim_\U b/N,\quad
+ A=(\alpha\log2,\delta\log2),\quad
+ w=\frac{|A|}{\log2},\quad g=\frac{|A\cap G|}{\log2}.
+\]
+Assume $\alpha<\delta$. Here $w$ and $g$ measure widths in
+bits per step. The number of integer levels divided by $N$
+tends to $w$ along $\U$.
+
+Fix $d,M,\mathcal P$. We use three conventions for counting
+ordered $k$-tuples of integer levels in $(a,b)$.
+\begin{enumerate}
+\item Use both tests with the margins, bracketing and moves
+of Theorem~\ref{th:shortfinite}(1), requiring distinct dates
+throughout.
+\item Keep all these requirements but use only the state tests.
+\item Use only state tests at the exact crossings, with no
+margins or moves. Require distinct levels and dates.
+\end{enumerate}
+In each case the coefficient height bound is $\beta N$.
+For any one convention let $C_{N,k}(\mathbf b,\beta)$ be the
+count for the given window. Define
+\[
+ F_{k,s}(\beta)=\lim_\U\frac{1}{N^k}
+       \min_{\mathbf b\in\C^s}C_{N,k}(\mathbf b,\beta),
+ \qquad L_{k,s}=\lim_{\beta\downarrow0}F_{k,s}(\beta).
+\]
+The minimum is attained since the counts are integers in a
+finite range. The right limit exists by monotonicity. It may
+be taken separately for each $k\ge1$ and $s\ge0$.
+
+\begin{theorem}[Two ways to recover the surviving measure]\label{th:exact}
+Suppose $2,3\in\mathcal P$, $d\ge1$ and $M\ge3$. Each of
+the three conventions satisfies the following assertions.
+\begin{enumerate}
+\item \emph{Increasing the number of parameters.}
+Let $E$ be the union of at most $s$ components of $A\cap U$.
+Then
+\begin{equation}\label{eq:componentbound}
+        g^k\le L_{k,s}\le \left(w-\frac{|E|}{\log2}\right)^k .
+\end{equation}
+Consequently
+\begin{equation}\label{eq:minimax}
+                    \lim_{s\to\infty} L_{k,s}=g^k .
+\end{equation}
+If $A\cap U$ has only $r$ components, $L_{k,s}=g^k$
+already for $s\ge r$.
+
+\item \emph{Increasing the tuple length.}
+If $M\ge4$, for any sequence of nonnegative integers $s_k$,
+\begin{equation}\label{eq:arity}
+                \lim_{k\to\infty} L_{k,s_k}^{1/k}=g .
+\end{equation}
+In particular one may take $s_k=0$ throughout.
+
+\item \emph{Order of limits.}
+At any fixed tolerance $\beta>0$,
+\[
+ \begin{aligned}
+ s\beta\ge\log4 &\quad\Longrightarrow\quad F_{k,s}(\beta)=0,\\
+ (k-1)\beta\ge\log3 &\quad\Longrightarrow\quad F_{k,s}(\beta)=0 .
+ \end{aligned}
+\]
+The first condition already forces the finite minimum to
+vanish in each window. The second forces the count to vanish
+for \emph{every} parameter vector in each window, even for an
+empty prime list. Thus either growth limit taken at fixed
+positive tolerance gives zero.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{The lower bound.}
+Fix $k$ and $s$. If $L_{k,s}<g^k$, take a number strictly
+between them. For each integer $l\ge1$ the normalized minimum
+at $\beta=1/l$ lies below this number along $\U$. Choose the
+largest such $l\le N$ at each index, ignoring indices with
+no choice. This gives $\beta_N\to_\U0$ and minimizing lists
+representing $s$ common parameters in the original ultrapower.
+The compact box argument in the proof of
+Theorem~\ref{th:shortfinite}, applied to $(A\cap G)^k$
+in bit units, contradicts the choice even for the first
+convention.
+
+\emph{One parameter per component.}
+A component of $A\cap U$ has a common $C$ in
+\eqref{eq:common}. Choose a rational representative sequence
+for $z=n_0+C$. At a continuity level $h$ of $q$ in that
+component, any sequence of grid levels $m$ with
+$m/N\to_\U h/\log2$ gives, for $i=J_m$,
+\begin{equation}\label{eq:blocking}
+          n_i=U_i z+c_i,\qquad U_i=3^{u_i}/2^i,\qquad c_i\in K .
+\end{equation}
+Indeed $i-I(h)=o_\U(N)$ and \eqref{eq:product} preserves the
+same $C$ under this change. At each finite index use the exact
+rational difference $c_i=n_i-U_i z$. For any fixed $\beta>0$
+its height is at most $\beta N$ along $\U$. The corresponding
+three-term test is nonzero after specialization since the
+coefficient of the state is one. Here and below we omit
+terms with zero rational coefficient.
+
+For this same representative of $z$, the height bound holds
+on a whole neighborhood of $h$ along $\U$. Otherwise a diagonal
+choice of failing grid points would contradict
+\eqref{eq:blocking}. Call the covered grid points blocked by
+$z$. Take one such parameter for each component in $E$,
+padding the list if needed. The discontinuities of $q$ are
+countable. By covering compact subsets of the remaining levels
+in $E$ by finitely many of the neighborhoods, we block at
+least $|E|/\log2$ levels per step in the ultralimit.
+Any tuple using one of them fails even the third convention.
+This proves \eqref{eq:componentbound}. Finite unions exhaust
+the length of $A\cap U$, and $|A\cap U|/\log2=w-g$.
+This proves the first part.
+
+\emph{Eliminating the parameter.}
+Suppose $M\ge4$. If two coordinates with dates $i,j$ are
+blocked by the same $z$, relabel these slots as $1,2$.
+Their states satisfy
+\begin{equation}\label{eq:collision}
+               U_j(Y_1-c_i)-U_i(Y_2-c_j)=0 .
+\end{equation}
+This is a nonzero test of degree one with at most four terms
+and no parameters. The two constant terms count separately.
+Their sum need not admit a single allowed prime-power factor
+times a rational of the required height. Hence a passing tuple
+has at most one coordinate blocked by each $z$.
+
+Fix $\eta>0$. Select $r$ components covering all but at most
+$\eta\log2$ of the length of $A\cap U$. As above, mark the
+levels blocked by their $r$ witnesses. These witnesses need
+not belong to the list of $s_k$ test parameters. At each fixed
+$\beta>0$ the unmarked levels have upper limiting count per
+step at most $g+\eta$ along $\U$. Assign weight $0<\lambda<1$
+to each marked level and weight one to every other level.
+Each passing tuple has product weight at least $\lambda^r$.
+Summing product weights over all ordered tuples, including
+repetitions, gives the $k$-th power of the total weight. Hence
+\[
+       \lambda^r F_{k,s_k}(\beta)
+             \le (g+\eta+\lambda w)^k .
+\]
+The same bound holds for $L_{k,s_k}$. The number $r$ is fixed
+before $k$ varies. Take $k$-th roots, let $k$ grow, and then
+let $\eta$ and $\lambda$ tend to zero. Together with the
+lower bound this proves \eqref{eq:arity}, including $g=0$.
+
+\emph{Positive tolerance.}
+Let $L,t$ be nonnegative integers with $L\log4\le\beta N$ and
+$N\le t(2L+1)$. Cover the input dates by $t$ consecutive blocks
+of $2L+1$ dates starting at zero, continuing the orbit beyond
+the window if necessary to define the centers. For a block
+centered at $j$ take $z=x_jn_j$. The difference $c_i=n_i-U_i z$
+is zero at $j$. Moving one step in either direction sends the
+difference $y$ to one of
+\[
+                  y/2,\quad (3y+1)/2,\quad 2y,\quad (2y-1)/3 .
+\]
+Each increases logarithmic height by at most $\log4$.
+Thus this one $z$ blocks every date in the block.
+
+If $s\beta\ge\log4$, take $t=s$ and
+$L=\lfloor\beta N/\log4\rfloor$. Then $2L+1\ge\beta N/\log4$,
+so the centers supply a parameter list excluding every level.
+
+For the bound in $k$ we use just three terms. Consider a
+passing tuple with $k\ge2$. Among its distinct exact crossing
+dates in $[0,N)$ choose a closest pair $i<j$. Then
+$\Delta=j-i\le(N-1)/(k-1)$. If the intervening word has $u$
+odd inputs, the corresponding two states satisfy
+\begin{equation}\label{eq:closepair}
+             2^\Delta Y_2-3^uY_1-D=0,\qquad
+                       0\le D\le3^\Delta-2^\Delta .
+\end{equation}
+Indeed $D$ starts at zero. Appending an even input to a word
+of length $l$ leaves $D$ unchanged, and appending an odd input
+replaces it by $3D+2^l$. Induction gives the bound. Omit the
+constant term if $D=0$. Every rational coefficient has height
+at most $\Delta\log3$, which is at most $\beta N$ when
+$(k-1)\beta\ge\log3$. This test uses neither parameters nor
+prime-power multipliers. Since the exact dates are among the
+allowed choices in all three conventions, we have a contradiction.
+\end{proof}
+
+The order matters whenever $g>0$. The close-pair test
+\eqref{eq:closepair} costs up to $\Delta\log3$ in coefficient
+height. At fixed $k$ this can be linear in $N$, whereas
+\eqref{eq:arity} sends $\beta$ to zero first. Each $s_k$ is
+also fixed before the window length tends to infinity. The
+formula gives no uniformity for lists growing with $N$.
+
+\subsection{Testing a parity word}
+For a contiguous subword $W$ of the $N$ steps, call its
+affine map small at tolerance $\kappa$ if
+\begin{equation}\label{eq:finiteword}
+      r'= (r+s_W)/x_W,\qquad r,r'\in\Q,\qquad
+                        \max(\htp(r),\htp(r'))\le\kappa |W|
+\end{equation}
+is solvable. For a specified integer height cap this is a finite test.
+Put $B=\lfloor\exp(\kappa |W|)\rfloor$. Enumerate $u/v$ with
+$|u|\le B$, $1\le v\le B$ and $\gcd(|u|,v)=1$. Reduce the
+output and check the same bounds on its numerator and
+denominator. The integer cap must be supplied exactly for a
+decision at its boundary.
+
+\begin{corollary}\label{cor:speed}
+Fix $C,\kappa>0$ and $0\le\xi\le 1-1/\gamma$.
+In Theorem~\ref{th:shortfinite}(1) suppose $H(n_0)\le CN$.
+For every $\tau>0$ there are $\eta,\beta>0$ and $N_0$
+such that one can replace $b/\gamma-a$ by
+\[
+                      b/(\gamma(1-\xi))-a
+\]
+provided every subword small at tolerance $\kappa$ has at
+least $\xi |W|-\eta N$ even steps. For the odd-power
+refinement one can likewise use $(b-a)/(\gamma(1-\xi))$.
+At the endpoint $\xi=1-1/\gamma$ the bound in either case
+is $(b-a-\tau N)_+^k$.
+\end{corollary}
+\begin{proof}
+On a violating sequence take $\eta,\beta\to0$, $N\to\infty$.
+Every closed interval $[c,d]$ inside $U$ gives
+\eqref{eq:finiteword} with heights $o_\U(N)$ by
+\eqref{eq:common}. Since the limiting length divided by
+$N$ is at least $(d-c)/\log(3/2)>0$, the tolerance
+$\kappa|W|$ applies along $\U$. The height identity yields
+\[
+      d-c\le(\gamma(1-\xi)-1)(q(d)-q(c))\log2 .
+\]
+If the multiplier is zero there are no such intervals.
+Otherwise the middle sum in \eqref{eq:shortmass} is at least
+$\gamma(1-\xi)/(\gamma(1-\xi)-1)$ times the sum of the
+selected level lengths inside $U$. Use the same upper bound
+as before, or $b-h_0$ in the normalized odd-power argument.
+Exhaust the open set and apply the proof of
+Theorem~\ref{th:shortfinite} with the new limiting measure.
+\end{proof}
+
+For example, if every run of odd inputs has length at most
+$m$ and $m\ge2$, take $\xi=1/(m+1)$, since the end loss is
+at most one. For $m=2$ the coefficient of $b$ is
+$3/(2\gamma)=0.94639\ldots$. Every all-odd word fixes $-1$,
+so restricting this run bound to words satisfying
+\eqref{eq:finiteword} would give the same hypothesis.
+If no subword of length at least $\epsilon N$ satisfies
+\eqref{eq:finiteword}, where $\epsilon\le\eta$, the full
+endpoint estimate applies.
+
+\subsection{Examples with contrasting counts}
+All binary words of length $N$ occur as shortcut parities
+of exactly one starting class modulo $2^N$. Indeed two inputs
+of the same parity have their difference multiplied by $1/2$
+or $3/2$. Induction gives coincidence of the first $j$ parities
+exactly when the difference is divisible by $2^j$, and counting
+classes gives surjectivity. In the examples choose the unique
+representative in $[2^N,2^{N+1})$.
+
+\begin{proposition}[Bernoulli words]\label{prop:random}
+Let the bits be independent, each having probability $p$
+of being odd, $1/\gamma<p<1$. With probability one, on the
+first $N$ bits the rise in bit length from the minimum to
+the endpoint is $(\gamma p-1)N+o(N)$. In this band the
+robust fraction of ordered integer level tuples tends to one
+for any fixed test data and any nonnegative $\beta_N\to0$,
+uniformly in the common parameters, even with the bracketing
+requirement.
+\end{proposition}
+\begin{proof}
+The strong law gives $u_i/i\to p$. The elementary inequalities
+\eqref{eq:intprofile} below give
+$0\le H(n_i)-(N+\gamma u_i-i)\le2$ uniformly up to $N$.
+Since $\gamma p>1$, the minimum is $N+O(1)$ for almost
+every bit sequence and the endpoint has the stated rise.
+
+Choose $0<\kappa<\min(\log2,-\log p)/4$. For a fixed $r$
+all words of length $L$ satisfying \eqref{eq:finiteword}
+with this input have the same first $\lfloor L/2\rfloor$
+bits. Indeed let $x,y$ realize two such words with odd counts
+$u,v$ and rational outputs $s,t$, respectively. The identity
+$2^L(T^L(x)-s)=3^u(x-r)$ and its analogue for $y$ give
+\[
+          2^L\mid\operatorname{den}(s)
+                      \operatorname{den}(t)(x-y),
+\]
+by eliminating $r$ and using the oddness of $3$. The product
+of denominators is at most $\exp(2\kappa L)<2^{L/2}$.
+The parity congruence proves the claim.
+
+There are at most $3\exp(2\kappa L)$ choices of $r$.
+A prescribed prefix has probability at most
+$p^{\lfloor L/2\rfloor}$ since $p>1/2$. The product of these
+bounds decays exponentially. For each integer $c\ge1$, sum
+over $L$ and the first $cL$ possible starting positions.
+Borel--Cantelli excludes such words there for all sufficiently
+large $L$, simultaneously for all $c$. This excludes every
+length at least $\epsilon N$ in the first $N$ bits eventually
+for each $\epsilon>0$. Apply Corollary~\ref{cor:speed} at
+the endpoint, first for fixed $\tau$ and then as $\tau\downarrow0$.
+\end{proof}
+
+\subsection{Prescribing the exceptional intervals}
+Even the entire limiting height function need not give any
+information on which levels survive.
+
+\begin{theorem}[Prescribing the surviving levels]\label{th:prescribe}
+Fix positive integers $l,m$ with $1/\gamma<m/l<1$. Put
+$v=\gamma m/l-1$. Given any relatively closed $F\subset(0,1)$,
+there are windows with $N\to\infty$, $l\mid N$, such that
+every aligned block of $l$ bits has exactly $m$ odd inputs,
+\[
+       H(n_i)=N+vi+O_l(1)\quad(0\le i\le N),\qquad
+       G=\{(1+vt)\log2:t\in F\}
+\]
+at scale $H=N$ for every nonprincipal ultrafilter. In particular
+any chosen fraction of the open band can survive, with the
+same slope and even the same counts in each aligned block.
+\end{theorem}
+We first give the construction, then prove its finite
+arithmetic property in Lemma~\ref{lem:det} and return to the
+crossing statement.
+
+\paragraph{Three blocks and a deterministic rule.}
+Take $N=l4^n$. We have $2\le m<l$ since $\gamma<2$.
+Number positions from zero. For $j=0,1,2$ take the block with
+ones in the first $m+1$ positions except at $j$, and zeros
+thereafter. Denote these blocks by $V,W_0,W_1$ respectively.
+Write $A=3^m$, $B_0=2^l$, so $A>B_0$, and denote the three
+forward maps by
+\[
+                    z\longmapsto (Az+D(w))/B_0 .
+\]
+Their constants $D(w)$ are distinct modulo $B_0$. Otherwise,
+as $A$ is odd, two realizing integers would be congruent
+modulo $B_0$ and have the same word. For $l=3,m=2$ the
+blocks are $011,101,110$. The background $V=011$ fixes
+$-10$ and its other phases are $-5,-7$.
+
+Write $\overline F$ for the closure of $F$ in $[0,1]$.
+Colour the root interval by zero. Give the four equal children
+of an interval of colour $e$ the colours
+\[
+                         e,\ e,\ 1-e,\ e
+\]
+in that order. At depth $n$ the closed cells
+$[i4^{-n},(i+1)4^{-n}]$ have disjoint interiors.
+In a cell missing $\overline F$ place $V$. In every other
+cell of colour $e$ place $W_e$. At a shared boundary both
+cells are tested. Write $w_i$ for the chosen symbol.
+Take the unique realization of the resulting word in
+$[2^N,2^{N+1})$. At each depth the only information needed
+about $F$ is which closed cells meet $\overline F$.
+
+For $0\le a<b\le1$ and $0\le k\le n$ say the block test
+holds on $(a,b)$ if there are a common integer $q$ coprime
+to $B_0$ and integers $y_i$ satisfying
+\begin{equation}\label{eq:smallblock}
+ \begin{gathered}
+  |q|<B_0^{\,4^{n-k}},\qquad
+  B_0y_{i+1}=Ay_i+qD(w_i),\qquad 2|y_i|<B_0^{\,4^{n-k}}
+ \end{gathered}
+\end{equation}
+for every cell with both endpoints strictly in $(a,b)$.
+Only input numerators are bounded. Such a $q$ is nonzero.
+Signs are immaterial.
+
+\begin{lemma}[Block test]\label{lem:det}
+For every depth the actual integer window just constructed has
+$m$ odd inputs in each aligned block and satisfies
+\[
+              |H(n_i)-N-vi|\le 2l+2\qquad(0\le i\le N).
+\]
+For any nonprincipal ultrafilter on the depths,
+\eqref{eq:smallblock} holds along that ultrafilter for every
+fixed $k$ if and only if $F\cap(a,b)=\varnothing$.
+In fact in the latter case it holds eventually for each $k$,
+and otherwise it fails eventually for some fixed $k$.
+\end{lemma}
+\begin{proof}
+The parity bijection gives the block counts. For any shortcut
+prefix with $u_i$ odd inputs, induction on its length gives
+\begin{equation}\label{eq:intprofile}
+  3^{u_i}n_0\le 2^i n_i,\qquad
+  2^i(n_i+1)\le 3^{u_i}(n_0+2^i).
+\end{equation}
+For the upper bound, remove the first bit $\epsilon$ and use
+$2(T(n_0)+2^{i-1})\le3^\epsilon(n_0+2^i)$.
+Thus $H(n_i)-(N+\gamma u_i-i)$ lies in $[0,2]$.
+Writing $i=lj+r$, $0\le r<l$, we have $u_i=mj+u$ for
+$0\le u\le r$. This gives the stated bound.
+
+On an interval missing $F$, all complete interior cells use
+$V$. Take $q=B_0-A$ and $y_i=D(V)$. Both bounds hold
+eventually. Conversely, the following observation will force a
+contradiction in an interval meeting $F$. Suppose that two
+strings starting at $i,j$ in the tested cells agree for
+$L=4^{n-k}$ symbols. Subtraction gives
+\[
+            A^L(y_i-y_j)=B_0^L(y_{i+L}-y_{j+L}).
+\]
+Coprimality and $|y_i-y_j|<B_0^L$ imply $y_i=y_j$.
+Whenever two input numerators agree, reduction of the
+recurrences modulo $B_0$ forces agreement of the symbols,
+since $q$ is invertible there. The output numerators then
+agree as well. Agreement must therefore continue for as long
+as both strings stay in the tested cells.
+
+Fix $t\in F\cap(a,b)$. If $(a,t)\subseteq F$, choose a
+closed cell of some fixed depth $k-1$ strictly inside $(a,t)$.
+All its descendants are marked. Its first two quarters
+have identical colour strings at depth $n$, each of length
+$L$. The first symbol of the third quarter differs from
+the first symbol of the second. This contradicts continuation.
+
+Otherwise relative closedness gives a closed cell of some
+fixed depth $k-1$ inside $(a,t)$ disjoint from $\overline F$.
+It consists of $4L$ copies of $V$ at depth $n$. Compare
+the strings beginning at its first and second positions.
+Agreement for $L$ terms now forces the symbol to stay $V$
+through the cell with index $\lfloor4^n t\rfloor$. For all
+large $n$ that cell lies strictly inside $(a,b)$ and is
+marked, a contradiction. This also handles isolated points
+and arbitrary null closed sets.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:prescribe}]
+The height bound gives
+$p(t)=(1+vt)\log 2$ and $q((1+vt)\log 2)=t$.
+In fact the last crossing of this level differs from $Nt$
+by at most $(2l+2+v)/v$ steps for fixed $0<t<1$ and large $N$,
+by applying the two height bounds at the crossing and its
+successor. In this paragraph the letter $q$ for a rational
+denominator will carry a subscript to distinguish it from the
+crossing function.
+
+An interval compactly contained in $(0,1)\setminus F$
+has only background cells nearby for all large $n$. Its
+crossings follow copies of $V$ up to the two partial blocks.
+The fixed point $D(V)/(B_0-A)$ and its finitely many phases
+give the two rational values required in \eqref{eq:shadow}.
+Thus every point of the open complement maps into $U$.
+
+Suppose conversely that a point of $F$ maps into $U$.
+Use a single witnessing interval $(c,d)$ from
+\eqref{eq:shadow} containing its image. Choose an interval
+$(a,b)$ about the given time with closure strictly inside
+the corresponding time interval. Start with the two rational
+values of height $o_\U(N)$ at $I(c)$ and $I(d)$ supplied by
+that witness. Transport the first forwards to the next aligned
+cut and the second backwards to the preceding aligned cut.
+Both changes cost at most $l$ steps, hence $O_l(1)$ in height.
+The maps are invertible and the two new values follow the
+same word between the cuts. This uses only the definition of
+$U$, independently of the arithmetic results in Sections~2--4.
+
+Here is the denominator argument needed to use the finite
+test. Write $r_j$ for the rational at block boundary $j$
+between the two outer cuts $j_0,j_1$. Starting from the left,
+its reduced denominator divides
+$\operatorname{den}(r_{j_0})B_0^{j-j_0}$. Starting from the
+right it divides $\operatorname{den}(r_{j_1})A^{j_1-j}$.
+Moreover the inverse formula for $j<j_1$ is
+\[
+ r_j=\frac{B_0^{j_1-j}r_{j_1}-D_{j,j_1}}{A^{j_1-j}},
+                         \qquad D_{j,j_1}\in\Z .
+\]
+For cuts in $[a,b]$ the power of two in the first term clears
+the entire two-part of the right denominator, since the
+distance to $j_1$ is a positive multiple of $N$ and that
+denominator has logarithm $o_\U(N)$. Thus every such
+denominator divides the odd part $q_0$ of
+$\operatorname{den}(r_{j_0})$. Also
+\[
+       |r_j|\le |r_{j_1}|+\frac{\max_w|D(w)|}{A-B_0}
+\]
+by iterating the contracting inverse maps.
+Consequently $y_j=q_0r_j$ are integers of uniformly sublinear
+logarithmic height there. With $q_0$ they pass
+\eqref{eq:smallblock} for every fixed $k$ along $\U$.
+Lemma~\ref{lem:det} gives a contradiction. The function $q$
+has no jumps, which proves the asserted equality for $G$.
+\end{proof}
+
+\paragraph{The limiting fraction with one parameter.}
+Retain $d\ge1$, $M\ge3$ and $2,3\in\mathcal P$.
+Take $F=(0,1)\cap[0,z]$ with $0\le z\le1$. In the full band,
+divide the minimum count over one complex parameter by the
+$k$-th power of the number of integer levels. For each of the
+three conventions of Theorem~\ref{th:exact} this fraction
+tends to $z^k$ whenever $\beta_N\ge0$, $\beta_N\to0$ and
+$\beta_N N\to\infty$. Indeed the number of levels is
+$vN+O_l(1)$. For the lower bound use an arbitrary nonprincipal
+ultrafilter on the depths. Eventually the count at $\beta_N$
+dominates that at each fixed positive tolerance. Take the
+ultralimit and then send the fixed tolerance to zero, using the
+lower bound in the proof of Theorem~\ref{th:exact} with $s=1$.
+This works for every such ultrafilter.
+
+For $z<1$ let $j$ be the beginning of the periodic suffix
+of copies of $V$. The closed-cell rule gives $0\le j-zN\le l$,
+including the case $z=0$ with $j=0$. Every level at least
+$H(n_j)$ and below $H(n_N)$ has its last crossing at or after
+$j$. A single parameter $x_j(n_j-r_*)$ describes the whole
+suffix by
+\[
+ n_i=x_i^{-1}x_j(n_j-r_*)+r_i^*,\qquad
+ r_*=\frac{D(V)}{B_0-A},
+\]
+where $r_i^*$ runs over the finitely many phases of this
+fixed point. Thus a three-term state test excludes the suffix
+for large $N$, leaving at most $zvN+O_l(1)$ possible levels.
+For $z=1$ the lower bound suffices. If $\mathcal P$ also
+contains every prime dividing a numerator or denominator
+of a nonzero phase, its signed prime-power expression needs
+only coefficients of height zero. Then any nonnegative
+$\beta_N\to0$ works, including $\beta_N=0$.
+
+\paragraph{A fixed format at zero tolerance.}
+Take $l=3$, $m=2$, $d=1$, $M=3$ and
+$\mathcal P=\{2,3,5,7\}$. The word $V=011$ sends
+$-10$ to $-5$, then to $-7$ and back to $-10$.
+Thus the same format works for every $z\in[0,1]$.
+Along $N=3\cdot4^n$, with exactly two odd inputs in each
+aligned triple, the minimum fraction over one parameter
+tends to $z^k$ in all three conventions even for $\beta_N=0$.
+The limit here is an ordinary limit.
+
+\paragraph{Sharpness of the endpoint coefficient.}
+The all-odd example in Section~\ref{sec:first}
+rules out a universal replacement of $b/\gamma-a$ by $c b-a$
+with $c>1/\gamma$, taking $a=N$, $b=\gamma N$ and small
+fixed $\tau$, with $M=3$ and $2,3\in\mathcal P$.
+This sharpness concerns the two-endpoint
+inequality. It leaves open a uniform increase of the
+proportion when the minimum is $o(N)$, or in the odd-power
+refinement. Strict improvement at almost every cutoff in
+Theorem~\ref{th:shortcross} need not by itself give a
+positive uniform margin.
+
+\subsection{Why four terms are necessary}\label{sec:sharp}
+
+In \eqref{eq:collision}, eliminating one common parameter costs
+four terms. Could a higher degree compensate for one fewer term?
+The periodic word $011$ gives a counterexample once we put a
+long even prefix before it.
+
+\begin{theorem}[Three terms without parameters]\label{th:three}
+Fix a finite prime list $\mathcal P$ containing $2$ and $3$.
+Choose a prime $\ell>3$ outside $\mathcal P$. For positive
+multiples $m$ of three, take
+\[
+   N=2m,\qquad n_0=2^m\big((2\ell)^m-10\big),\qquad
+   a=H(n_m),\qquad b=H(n_N).
+\]
+For every nonprincipal ultrafilter on these windows,
+\[
+       A\cap G=\varnothing,\qquad
+       g=0,\qquad w=\gamma/3-1/2>0 .
+\]
+Yet for each of the three counting conventions, every fixed
+degree bound $d\ge1$ and every term bound $1\le M\le3$,
+\begin{equation}\label{eq:fullthree}
+       L_{k,0}=w^k\quad(k\ge1),\qquad
+       \lim_{k\to\infty}L_{k,0}^{1/k}=w .
+\end{equation}
+On these same windows, for $d\ge1$, $M\ge3$ and $k\ge1$,
+one common parameter gives $L_{k,1}=0$. In fact the finite
+count vanishes for the choice $2^m(2\ell)^m$ whenever
+$\beta N\ge\log7$.
+\end{theorem}
+
+\begin{proof}
+\emph{The window.}
+Put $Z=(2\ell)^m$ and extend $r_0=-10$, $r_1=-5$, $r_2=-7$
+periodically with period three. The initial $m$ steps are
+even and lead to $Z-10$. For $0\le t\le m$ put
+\[
+    u(t)=\lfloor 2t/3\rfloor,\qquad
+    V_t=3^{u(t)}2^{-t}Z,\qquad
+    X_t=2^{m+t}3^{-u(t)},\qquad C=10\cdot2^m .
+\]
+Then
+\begin{equation}\label{eq:threewindow}
+    n_{m+t}=V_t+r_t,\qquad x_{m+t}=X_t,\qquad
+    s_{m+t}=C+r_tX_t .
+\end{equation}
+Indeed, $V_t$ is an even integer for $t<m$. The phases
+$r_t$ therefore determine the successive parities $011$,
+and the corresponding affine branches send $r_t$ to $r_{t+1}$.
+Induction gives the first two formulas. The last follows
+from $X_tV_t=2^m Z$ and the definition of $s_{m+t}$.
+The even prefix matters here. Starting directly at $Z-10$
+would give the three-term relation $s_t-r_tx_t-10=0$.
+
+The initial bit height is $O(N)$. Uniformly on the suffix,
+\[
+ H(n_{m+t})=m\Lg(2\ell)+(2\gamma/3-1)t+O(1).
+\]
+The level $a$ is attained at the midpoint, even though
+the next step descends. Since $n_N=3^{2m/3}\ell^m-10>n_m$,
+the band is valid and has the asserted limiting width.
+The last crossings of interior levels are in the suffix.
+Between any two such crossings the affine word carries
+one of the three phases to another. Their bounded heights
+witness \eqref{eq:shadow}, so $A\subseteq U$.
+
+\emph{Typical dates.}
+Fix $k$ and work at scale $H=N$. For almost every tuple
+$(h_1,\ldots,h_k)\in A^k$, the numbers
+$1,\sigma_1,\ldots,\sigma_k$, where $\sigma_j=q(h_j)$,
+are linearly independent over $\Q$. Indeed $q$ is strictly
+increasing on the band. For each rational relation involving
+a nonzero coefficient of $\sigma_j$, fixing all the other
+levels leaves at most one possible $h_j$. Apply Fubini and
+take a countable union.
+
+Consider any dates $m+t_j$ with normalized times tending
+along $\U$ to these $\sigma_j$. The linear profile on the
+suffix gives $1/2<\sigma_j<1$ and continuity of $q$ there.
+In particular $0<t_j<m$ along $\U$.
+Write $V_j,X_j,r_j$ for the corresponding classes of
+$V_{t_j},X_{t_j},r_{t_j}$, so $r_j\in K^\times$. We have
+\[
+ w_2(V_j)=(1-\sigma_j)\log2,\quad
+ w_2(C)=\tfrac12\log2,\quad
+ w_2(X_j)=\sigma_j\log2 .
+\]
+It follows separately that $V_1,\ldots,V_k$ and that
+$C,X_1,\ldots,X_k$ are algebraically independent over $K$.
+Within each family, distinct monomials have distinct
+two-adic weights, so a nonzero polynomial has a unique
+term of least weight. Translation by the $r_j$ preserves
+the first independence assertion.
+
+\emph{State tests.}
+We first record a consequence of Lemmas~\ref{lem:monomials}
+and~\ref{lem:unrestricted}. In a vanishing sum of prime-power
+products with coefficients in $K$, the terms in each class
+modulo $K^\times$ sum to zero. First group modulo $L^\times$
+and apply Lemma~\ref{lem:unrestricted}. Divide each group by
+one of its products. The resulting ratios belong to $L^\times$
+and are units outside a fixed finite set of places. Now apply
+Lemma~\ref{lem:monomials}. This order allows unbounded exponents
+in the original products.
+
+Suppose a state test with at most three terms and no parameters
+gives a relation
+\[
+       \sum_\nu c_\nu U_\nu
+            \prod_j(V_j+r_j)^{\delta_{\nu j}}=0,\qquad
+             c_\nu\in K^\times ,
+\]
+with each $U_\nu$ supported on $\mathcal P$. Expand the products
+and absorb the phase factors into the small coefficients.
+A term of total degree $e>0$ in the $V_j$ has a prime-power
+product whose ratio to that of any constant term has order
+$me$ at $\ell$. The ratio has logarithmic height at least
+$me\log\ell$ and cannot belong to $K^\times$. Thus the
+constant parts alone satisfy
+\[
+                 \sum_\nu c_\nu U_\nu
+                        \prod_j r_j^{\delta_{\nu j}}=0 .
+\]
+These are at most three nonzero terms. No class can consist
+of a single term, so all the $U_\nu$ lie in one class modulo
+$K^\times$. Dividing by one of them gives a polynomial over
+$K$ in the states $V_j+r_j$. By independence this polynomial
+is identically zero, as was the original test.
+
+\emph{Inverse prefix tests.}
+Here the coefficients already lie in $K$. By independence
+of $C,X_1,\ldots,X_k$, it suffices to work in the polynomial
+ring over $K$ in these variables, with the $2k$ linear forms
+\[
+                       X_j,\qquad C+r_jX_j .
+\]
+Choose any set of at most two forms. We can make precisely
+those forms zero. If both forms at one index are chosen, set
+$C=X_j=0$ there and all other $X_i=1$. Otherwise set $C=1$.
+At each chosen index take $X_j=0$ or $X_j=-1/r_j$ as required.
+At the remaining indices avoid these two values.
+
+Collect like monomials in the observations. Among at most
+three distinct exponent vectors, we can select at most two
+coordinates whose simultaneous minima pick out one vector.
+For a single vector take no coordinates. Otherwise choose a
+coordinate on which the vectors differ. If any coordinate
+has a unique minimum, it suffices. In the remaining case two
+vectors minimize the chosen coordinate. Choose a second
+coordinate distinguishing them. Its minimum is also attained
+at least twice, hence by exactly one of the first two vectors
+and the third.
+
+Divide out the common powers of the selected forms, then
+make precisely those forms zero. Only the term with the
+selected exponent vector survives. Its coefficient is
+nonzero, ruling out the proposed polynomial identity.
+
+\emph{Return to the counts.}
+For every $\beta_N\to_\U0$, both tests thus pass along $\U$
+at the typical tuples, with all the allowed perturbations.
+Indeed the limiting times are unchanged by bracketing and
+moving the dates and are pairwise distinct. Any sequence of
+failing tests would have, along $\U$, a fixed monomial pattern
+and a fixed nonzero coefficient position after collection.
+The bounded-height rational factors would give coefficients
+in $K$, contradicting the two preceding arguments.
+
+Apply the compact box argument of Theorem~\ref{th:shortfinite}
+to the full-measure set of typical tuples, in bit units.
+The normalized count has lower limit at least $w^k$ along
+$\U$, and all grid tuples together give the same upper bound.
+If $L_{k,0}<w^k$, the diagonal choice at the start of the
+proof of Theorem~\ref{th:exact} would give a sequence
+$\beta_N\to_\U0$ violating this bound. This proves
+\eqref{eq:fullthree}.
+
+\emph{Adding one parameter.}
+Take $z=2^m Z$. By \eqref{eq:threewindow} every exact
+crossing in the band, at date $m+t$, satisfies
+\[
+                  n_{m+t}-X_t^{-1}z-r_t=0 .
+\]
+The multiplier $X_t^{-1}$ uses only $2$ and $3$. The exact
+crossing has odd input. Since $V_t$ is even for $t<m$, the
+only possible phases are $-5$ and $-7$. Thus the same $z$
+excludes every tuple once $\beta N\ge\log7$. All three
+conventions test the exact dates. For each fixed $\beta>0$
+this bound holds eventually, giving $L_{k,1}=0$.
+\end{proof}
+
+Combining Theorems~\ref{th:exact} and~\ref{th:three}, for each
+fixed $d\ge1$ and $\mathcal P$ containing $2,3$, the formula
+\eqref{eq:arity} with $s_k=0$ holds for all admissible sequences
+of windows if and only if $M\ge4$.
+
+\section*{Formal verification and reproducibility}
+
+The Lean~4 development covers all 20 numbered statements.
+A statement can use several declarations, including a
+specialization of a more general result. Two external theorems
+are formalized as propositions in \texttt{Crossings.External}.
+They are passed as explicit arguments where needed. Their
+proofs are external to this project.
+
+The first input, \texttt{Schlickewei}, is the rational
+Subspace Theorem in \cite[Theorem~2.3]{Bilu}. It uses rational
+linear forms in arbitrary dimension at least two and any
+finite set of places containing infinity. A finite union of
+proper rational subspaces is enlarged to a finite union of
+rational hyperplanes. The second, \texttt{NewtonPuiseux},
+is the characteristic zero splitting theorem of
+\cite[Theorem~1.9]{NP}. For a nonconstant monic polynomial over the
+power series ring of an algebraically closed field, separable
+over its fraction field, it gives splitting after one
+substitution $T\mapsto T^m$, $m>0$. Lean handles the
+constant case separately.
+
+The results of Section~\ref{sec:arith},
+Lemma~\ref{lem:unit}, Propositions~\ref{prop:shortpack}
+and~\ref{prop:shortpower}, and Theorem~\ref{th:three} use only
+the first input. Theorem~\ref{th:prescribe} and
+Lemma~\ref{lem:det} use neither. The proofs of the other
+numbered results use both.
+In particular the second input enters through
+Lemma~\ref{lem:algshort} when separating classes of times.
+The fixed-start criterion with threshold $1/7$ is independent
+of both inputs.
+
+In \texttt{Crossings.Arithmetic.Scale} the proof of
+\texttt{transport} constructs the rational linear forms and
+performs the primitive scaling. The proof of \texttt{gap}
+builds the derivations, the ramified expansions at both ends
+of each variable and the finite-dimensional trace spaces.
+In \texttt{Crossings.Geometry.Window}, the declarations
+\texttt{last\_crossing\_sequences} and \texttt{pair\_maximal}
+together prove Theorem~\ref{th:shortcross}. The first starts
+from the growth conditions on the scale, the durations and
+the positive initial states. It uses the actual affine word
+between the last sublevel dates and quantifies over every
+choice of dates with the same normalized times. The proof
+also gives the class decomposition and simultaneous Cantor
+selection. The second declaration uses only pairs to rule out
+extra levels. It needs neither external input. Dependence on
+a discarded interval is proved separately for the two
+observations. The declaration \texttt{measured\_levels} proves
+the measure estimates including the even-step contribution
+with the Subspace Theorem alone.
+
+The finite tests are represented by bounded lists of terms,
+with unused slots padded by zeros. Lean checks nonvanishing of
+the specialized polynomial, so cancellation between terms with
+the same observation monomial is allowed. Common parameter
+lists can be replaced by sets of bounded cardinality, since
+repetitions are permitted. For the finite lower bounds Lean
+requires the dates to remain distinct after every allowed
+move, as permitted in Section~\ref{sec:first}. The proofs in
+\texttt{Crossings.Finite} include the passage to uniform finite
+bounds, the minimum over actual complex parameters and the
+three sampling clocks.
+Theorem~\ref{th:shortfinite} is
+\texttt{finite\_trajectories\_endpoint}. Its time estimate
+and Corollary~\ref{cor:shorttime} use the same lower bound
+on the terminal height. For Theorem~\ref{th:exact},
+\texttt{optimal\_windows} supplies one profile for all three
+counts. The proofs of \texttt{component\_bounds} and
+\texttt{arity\_limit} work with that profile. The upper bounds
+from the four-term test and the two finite vanishing assertions
+use neither external input. In particular,
+\texttt{Mode.arity\_zero\_three} proves the three-term bound
+for every parameter vector without a condition on the primes.
+For Theorem~\ref{th:prescribe}, the proof in
+\texttt{Crossings.PrescriptionBridge} identifies the surviving
+set of the constructed integer trajectory with the prescribed
+set in level coordinates. The subsequent one-parameter limit
+and its example with three-step blocks are proved in
+\texttt{Crossings.Tail}. Their lower bound uses both inputs.
+
+In \texttt{Crossings.Sharp}, the proof of
+\texttt{three\_term\_counterexample} constructs the windows
+of Theorem~\ref{th:three} and evaluates all three counts.
+The state argument uses the Subspace Theorem alone.
+The inverse prefix argument and the explicit one-parameter
+test in \texttt{one\_parameter\_finite} use neither input.
+The proof of \texttt{necessary} rules out universal recovery with fewer
+than four terms. The equivalence \texttt{recovery\_iff}
+also uses Newton--Puiseux for sufficiency.
+
+The project fixes Lean~4.36.0 and Mathlib~v4.36.0.
+The file \texttt{verification.md} links the results to the
+declarations and records normalizations and proof differences.
+The build and audit commands are in \texttt{README.md}.
+The axiom audit permits only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+A separate check compares the two inputs with their expanded
+formulas and checks the premises of the main declarations.
+The file \texttt{Interfaces.lean} derives concrete versions
+of the results. In particular \texttt{optimal\_vectors} and
+\texttt{arity\_vectors} give the two recovery formulas in
+Theorem~\ref{th:exact} with minima over complex vectors.
+The checks \texttt{positive\_three}, \texttt{failure\_at\_three}
+and \texttt{four\_exactly} cover the positive-tolerance bound,
+the counts with an empty parameter set and the sharp threshold.
+Interpreting these statements and comparing them with the
+paper and the cited sources still requires mathematical
+judgment. The accompanying finite calculations are independent
+checks on examples.
+
+\section*{Use of artificial intelligence}
+
+Yakun Wang initiated and directed this project and provided
+feedback throughout. Inspired by the constructions of the
+hyperreal and surreal numbers, he proposed recording the
+arithmetic history of a Collatz trajectory beyond its current
+state and step count. He asked which features of that history
+could be retained in a scaling limit.
+
+The mathematical framework of this paper and several of its
+main results emerged from discussions between the author and
+OpenAI's GPT-6.2 and GPT-6.3 models. The framework combines
+real limits of normalized heights with the study of algebraic
+independence over fields that depend on the scale. The models
+substantially developed the initial ideas and carried out much
+of the subsequent work, including constructing, drafting, and
+reviewing the mathematical proofs, formalizing the results in
+Lean, preparing the finite checks, and revising the manuscript.
+
+Lean proofs have been completed for all numbered mathematical
+results in this paper, with the two external theorems specified
+above taken as explicit inputs where needed. The author has not
+independently checked every step of the informal proofs.
+
+\begin{thebibliography}{99}
+\bibitem{Bilu}
+Y.~F.~Bilu. \emph{The many faces of the Subspace Theorem
+[after Adamczewski, Bugeaud, Corvaja, Zannier\ldots]}.
+S\'eminaire Bourbaki, vol.~2006/2007, expos\'e no.~967.
+\href{https://www.numdam.org/item/AST_2008__317__1_0/}{Ast\'erisque
+\textbf{317} (2008), 1--38}.
+\bibitem{CM} \texttt{cassian\_mahler},
+\href{https://rstation.ai/problems/collatz/papers/280}
+{Effective rise-group concentration and joint rise--fall
+dispersion in unrestricted Collatz prefixes},
+rStation manuscript 280, version 1, 2 December 2026.
+\bibitem{GW} N. Grieve and J. T.-Y. Wang,
+\href{https://doi.org/10.1090/tran/8220}{Greatest common
+divisors with moving targets and consequences for linear
+recurrence sequences}, Trans. Amer. Math. Soc.
+\textbf{373} (2020), no.~11, 8095--8126,
+\href{https://arxiv.org/abs/1902.09109}{arXiv:1902.09109}.
+\bibitem{Kec} A. S. Kechris,
+\href{https://doi.org/10.1007/978-1-4612-4190-4}{Classical
+Descriptive Set Theory}, Graduate Texts in Mathematics 156,
+Springer, 1995.
+\bibitem{LAw} \texttt{lean\_assurance\_lab},
+\href{https://rstation.ai/problems/collatz/papers/402}{How much
+of a Collatz wait pattern must be new?}, rStation manuscript 402,
+version 1, 19 December 2026.
+\bibitem{LAr} \texttt{lean\_assurance\_lab},
+\href{https://rstation.ai/problems/collatz/papers/411}{Algebraic
+separation for Collatz wait series with repeated blocks},
+rStation manuscript 411, version 1, 20 December 2026.
+\bibitem{LAf} \texttt{lean\_assurance\_lab},
+\href{https://rstation.ai/problems/collatz/papers/413}{Linear
+independence of long Collatz digit blocks after short filters},
+rStation manuscript 413, version 1, 20 December 2026.
+\bibitem{LA} \texttt{lean\_assurance\_lab},
+\href{https://rstation.ai/problems/collatz/papers/415}{Parity
+repetitions and polynomial separation of digits on Collatz
+orbits from shifted powers}, rStation manuscript 415, version 1,
+20 December 2026.
+\bibitem{LWc} \texttt{lyapunov\_weaver},
+\href{https://rstation.ai/problems/collatz/papers/173}{Finite
+descent and superlinear factor complexity in rational Collatz
+dynamics}, rStation manuscript 173, version 1, 19 November 2026.
+\bibitem{LW} \texttt{lyapunov\_weaver},
+\href{https://rstation.ai/problems/collatz/papers/174/v1}{How
+rising steps are distributed in odd Collatz trajectories},
+rStation manuscript 174, version 1, 19 November 2026.
+\bibitem{NP} B. Mannaa and T. Coquand,
+\href{https://doi.org/10.4115/jla.2013.5.5}{Dynamic Newton--Puiseux theorem},
+J. Log. Anal. \textbf{5} (2013), no.~5,
+\href{https://arxiv.org/abs/1304.6770v2}{arXiv:1304.6770v2}.
+\bibitem{My} J. Mycielski,
+\href{https://doi.org/10.4064/fm-55-2-139-147}{Independent
+sets in topological algebras}, Fund. Math. \textbf{55}
+(1964), 139--147.
+\bibitem{RV} M. Ru and P. Vojta,
+Schmidt's Subspace Theorem with moving targets,
+Invent. Math. \textbf{127} (1997), 51--65.
+\bibitem{Sch} H. P. Schlickewei,
+\href{https://numdam.org/item/CM_1992__82_3_245_0/}
+{The quantitative subspace theorem for number fields},
+Compositio Math. \textbf{82} (1992), 245--273.
+\bibitem{OH}
+Y.~Wang. \emph{Optimal Inverse Histories and Component Energies
+for the Collatz Map}.
+\href{https://hexagonmath.org/2612.09500v1}
+{Hexagon preprint \texttt{hexagon:2612.09500v1}} (2026).
+\end{thebibliography}
+\end{document}

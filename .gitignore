@@ -20,3 +20,12 @@ __pycache__/
 *.bak
 *.swp
 .vscode/
+
+# Local compiler output and optional verification logs
+/record-laws/checks/build/
+/record-laws/checks/independent/build/
+/last-crossings/reports/
+*.obj
+*.o
+*.exe
+*.pdb

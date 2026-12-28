@@ -1,0 +1,1509 @@
+declaration	kind	axioms	explicit_input_names	role	paper_links	Lean_source	line
+Collatz.B2.Band.clean_code	theorem	Classical.choice Quot.sound propext		-	4.2	../critical-records/lean/Records/BandCode.lean	86
+Collatz.B2.Band.critical_lower	theorem	Classical.choice Quot.sound propext		-	3.3	../critical-records/lean/Records/BandLower.lean	91
+Collatz.B2.Band.jump_at_end	lemma	Classical.choice Quot.sound propext		-	4.2	../critical-records/lean/Records/Election.lean	119
+Collatz.B2.Band.rival_image	lemma	Classical.choice Quot.sound propext		-	4.1	../critical-records/lean/Records/BandTransport.lean	69
+Collatz.B2.Band.rival_length	lemma	Classical.choice Quot.sound propext		-	4.1	../critical-records/lean/Records/BandTransport.lean	33
+Collatz.B2.Band.rival_mass	lemma	Classical.choice Quot.sound propext		-	4.1	../critical-records/lean/Records/BandCost.lean	55
+Collatz.B2.Band.shift_displacement	lemma	Classical.choice Quot.sound propext		-	4.1	../critical-records/lean/Records/BandShift.lean	143
+Collatz.B2.Band.shift_floor	lemma	Classical.choice Quot.sound propext		-	4.1	../critical-records/lean/Records/BandShift.lean	121
+Collatz.B2.Band.shift_length	lemma	Classical.choice Quot.sound propext		-	4.1	../critical-records/lean/Records/BandShift.lean	42
+Collatz.B2.Band.shift_range	lemma	Classical.choice Quot.sound propext		-	4.1	../critical-records/lean/Records/BandShift.lean	54
+Collatz.B2.Band.shift_ratio	lemma	Classical.choice Quot.sound propext		-	4.1	../critical-records/lean/Records/BandShift.lean	83
+Collatz.B2.Band.shifts_card	lemma	Classical.choice Quot.sound propext		-	4.1	../critical-records/lean/Records/BandTransport.lean	59
+Collatz.B2.num_injective	theorem	Classical.choice Quot.sound propext		-	4.1	../critical-records/lean/Records/Numerator.lean	91
+Collatz.Histories.Cyclic.transfer	lemma	Classical.choice Quot.sound propext		-	9.4	../optimal-histories/lean/Histories/Orbits.lean	75
+Collatz.Histories.Escapes.leaves	theorem	Classical.choice Quot.sound propext		-	9.4	../optimal-histories/lean/Histories/Orbits.lean	94
+Collatz.Histories.Escapes.transfer	lemma	Classical.choice Quot.sound propext		-	9.4	../optimal-histories/lean/Histories/Orbits.lean	83
+Collatz.Histories.Win.prefix	lemma	Classical.choice Quot.sound propext		-	2.1 2.4	../optimal-histories/lean/Histories/Rows.lean	153
+Collatz.Histories.balance	theorem	Classical.choice Quot.sound propext		-	7.3	../optimal-histories/lean/Histories/Accounting.lean	50
+Collatz.Histories.bias_word	theorem	Classical.choice Quot.sound propext		-	2.1	../optimal-histories/lean/Histories/WordValues.lean	50
+Collatz.Histories.board_tsum	theorem	Classical.choice Quot.sound propext		-	7.2	../optimal-histories/lean/Histories/Variation.lean	26
+Collatz.Histories.child_unique	theorem	Classical.choice Quot.sound propext		-	2.2	../optimal-histories/lean/Histories/Parent.lean	63
+Collatz.Histories.code_iff	theorem	Classical.choice Quot.sound propext		-	2.1	../optimal-histories/lean/Histories/Code.lean	85
+Collatz.Histories.cost_lt_infinity	lemma	Classical.choice Quot.sound propext		-	9.4	../optimal-histories/lean/Histories/First.lean	41
+Collatz.Histories.displayed_iff	theorem	Classical.choice Quot.sound propext		-	2.1	../optimal-histories/lean/Histories/FullRows.lean	28
+Collatz.Histories.duration_bound	theorem	Classical.choice Quot.sound propext		-	2.1	../optimal-histories/lean/Histories/ClockBound.lean	43
+Collatz.Histories.earlier_child	theorem	Classical.choice Quot.sound propext		-	2.2	../optimal-histories/lean/Histories/Siblings.lean	81
+Collatz.Histories.energy_clock	theorem	Classical.choice Quot.sound propext		-	9.4	../optimal-histories/lean/Histories/Core.lean	139
+Collatz.Histories.has_permanent	theorem	Classical.choice Quot.sound propext		-	9.4	../optimal-histories/lean/Histories/Names.lean	23
+Collatz.Histories.infinity_limit	lemma	Classical.choice Quot.sound propext		-	9.4	../optimal-histories/lean/Histories/First.lean	37
+Collatz.Histories.lift_mod	lemma	Classical.choice Quot.sound propext		-	2.2	../optimal-histories/lean/Histories/Parent.lean	85
+Collatz.Histories.margin_anti	theorem	Classical.choice Quot.sound propext		-	2.1	../optimal-histories/lean/Histories/Representative.lean	69
+Collatz.Histories.margin_bounds	lemma	Classical.choice Quot.sound propext		-	2.1	../optimal-histories/lean/Histories/Representative.lean	52
+Collatz.Histories.maxima	theorem	Classical.choice Quot.sound propext		-	2.1	../optimal-histories/lean/Histories/FullRows.lean	19
+Collatz.Histories.not_escape_iff	theorem	Classical.choice Quot.sound propext		-	9.4	../optimal-histories/lean/Histories/Orbits.lean	63
+Collatz.Histories.offset_sum	theorem	Classical.choice Quot.sound propext		-	2.1	../optimal-histories/lean/Histories/WordValues.lean	36
+Collatz.Histories.ones_bias	lemma	Classical.choice Quot.sound propext		-	9.3	../optimal-histories/lean/Histories/Ones.lean	53
+Collatz.Histories.ones_data	lemma	Classical.choice Quot.sound propext		-	9.3	../optimal-histories/lean/Histories/Ones.lean	32
+Collatz.Histories.ones_eq	lemma	Classical.choice Quot.sound propext		-	9.3	../optimal-histories/lean/Histories/Ones.lean	63
+Collatz.Histories.ones_label	theorem	Classical.choice Quot.sound propext		-	9.3	../optimal-histories/lean/Histories/Ones.lean	75
+Collatz.Histories.ones_win	lemma	Classical.choice Quot.sound propext		-	9.3	../optimal-histories/lean/Histories/Ones.lean	71
+Collatz.Histories.paired_child	lemma	Classical.choice Quot.sound propext		-	2.2	../optimal-histories/lean/Histories/Siblings.lean	107
+Collatz.Histories.periods	theorem	Classical.choice Quot.sound propext		-	2.1	../optimal-histories/lean/Histories/Periods.lean	60
+Collatz.Histories.permanent_hits_one	theorem	Classical.choice Quot.sound propext		-	9.4	../optimal-histories/lean/Histories/Fixed.lean	58
+Collatz.Histories.permanent_one	lemma	Classical.choice Quot.sound propext		-	9.4	../optimal-histories/lean/Histories/Fixed.lean	56
+Collatz.Histories.row_unique	theorem	Classical.choice Quot.sound propext		-	2.1	../optimal-histories/lean/Histories/Rows.lean	141
+Collatz.Histories.sparse_card	lemma	Classical.choice Quot.sound propext		-	2.2	../optimal-histories/lean/Histories/Sparse.lean	20
+Collatz.Histories.stable_mass	theorem	Classical.choice Quot.sound propext		-	7.1	../optimal-histories/lean/Histories/Stability.lean	111
+Collatz.Histories.table_bound	lemma	Classical.choice Quot.sound propext		-	9.3	../optimal-histories/lean/Histories/Ones.lean	19
+Collatz.Histories.word_endpoint	lemma	Classical.choice Quot.sound propext		-	2.1	../optimal-histories/lean/Histories/WordValues.lean	58
+Collatz.Histories.word_record	theorem	Classical.choice Quot.sound propext		-	2.1	../optimal-histories/lean/Histories/WordValues.lean	65
+Collatz.Weights.Barrier	structure	Classical.choice Quot.sound propext		-		lean/Weights/Drift.lean	20
+Collatz.Weights.Barrier.Saves	def	Classical.choice Quot.sound propext		-		lean/Weights/Stopped.lean	105
+Collatz.Weights.Barrier.advance	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Stopped.lean	89
+Collatz.Weights.Barrier.boost	def	Classical.choice Quot.sound propext		-		lean/Weights/Reserve.lean	101
+Collatz.Weights.Barrier.boosted	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Reserve.lean	105
+Collatz.Weights.Barrier.bound_sum	lemma	Classical.choice Quot.sound propext		-	5.3	lean/Weights/Contract.lean	49
+Collatz.Weights.Barrier.deficit	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Contract.lean	37
+Collatz.Weights.Barrier.init	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Stopped.lean	131
+Collatz.Weights.Barrier.march	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Stopped.lean	110
+Collatz.Weights.Barrier.move	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Stopped.lean	74
+Collatz.Weights.Barrier.savingAt	def	Classical.choice Quot.sound propext		-		lean/Weights/Stopped.lean	101
+Collatz.Weights.Barrier.saving_start	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Stopped.lean	123
+Collatz.Weights.Barrier.stopped_boost	lemma	Classical.choice Quot.sound propext		-	5.3	lean/Weights/Reserve.lean	114
+Collatz.Weights.Barrier.stopped_sum	lemma	Classical.choice Quot.sound propext		-	5.3	lean/Weights/Stopped.lean	141
+Collatz.Weights.Barrier.toKernel	theorem	Classical.choice Quot.sound propext		-	5.3	lean/Weights/Contract.lean	60
+Collatz.Weights.Change.bundle_cost	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Transport.lean	91
+Collatz.Weights.Change.codeC	def	Classical.choice Quot.sound propext		-		lean/Weights/Transport.lean	86
+Collatz.Weights.Change.codeC_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Transport.lean	88
+Collatz.Weights.Change.packed_cost	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Transport.lean	76
+Collatz.Weights.Change.ratio	def	Classical.choice Quot.sound propext		-		lean/Weights/Transport.lean	58
+Collatz.Weights.Change.ratio_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Transport.lean	60
+Collatz.Weights.Change.represented_cost	lemma	Classical.choice Quot.sound propext		-	4.2	lean/Weights/Transport.lean	111
+Collatz.Weights.Change.weight	lemma	Classical.choice Quot.sound propext		-	4.2	lean/Weights/Transport.lean	63
+Collatz.Weights.Clock.Mark	abbrev			-		lean/Weights/Parsing.lean	20
+Collatz.Weights.Clock.PhaseFour	structure	Classical.choice Quot.sound propext		-		lean/Weights/Clock.lean	155
+Collatz.Weights.Clock.PhaseFour.next	lemma	Classical.choice Quot.sound propext		-	2.4	lean/Weights/Clock.lean	189
+Collatz.Weights.Clock.PhaseOne	structure	Classical.choice Quot.sound propext		-		lean/Weights/Clock.lean	140
+Collatz.Weights.Clock.PhaseOne.back	lemma	Classical.choice Quot.sound propext		-	10.2	lean/Weights/Rigidity.lean	21
+Collatz.Weights.Clock.PhaseOne.equality	theorem	Classical.choice Quot.sound propext		-	10.2	lean/Weights/Rigidity.lean	133
+Collatz.Weights.Clock.PhaseOne.next	lemma	Classical.choice Quot.sound propext		-	2.4	lean/Weights/Clock.lean	163
+Collatz.Weights.Clock.PhaseOne.parse	theorem	Classical.choice Quot.sound propext		-	10.2	lean/Weights/Parsing.lean	83
+Collatz.Weights.Clock.PhaseOne.restart	lemma	Classical.choice Quot.sound propext		-	10.2	lean/Weights/Rigidity.lean	145
+Collatz.Weights.Clock.PhaseOne.round	lemma	Classical.choice Quot.sound propext		-	2.4	lean/Weights/Clock.lean	206
+Collatz.Weights.Clock.PhaseOne.skip	theorem	Classical.choice Quot.sound propext		-	10.2	lean/Weights/Rigidity.lean	158
+Collatz.Weights.Clock.PhaseOne.span	lemma	Classical.choice Quot.sound propext		-	2.4	lean/Weights/Clock.lean	213
+Collatz.Weights.Clock.PhaseThree	structure	Classical.choice Quot.sound propext		-		lean/Weights/Clock.lean	150
+Collatz.Weights.Clock.PhaseThree.back	lemma	Classical.choice Quot.sound propext		-	10.2	lean/Weights/Rigidity.lean	58
+Collatz.Weights.Clock.PhaseThree.high	lemma	Classical.choice Quot.sound propext		-	10.2	lean/Weights/Rigidity.lean	107
+Collatz.Weights.Clock.PhaseThree.next	lemma	Classical.choice Quot.sound propext		-	2.4	lean/Weights/Clock.lean	183
+Collatz.Weights.Clock.PhaseTwo	structure	Classical.choice Quot.sound propext		-		lean/Weights/Clock.lean	146
+Collatz.Weights.Clock.PhaseTwo.back	lemma	Classical.choice Quot.sound propext		-	10.2	lean/Weights/Rigidity.lean	48
+Collatz.Weights.Clock.PhaseTwo.next	lemma	Classical.choice Quot.sound propext		-	2.4	lean/Weights/Clock.lean	174
+Collatz.Weights.Clock.after	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Clock.lean	71
+Collatz.Weights.Clock.along	lemma	Classical.choice Quot.sound propext		-	10.2	lean/Weights/Rigidity.lean	180
+Collatz.Weights.Clock.backward	def	propext		-		lean/Weights/ClockExample.lean	44
+Collatz.Weights.Clock.backward_ok	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/ClockExample.lean	50
+Collatz.Weights.Clock.budget	def	Classical.choice Quot.sound propext		-		lean/Weights/ParseWeight.lean	107
+Collatz.Weights.Clock.charge_loss	lemma	Classical.choice Quot.sound propext		-	10.2	lean/Weights/SlowDimension.lean	26
+Collatz.Weights.Clock.codes	def	Classical.choice Quot.sound propext		-		lean/Weights/Parsing.lean	40
+Collatz.Weights.Clock.concat	def			-		lean/Weights/Parsing.lean	22
+Collatz.Weights.Clock.cost	def	Classical.choice Quot.sound propext		-		lean/Weights/Slack.lean	24
+Collatz.Weights.Clock.cost_nn	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Slack.lean	47
+Collatz.Weights.Clock.cut	def	propext		-		lean/Weights/ClockExample.lean	35
+Collatz.Weights.Clock.cut12	theorem	propext		-	5.2	lean/Weights/ClockExample.lean	109
+Collatz.Weights.Clock.cut13	theorem	propext		-	5.2	lean/Weights/ClockExample.lean	106
+Collatz.Weights.Clock.cut_sound	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/ClockExample.lean	83
+Collatz.Weights.Clock.done_here	lemma	Classical.choice Quot.sound propext		-		lean/Weights/ClockExample.lean	63
+Collatz.Weights.Clock.earlier	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Clock.lean	201
+Collatz.Weights.Clock.end_two	lemma	Classical.choice Quot.sound propext		-	2.4	lean/Weights/Clock.lean	21
+Collatz.Weights.Clock.example_bias	lemma	Classical.choice Quot.sound propext		-		lean/Weights/ClockExample.lean	111
+Collatz.Weights.Clock.example_height	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/ClockExample.lean	136
+Collatz.Weights.Clock.example_label	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/ClockExample.lean	130
+Collatz.Weights.Clock.example_orbit	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/ClockExample.lean	102
+Collatz.Weights.Clock.example_win	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/ClockExample.lean	116
+Collatz.Weights.Clock.extreme	def			-		lean/Weights/Rigidity.lean	166
+Collatz.Weights.Clock.fee	def	Classical.choice Quot.sound propext		-		lean/Weights/ParseWeight.lean	21
+Collatz.Weights.Clock.fee_nn	lemma	Classical.choice Quot.sound propext		-		lean/Weights/ParseWeight.lean	24
+Collatz.Weights.Clock.four_floor	lemma	Classical.choice Quot.sound propext		-	2.4	lean/Weights/Clock.lean	35
+Collatz.Weights.Clock.in_join	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Parsing.lean	43
+Collatz.Weights.Clock.in_letters	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Parsing.lean	47
+Collatz.Weights.Clock.in_pieces	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Parsing.lean	66
+Collatz.Weights.Clock.in_short	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Parsing.lean	50
+Collatz.Weights.Clock.initial	lemma	Classical.choice Quot.sound propext		-	2.4	lean/Weights/Clock.lean	159
+Collatz.Weights.Clock.join	def	Classical.choice Quot.sound propext		-		lean/Weights/Parsing.lean	25
+Collatz.Weights.Clock.letters	def	Classical.choice Quot.sound propext		-		lean/Weights/Parsing.lean	27
+Collatz.Weights.Clock.library	def	Classical.choice Quot.sound propext		-		lean/Weights/Parsing.lean	36
+Collatz.Weights.Clock.lift_cut	lemma	Classical.choice Quot.sound propext		-		lean/Weights/ClockExample.lean	71
+Collatz.Weights.Clock.limit	def			-		lean/Weights/Clock.lean	138
+Collatz.Weights.Clock.long_step	lemma	Classical.choice Quot.sound propext		-	2.4	lean/Weights/Clock.lean	115
+Collatz.Weights.Clock.loss_cover	theorem	Classical.choice Quot.sound propext		-	10.2	lean/Weights/SlowDimension.lean	47
+Collatz.Weights.Clock.min_dimension	theorem	Classical.choice Quot.sound propext		-	1.5	lean/Weights/SlowDimension.lean	121
+Collatz.Weights.Clock.min_subset	lemma	Classical.choice Quot.sound propext		-		lean/Weights/SlowDimension.lean	117
+Collatz.Weights.Clock.near_minimum	theorem	Classical.choice Quot.sound propext		-	1.5 10.2	lean/Weights/SlowDimension.lean	74
+Collatz.Weights.Clock.parses	theorem	Classical.choice Quot.sound propext		-	10.2	lean/Weights/Parsing.lean	118
+Collatz.Weights.Clock.pieces	def	Classical.choice Quot.sound propext		-		lean/Weights/Parsing.lean	33
+Collatz.Weights.Clock.ratio	def	Classical.choice Quot.sound propext		-		lean/Weights/ParseWeight.lean	77
+Collatz.Weights.Clock.regular	def	Classical.choice Quot.sound propext		-		lean/Weights/Rigidity.lean	129
+Collatz.Weights.Clock.regular_span	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Rigidity.lean	202
+Collatz.Weights.Clock.regular_word	lemma	Classical.choice Quot.sound propext		-	10.2	lean/Weights/Rigidity.lean	170
+Collatz.Weights.Clock.rest_append	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Parsing.lean	76
+Collatz.Weights.Clock.rest_sum	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Parsing.lean	81
+Collatz.Weights.Clock.scale_minimal	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/ClockExample.lean	141
+Collatz.Weights.Clock.series	def	Classical.choice Quot.sound propext		-		lean/Weights/ParseWeight.lean	48
+Collatz.Weights.Clock.series_one	lemma	Classical.choice Quot.sound propext		-		lean/Weights/ParseWeight.lean	50
+Collatz.Weights.Clock.series_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/ParseWeight.lean	53
+Collatz.Weights.Clock.sharp_duration	theorem	Classical.choice Quot.sound propext		-	1.5 2.4	lean/Weights/Clock.lean	239
+Collatz.Weights.Clock.shift	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Clock.lean	63
+Collatz.Weights.Clock.shift_back	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Clock.lean	67
+Collatz.Weights.Clock.short	def	Classical.choice Quot.sound propext		-		lean/Weights/Parsing.lean	29
+Collatz.Weights.Clock.short_library	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Parsing.lean	70
+Collatz.Weights.Clock.short_step	lemma	Classical.choice Quot.sound propext		-	2.4	lean/Weights/Clock.lean	76
+Collatz.Weights.Clock.slack	def	Classical.choice Quot.sound propext		-		lean/Weights/Slack.lean	22
+Collatz.Weights.Clock.slowest	def	Classical.choice Quot.sound propext		-		lean/Weights/SlowDimension.lean	88
+Collatz.Weights.Clock.slowest_dimension	theorem	Classical.choice Quot.sound propext		-	1.5 10.2	lean/Weights/SlowDimension.lean	110
+Collatz.Weights.Clock.slowest_null	theorem	Classical.choice Quot.sound propext		-	1.5 10.2	lean/Weights/SlowDimension.lean	105
+Collatz.Weights.Clock.slowest_sub	lemma	Classical.choice Quot.sound propext		-	10.2	lean/Weights/SlowDimension.lean	91
+Collatz.Weights.Clock.small_ratio	theorem	Classical.choice Quot.sound propext		-		lean/Weights/ParseWeight.lean	119
+Collatz.Weights.Clock.spill	def	Classical.choice Quot.sound propext		-		lean/Weights/Clock.lean	73
+Collatz.Weights.Clock.spill_succ	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Clock.lean	104
+Collatz.Weights.Clock.taken	lemma	Classical.choice Quot.sound propext		-		lean/Weights/ClockExample.lean	25
+Collatz.Weights.Clock.through_thirteen	theorem	Classical.choice Quot.sound propext		-	2.4	lean/Weights/Clock.lean	250
+Collatz.Weights.Clock.total	def	Classical.choice Quot.sound propext		-		lean/Weights/ParseWeight.lean	22
+Collatz.Weights.Clock.total_codes	theorem	Classical.choice Quot.sound propext		-	10.2	lean/Weights/ParseWeight.lean	109
+Collatz.Weights.Clock.total_join	lemma	Classical.choice Quot.sound propext		-		lean/Weights/ParseWeight.lean	36
+Collatz.Weights.Clock.total_labels	lemma	Classical.choice Quot.sound propext		-	10.2	lean/Weights/Slack.lean	26
+Collatz.Weights.Clock.total_letters	lemma	Classical.choice Quot.sound propext		-		lean/Weights/ParseWeight.lean	55
+Collatz.Weights.Clock.total_library	lemma	Classical.choice Quot.sound propext		-	10.2	lean/Weights/ParseWeight.lean	88
+Collatz.Weights.Clock.total_nn	lemma	Classical.choice Quot.sound propext		-		lean/Weights/ParseWeight.lean	28
+Collatz.Weights.Clock.total_pieces	lemma	Classical.choice Quot.sound propext		-	10.2	lean/Weights/ParseWeight.lean	79
+Collatz.Weights.Clock.total_short	lemma	Classical.choice Quot.sound propext		-	10.2	lean/Weights/ParseWeight.lean	63
+Collatz.Weights.Clock.total_summable	theorem	Classical.choice Quot.sound propext		-	10.2	lean/Weights/Slack.lean	52
+Collatz.Weights.Clock.total_union	lemma	Classical.choice Quot.sound propext		-		lean/Weights/ParseWeight.lean	31
+Collatz.Weights.Clock.two_floor	lemma	Classical.choice Quot.sound propext		-	2.4	lean/Weights/Clock.lean	26
+Collatz.Weights.Clock.uniform	theorem	Classical.choice Quot.sound propext		-	2.4	lean/Weights/Clock.lean	245
+Collatz.Weights.Clock.unique_extreme	theorem	Classical.choice Quot.sound propext		-	10.2	lean/Weights/Rigidity.lean	188
+Collatz.Weights.Clock.upTo	def			-		lean/Weights/ClockExample.lean	21
+Collatz.Weights.Crossing.centered	lemma	Classical.choice Quot.sound propext		-	8.2	lean/Weights/Exits.lean	51
+Collatz.Weights.Crossing.finish	lemma	Classical.choice Quot.sound propext		-	8.2	lean/Weights/Exits.lean	44
+Collatz.Weights.Crossing.later	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Reach.lean	24
+Collatz.Weights.Crossing.ramp	def	Classical.choice Quot.sound propext		-		lean/Weights/Exits.lean	22
+Collatz.Weights.Crossing.ramp_nn	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Exits.lean	24
+Collatz.Weights.Crossing.reach	def	Classical.choice Quot.sound propext		-		lean/Weights/Reach.lean	21
+Collatz.Weights.Crossing.reach_cost	lemma	Classical.choice Quot.sound propext		-	8.2	lean/Weights/Reach.lean	35
+Collatz.Weights.Crossing.reach_prob	lemma	Classical.choice Quot.sound propext		-	8.2	lean/Weights/Reach.lean	75
+Collatz.Weights.Crossing.small_exp	lemma	Classical.choice Quot.sound propext		-	8.2	lean/Weights/Exits.lean	29
+Collatz.Weights.Crossing.start	lemma	Classical.choice Quot.sound propext		-	8.2	lean/Weights/Exits.lean	36
+Collatz.Weights.Crossing.step	lemma	Classical.choice Quot.sound propext		-	8.2	lean/Weights/Exits.lean	78
+Collatz.Weights.Cut	structure	Classical.choice Quot.sound propext		-		lean/Weights/CountLower.lean	72
+Collatz.Weights.Cut.compare	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Labels.lean	29
+Collatz.Weights.Cut.const_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Labels.lean	27
+Collatz.Weights.Cut.constant	def	Classical.choice Quot.sound propext		-		lean/Weights/Labels.lean	26
+Collatz.Weights.Cut.pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Labels.lean	23
+Collatz.Weights.Cut.root	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Labels.lean	24
+Collatz.Weights.Cut.roots	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Labels.lean	55
+Collatz.Weights.Decrease	structure	Classical.choice Quot.sound propext		-		lean/Weights/Loss.lean	39
+Collatz.Weights.Down	structure	Classical.choice Quot.sound propext		-		lean/Weights/Descending.lean	19
+Collatz.Weights.Down.V	def	Classical.choice Quot.sound propext		-		lean/Weights/Killed.lean	53
+Collatz.Weights.Down.avg	def	Classical.choice Quot.sound propext		-		lean/Weights/Descending.lean	39
+Collatz.Weights.Down.avg_bound	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Descending.lean	75
+Collatz.Weights.Down.contract	lemma	Classical.choice Quot.sound propext		-	3.2	lean/Weights/Descending.lean	85
+Collatz.Weights.Down.exp_live	lemma	Classical.choice Quot.sound propext		-	3.2	lean/Weights/Negative.lean	21
+Collatz.Weights.Down.fail_blank	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Killed.lean	20
+Collatz.Weights.Down.killed	theorem	Classical.choice Quot.sound propext		-	3.2	lean/Weights/Killed.lean	55
+Collatz.Weights.Down.one	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Descending.lean	41
+Collatz.Weights.Down.pad	def	Classical.choice Quot.sound propext		-		lean/Weights/Descending.lean	70
+Collatz.Weights.Down.pad_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Descending.lean	72
+Collatz.Weights.Down.step	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Descending.lean	60
+Collatz.Weights.E_power	lemma	Classical.choice Quot.sound propext		-		lean/Weights/CountLower.lean	25
+Collatz.Weights.Grid.A	def	Classical.choice Quot.sound propext		-		lean/Weights/Numbers.lean	26
+Collatz.Weights.Grid.B	def	Classical.choice Quot.sound propext		-		lean/Weights/Numbers.lean	27
+Collatz.Weights.Grid.Bytes	abbrev			-		lean/Weights/Bytes.lean	19
+Collatz.Weights.Grid.Certificate	def	propext		-		lean/Weights/Arithmetic.lean	81
+Collatz.Weights.Grid.Checked	structure	propext		-		lean/Weights/Arithmetic.lean	74
+Collatz.Weights.Grid.Checked.band	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Checks.lean	57
+Collatz.Weights.Grid.Checked.fee	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Checks.lean	51
+Collatz.Weights.Grid.Checked.valid	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Checks.lean	74
+Collatz.Weights.Grid.Data	structure			-		lean/Weights/Finite.lean	29
+Collatz.Weights.Grid.Direct	structure	Classical.choice Quot.sound propext		-		lean/Weights/Wire.lean	40
+Collatz.Weights.Grid.Direct.positive	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Bounds.lean	139
+Collatz.Weights.Grid.Field	abbrev	propext		-		lean/Weights/Packed.lean	96
+Collatz.Weights.Grid.P_upper	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Numbers.lean	49
+Collatz.Weights.Grid.ShortCheck	structure	Classical.choice Quot.sound propext		-		lean/Weights/Short.lean	47
+Collatz.Weights.Grid.ShortTable	abbrev	Classical.choice Quot.sound propext		-		lean/Weights/Short.lean	23
+Collatz.Weights.Grid.Site	abbrev	Classical.choice Quot.sound propext		-		lean/Weights/Packed.lean	50
+Collatz.Weights.Grid.Table	abbrev	propext		-		lean/Weights/Arithmetic.lean	20
+Collatz.Weights.Grid.U	def	Classical.choice Quot.sound propext		-		lean/Weights/Potential.lean	28
+Collatz.Weights.Grid.U_bounds	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Potential.lean	66
+Collatz.Weights.Grid.U_exact	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Potential.lean	82
+Collatz.Weights.Grid.U_rec	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Potential.lean	72
+Collatz.Weights.Grid.V	def	Classical.choice Quot.sound propext		-		lean/Weights/Finite.lean	24
+Collatz.Weights.Grid.V_eq	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Potential.lean	33
+Collatz.Weights.Grid.Valid	structure	Classical.choice Quot.sound propext		-		lean/Weights/Finite.lean	38
+Collatz.Weights.Grid.above_edge	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Geometry.lean	92
+Collatz.Weights.Grid.active	def	Classical.choice Quot.sound propext		-		lean/Weights/PairedCuts.lean	51
+Collatz.Weights.Grid.active29	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/GridSplit.lean	89
+Collatz.Weights.Grid.active_last_iff	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Extremes.lean	231
+Collatz.Weights.Grid.active_left	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/PairedCuts.lean	76
+Collatz.Weights.Grid.active_pair	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/PairedCuts.lean	109
+Collatz.Weights.Grid.active_up	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/PairedCuts.lean	120
+Collatz.Weights.Grid.allowable	def	propext		-		lean/Weights/Wire.lean	33
+Collatz.Weights.Grid.allowable_iff	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Wire.lean	59
+Collatz.Weights.Grid.arithmetic_limits	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Bounds.lean	121
+Collatz.Weights.Grid.atWord	def	propext		-		lean/Weights/Packet.lean	68
+Collatz.Weights.Grid.atWord_eq	theorem	propext		-	5.2	lean/Weights/Packet.lean	72
+Collatz.Weights.Grid.balance	lemma	Classical.choice Quot.sound propext		-		lean/Weights/High.lean	55
+Collatz.Weights.Grid.bandSum	def	Classical.choice Quot.sound propext		-		lean/Weights/Arithmetic.lean	70
+Collatz.Weights.Grid.bandSum_mono	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Short.lean	102
+Collatz.Weights.Grid.band_bound	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/High.lean	29
+Collatz.Weights.Grid.barrier	def	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Drift.lean	85
+Collatz.Weights.Grid.base	def	Classical.choice Quot.sound propext		-		lean/Weights/Potential.lean	19
+Collatz.Weights.Grid.base_mono	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Packed.lean	44
+Collatz.Weights.Grid.base_step	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Packed.lean	41
+Collatz.Weights.Grid.big_step	lemma	Quot.sound propext		-	5.2	lean/Weights/Geometry.lean	51
+Collatz.Weights.Grid.boundAt	def	Classical.choice Quot.sound propext		-		lean/Weights/Arithmetic.lean	58
+Collatz.Weights.Grid.boundAt_mono	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Short.lean	84
+Collatz.Weights.Grid.bound_eq_wire	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Wire.lean	68
+Collatz.Weights.Grid.bound_hits	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Geometry.lean	136
+Collatz.Weights.Grid.bound_le	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Bounds.lean	102
+Collatz.Weights.Grid.bound_low	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Flooring.lean	62
+Collatz.Weights.Grid.bound_tip	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Flooring.lean	73
+Collatz.Weights.Grid.bufferAt	def	propext		-		lean/Weights/GridReader.lean	31
+Collatz.Weights.Grid.build_data	theorem	Classical.choice Quot.sound propext	I	premise	5.2	lean/Weights/Checks.lean	95
+Collatz.Weights.Grid.bump	def	Classical.choice Quot.sound propext		-		lean/Weights/Low.lean	19
+Collatz.Weights.Grid.bump_one	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Low.lean	31
+Collatz.Weights.Grid.bump_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Low.lean	35
+Collatz.Weights.Grid.byte	def			-		lean/Weights/Bytes.lean	47
+Collatz.Weights.Grid.byteCount	def			-		lean/Weights/Bytes.lean	18
+Collatz.Weights.Grid.byte_index	theorem	propext		-		lean/Weights/RoundTrip.lean	86
+Collatz.Weights.Grid.byte_small	theorem			-		lean/Weights/RoundTrip.lean	68
+Collatz.Weights.Grid.capacity	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Numbers.lean	71
+Collatz.Weights.Grid.carryAt	def	propext		-		lean/Weights/GridReader.lean	27
+Collatz.Weights.Grid.ceilRoot	def			-		lean/Weights/Arithmetic.lean	32
+Collatz.Weights.Grid.ceilRoot_bound	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Arithmetic.lean	43
+Collatz.Weights.Grid.ceilRoot_iff	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Arithmetic.lean	34
+Collatz.Weights.Grid.ceiling	def	Classical.choice Quot.sound propext		-		lean/Weights/Finite.lean	22
+Collatz.Weights.Grid.ceiling_frac	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Flooring.lean	36
+Collatz.Weights.Grid.cell	def			-		lean/Weights/Finite.lean	26
+Collatz.Weights.Grid.child_reduce	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Cells.lean	113
+Collatz.Weights.Grid.coarse	def	propext		-		lean/Weights/Bounds.lean	48
+Collatz.Weights.Grid.code22	def	Classical.choice Quot.sound propext		-		lean/Weights/Packed.lean	136
+Collatz.Weights.Grid.code22_lt	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Packed.lean	141
+Collatz.Weights.Grid.code22_parse22	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/RoundTrip.lean	60
+Collatz.Weights.Grid.coeff_bound	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Low.lean	37
+Collatz.Weights.Grid.coeff_ok	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Checks.lean	22
+Collatz.Weights.Grid.coefficient	def	propext		-		lean/Weights/Arithmetic.lean	49
+Collatz.Weights.Grid.coefficient_le	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Bounds.lean	54
+Collatz.Weights.Grid.colBase	def	Classical.choice Quot.sound propext		-		lean/Weights/Packed.lean	39
+Collatz.Weights.Grid.column_upper	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Extremes.lean	222
+Collatz.Weights.Grid.cost	def	Classical.choice Quot.sound propext		-		lean/Weights/Potential.lean	29
+Collatz.Weights.Grid.cost_even	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Drift.lean	43
+Collatz.Weights.Grid.cost_odd	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Drift.lean	51
+Collatz.Weights.Grid.cross_left	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Flooring.lean	46
+Collatz.Weights.Grid.cross_right	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Flooring.lean	54
+Collatz.Weights.Grid.cut23	theorem	propext		-	5.2	lean/Weights/GridBoundary.lean	35
+Collatz.Weights.Grid.cut_nat	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Flooring.lean	41
+Collatz.Weights.Grid.cutoff	def	propext		-		lean/Weights/Finite.lean	23
+Collatz.Weights.Grid.cutoff_limits	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Bounds.lean	126
+Collatz.Weights.Grid.cutoff_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Finite.lean	62
+Collatz.Weights.Grid.decode	def	Quot.sound propext		-		lean/Weights/Bytes.lean	85
+Collatz.Weights.Grid.decode_encode	theorem	Quot.sound propext		-	5.2	lean/Weights/Bytes.lean	108
+Collatz.Weights.Grid.den	def	propext		-		lean/Weights/Numbers.lean	20
+Collatz.Weights.Grid.den_nat	lemma	propext		-		lean/Weights/Checks.lean	19
+Collatz.Weights.Grid.den_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Numbers.lean	29
+Collatz.Weights.Grid.depth_thirteen	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Exact.lean	131
+Collatz.Weights.Grid.digitList	def	Classical.choice Quot.sound propext		-		lean/Weights/Packed.lean	133
+Collatz.Weights.Grid.direct_equivalence	theorem	Classical.choice Quot.sound propext	I	equivalence	5.2	lean/Weights/Wire.lean	129
+Collatz.Weights.Grid.direct_iff	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Wire.lean	97
+Collatz.Weights.Grid.divAt	def	propext		-		lean/Weights/Arithmetic.lean	47
+Collatz.Weights.Grid.encode	def	propext		-		lean/Weights/Bytes.lean	55
+Collatz.Weights.Grid.encode_byte	lemma	Quot.sound propext		-		lean/Weights/Bytes.lean	63
+Collatz.Weights.Grid.encode_decode	theorem	Quot.sound propext		-	5.2	lean/Weights/RoundTrip.lean	89
+Collatz.Weights.Grid.encode_size	theorem	Quot.sound propext		-		lean/Weights/Bytes.lean	88
+Collatz.Weights.Grid.entryTest	def	propext		-		lean/Weights/Packet.lean	35
+Collatz.Weights.Grid.entryTest_iff	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Packet.lean	51
+Collatz.Weights.Grid.equality_boundary	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/GridBoundary.lean	44
+Collatz.Weights.Grid.equality_boundary29	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/GridBoundary.lean	60
+Collatz.Weights.Grid.expand	def	Classical.choice Quot.sound propext		-		lean/Weights/Short.lean	26
+Collatz.Weights.Grid.expand_off	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Short.lean	42
+Collatz.Weights.Grid.extractField	def	propext		-		lean/Weights/Packed.lean	102
+Collatz.Weights.Grid.extract_join	lemma	Quot.sound propext		-		lean/Weights/Packed.lean	114
+Collatz.Weights.Grid.field_window	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/RoundTrip.lean	20
+Collatz.Weights.Grid.fields_bound	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Packed.lean	105
+Collatz.Weights.Grid.fields_congr	theorem	propext		-		lean/Weights/RoundTrip.lean	34
+Collatz.Weights.Grid.fill_octets	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/GridReader.lean	40
+Collatz.Weights.Grid.flatten	def	propext		-		lean/Weights/Bytes.lean	52
+Collatz.Weights.Grid.flatten_apply	lemma	Quot.sound propext		-		lean/Weights/Bytes.lean	93
+Collatz.Weights.Grid.floor29_bound	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/GridSplit.lean	67
+Collatz.Weights.Grid.floor29_limits	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/GridSplit.lean	78
+Collatz.Weights.Grid.floorTable	def	Classical.choice Quot.sound propext		-		lean/Weights/Exact.lean	67
+Collatz.Weights.Grid.floorTable_exact	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Exact.lean	127
+Collatz.Weights.Grid.floorTable_exact_sharp	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Exact.lean	88
+Collatz.Weights.Grid.floor_step	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Exact.lean	80
+Collatz.Weights.Grid.four_bytes	lemma	Quot.sound propext		-		lean/Weights/Bytes.lean	69
+Collatz.Weights.Grid.freshAt	def	propext		-		lean/Weights/GridReader.lean	29
+Collatz.Weights.Grid.gamma_le	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Numbers.lean	37
+Collatz.Weights.Grid.gate	def	Classical.choice Quot.sound propext		-		lean/Weights/Potential.lean	22
+Collatz.Weights.Grid.gate_band	lemma	Classical.choice Quot.sound propext		-		lean/Weights/High.lean	20
+Collatz.Weights.Grid.gate_bounds	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Potential.lean	36
+Collatz.Weights.Grid.gate_le	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Low.lean	61
+Collatz.Weights.Grid.geometric	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Potential.lean	60
+Collatz.Weights.Grid.grid_cost	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Low.lean	104
+Collatz.Weights.Grid.gu	def			-		lean/Weights/Numbers.lean	23
+Collatz.Weights.Grid.half_congr	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Cells.lean	95
+Collatz.Weights.Grid.half_eq_halve	lemma	Quot.sound propext		-		lean/Weights/Reverse.lean	121
+Collatz.Weights.Grid.half_lt	lemma	propext		-		lean/Weights/Cells.lean	85
+Collatz.Weights.Grid.half_spec	lemma	Quot.sound propext		-		lean/Weights/Cells.lean	86
+Collatz.Weights.Grid.half_unit	lemma	Quot.sound propext		-		lean/Weights/Cells.lean	103
+Collatz.Weights.Grid.halve	def	propext		-		lean/Weights/Reverse.lean	21
+Collatz.Weights.Grid.halve_iter_lt	lemma	Quot.sound propext		-		lean/Weights/Reverse.lean	36
+Collatz.Weights.Grid.halve_iter_spec	lemma	Quot.sound propext		-		lean/Weights/Reverse.lean	41
+Collatz.Weights.Grid.halve_lt	lemma	Quot.sound propext		-		lean/Weights/Reverse.lean	31
+Collatz.Weights.Grid.halve_spec	lemma	Quot.sound propext		-		lean/Weights/Reverse.lean	23
+Collatz.Weights.Grid.high_bound	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/High.lean	59
+Collatz.Weights.Grid.high_cost	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/High.lean	77
+Collatz.Weights.Grid.high_gate	lemma	Classical.choice Quot.sound propext		-		lean/Weights/High.lean	48
+Collatz.Weights.Grid.hits	def	Classical.choice Quot.sound propext		-		lean/Weights/Geometry.lean	23
+Collatz.Weights.Grid.hits_close	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Geometry.lean	65
+Collatz.Weights.Grid.hits_empty_above	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Geometry.lean	110
+Collatz.Weights.Grid.hits_two	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Geometry.lean	76
+Collatz.Weights.Grid.idx	def	Classical.choice Quot.sound propext		-		lean/Weights/Cells.lean	20
+Collatz.Weights.Grid.in_cell	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Cells.lean	55
+Collatz.Weights.Grid.inactive_diff	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Extremes.lean	227
+Collatz.Weights.Grid.increment	def	propext		-		lean/Weights/Geometry.lean	21
+Collatz.Weights.Grid.inside	def	Classical.choice Quot.sound propext		-		lean/Weights/Cells.lean	21
+Collatz.Weights.Grid.inside.halve	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Cells.lean	69
+Collatz.Weights.Grid.inside.index	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Cells.lean	63
+Collatz.Weights.Grid.inside.shrink	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Cells.lean	77
+Collatz.Weights.Grid.joinFields	def	propext		-		lean/Weights/Packed.lean	98
+Collatz.Weights.Grid.join_extract	theorem	Quot.sound propext		-		lean/Weights/RoundTrip.lean	42
+Collatz.Weights.Grid.jump	def	Classical.choice Quot.sound propext		-		lean/Weights/Low.lean	20
+Collatz.Weights.Grid.jump_eq	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Low.lean	28
+Collatz.Weights.Grid.jump_mono	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Low.lean	24
+Collatz.Weights.Grid.keep	def	Classical.choice Quot.sound propext		-		lean/Weights/Wire.lean	19
+Collatz.Weights.Grid.keep_29	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/PairedCuts.lean	141
+Collatz.Weights.Grid.keep_38	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/PairedCuts.lean	126
+Collatz.Weights.Grid.keep_decidable	instance	Classical.choice Quot.sound propext		-		lean/Weights/Wire.lean	21
+Collatz.Weights.Grid.keep_iff	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Wire.lean	49
+Collatz.Weights.Grid.last_column_empty	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Extremes.lean	136
+Collatz.Weights.Grid.last_column_value	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Extremes.lean	114
+Collatz.Weights.Grid.last_size	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Extremes.lean	124
+Collatz.Weights.Grid.last_size_table	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Extremes.lean	130
+Collatz.Weights.Grid.lower_bound	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Finite.lean	64
+Collatz.Weights.Grid.many_reduce	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Cells.lean	128
+Collatz.Weights.Grid.many_unit	lemma	Quot.sound propext		-		lean/Weights/Cells.lean	108
+Collatz.Weights.Grid.mesh	def	propext		-		lean/Weights/Finite.lean	20
+Collatz.Weights.Grid.mesh_mono	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Cells.lean	25
+Collatz.Weights.Grid.mesh_pos_nat	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Checks.lean	18
+Collatz.Weights.Grid.mesh_succ	lemma	Quot.sound propext		-	5.2	lean/Weights/Geometry.lean	27
+Collatz.Weights.Grid.mod12	def	propext		-		lean/Weights/Finite.lean	19
+Collatz.Weights.Grid.multiplier_bounds	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Bounds.lean	82
+Collatz.Weights.Grid.nUnits	def			-		lean/Weights/Arithmetic.lean	19
+Collatz.Weights.Grid.numerator_nat	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Exact.lean	20
+Collatz.Weights.Grid.octets	def			-		lean/Weights/GridReader.lean	21
+Collatz.Weights.Grid.offset_lt	lemma	Quot.sound propext		-		lean/Weights/Bytes.lean	58
+Collatz.Weights.Grid.omitted_column	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/GridBoundary.lean	20
+Collatz.Weights.Grid.one_cost	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Numbers.lean	82
+Collatz.Weights.Grid.one_step	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Drift.lean	68
+Collatz.Weights.Grid.other_final	lemma	Quot.sound propext		-		lean/Weights/Extremes.lean	198
+Collatz.Weights.Grid.outlay	def	Classical.choice Quot.sound propext		-		lean/Weights/Arithmetic.lean	67
+Collatz.Weights.Grid.outlay_eq_wire	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Wire.lean	90
+Collatz.Weights.Grid.outlay_mono	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Short.lean	98
+Collatz.Weights.Grid.outlay_zero	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/PairedCuts.lean	113
+Collatz.Weights.Grid.p_upper	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Numbers.lean	67
+Collatz.Weights.Grid.pack	def	Classical.choice Quot.sound propext		-		lean/Weights/Arithmetic.lean	83
+Collatz.Weights.Grid.packed_iff	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Packed.lean	150
+Collatz.Weights.Grid.packed_suffices	theorem	Classical.choice Quot.sound propext	I	conclusion	5.2	lean/Weights/Packed.lean	159
+Collatz.Weights.Grid.packetEntry	def	propext		-		lean/Weights/Packet.lean	29
+Collatz.Weights.Grid.packetLength	def			-		lean/Weights/Packet.lean	26
+Collatz.Weights.Grid.packetTest	def	propext		-		lean/Weights/Packet.lean	78
+Collatz.Weights.Grid.packet_coeff	lemma	propext		-		lean/Weights/Bounds.lean	50
+Collatz.Weights.Grid.packet_correct	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Packet.lean	82
+Collatz.Weights.Grid.padding	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/GridReader.lean	61
+Collatz.Weights.Grid.paid	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Low.lean	92
+Collatz.Weights.Grid.parse22	def	Classical.choice Quot.sound propext		-		lean/Weights/Packed.lean	138
+Collatz.Weights.Grid.parse22_code22	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Packed.lean	144
+Collatz.Weights.Grid.position_bound	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/GridReader.lean	83
+Collatz.Weights.Grid.powers_ok	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Checks.lean	41
+Collatz.Weights.Grid.pre	def	Classical.choice Quot.sound propext		-		lean/Weights/Arithmetic.lean	26
+Collatz.Weights.Grid.pre_eq_floorTable	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Exact.lean	73
+Collatz.Weights.Grid.pre_exact	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Exact.lean	135
+Collatz.Weights.Grid.pre_half_le	lemma	Classical.choice Quot.sound propext		-		lean/Weights/PairedCuts.lean	61
+Collatz.Weights.Grid.pre_limit	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Bounds.lean	41
+Collatz.Weights.Grid.pre_step	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Bounds.lean	18
+Collatz.Weights.Grid.pre_witness	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Flooring.lean	19
+Collatz.Weights.Grid.pu	def			-		lean/Weights/Numbers.lean	22
+Collatz.Weights.Grid.readV	def	propext		-		lean/Weights/Arithmetic.lean	22
+Collatz.Weights.Grid.readWord	def			-		lean/Weights/Bytes.lean	113
+Collatz.Weights.Grid.read_at	lemma	Quot.sound propext		-		lean/Weights/Short.lean	36
+Collatz.Weights.Grid.read_buffer	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/GridReader.lean	45
+Collatz.Weights.Grid.read_decode	theorem	Quot.sound propext		-		lean/Weights/Bytes.lean	115
+Collatz.Weights.Grid.read_field	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/GridReader.lean	51
+Collatz.Weights.Grid.read_lt	lemma	propext		-		lean/Weights/Bounds.lean	100
+Collatz.Weights.Grid.read_span	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/GridReader.lean	33
+Collatz.Weights.Grid.reduce_unit	lemma	propext		-		lean/Weights/Cells.lean	100
+Collatz.Weights.Grid.replay_exact	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Exact.lean	140
+Collatz.Weights.Grid.reported_layout	theorem			-	5.2	lean/Weights/GridReader.lean	94
+Collatz.Weights.Grid.residual	def			-		lean/Weights/GridReader.lean	23
+Collatz.Weights.Grid.residue	def			-		lean/Weights/Bytes.lean	21
+Collatz.Weights.Grid.residue_mem	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Bytes.lean	26
+Collatz.Weights.Grid.residue_slot	lemma	Quot.sound propext		-		lean/Weights/Bytes.lean	42
+Collatz.Weights.Grid.reverseTable	def	Classical.choice Quot.sound propext		-		lean/Weights/Reverse.lean	73
+Collatz.Weights.Grid.reverse_edge	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Reverse.lean	141
+Collatz.Weights.Grid.reverse_eq	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Reverse.lean	80
+Collatz.Weights.Grid.reverse_iff	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Reverse.lean	48
+Collatz.Weights.Grid.reverse_keep	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Reverse.lean	107
+Collatz.Weights.Grid.reverse_unit	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Reverse.lean	153
+Collatz.Weights.Grid.rho	def	Classical.choice Quot.sound propext		-		lean/Weights/Numbers.lean	25
+Collatz.Weights.Grid.rhoN	def			-		lean/Weights/Numbers.lean	24
+Collatz.Weights.Grid.rho_eq	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Numbers.lean	41
+Collatz.Weights.Grid.rho_low	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Numbers.lean	43
+Collatz.Weights.Grid.room	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Numbers.lean	77
+Collatz.Weights.Grid.rounded	def	propext		-		lean/Weights/Packet.lean	17
+Collatz.Weights.Grid.rounded_iff	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Packet.lean	20
+Collatz.Weights.Grid.same_bytes	theorem	Quot.sound propext		-		lean/Weights/RoundTrip.lean	71
+Collatz.Weights.Grid.saving	def	Classical.choice Quot.sound propext		-		lean/Weights/Drift.lean	63
+Collatz.Weights.Grid.saving_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Drift.lean	65
+Collatz.Weights.Grid.serial	def	Classical.choice Quot.sound propext		-		lean/Weights/Packed.lean	52
+Collatz.Weights.Grid.serial_bounds	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Packed.lean	54
+Collatz.Weights.Grid.serial_injective	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Packed.lean	67
+Collatz.Weights.Grid.serial_lt	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Packed.lean	61
+Collatz.Weights.Grid.serial_onto	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Packed.lean	79
+Collatz.Weights.Grid.serial_strict	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Packed.lean	64
+Collatz.Weights.Grid.series	def	Classical.choice Quot.sound propext		-		lean/Weights/Potential.lean	25
+Collatz.Weights.Grid.series_le	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Potential.lean	56
+Collatz.Weights.Grid.series_nn	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Potential.lean	53
+Collatz.Weights.Grid.series_sum	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Potential.lean	63
+Collatz.Weights.Grid.short_iff	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Short.lean	52
+Collatz.Weights.Grid.shorten	def	Classical.choice Quot.sound propext		-		lean/Weights/Short.lean	33
+Collatz.Weights.Grid.shorten_active	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Short.lean	106
+Collatz.Weights.Grid.shorten_le	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Short.lean	75
+Collatz.Weights.Grid.shorten_valid	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Short.lean	115
+Collatz.Weights.Grid.slot	def			-		lean/Weights/Bytes.lean	22
+Collatz.Weights.Grid.slot_lt	lemma	Quot.sound propext		-		lean/Weights/Bytes.lean	36
+Collatz.Weights.Grid.slot_residue	lemma	Quot.sound propext		-		lean/Weights/Bytes.lean	32
+Collatz.Weights.Grid.small_power	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Drift.lean	34
+Collatz.Weights.Grid.splitCap	def	propext		-		lean/Weights/GridSplit.lean	20
+Collatz.Weights.Grid.splitCap_iff	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/GridSplit.lean	30
+Collatz.Weights.Grid.split_allowable	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/GridSplit.lean	48
+Collatz.Weights.Grid.split_check	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/GridSplit.lean	100
+Collatz.Weights.Grid.split_limits	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/GridSplit.lean	52
+Collatz.Weights.Grid.split_quotient	lemma	Quot.sound propext		-	5.2	lean/Weights/GridSplit.lean	25
+Collatz.Weights.Grid.startRow	def	Classical.choice Quot.sound propext		-		lean/Weights/Packed.lean	24
+Collatz.Weights.Grid.start_iff	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Packed.lean	29
+Collatz.Weights.Grid.start_le	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Packed.lean	26
+Collatz.Weights.Grid.stop_exists	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Packed.lean	21
+Collatz.Weights.Grid.streamed	def	Classical.choice Quot.sound propext		-		lean/Weights/GridReader.lean	68
+Collatz.Weights.Grid.streamed_check	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/GridReader.lean	75
+Collatz.Weights.Grid.streamed_eq	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/GridReader.lean	71
+Collatz.Weights.Grid.sum_bound	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Bounds.lean	113
+Collatz.Weights.Grid.t	def	Classical.choice Quot.sound propext		-		lean/Weights/Finite.lean	21
+Collatz.Weights.Grid.table_double_eq	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/PairedCuts.lean	22
+Collatz.Weights.Grid.table_nat	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Exact.lean	63
+Collatz.Weights.Grid.table_nat_odd	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Exact.lean	59
+Collatz.Weights.Grid.table_nat_odd_sharp	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Exact.lean	30
+Collatz.Weights.Grid.table_nat_sharp	theorem	Classical.choice Quot.sound propext		-	5.2 10.1	lean/Weights/Exact.lean	48
+Collatz.Weights.Grid.table_second	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Extremes.lean	144
+Collatz.Weights.Grid.tailWeight	def	propext		-		lean/Weights/Arithmetic.lean	53
+Collatz.Weights.Grid.tailWeight_le	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Bounds.lean	73
+Collatz.Weights.Grid.take_hits	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Geometry.lean	121
+Collatz.Weights.Grid.target	def	propext		-		lean/Weights/Finite.lean	27
+Collatz.Weights.Grid.target_even	lemma	Quot.sound propext		-		lean/Weights/PairedCuts.lean	91
+Collatz.Weights.Grid.target_iter	lemma	Quot.sound propext		-		lean/Weights/Reverse.lean	132
+Collatz.Weights.Grid.target_jump	lemma	Quot.sound propext		-		lean/Weights/PairedCuts.lean	88
+Collatz.Weights.Grid.target_lt	lemma	Quot.sound propext		-		lean/Weights/Cells.lean	120
+Collatz.Weights.Grid.target_next	lemma	Quot.sound propext		-		lean/Weights/PairedCuts.lean	53
+Collatz.Weights.Grid.target_step	lemma	Classical.choice Quot.sound propext		-		lean/Weights/PairedCuts.lean	56
+Collatz.Weights.Grid.target_unit	lemma	Quot.sound propext		-		lean/Weights/Cells.lean	125
+Collatz.Weights.Grid.target_zero'	lemma	propext		-		lean/Weights/PairedCuts.lean	85
+Collatz.Weights.Grid.threshold	def	Classical.choice Quot.sound propext		-		lean/Weights/PairedCuts.lean	49
+Collatz.Weights.Grid.threshold_mono	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/PairedCuts.lean	69
+Collatz.Weights.Grid.threshold_pair	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/PairedCuts.lean	100
+Collatz.Weights.Grid.tilt_false	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Numbers.lean	93
+Collatz.Weights.Grid.tilt_true	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Numbers.lean	97
+Collatz.Weights.Grid.tip	def	propext		-		lean/Weights/Arithmetic.lean	55
+Collatz.Weights.Grid.tip_le	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Bounds.lean	91
+Collatz.Weights.Grid.toFetch	def			-		lean/Weights/GridReader.lean	25
+Collatz.Weights.Grid.total_coarse	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Bounds.lean	78
+Collatz.Weights.Grid.triple	def	propext		-		lean/Weights/Reverse.lean	130
+Collatz.Weights.Grid.tv	def	Classical.choice Quot.sound propext		-		lean/Weights/Cells.lean	19
+Collatz.Weights.Grid.tv_double	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Cells.lean	41
+Collatz.Weights.Grid.tv_half	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Cells.lean	48
+Collatz.Weights.Grid.tv_init	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Cells.lean	47
+Collatz.Weights.Grid.tv_last	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Cells.lean	49
+Collatz.Weights.Grid.tv_mono	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Cells.lean	36
+Collatz.Weights.Grid.tv_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Cells.lean	50
+Collatz.Weights.Grid.twice_mod	lemma	Quot.sound propext		-		lean/Weights/PairedCuts.lean	79
+Collatz.Weights.Grid.unit	def	propext		-		lean/Weights/Finite.lean	25
+Collatz.Weights.Grid.upper_size	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Extremes.lean	215
+Collatz.Weights.Grid.val	def	propext		-		lean/Weights/Numbers.lean	21
+Collatz.Weights.Grid.val_nat	lemma	propext		-		lean/Weights/Checks.lean	20
+Collatz.Weights.Grid.val_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Numbers.lean	30
+Collatz.Weights.Grid.value23	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/GridBoundary.lean	37
+Collatz.Weights.Grid.wall	def	propext		-		lean/Weights/Arithmetic.lean	46
+Collatz.Weights.Grid.wall_dvd	lemma	Quot.sound propext		-		lean/Weights/Geometry.lean	40
+Collatz.Weights.Grid.wall_mono	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Geometry.lean	86
+Collatz.Weights.Grid.wall_size	lemma	Quot.sound propext		-		lean/Weights/Geometry.lean	45
+Collatz.Weights.Grid.wall_succ	lemma	Quot.sound propext		-		lean/Weights/Geometry.lean	35
+Collatz.Weights.Grid.width	lemma	Classical.choice Quot.sound propext		-	5.2	lean/Weights/Numbers.lean	31
+Collatz.Weights.Grid.wireBound	def	Classical.choice Quot.sound propext		-		lean/Weights/Wire.lean	24
+Collatz.Weights.Grid.wireSum	def	Classical.choice Quot.sound propext		-		lean/Weights/Wire.lean	36
+Collatz.Weights.Grid.wire_sum_eq	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Wire.lean	81
+Collatz.Weights.Grid.word	def			-		lean/Weights/Bytes.lean	49
+Collatz.Weights.Grid.wordSize	def	propext		-		lean/Weights/Bytes.lean	83
+Collatz.Weights.Grid.word_encode	theorem	Quot.sound propext		-		lean/Weights/Bytes.lean	74
+Collatz.Weights.JumpLaw	def	Classical.choice Quot.sound propext		-		lean/Weights/Conclusions.lean	24
+Collatz.Weights.Kernel	structure	Classical.choice Quot.sound propext		-		lean/Weights/Contract.lean	25
+Collatz.Weights.Kernel.renewal	theorem	Classical.choice Quot.sound propext		-	5.3	lean/Weights/Contract.lean	95
+Collatz.Weights.Later	def	Classical.choice Quot.sound propext		-		lean/Weights/Variation.lean	48
+Collatz.Weights.Later.summable	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Variation.lean	50
+Collatz.Weights.Law	def	Classical.choice Quot.sound propext		-		lean/Weights/Left.lean	22
+Collatz.Weights.Law.at_entropy	lemma	Classical.choice Quot.sound propext	I	premise		lean/Weights/Decay.lean	36
+Collatz.Weights.Law.inv_bound	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Decay.lean	31
+Collatz.Weights.Law.jump_law	lemma	Classical.choice Quot.sound propext		-	7.2	lean/Weights/Conclusions.lean	33
+Collatz.Weights.Law.jumps	theorem	Classical.choice Quot.sound propext		-	7.2	lean/Weights/Jumps.lean	68
+Collatz.Weights.Law.tilted	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Rising.lean	37
+Collatz.Weights.P	def	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	19
+Collatz.Weights.P_lt	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	33
+Collatz.Weights.P_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	30
+Collatz.Weights.PathLaw	structure	Classical.choice Quot.sound propext		-		lean/Weights/PathMeasure.lean	61
+Collatz.Weights.PathLaw.above	theorem	Classical.choice Quot.sound propext		-	9.1	lean/Weights/Density.lean	75
+Collatz.Weights.PathLaw.both_large	theorem	Classical.choice Quot.sound propext		-	9.1	lean/Weights/Interfaces.lean	246
+Collatz.Weights.PathLaw.countable_zero	theorem	Classical.choice Quot.sound propext		-	1.2	lean/Weights/Interfaces.lean	278
+Collatz.Weights.PathLaw.dim_lower	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Density.lean	90
+Collatz.Weights.PathLaw.envelope	theorem	Classical.choice Quot.sound propext		-	8.3	lean/Weights/Envelope.lean	73
+Collatz.Weights.PathLaw.few_lows	lemma	Classical.choice Quot.sound propext		-	8.3	lean/Weights/Minima.lean	55
+Collatz.Weights.PathLaw.floor	lemma	Classical.choice Quot.sound propext		-	8.3	lean/Weights/Minima.lean	76
+Collatz.Weights.PathLaw.large	theorem	Classical.choice Quot.sound propext		-	9.1	lean/Weights/Density.lean	70
+Collatz.Weights.PathLaw.late_high	theorem	Classical.choice Quot.sound propext		-	8.3	lean/Weights/Returns.lean	61
+Collatz.Weights.PathLaw.peaks	lemma	Classical.choice Quot.sound propext		-	8.3	lean/Weights/Envelope.lean	44
+Collatz.Weights.PathLaw.returns	lemma	Classical.choice Quot.sound propext		-	8.3	lean/Weights/Returns.lean	29
+Collatz.Weights.PathLaw.rises	theorem	Classical.choice Quot.sound propext		-	1.2 8.3	lean/Weights/Dimension.lean	64
+Collatz.Weights.PathLaw.temporal	lemma	Classical.choice Quot.sound propext		-	8.3	lean/Weights/Timed.lean	74
+Collatz.Weights.PathLaw.thin	theorem	Classical.choice Quot.sound propext		-	9.1	lean/Weights/Density.lean	24
+Collatz.Weights.Renewal	structure	Classical.choice Quot.sound propext		-		lean/Weights/Contract.lean	84
+Collatz.Weights.Renewal.tilted	theorem	Classical.choice Quot.sound propext		-	5.4	lean/Weights/Survival.lean	77
+Collatz.Weights.Scalar.covered	lemma	Classical.choice Quot.sound propext		-	6.1	lean/Weights/Scalar.lean	36
+Collatz.Weights.Scalar.dyadic	theorem	Classical.choice Quot.sound propext		-	6.1	lean/Weights/Scalar.lean	116
+Collatz.Weights.Scalar.margin	theorem	Classical.choice Quot.sound propext		-	6.1	lean/Weights/Scalar.lean	66
+Collatz.Weights.Scalar.margin_eq	theorem	Classical.choice Quot.sound propext		-	6.1	lean/Weights/Scalar.lean	79
+Collatz.Weights.Scalar.middle	lemma	Classical.choice Quot.sound propext		-	6.1	lean/Weights/Scalar.lean	146
+Collatz.Weights.Scalar.numerator	def			-	6.1	lean/Weights/Scalar.lean	100
+Collatz.Weights.Scalar.point	lemma	Classical.choice Quot.sound propext		-	6.1	lean/Weights/Scalar.lean	43
+Collatz.Weights.Scalar.precedes	lemma	Classical.choice Quot.sound propext		-	6.1	lean/Weights/Scalar.lean	102
+Collatz.Weights.Scalar.price_floor	lemma	Classical.choice Quot.sound propext		-	6.1	lean/Weights/Scalar.lean	92
+Collatz.Weights.Scalar.profile	def	Classical.choice Quot.sound propext		-	6.1	lean/Weights/Scalar.lean	18
+Collatz.Weights.Scalar.residue_needed	theorem	Classical.choice Quot.sound propext		-	6.1	lean/Weights/Scalar.lean	170
+Collatz.Weights.Scalar.sites	def	Quot.sound propext		-	6.1	lean/Weights/Scalar.lean	166
+Collatz.Weights.Scalar.small	lemma	Classical.choice Quot.sound propext		-	6.1	lean/Weights/Scalar.lean	140
+Collatz.Weights.Scalar.tent	def	Classical.choice Quot.sound propext		-	6.1	lean/Weights/Scalar.lean	41
+Collatz.Weights.Scalar.tent_bounds	theorem	Classical.choice Quot.sound propext		-	6.1	lean/Weights/Scalar.lean	60
+Collatz.Weights.Scalar.tent_cost	theorem	Classical.choice Quot.sound propext		-	6.1	lean/Weights/Scalar.lean	88
+Collatz.Weights.Scalar.tent_mid	theorem	Classical.choice Quot.sound propext		-	6.1	lean/Weights/Scalar.lean	55
+Collatz.Weights.Scalar.tent_top	theorem	Classical.choice Quot.sound propext		-	6.1	lean/Weights/Scalar.lean	50
+Collatz.Weights.Scalar.tent_zero	theorem	Classical.choice Quot.sound propext		-	6.1	lean/Weights/Scalar.lean	45
+Collatz.Weights.Scalar.up_middle	lemma	Classical.choice Quot.sound propext		-	6.1	lean/Weights/Scalar.lean	159
+Collatz.Weights.Scalar.up_small	lemma	Classical.choice Quot.sound propext		-	6.1	lean/Weights/Scalar.lean	152
+Collatz.Weights.Slow.Projected	def	Classical.choice Quot.sound propext		-		lean/Weights/Projection.lean	25
+Collatz.Weights.Slow.Ready	structure	Classical.choice Quot.sound propext		-		lean/Weights/LongWord.lean	80
+Collatz.Weights.Slow.Ready.next	lemma	Classical.choice Quot.sound propext		-		lean/Weights/LongWord.lean	84
+Collatz.Weights.Slow.Ready.optimal	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/AllDepths.lean	25
+Collatz.Weights.Slow.Ready.transfer	lemma	Classical.choice Quot.sound propext		-		lean/Weights/LongWord.lean	94
+Collatz.Weights.Slow.advance	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Attain.lean	44
+Collatz.Weights.Slow.advance_price	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Price431.lean	30
+Collatz.Weights.Slow.advantage_exact	theorem	Classical.choice Quot.sound propext		-	1.5	lean/Weights/Slow.lean	85
+Collatz.Weights.Slow.align	theorem	Quot.sound propext		-	1.5	lean/Weights/Attain.lean	112
+Collatz.Weights.Slow.alignedAt	def	propext		-		lean/Weights/Price431.lean	82
+Collatz.Weights.Slow.alignedAt.mono	lemma	propext		-		lean/Weights/Price431.lean	96
+Collatz.Weights.Slow.alignedAt.next	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/LongWord.lean	26
+Collatz.Weights.Slow.alignedAt.same	lemma	Classical.choice Quot.sound propext		-		lean/Weights/AllDepths.lean	67
+Collatz.Weights.Slow.all_prefix	theorem	Classical.choice Quot.sound propext		-	2.4	lean/Weights/OptimalCut.lean	54
+Collatz.Weights.Slow.all_times	theorem	Classical.choice Quot.sound propext		-	1.5	lean/Weights/Slow.lean	124
+Collatz.Weights.Slow.antecedent	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/Basin.lean	126
+Collatz.Weights.Slow.attain_price	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/Lift431.lean	106
+Collatz.Weights.Slow.base_project	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Projection.lean	29
+Collatz.Weights.Slow.block_bias	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Attain.lean	92
+Collatz.Weights.Slow.block_gain	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Attain.lean	107
+Collatz.Weights.Slow.block_odd	lemma	Quot.sound propext		-		lean/Weights/Attain.lean	103
+Collatz.Weights.Slow.block_record	lemma	Classical.choice Quot.sound propext		-	1.5	lean/Weights/Slow.lean	47
+Collatz.Weights.Slow.blocks	lemma	Classical.choice Quot.sound propext		-	1.5	lean/Weights/Attain.lean	73
+Collatz.Weights.Slow.boundary_fails	lemma	Classical.choice Quot.sound propext		-	5.1	lean/Weights/OptimalCut.lean	22
+Collatz.Weights.Slow.clear	def			-		lean/Weights/Basin.lean	29
+Collatz.Weights.Slow.clear_sound	lemma	propext		-	10.1	lean/Weights/Basin.lean	55
+Collatz.Weights.Slow.clock_inc	lemma	Quot.sound propext		-		lean/Weights/Lift431.lean	54
+Collatz.Weights.Slow.cycle_iff	theorem	Quot.sound propext		-	10.1	lean/Weights/Basin.lean	142
+Collatz.Weights.Slow.double_back	lemma	propext		-		lean/Weights/Basin.lean	93
+Collatz.Weights.Slow.duration_attained	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Slow.lean	194
+Collatz.Weights.Slow.duration_phase	lemma	Quot.sound propext		-		lean/Weights/Price431.lean	99
+Collatz.Weights.Slow.dyadic_project	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/Projection.lean	52
+Collatz.Weights.Slow.earlier_price	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/Price431.lean	59
+Collatz.Weights.Slow.eighth_project	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/Projection.lean	92
+Collatz.Weights.Slow.every_competitor	theorem	Classical.choice Quot.sound propext		-	10.1	lean/Weights/OptimalCut.lean	61
+Collatz.Weights.Slow.every_minimal	theorem	Classical.choice Quot.sound propext		-	10.1	lean/Weights/Lift431.lean	94
+Collatz.Weights.Slow.exact_actual	theorem	Classical.choice Quot.sound propext		-	1.5	lean/Weights/OptimalCut.lean	71
+Collatz.Weights.Slow.example_word	theorem	Classical.choice Quot.sound propext		-	5.2	lean/Weights/OptimalCut.lean	58
+Collatz.Weights.Slow.extreme_bits	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/LongWord.lean	48
+Collatz.Weights.Slow.finite_guard	theorem			-	10.1	lean/Weights/Basin.lean	38
+Collatz.Weights.Slow.first_entry	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/Basin.lean	80
+Collatz.Weights.Slow.forward	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Attain.lean	23
+Collatz.Weights.Slow.four_gaps	lemma	Classical.choice Quot.sound propext		-	1.5	lean/Weights/Attain.lean	51
+Collatz.Weights.Slow.four_price	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Price431.lean	37
+Collatz.Weights.Slow.gain_four	lemma	Classical.choice Quot.sound propext		-		lean/Weights/AllDepths.lean	62
+Collatz.Weights.Slow.guard_value	theorem	Classical.choice Quot.sound propext		-	10.1	lean/Weights/Basin.lean	68
+Collatz.Weights.Slow.half_project	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/Projection.lean	76
+Collatz.Weights.Slow.last_failure	theorem	Classical.choice Quot.sound propext		-	5.1	lean/Weights/OptimalCut.lean	35
+Collatz.Weights.Slow.leads	def			-		lean/Weights/Basin.lean	23
+Collatz.Weights.Slow.leads_pre	lemma			-		lean/Weights/Basin.lean	76
+Collatz.Weights.Slow.least_attaining	theorem	Classical.choice Quot.sound propext		-	10.1	lean/Weights/Lift431.lean	77
+Collatz.Weights.Slow.least_rate	theorem	Classical.choice Quot.sound propext		-	1.5	lean/Weights/Slow.lean	160
+Collatz.Weights.Slow.lift_link	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/Lift431.lean	20
+Collatz.Weights.Slow.lift_record	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/Lift431.lean	33
+Collatz.Weights.Slow.locate_block	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Attain.lean	87
+Collatz.Weights.Slow.longWord	def			-		lean/Weights/LongWord.lean	62
+Collatz.Weights.Slow.long_label	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/AllDepths.lean	51
+Collatz.Weights.Slow.long_shape	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/LongWord.lean	64
+Collatz.Weights.Slow.long_time	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/AllDepths.lean	47
+Collatz.Weights.Slow.loop	def			-		lean/Weights/Basin.lean	25
+Collatz.Weights.Slow.loop_sound	lemma	propext		-	10.1	lean/Weights/Basin.lean	40
+Collatz.Weights.Slow.loss_range	theorem	Classical.choice Quot.sound propext		-	1.5	lean/Weights/Slow.lean	171
+Collatz.Weights.Slow.maximal_as_points	theorem	Classical.choice Quot.sound propext		-	10.2	lean/Weights/OptimalCut.lean	89
+Collatz.Weights.Slow.maximal_repeated	theorem	Classical.choice Quot.sound propext		-	10.2	lean/Weights/Slow.lean	201
+Collatz.Weights.Slow.maximal_time	theorem	Classical.choice Quot.sound propext		-	2.4 10.1	lean/Weights/AllDepths.lean	111
+Collatz.Weights.Slow.min_rate	theorem	Classical.choice Quot.sound propext		-	1.5	lean/Weights/Slow.lean	168
+Collatz.Weights.Slow.minimalRate	def	Classical.choice Quot.sound propext		-		lean/Weights/Slow.lean	115
+Collatz.Weights.Slow.minimal_level	theorem	Classical.choice Quot.sound propext		-	1.5	lean/Weights/Slow.lean	157
+Collatz.Weights.Slow.minimal_neg	theorem	Classical.choice Quot.sound propext		-	1.5	lean/Weights/Slow.lean	117
+Collatz.Weights.Slow.near_minimum_explicit	theorem	Classical.choice Quot.sound propext		-	10.2	lean/Weights/OptimalCut.lean	101
+Collatz.Weights.Slow.nine_price	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Price431.lean	50
+Collatz.Weights.Slow.norm431	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Slow.lean	24
+Collatz.Weights.Slow.odd_forbidden	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Projection.lean	68
+Collatz.Weights.Slow.odd_value	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/AllDepths.lean	131
+Collatz.Weights.Slow.only_one	theorem	Classical.choice Quot.sound propext		-	10.2	lean/Weights/AllDepths.lean	120
+Collatz.Weights.Slow.period_nine	lemma	Quot.sound propext		-	10.1	lean/Weights/Basin.lean	101
+Collatz.Weights.Slow.phase_period	lemma	Quot.sound propext		-		lean/Weights/Price431.lean	102
+Collatz.Weights.Slow.point	def	Classical.choice Quot.sound propext		-		lean/Weights/Slow.lean	27
+Collatz.Weights.Slow.point_advantage	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Slow.lean	71
+Collatz.Weights.Slow.point_bits	lemma	Classical.choice Quot.sound propext		-	1.5	lean/Weights/Slow.lean	34
+Collatz.Weights.Slow.point_boundary	theorem	Classical.choice Quot.sound propext		-	1.5	lean/Weights/Slow.lean	53
+Collatz.Weights.Slow.point_eq	lemma	Classical.choice Quot.sound propext		-	1.5	lean/Weights/Slow.lean	30
+Collatz.Weights.Slow.point_not_nat	lemma	Classical.choice Quot.sound propext		-	1.5	lean/Weights/Slow.lean	187
+Collatz.Weights.Slow.point_pattern	theorem	Classical.choice Quot.sound propext		-	1.5	lean/Weights/Slow.lean	99
+Collatz.Weights.Slow.point_rate	theorem	Classical.choice Quot.sound propext		-	1.5	lean/Weights/Slow.lean	142
+Collatz.Weights.Slow.point_survives	theorem	Classical.choice Quot.sound propext		-	1.5	lean/Weights/Slow.lean	62
+Collatz.Weights.Slow.point_time	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Slow.lean	68
+Collatz.Weights.Slow.point_time_lower	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Slow.lean	136
+Collatz.Weights.Slow.price_previous	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/Price431.lean	116
+Collatz.Weights.Slow.price_top	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/Price431.lean	106
+Collatz.Weights.Slow.priced	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Lift431.lean	71
+Collatz.Weights.Slow.project_add	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Projection.lean	43
+Collatz.Weights.Slow.project_ready	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/Price431.lean	84
+Collatz.Weights.Slow.rate_floor	theorem	Classical.choice Quot.sound propext		-	1.5	lean/Weights/Slow.lean	130
+Collatz.Weights.Slow.ready_exact	theorem	Classical.choice Quot.sound propext		-	10.1	lean/Weights/AllDepths.lean	86
+Collatz.Weights.Slow.ready_first	lemma	Classical.choice Quot.sound propext		-		lean/Weights/LongWord.lean	106
+Collatz.Weights.Slow.ready_word	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/LongWord.lean	117
+Collatz.Weights.Slow.root	def			-		lean/Weights/Price431.lean	78
+Collatz.Weights.Slow.scale_iff	theorem	Classical.choice Quot.sound propext		-	10.1	lean/Weights/AllDepths.lean	149
+Collatz.Weights.Slow.scale_odd	theorem	Classical.choice Quot.sound propext		-	10.1	lean/Weights/AllDepths.lean	169
+Collatz.Weights.Slow.sharp_word	theorem	Classical.choice Quot.sound propext		-	10.1	lean/Weights/AllDepths.lean	106
+Collatz.Weights.Slow.shiftBy	def			-		lean/Weights/Price431.lean	79
+Collatz.Weights.Slow.slowGain	def	Classical.choice Quot.sound propext		-		lean/Weights/Lift431.lean	50
+Collatz.Weights.Slow.slowGain_anti	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Lift431.lean	66
+Collatz.Weights.Slow.slowGain_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Lift431.lean	52
+Collatz.Weights.Slow.slowGain_step	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Lift431.lean	58
+Collatz.Weights.Slow.slowest_nonempty	theorem	Classical.choice Quot.sound propext		-	1.5	lean/Weights/OptimalCut.lean	86
+Collatz.Weights.Slow.split_eighth	lemma	Quot.sound propext		-	10.1	lean/Weights/Projection.lean	85
+Collatz.Weights.Slow.step	def			-		lean/Weights/Basin.lean	21
+Collatz.Weights.Slow.test	def			-		lean/Weights/Basin.lean	33
+Collatz.Weights.Slow.time_agrees	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Slow.lean	90
+Collatz.Weights.Slow.toll	def	Classical.choice Quot.sound propext		-		lean/Weights/Price431.lean	24
+Collatz.Weights.Slow.toll_bound	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Price431.lean	28
+Collatz.Weights.Slow.toll_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Price431.lean	26
+Collatz.Weights.Slow.topValue	def	Classical.choice Quot.sound propext		-		lean/Weights/Price431.lean	81
+Collatz.Weights.Slow.top_hit	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/AllDepths.lean	75
+Collatz.Weights.Slow.waitFor	def			-		lean/Weights/Price431.lean	80
+Collatz.Weights.Slow.whole_project	lemma	Classical.choice Quot.sound propext		-	10.1	lean/Weights/Projection.lean	33
+Collatz.Weights.StableBand	def	Classical.choice Quot.sound propext		-		lean/Weights/Left.lean	65
+Collatz.Weights.TailBound	def	Classical.choice Quot.sound propext		-		lean/Weights/Tails.lean	48
+Collatz.Weights.Terminal	def	Classical.choice Quot.sound propext		-		lean/Weights/Tails.lean	23
+Collatz.Weights.Tilted	structure	Classical.choice Quot.sound propext		-		lean/Weights/Survival.lean	70
+Collatz.Weights.Tilted.budget	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Survival.lean	91
+Collatz.Weights.Tilted.claim	def	Classical.choice Quot.sound propext		-		lean/Weights/Survival.lean	96
+Collatz.Weights.Tilted.cost	def	Classical.choice Quot.sound propext		-		lean/Weights/Survival.lean	86
+Collatz.Weights.Tilted.cost_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Survival.lean	88
+Collatz.Weights.Tilted.endpoint	theorem	Classical.choice Quot.sound propext		-	5.4	lean/Weights/Survival.lean	146
+Collatz.Weights.Tilted.piece	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Survival.lean	100
+Collatz.Weights.Tilted.survival	theorem	Classical.choice Quot.sound propext		-	5.4	lean/Weights/Survival.lean	128
+Collatz.Weights.Tilted.uniform	theorem	Classical.choice Quot.sound propext		-	5.4	lean/Weights/Transfer.lean	79
+Collatz.Weights.Two	abbrev	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	19
+Collatz.Weights.Up	structure	Classical.choice Quot.sound propext		-		lean/Weights/Ascending.lean	22
+Collatz.Weights.Up.costQ	def	Classical.choice Quot.sound propext		-		lean/Weights/Rivals.lean	54
+Collatz.Weights.Up.costQ_nn	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Rivals.lean	56
+Collatz.Weights.Up.crowded	def	Classical.choice Quot.sound propext		-		lean/Weights/FreeEnd.lean	22
+Collatz.Weights.Up.crowded_bound	lemma	Classical.choice Quot.sound propext		-		lean/Weights/FreeEnd.lean	25
+Collatz.Weights.Up.enough	def	Classical.choice Quot.sound propext		-		lean/Weights/FreeEnd.lean	47
+Collatz.Weights.Up.enough_bill	lemma	Classical.choice Quot.sound propext		-	4.2	lean/Weights/FreeEnd.lean	84
+Collatz.Weights.Up.enough_cost	lemma	Classical.choice Quot.sound propext		-		lean/Weights/FreeEnd.lean	52
+Collatz.Weights.Up.im	def	Classical.choice Quot.sound propext		-		lean/Weights/Rivals.lean	22
+Collatz.Weights.Up.im_cost	lemma	Classical.choice Quot.sound propext		-	4.1	lean/Weights/Rivals.lean	24
+Collatz.Weights.Up.interior_sum	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Rivals.lean	90
+Collatz.Weights.Up.paid	lemma	Classical.choice Quot.sound propext		-	4.2	lean/Weights/Positive.lean	20
+Collatz.Weights.Up.ratio_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Ascending.lean	46
+Collatz.Weights.Up.reserve	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Ascending.lean	75
+Collatz.Weights.Up.rival_bound	lemma	Classical.choice Quot.sound propext		-	4.1	lean/Weights/Rivals.lean	38
+Collatz.Weights.Up.stay	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Ascending.lean	49
+Collatz.Weights.Up.tailQ	def	Classical.choice Quot.sound propext		-		lean/Weights/Rivals.lean	82
+Collatz.Weights.Up.tail_nn	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Rivals.lean	84
+Collatz.Weights.Up.tail_zero	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Rivals.lean	87
+Collatz.Weights.Up.threat_bound	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Rivals.lean	59
+Collatz.Weights.Up.threats_bound	lemma	Classical.choice Quot.sound propext		-	4.1	lean/Weights/Rivals.lean	97
+Collatz.Weights.X	def	Classical.choice Quot.sound propext		-		lean/Weights/Gains.lean	20
+Collatz.Weights.X_log	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Gains.lean	80
+Collatz.Weights.X_posAt	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Gains.lean	52
+Collatz.Weights.X_zero	lemma	Classical.choice Quot.sound propext		-	9.4	lean/Weights/PathSeries.lean	25
+Collatz.Weights.Z	def	Classical.choice Quot.sound propext		-		lean/Weights/New.lean	19
+Collatz.Weights.Z_entropy	theorem	Classical.choice Quot.sound propext	I	premise		lean/Weights/Null.lean	51
+Collatz.Weights.Z_mono	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Left.lean	29
+Collatz.Weights.active	def	Classical.choice Quot.sound propext		-		lean/Weights/Stopped.lean	26
+Collatz.Weights.address	def	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	55
+Collatz.Weights.address_continuous	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	99
+Collatz.Weights.address_dist	theorem	Classical.choice Quot.sound propext		-	1.2	lean/Weights/Adic.lean	66
+Collatz.Weights.address_hit	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Integer.lean	19
+Collatz.Weights.address_injective	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	72
+Collatz.Weights.address_label	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	57
+Collatz.Weights.address_nat	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	60
+Collatz.Weights.address_ones	theorem	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Extremes.lean	42
+Collatz.Weights.address_parity	theorem	Classical.choice Quot.sound propext		-	1.2	lean/Weights/Adic.lean	88
+Collatz.Weights.admitted	def	Classical.choice Quot.sound propext		-		lean/Weights/New.lean	21
+Collatz.Weights.admitted_diverges	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Threshold.lean	50
+Collatz.Weights.admitted_lower	theorem	Classical.choice Quot.sound propext		-	2.3	lean/Weights/Compare.lean	77
+Collatz.Weights.admitted_upper	theorem	Classical.choice Quot.sound propext		-	2.3	lean/Weights/Compare.lean	93
+Collatz.Weights.all_births	theorem	Classical.choice Quot.sound propext	I	premise	7.2	lean/Weights/Birth.lean	54
+Collatz.Weights.all_moments	theorem	Classical.choice Quot.sound propext	I	premise	5.5	lean/Weights/Passage.lean	74
+Collatz.Weights.all_moments_explicit	theorem	Classical.choice Quot.sound propext	I	premise	5.5	lean/Weights/Interfaces.lean	306
+Collatz.Weights.all_ones_gain	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Extremes.lean	90
+Collatz.Weights.all_true_hit	lemma	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Levels.lean	58
+Collatz.Weights.allowance	def	Classical.choice Quot.sound propext		-		lean/Weights/Boundary.lean	20
+Collatz.Weights.allowance_nn	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Boundary.lean	32
+Collatz.Weights.allowance_sum	lemma	Classical.choice Quot.sound propext		-	9.2	lean/Weights/Boundary.lean	35
+Collatz.Weights.appr_dist	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	34
+Collatz.Weights.approach	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	42
+Collatz.Weights.approxLabel	def	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	39
+Collatz.Weights.arrival	def	Classical.choice Quot.sound propext		-		lean/Weights/Arrival.lean	21
+Collatz.Weights.arrival_fresh	lemma	Classical.choice Quot.sound propext		-	1.1	lean/Weights/Arrival.lean	35
+Collatz.Weights.arrival_le	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Arrival.lean	30
+Collatz.Weights.arrival_mem	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Arrival.lean	24
+Collatz.Weights.arrival_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Arrival.lean	28
+Collatz.Weights.arrivals_at	theorem	Classical.choice Quot.sound propext	I	premise	7.2	lean/Weights/Conclusions.lean	54
+Collatz.Weights.ascending	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Ascending.lean	30
+Collatz.Weights.at_level	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Slices.lean	91
+Collatz.Weights.at_transition	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Partition.lean	27
+Collatz.Weights.avoid	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Minima.lean	23
+Collatz.Weights.balance_loss	theorem	Classical.choice Quot.sound propext		-	7.3	lean/Weights/Coding.lean	44
+Collatz.Weights.ball_diameter	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Radii.lean	55
+Collatz.Weights.ballotConst	def	Classical.choice Quot.sound propext		-		lean/Weights/CenterUpper.lean	20
+Collatz.Weights.ballotConst_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/CenterUpper.lean	21
+Collatz.Weights.bandJump	def	Classical.choice Quot.sound propext		-		lean/Weights/BandRatio.lean	19
+Collatz.Weights.band_exists	lemma	Classical.choice Quot.sound propext		-	3.3	lean/Weights/Left.lean	68
+Collatz.Weights.band_labels	lemma	Classical.choice Quot.sound propext		-		lean/Weights/CountLower.lean	29
+Collatz.Weights.band_lower	theorem	Classical.choice Quot.sound propext		-	1.3 3.3	lean/Weights/Left.lean	85
+Collatz.Weights.band_ratio	theorem	Classical.choice Quot.sound propext		-	7.2	lean/Weights/BandRatio.lean	23
+Collatz.Weights.band_reprice	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Left.lean	76
+Collatz.Weights.barrier_exists	theorem	Classical.choice Quot.sound propext	I	premise	5.2	lean/Weights/Drift.lean	104
+Collatz.Weights.baseRate	def	Classical.choice Quot.sound propext		-		lean/Weights/Survival.lean	34
+Collatz.Weights.baseRate_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Survival.lean	36
+Collatz.Weights.below_tilt	lemma	Classical.choice Quot.sound propext		-	9.2	lean/Weights/Rising.lean	22
+Collatz.Weights.between	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Dichotomy.lean	27
+Collatz.Weights.beyond	def	Classical.choice Quot.sound propext		-		lean/Weights/Series.lean	85
+Collatz.Weights.beyond_live	lemma	Classical.choice Quot.sound propext		-		lean/Weights/CenterUpper.lean	96
+Collatz.Weights.biasOf	def	Classical.choice Quot.sound propext		-		lean/Weights/Duration.lean	98
+Collatz.Weights.bigB	def	Classical.choice Quot.sound propext		-		lean/Weights/Density.lean	19
+Collatz.Weights.bigB_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Density.lean	20
+Collatz.Weights.bill	def	Classical.choice Quot.sound propext		-		lean/Weights/Charge.lean	50
+Collatz.Weights.bill_le	lemma	Classical.choice Quot.sound propext		-	4.2	lean/Weights/Charge.lean	89
+Collatz.Weights.binaryEntropy	def	Classical.choice Quot.sound propext		-		lean/Weights/Frequency.lean	24
+Collatz.Weights.birth_eq	lemma	Classical.choice Quot.sound propext		-	7.2	lean/Weights/Birth.lean	28
+Collatz.Weights.bitLog	def	Classical.choice Quot.sound propext		-		lean/Weights/Rulers.lean	22
+Collatz.Weights.bitLog_nn	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Gauge.lean	25
+Collatz.Weights.bitLog_top	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Rulers.lean	35
+Collatz.Weights.bitWt	def	Classical.choice Quot.sound propext		-		lean/Weights/Coins.lean	89
+Collatz.Weights.bit_table	lemma	Classical.choice Quot.sound propext		-	5.1	lean/Weights/Realized.lean	99
+Collatz.Weights.bits_dist	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	27
+Collatz.Weights.bits_mono	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Dichotomy.lean	21
+Collatz.Weights.blockOf	def			-		lean/Weights/Rulers.lean	21
+Collatz.Weights.block_top	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Rulers.lean	29
+Collatz.Weights.bottom	def	Classical.choice Quot.sound propext		-		lean/Weights/Splitting.lean	104
+Collatz.Weights.bottom_bound	lemma	Classical.choice Quot.sound propext		-	3.1	lean/Weights/Splitting.lean	107
+Collatz.Weights.bracket	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Dichotomy.lean	43
+Collatz.Weights.by_length	lemma	Classical.choice Quot.sound propext		-	3.4	lean/Weights/Elementary.lean	102
+Collatz.Weights.cancellation	lemma	Classical.choice Quot.sound propext		-	7.2	lean/Weights/Jumps.lean	82
+Collatz.Weights.capAt	def	Classical.choice Quot.sound propext		-		lean/Weights/PeakScale.lean	20
+Collatz.Weights.cap_fluct	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Rulers.lean	49
+Collatz.Weights.cap_large	lemma	Classical.choice Quot.sound propext		-		lean/Weights/PeakScale.lean	64
+Collatz.Weights.cap_pay	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Envelope.lean	38
+Collatz.Weights.center_bias	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Partition.lean	20
+Collatz.Weights.center_lower	theorem	Classical.choice Quot.sound propext		-	1.4 4.2	lean/Weights/CenterLower.lean	84
+Collatz.Weights.center_pay	lemma	Classical.choice Quot.sound propext		-	4.2	lean/Weights/CenterLower.lean	26
+Collatz.Weights.center_upper	theorem	Classical.choice Quot.sound propext		-	1.4 3.1	lean/Weights/CenterUpper.lean	109
+Collatz.Weights.central	def	Classical.choice Quot.sound propext		-		lean/Weights/Cylinders.lean	52
+Collatz.Weights.central_prob	instance	Classical.choice Quot.sound propext		-		lean/Weights/Cylinders.lean	54
+Collatz.Weights.central_survival	theorem	Classical.choice Quot.sound propext		-	1.4	lean/Weights/Conclusions.lean	81
+Collatz.Weights.charge	lemma	Classical.choice Quot.sound propext		-	4.2	lean/Weights/Charge.lean	56
+Collatz.Weights.charge_small	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Mass.lean	29
+Collatz.Weights.charged_lower	theorem	Classical.choice Quot.sound propext		-	4.2	lean/Weights/Charge.lean	111
+Collatz.Weights.cheap_null	theorem	Classical.choice Quot.sound propext		-	9.1	lean/Weights/Rising.lean	89
+Collatz.Weights.child	def	propext		-		lean/Weights/Test.lean	21
+Collatz.Weights.childValue	def	Classical.choice Quot.sound propext		-		lean/Weights/Interfaces.lean	123
+Collatz.Weights.childValue_eq	theorem	Classical.choice Quot.sound propext		-	2.2	lean/Weights/Interfaces.lean	127
+Collatz.Weights.child_nonneg	theorem	Classical.choice Quot.sound propext		-	2.2	lean/Weights/Interfaces.lean	136
+Collatz.Weights.child_order	theorem	Classical.choice Quot.sound propext		-	2.2	lean/Weights/Interfaces.lean	143
+Collatz.Weights.child_pairs	theorem	Classical.choice Quot.sound propext		-	2.2	lean/Weights/Interfaces.lean	154
+Collatz.Weights.children_sum	theorem	Classical.choice Quot.sound propext		-	2.3	lean/Weights/New.lean	80
+Collatz.Weights.chosen_bias	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Duration.lean	101
+Collatz.Weights.chosen_charge	lemma	Classical.choice Quot.sound propext		-	2.3	lean/Weights/Compare.lean	34
+Collatz.Weights.clock_price	lemma	Classical.choice Quot.sound propext		-		lean/Weights/New.lean	32
+Collatz.Weights.clopen_limit	lemma	Classical.choice Quot.sound propext		-	8.1	lean/Weights/PathMeasure.lean	56
+Collatz.Weights.coin	def	Classical.choice Quot.sound propext		-		lean/Weights/Coins.lean	77
+Collatz.Weights.coin_mass	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Coins.lean	91
+Collatz.Weights.coin_prob	instance	Classical.choice Quot.sound propext		-		lean/Weights/Coins.lean	80
+Collatz.Weights.coins	def	Classical.choice Quot.sound propext		-		lean/Weights/Coins.lean	84
+Collatz.Weights.coins_prob	instance	Classical.choice Quot.sound propext		-		lean/Weights/Coins.lean	85
+Collatz.Weights.compareWeights	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Transport.lean	20
+Collatz.Weights.complement_integer	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/OrbitRates.lean	110
+Collatz.Weights.cond_bound	lemma	Classical.choice Quot.sound propext		-	8.1	lean/Weights/PathMeasure.lean	24
+Collatz.Weights.condition	def	Classical.choice Quot.sound propext		-		lean/Weights/Cylinders.lean	71
+Collatz.Weights.condition_apply	lemma	Classical.choice Quot.sound propext		-	8.1	lean/Weights/Cylinders.lean	76
+Collatz.Weights.confined	def	Classical.choice Quot.sound propext		-		lean/Weights/Tube.lean	87
+Collatz.Weights.confinedOften	def	Classical.choice Quot.sound propext		-		lean/Weights/Gauge.lean	78
+Collatz.Weights.confined_bound	lemma	Classical.choice Quot.sound propext		-	9.1	lean/Weights/Tube.lean	89
+Collatz.Weights.confined_null	theorem	Classical.choice Quot.sound propext		-	9.1	lean/Weights/Gauge.lean	83
+Collatz.Weights.confined_price	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Gauge.lean	47
+Collatz.Weights.continuation	theorem	Classical.choice Quot.sound propext		-	3.1	lean/Weights/CenterUpper.lean	50
+Collatz.Weights.cost_at	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Rulers.lean	81
+Collatz.Weights.cost_bound	lemma	Classical.choice Quot.sound propext		-	8.3	lean/Weights/Timed.lean	60
+Collatz.Weights.countScale	def	Classical.choice Quot.sound propext		-		lean/Weights/CountLower.lean	67
+Collatz.Weights.count_both	lemma	Classical.choice Quot.sound propext	I	premise	1.1	lean/Weights/Count.lean	79
+Collatz.Weights.count_lower	theorem	Classical.choice Quot.sound propext		-	1.1	lean/Weights/CountLower.lean	45
+Collatz.Weights.count_markov	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Count.lean	44
+Collatz.Weights.count_side	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Count.lean	64
+Collatz.Weights.count_upper	theorem	Classical.choice Quot.sound propext	I	premise	1.1	lean/Weights/Count.lean	105
+Collatz.Weights.crit_price	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	72
+Collatz.Weights.critical	def	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	21
+Collatz.Weights.critical_eq	lemma	Classical.choice Quot.sound propext		-	1.3	lean/Weights/Entropy.lean	51
+Collatz.Weights.critical_law	theorem	Classical.choice Quot.sound propext		-	1.3	lean/Weights/Partition.lean	40
+Collatz.Weights.critical_moment	theorem	Classical.choice Quot.sound propext	I	premise	5.5	lean/Weights/Moments.lean	71
+Collatz.Weights.critical_sum_bound	lemma	Classical.choice Quot.sound propext	I	premise		lean/Weights/Series.lean	54
+Collatz.Weights.critical_tails	theorem	Classical.choice Quot.sound propext	I	premise	1.1	lean/Weights/Labels.lean	85
+Collatz.Weights.critical_upper	lemma	Classical.choice Quot.sound propext		-	3.4	lean/Weights/Elementary.lean	43
+Collatz.Weights.crossing_kernel	theorem	Classical.choice Quot.sound propext	I	premise	5.3	lean/Weights/Passage.lean	30
+Collatz.Weights.cuts	lemma	Classical.choice Quot.sound propext		-		lean/Weights/CountLower.lean	79
+Collatz.Weights.cyclic_slope	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/OrbitRates.lean	60
+Collatz.Weights.cyl	def			-		lean/Weights/Coins.lean	27
+Collatz.Weights.cyl_clopen	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Cylinders.lean	23
+Collatz.Weights.cyl_le	lemma	Quot.sound propext		-		lean/Weights/Coins.lean	45
+Collatz.Weights.cyl_mass	lemma	Classical.choice Quot.sound propext		-	1.4	lean/Weights/Coins.lean	106
+Collatz.Weights.cyl_meas	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Coins.lean	64
+Collatz.Weights.cyl_of_small	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Mass.lean	22
+Collatz.Weights.cyl_pi	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Coins.lean	48
+Collatz.Weights.cyl_split	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Cylinders.lean	46
+Collatz.Weights.decay_discount	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Decay.lean	93
+Collatz.Weights.depth	def			-		lean/Weights/Test.lean	18
+Collatz.Weights.descending	lemma	Classical.choice Quot.sound propext		-	3.2	lean/Weights/Descending.lean	26
+Collatz.Weights.diameter_scale	lemma	Classical.choice Quot.sound propext		-	9.1	lean/Weights/Radii.lean	77
+Collatz.Weights.dimension_elementary	theorem	Classical.choice Quot.sound propext		-	3.4	lean/Weights/Elementary.lean	179
+Collatz.Weights.dimension_strict	theorem	Classical.choice Quot.sound propext		-	3.4	lean/Weights/Subunit.lean	104
+Collatz.Weights.dimension_upper	theorem	Classical.choice Quot.sound propext	I	premise		lean/Weights/Null.lean	63
+Collatz.Weights.dip	def	Classical.choice Quot.sound propext		-		lean/Weights/Slices.lean	20
+Collatz.Weights.dip_end	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Slices.lean	38
+Collatz.Weights.dip_iff	lemma	Classical.choice Quot.sound propext		-	5.5	lean/Weights/Slices.lean	23
+Collatz.Weights.dip_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Slices.lean	35
+Collatz.Weights.disagreement	def	Classical.choice Quot.sound propext		-		lean/Weights/Support.lean	22
+Collatz.Weights.dist_step	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Radii.lean	71
+Collatz.Weights.distance	def	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	23
+Collatz.Weights.diverging_mass	theorem	Classical.choice Quot.sound propext		-	7.1	lean/Weights/Threshold.lean	59
+Collatz.Weights.draw	def	Classical.choice Quot.sound propext		-		lean/Weights/Moments.lean	22
+Collatz.Weights.draw_both	lemma	Classical.choice Quot.sound propext		-	5.5	lean/Weights/Moments.lean	37
+Collatz.Weights.duration_exponential	theorem	Classical.choice Quot.sound propext		-	3.4	lean/Weights/Elementary.lean	134
+Collatz.Weights.duration_slice	theorem	Classical.choice Quot.sound propext		-	2.1	lean/Weights/Coding.lean	62
+Collatz.Weights.earlier_margin	lemma	Classical.choice Quot.sound propext		-	2.2	lean/Weights/Children.lean	74
+Collatz.Weights.earlier_order	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Birth.lean	38
+Collatz.Weights.elementaryBound	def	Classical.choice Quot.sound propext		-		lean/Weights/Elementary.lean	18
+Collatz.Weights.elementaryBound_lt	theorem	Classical.choice Quot.sound propext		-	3.4	lean/Weights/Elementary.lean	58
+Collatz.Weights.elementaryBound_lt_one	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Elementary.lean	62
+Collatz.Weights.elementary_laws	theorem	Classical.choice Quot.sound propext		-	3.4 7.1	lean/Weights/Elementary.lean	156
+Collatz.Weights.endpoint_eq	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Extremes.lean	87
+Collatz.Weights.energy_exp	lemma	Classical.choice Quot.sound propext		-	9.4	lean/Weights/PathSeries.lean	72
+Collatz.Weights.enhanced	def	Classical.choice Quot.sound propext		-		lean/Weights/Loss.lean	19
+Collatz.Weights.enhanced_eq	lemma	Classical.choice Quot.sound propext		-	7.3	lean/Weights/Loss.lean	24
+Collatz.Weights.enhanced_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Loss.lean	21
+Collatz.Weights.entropy_add	lemma	Classical.choice Quot.sound propext		-		lean/Weights/CountLower.lean	21
+Collatz.Weights.entropy_continuous	lemma	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Spectrum.lean	167
+Collatz.Weights.entropy_null	theorem	Classical.choice Quot.sound propext	I	premise	1.2	lean/Weights/Null.lean	60
+Collatz.Weights.entropy_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Frequency.lean	34
+Collatz.Weights.entropy_slope	lemma	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Spectrum.lean	165
+Collatz.Weights.entropy_summable	theorem	Classical.choice Quot.sound propext	I	premise	1.1	lean/Weights/Series.lean	69
+Collatz.Weights.entry_disjoint	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Threshold.lean	85
+Collatz.Weights.entry_sum_le	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Series.lean	41
+Collatz.Weights.escape_test	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/Components.lean	29
+Collatz.Weights.escapes_tend	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/Components.lean	56
+Collatz.Weights.event	def	Classical.choice Quot.sound propext		-		lean/Weights/Survival.lean	21
+Collatz.Weights.event.tail	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Survival.lean	24
+Collatz.Weights.eventual_gain	lemma	Classical.choice Quot.sound propext		-	9.4	lean/Weights/PathSeries.lean	42
+Collatz.Weights.eventually_falls	lemma	Classical.choice Quot.sound propext		-	7.3	lean/Weights/Loss.lean	54
+Collatz.Weights.exit_before_negative	theorem	Classical.choice Quot.sound propext		-	8.2	lean/Weights/Interfaces.lean	224
+Collatz.Weights.exp_reprice	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Shoulder.lean	38
+Collatz.Weights.expensive	def	Classical.choice Quot.sound propext		-		lean/Weights/Spikes.lean	23
+Collatz.Weights.exponential_groups	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Geometric.lean	73
+Collatz.Weights.exponential_range	theorem	Classical.choice Quot.sound propext		-	3.4	lean/Weights/Subunit.lean	47
+Collatz.Weights.extend	def			-		lean/Weights/Coins.lean	26
+Collatz.Weights.extend_take	lemma	Quot.sound propext		-		lean/Weights/Coins.lean	30
+Collatz.Weights.factor	def	Classical.choice Quot.sound propext		-		lean/Weights/Survival.lean	30
+Collatz.Weights.factor_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Survival.lean	32
+Collatz.Weights.factor_step	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Survival.lean	62
+Collatz.Weights.fair_exp	lemma	Classical.choice Quot.sound propext		-	3.4	lean/Weights/Subunit.lean	24
+Collatz.Weights.fee	def	Classical.choice Quot.sound propext		-		lean/Weights/Charge.lean	34
+Collatz.Weights.fee_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Charge.lean	36
+Collatz.Weights.fee_sum	lemma	Classical.choice Quot.sound propext		-	4.2	lean/Weights/Charge.lean	40
+Collatz.Weights.fine	def	Classical.choice Quot.sound propext		-		lean/Weights/Rulers.lean	75
+Collatz.Weights.fine_at	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Rulers.lean	85
+Collatz.Weights.fine_small	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Rulers.lean	89
+Collatz.Weights.fine_zero	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Rulers.lean	105
+Collatz.Weights.finiteGainSum	def	Classical.choice Quot.sound propext		-		lean/Weights/PathSeries.lean	22
+Collatz.Weights.finiteGain_integer	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/OrbitRates.lean	97
+Collatz.Weights.finiteGain_size	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/PathSeries.lean	52
+Collatz.Weights.finiteGain_sub	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/PathSeries.lean	47
+Collatz.Weights.finite_steps	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Variation.lean	37
+Collatz.Weights.firstCount	def	Classical.choice Quot.sound propext		-		lean/Weights/Count.lean	42
+Collatz.Weights.first_cross	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Envelope.lean	24
+Collatz.Weights.first_part	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Survival.lean	39
+Collatz.Weights.fixed	def	Classical.choice Quot.sound propext		-		lean/Weights/Reserve.lean	21
+Collatz.Weights.fixed_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Reserve.lean	25
+Collatz.Weights.flat_union	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Transport.lean	48
+Collatz.Weights.floorAt	def	Classical.choice Quot.sound propext		-		lean/Weights/Timed.lean	25
+Collatz.Weights.fluct	def	Classical.choice Quot.sound propext		-		lean/Weights/Rulers.lean	23
+Collatz.Weights.fluct_small	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Rulers.lean	38
+Collatz.Weights.frequency	def	Classical.choice Quot.sound propext		-		lean/Weights/Frequency.lean	32
+Collatz.Weights.frequency_ae	theorem	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Frequency.lean	43
+Collatz.Weights.fresh_arrival	lemma	Classical.choice Quot.sound propext		-	1.1	lean/Weights/Arrival.lean	40
+Collatz.Weights.fresh_price	theorem	Classical.choice Quot.sound propext		-	2.3	lean/Weights/Compare.lean	66
+Collatz.Weights.front_take	lemma	Quot.sound propext		-		lean/Weights/Coins.lean	41
+Collatz.Weights.full_gap_cylinder	theorem	Classical.choice Quot.sound propext		-	1.4	lean/Weights/Interfaces.lean	95
+Collatz.Weights.full_ones	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Extremes.lean	24
+Collatz.Weights.full_patch	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Null.lean	20
+Collatz.Weights.future	def	Classical.choice Quot.sound propext		-		lean/Weights/Birth.lean	31
+Collatz.Weights.future_lower	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Birth.lean	35
+Collatz.Weights.future_relative	lemma	Classical.choice Quot.sound propext		-	7.3	lean/Weights/Loss.lean	48
+Collatz.Weights.future_summable	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Birth.lean	32
+Collatz.Weights.gain	def	Classical.choice Quot.sound propext		-		lean/Weights/Stopped.lean	21
+Collatz.Weights.gainCost	def	Classical.choice Quot.sound propext		-		lean/Weights/Boundary.lean	28
+Collatz.Weights.gainCost_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Boundary.lean	51
+Collatz.Weights.gain_empty	lemma	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Levels.lean	150
+Collatz.Weights.gain_law	theorem	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Levels.lean	124
+Collatz.Weights.gain_nn	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Stopped.lean	35
+Collatz.Weights.gain_nonempty_iff	theorem	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Extremes.lean	103
+Collatz.Weights.gain_price	lemma	Classical.choice Quot.sound propext		-	9.2	lean/Weights/Boundary.lean	55
+Collatz.Weights.gain_subset_upper	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Levels.lean	106
+Collatz.Weights.gain_sum_identity	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/PathSeries.lean	80
+Collatz.Weights.gap_decay	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Decay.lean	52
+Collatz.Weights.gap_product	theorem	Classical.choice Quot.sound propext		-	1.3	lean/Weights/Interfaces.lean	69
+Collatz.Weights.gauge_zero	theorem	Classical.choice Quot.sound propext		-	9.1	lean/Weights/Interfaces.lean	251
+Collatz.Weights.geom	def	Classical.choice Quot.sound propext		-		lean/Weights/Geometric.lean	20
+Collatz.Weights.geom_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Geometric.lean	21
+Collatz.Weights.geom_upper	lemma	Classical.choice Quot.sound propext		-		lean/Weights/New.lean	24
+Collatz.Weights.geometric_absorb	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Decay.lean	78
+Collatz.Weights.global_bound	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Decay.lean	20
+Collatz.Weights.good	def	Classical.choice Quot.sound propext		-		lean/Weights/Charge.lean	53
+Collatz.Weights.group_compare	theorem	Classical.choice Quot.sound propext		-	2.3	lean/Weights/Compare.lean	41
+Collatz.Weights.growth	lemma	Classical.choice Quot.sound propext		-	8.3	lean/Weights/Dimension.lean	39
+Collatz.Weights.half	def	propext		-		lean/Weights/Test.lean	20
+Collatz.Weights.half_price	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Subunit.lean	22
+Collatz.Weights.heavy	def	Classical.choice Quot.sound propext		-		lean/Weights/Count.lean	22
+Collatz.Weights.heavy_iff	lemma	Classical.choice Quot.sound propext		-	1.1	lean/Weights/Count.lean	27
+Collatz.Weights.heavy_mono	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Count.lean	38
+Collatz.Weights.heightFn	def	Classical.choice Quot.sound propext		-		lean/Weights/Reserve.lean	22
+Collatz.Weights.high	def	Classical.choice Quot.sound propext		-		lean/Weights/Stopped.lean	20
+Collatz.Weights.higher_level	lemma	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Levels.lean	117
+Collatz.Weights.hit	def	Classical.choice Quot.sound propext		-		lean/Weights/Run.lean	20
+Collatz.Weights.hit.meas	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Run.lean	26
+Collatz.Weights.hit_cyls	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Duration.lean	21
+Collatz.Weights.hit_iff	lemma	Classical.choice Quot.sound propext		-	1.4	lean/Weights/Run.lean	46
+Collatz.Weights.hit_label	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Run.lean	63
+Collatz.Weights.hit_mass	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Duration.lean	41
+Collatz.Weights.hit_prefix	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Run.lean	90
+Collatz.Weights.hit_time	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Run.lean	54
+Collatz.Weights.hit_unique	lemma	Classical.choice Quot.sound propext		-	1.4	lean/Weights/Run.lean	58
+Collatz.Weights.hold_on	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Returns.lean	22
+Collatz.Weights.identity	lemma	Classical.choice Quot.sound propext		-	1.3	lean/Weights/Entropy.lean	47
+Collatz.Weights.image_geom	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Geometric.lean	24
+Collatz.Weights.in_times	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Slices.lean	63
+Collatz.Weights.in_wordsAt	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Slices.lean	43
+Collatz.Weights.indexAt	def	Classical.choice Quot.sound propext		-		lean/Weights/CountLower.lean	66
+Collatz.Weights.indexAt_tends	lemma	Classical.choice Quot.sound propext		-		lean/Weights/CountLower.lean	69
+Collatz.Weights.infinite_ones	theorem	Classical.choice Quot.sound propext		-	1.2	lean/Weights/Interfaces.lean	117
+Collatz.Weights.inside	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Rulers.lean	25
+Collatz.Weights.integer_energy	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/PathSeries.lean	63
+Collatz.Weights.integer_floor	lemma	Classical.choice Quot.sound propext		-	9.4	lean/Weights/OrbitRates.lean	115
+Collatz.Weights.integer_other	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/OrbitRates.lean	137
+Collatz.Weights.integer_sum	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/PathSeries.lean	92
+Collatz.Weights.integer_tree	theorem	Classical.choice Quot.sound propext		-	1.2	lean/Weights/Integer.lean	24
+Collatz.Weights.invLabel	def	Classical.choice Quot.sound propext		-		lean/Weights/Series.lean	21
+Collatz.Weights.inv_mono	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Series.lean	34
+Collatz.Weights.inv_nn	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Series.lean	24
+Collatz.Weights.inv_sum	lemma	Classical.choice Quot.sound propext	I	premise		lean/Weights/Series.lean	79
+Collatz.Weights.inverse	def	Classical.choice Quot.sound propext		-		lean/Weights/New.lean	20
+Collatz.Weights.inverse_of_Z	lemma	Classical.choice Quot.sound propext		-	3.4	lean/Weights/Subunit.lean	66
+Collatz.Weights.inverse_upper	theorem	Classical.choice Quot.sound propext		-	2.3	lean/Weights/New.lean	90
+Collatz.Weights.joint	def	Classical.choice Quot.sound propext		-	5.5	lean/Weights/Tails.lean	85
+Collatz.Weights.joint_laws	theorem	Classical.choice Quot.sound propext	I	premise	1.3	lean/Weights/Conclusions.lean	42
+Collatz.Weights.joint_near	theorem	Classical.choice Quot.sound propext		-	1.3	lean/Weights/Conclusions.lean	47
+Collatz.Weights.joint_row	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Tails.lean	88
+Collatz.Weights.jumpMoment	def	Classical.choice Quot.sound propext		-		lean/Weights/Jumps.lean	20
+Collatz.Weights.jumpScale	def	Classical.choice Quot.sound propext		-		lean/Weights/Jumps.lean	21
+Collatz.Weights.jumpScale_eq	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Jumps.lean	25
+Collatz.Weights.jump_factor	theorem	Classical.choice Quot.sound propext		-	7.2	lean/Weights/Jumps.lean	29
+Collatz.Weights.kernelCost	def	Classical.choice Quot.sound propext		-		lean/Weights/Reserve.lean	75
+Collatz.Weights.kernelCost_pos	lemma	Classical.choice Quot.sound propext		-	5.3	lean/Weights/Reserve.lean	77
+Collatz.Weights.label_count	theorem	Classical.choice Quot.sound propext	I	premise	1.1	lean/Weights/Labels.lean	72
+Collatz.Weights.label_hit	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Run.lean	71
+Collatz.Weights.label_level	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Moments.lean	30
+Collatz.Weights.labels_card	lemma	Classical.choice Quot.sound propext		-	3.4	lean/Weights/Elementary.lean	20
+Collatz.Weights.ladder	def	Classical.choice Quot.sound propext		-		lean/Weights/Gains.lean	58
+Collatz.Weights.ladder_top	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Gains.lean	60
+Collatz.Weights.largeGain	def	Classical.choice Quot.sound propext		-		lean/Weights/Boundary.lean	164
+Collatz.Weights.largeGain_dimension	theorem	Classical.choice Quot.sound propext		-	9.2	lean/Weights/Boundary.lean	197
+Collatz.Weights.largeLoss	def	Classical.choice Quot.sound propext		-		lean/Weights/Boundary.lean	167
+Collatz.Weights.largeLoss_dimension	theorem	Classical.choice Quot.sound propext	I	premise	9.2	lean/Weights/Boundary.lean	205
+Collatz.Weights.large_entry	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Arrival.lean	78
+Collatz.Weights.later	lemma	Classical.choice Quot.sound propext		-	5.1	lean/Weights/Realized.lean	68
+Collatz.Weights.later_le	lemma	Classical.choice Quot.sound propext		-	7.3	lean/Weights/Variation.lean	73
+Collatz.Weights.lattice_geom	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Geometric.lean	35
+Collatz.Weights.law_of_estimates	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Left.lean	34
+Collatz.Weights.law_one	theorem	Classical.choice Quot.sound propext	I	premise		lean/Weights/Birth.lean	24
+Collatz.Weights.left_exponential	lemma	Classical.choice Quot.sound propext		-	3.4	lean/Weights/Elementary.lean	92
+Collatz.Weights.left_law	theorem	Classical.choice Quot.sound propext	I	premise	1.3	lean/Weights/Left.lean	112
+Collatz.Weights.lengthAt	def	propext		-		lean/Weights/Tube.lean	86
+Collatz.Weights.level_law	theorem	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Levels.lean	81
+Collatz.Weights.level_min	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Transfer.lean	34
+Collatz.Weights.liftFactor	def	Classical.choice Quot.sound propext		-		lean/Weights/New.lean	22
+Collatz.Weights.liftFactor_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/New.lean	29
+Collatz.Weights.lift_sum	lemma	Classical.choice Quot.sound propext		-		lean/Weights/New.lean	36
+Collatz.Weights.lifting	theorem	Classical.choice Quot.sound propext		-	2.2	lean/Weights/Children.lean	22
+Collatz.Weights.light	def	Classical.choice Quot.sound propext		-		lean/Weights/Spectrum.lean	23
+Collatz.Weights.light_at	lemma	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Spectrum.lean	35
+Collatz.Weights.light_sum	lemma	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Spectrum.lean	26
+Collatz.Weights.linear_drop	theorem	Classical.choice Quot.sound propext		-	9.2	lean/Weights/Boundary.lean	170
+Collatz.Weights.little	def	Classical.choice Quot.sound propext		-		lean/Weights/Gauge.lean	21
+Collatz.Weights.little_at	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Gauge.lean	27
+Collatz.Weights.locate	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	49
+Collatz.Weights.log2pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	27
+Collatz.Weights.log3pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	28
+Collatz.Weights.logCost	def	Classical.choice Quot.sound propext		-		lean/Weights/Cylinders.lean	56
+Collatz.Weights.logCost_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Cylinders.lean	58
+Collatz.Weights.logGain	def	Classical.choice Quot.sound propext		-		lean/Weights/Moments.lean	21
+Collatz.Weights.logGain_eq	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Moments.lean	26
+Collatz.Weights.log_payment	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Minima.lean	34
+Collatz.Weights.log_squeeze	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Dimension.lean	19
+Collatz.Weights.log_top	lemma	Classical.choice Quot.sound propext		-		lean/Weights/PeakScale.lean	23
+Collatz.Weights.log_wt	lemma	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Frequency.lean	78
+Collatz.Weights.logarithmic_boundary	theorem	Classical.choice Quot.sound propext		-	9.2	lean/Weights/Boundary.lean	112
+Collatz.Weights.low	def	Classical.choice Quot.sound propext		-		lean/Weights/Splitting.lean	66
+Collatz.Weights.low_bound	lemma	Classical.choice Quot.sound propext		-	3.1	lean/Weights/Splitting.lean	68
+Collatz.Weights.lowerAt	def	Classical.choice Quot.sound propext		-		lean/Weights/Scales.lean	21
+Collatz.Weights.lowerAt_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Scales.lean	26
+Collatz.Weights.lower_clock	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Arrival.lean	95
+Collatz.Weights.lower_cost	lemma	Classical.choice Quot.sound propext		-		lean/Weights/MomentGen.lean	57
+Collatz.Weights.many_heavy	theorem	Classical.choice Quot.sound propext		-	1.1	lean/Weights/Labels.lean	62
+Collatz.Weights.many_hits	lemma	Classical.choice Quot.sound propext		-	4.2	lean/Weights/Charge.lean	21
+Collatz.Weights.margin_eq	theorem	Classical.choice Quot.sound propext		-	2.1	lean/Weights/Coding.lean	30
+Collatz.Weights.margin_weight	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Children.lean	66
+Collatz.Weights.marked	def	Classical.choice Quot.sound propext		-		lean/Weights/Jumps.lean	22
+Collatz.Weights.marked_bounds	lemma	Classical.choice Quot.sound propext		-	7.2	lean/Weights/Jumps.lean	47
+Collatz.Weights.mass_convergence	theorem	Classical.choice Quot.sound propext	I	premise	7.1	lean/Weights/Powers.lean	118
+Collatz.Weights.mass_convergence_of_sum	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Powers.lean	21
+Collatz.Weights.mass_lower	theorem	Classical.choice Quot.sound propext		-	9.1	lean/Weights/Mass.lean	50
+Collatz.Weights.mass_peak	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Arrival.lean	56
+Collatz.Weights.maximal_dim	theorem	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Spectrum.lean	171
+Collatz.Weights.maximal_gain	theorem	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Levels.lean	69
+Collatz.Weights.maximal_singleton	theorem	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Extremes.lean	65
+Collatz.Weights.meanStart	def	Classical.choice Quot.sound propext		-		lean/Weights/Transfer.lean	68
+Collatz.Weights.meanStart_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Transfer.lean	70
+Collatz.Weights.mean_eq	lemma	Classical.choice Quot.sound propext		-	7.2	lean/Weights/Jumps.lean	89
+Collatz.Weights.mean_nn	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Stopped.lean	31
+Collatz.Weights.mem_selected	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Coding.lean	56
+Collatz.Weights.mg	def	Classical.choice Quot.sound propext		-		lean/Weights/MomentGen.lean	21
+Collatz.Weights.mg_at	lemma	Classical.choice Quot.sound propext		-		lean/Weights/MomentGen.lean	51
+Collatz.Weights.mg_cost	lemma	Classical.choice Quot.sound propext		-		lean/Weights/MomentGen.lean	38
+Collatz.Weights.mg_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/MomentGen.lean	23
+Collatz.Weights.mg_small	lemma	Classical.choice Quot.sound propext		-	3.2	lean/Weights/MomentGen.lean	26
+Collatz.Weights.mild_tilt	lemma	Classical.choice Quot.sound propext		-	3.3	lean/Weights/Rising.lean	31
+Collatz.Weights.minimum_split	lemma	Classical.choice Quot.sound propext		-	3.1	lean/Weights/CenterUpper.lean	30
+Collatz.Weights.model	def	Classical.choice Quot.sound propext		-		lean/Weights/Partition.lean	69
+Collatz.Weights.modulus	def	propext		-		lean/Weights/Test.lean	19
+Collatz.Weights.moment	def	Classical.choice Quot.sound propext		-		lean/Weights/Moments.lean	23
+Collatz.Weights.moment_Z	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Left.lean	95
+Collatz.Weights.moment_joint	lemma	Classical.choice Quot.sound propext		-	5.5	lean/Weights/Moments.lean	43
+Collatz.Weights.narrow	def	Classical.choice Quot.sound propext		-		lean/Weights/Tube.lean	47
+Collatz.Weights.narrow_cost	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Tube.lean	49
+Collatz.Weights.nearGain	def	Classical.choice Quot.sound propext		-		lean/Weights/Boundary.lean	22
+Collatz.Weights.nearGain_dimension_le	lemma	Classical.choice Quot.sound propext		-	9.2	lean/Weights/Boundary.lean	82
+Collatz.Weights.nearGain_null	theorem	Classical.choice Quot.sound propext		-	9.2	lean/Weights/Boundary.lean	71
+Collatz.Weights.near_transition	theorem	Classical.choice Quot.sound propext		-	1.3 3.3	lean/Weights/Shoulder.lean	89
+Collatz.Weights.near_upper	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Shoulder.lean	67
+Collatz.Weights.near_zero_integer	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/OrbitRates.lean	105
+Collatz.Weights.near_zero_sub	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/OrbitRates.lean	67
+Collatz.Weights.negative_survival	theorem	Classical.choice Quot.sound propext		-	1.4 3.2	lean/Weights/Negative.lean	56
+Collatz.Weights.neighbour	theorem	Classical.choice Quot.sound propext		-	2.2	lean/Weights/Children.lean	81
+Collatz.Weights.newLow	def	Classical.choice Quot.sound propext		-		lean/Weights/Minima.lean	53
+Collatz.Weights.new_band	theorem	Classical.choice Quot.sound propext		-	1.1	lean/Weights/Threshold.lean	21
+Collatz.Weights.new_lower	lemma	Classical.choice Quot.sound propext		-	2.3	lean/Weights/Compare.lean	20
+Collatz.Weights.new_of_parent	lemma	Classical.choice Quot.sound propext		-		lean/Weights/New.lean	70
+Collatz.Weights.next_order	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Birth.lean	45
+Collatz.Weights.no_spikes	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Dichotomy.lean	58
+Collatz.Weights.no_spikes_confined	lemma	Classical.choice Quot.sound propext		-	9.1	lean/Weights/Dichotomy.lean	73
+Collatz.Weights.nonnegativeOften	def	Classical.choice Quot.sound propext		-		lean/Weights/Rising.lean	98
+Collatz.Weights.nonnegative_null	theorem	Classical.choice Quot.sound propext		-	9.1	lean/Weights/Rising.lean	100
+Collatz.Weights.normAt	def	Classical.choice Quot.sound propext		-		lean/Weights/Duration.lean	99
+Collatz.Weights.normDiff	def	Classical.choice Quot.sound propext		-		lean/Weights/Variation.lean	19
+Collatz.Weights.norm_control	lemma	Classical.choice Quot.sound propext		-	7.3	lean/Weights/Variation.lean	55
+Collatz.Weights.norm_one_step	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Variation.lean	32
+Collatz.Weights.norm_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Duration.lean	104
+Collatz.Weights.norm_signed	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Variation.lean	27
+Collatz.Weights.norm_triangle	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Variation.lean	21
+Collatz.Weights.null_covers	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Covers.lean	22
+Collatz.Weights.null_of_Z	lemma	Classical.choice Quot.sound propext		-	3.4	lean/Weights/Null.lean	34
+Collatz.Weights.null_patches	theorem	Classical.choice Quot.sound propext		-	9.1	lean/Weights/Covers.lean	50
+Collatz.Weights.occurs	def	Classical.choice Quot.sound propext		-		lean/Weights/Arrival.lean	20
+Collatz.Weights.occurs_pos	lemma	Classical.choice Quot.sound propext		-	1.1	lean/Weights/Arrival.lean	67
+Collatz.Weights.odd_bit	lemma	propext		-		lean/Weights/Run.lean	40
+Collatz.Weights.odd_table	lemma	Classical.choice Quot.sound propext		-	5.1	lean/Weights/Realized.lean	80
+Collatz.Weights.old_eq	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Coding.lean	39
+Collatz.Weights.old_estimate	lemma	Classical.choice Quot.sound propext	S L	premise	7.3	lean/Weights/Loss.lean	27
+Collatz.Weights.oneTail	def	Classical.choice Quot.sound propext		-		lean/Weights/Tails.lean	20
+Collatz.Weights.oneTail_base	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Tails.lean	27
+Collatz.Weights.one_lt_critical	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	57
+Collatz.Weights.one_mean	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Test.lean	77
+Collatz.Weights.one_rate	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/OrbitRates.lean	147
+Collatz.Weights.one_tilt	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Test.lean	96
+Collatz.Weights.ones_run_bits	lemma	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Levels.lean	23
+Collatz.Weights.ones_run_margin	lemma	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Levels.lean	40
+Collatz.Weights.orbit_gain	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Integer.lean	33
+Collatz.Weights.orderAt	def	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	25
+Collatz.Weights.orderAt_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	101
+Collatz.Weights.order_diverges	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Threshold.lean	34
+Collatz.Weights.order_one	lemma	Classical.choice Quot.sound propext		-	7.2	lean/Weights/Entropy.lean	109
+Collatz.Weights.order_theta	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	112
+Collatz.Weights.other_cycle_test	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/Components.lean	39
+Collatz.Weights.p	def	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	20
+Collatz.Weights.p_bias	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	39
+Collatz.Weights.p_lower	lemma	Classical.choice Quot.sound propext		-	3.4	lean/Weights/Elementary.lean	27
+Collatz.Weights.parent_label	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Children.lean	52
+Collatz.Weights.parent_same	theorem	Classical.choice Quot.sound propext		-	2.1	lean/Weights/Interfaces.lean	52
+Collatz.Weights.parity	def	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	78
+Collatz.Weights.parity_address	theorem	Classical.choice Quot.sound propext		-	1.2	lean/Weights/Adic.lean	95
+Collatz.Weights.partition	theorem	Classical.choice Quot.sound propext	I	premise	1.3	lean/Weights/Partition.lean	72
+Collatz.Weights.pass	def	Classical.choice Quot.sound propext		-		lean/Weights/Test.lean	27
+Collatz.Weights.pass.floor	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Test.lean	34
+Collatz.Weights.pass.pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Test.lean	35
+Collatz.Weights.patch	def	Classical.choice Quot.sound propext		-		lean/Weights/Radii.lean	22
+Collatz.Weights.patch_ball	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Radii.lean	37
+Collatz.Weights.patch_diameter	lemma	Classical.choice Quot.sound propext		-	1.2	lean/Weights/Radii.lean	68
+Collatz.Weights.patch_nat	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Radii.lean	46
+Collatz.Weights.path_measure	theorem	Classical.choice Quot.sound propext		-	1.2 8.1	lean/Weights/PathMeasure.lean	68
+Collatz.Weights.paths	def	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	106
+Collatz.Weights.paths_sub	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	109
+Collatz.Weights.peak	def	Classical.choice Quot.sound propext		-		lean/Weights/Arrival.lean	22
+Collatz.Weights.peakBlock	def	Classical.choice Quot.sound propext		-		lean/Weights/Envelope.lean	21
+Collatz.Weights.peak_at	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Arrival.lean	46
+Collatz.Weights.peak_greatest	lemma	Classical.choice Quot.sound propext		-	1.1	lean/Weights/Arrival.lean	64
+Collatz.Weights.peak_inv	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Arrival.lean	71
+Collatz.Weights.peak_le	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Arrival.lean	53
+Collatz.Weights.peak_nn	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Arrival.lean	49
+Collatz.Weights.peak_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Arrival.lean	50
+Collatz.Weights.periodic_meets_one	lemma	Classical.choice Quot.sound propext		-	9.4	lean/Weights/Components.lean	20
+Collatz.Weights.permanent_occurs	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Support.lean	28
+Collatz.Weights.plunged	def	Classical.choice Quot.sound propext		-		lean/Weights/Transfer.lean	40
+Collatz.Weights.plunged_as_completed	theorem	Classical.choice Quot.sound propext		-	5.4	lean/Weights/Interfaces.lean	254
+Collatz.Weights.plunged_price	lemma	Classical.choice Quot.sound propext		-	5.5	lean/Weights/Slices.lean	95
+Collatz.Weights.posAt	def	Classical.choice Quot.sound propext		-		lean/Weights/Timed.lean	22
+Collatz.Weights.pos_abs	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Timed.lean	55
+Collatz.Weights.pos_add	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Timed.lean	45
+Collatz.Weights.pos_on	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Timed.lean	27
+Collatz.Weights.pos_pin	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Timed.lean	37
+Collatz.Weights.pos_step	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Timed.lean	49
+Collatz.Weights.positive_dimension	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Dimension.lean	77
+Collatz.Weights.positive_spectrum	theorem	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Spectrum.lean	126
+Collatz.Weights.positive_survival	theorem	Classical.choice Quot.sound propext		-	1.4	lean/Weights/Positive.lean	48
+Collatz.Weights.power_cost	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Covers.lean	69
+Collatz.Weights.power_variation	theorem	Classical.choice Quot.sound propext	I	premise	7.1	lean/Weights/Powers.lean	122
+Collatz.Weights.power_zero	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Rulers.lean	95
+Collatz.Weights.price	def	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	22
+Collatz.Weights.price_eq	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	64
+Collatz.Weights.price_lt	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	69
+Collatz.Weights.price_nn	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Left.lean	27
+Collatz.Weights.price_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	67
+Collatz.Weights.price_pow	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	75
+Collatz.Weights.price_split	lemma	Classical.choice Quot.sound propext		-	3.4	lean/Weights/Elementary.lean	65
+Collatz.Weights.prob_actual	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Slices.lean	78
+Collatz.Weights.prob_blocks	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Splitting.lean	34
+Collatz.Weights.prob_le_cut	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Splitting.lean	21
+Collatz.Weights.prob_near	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Shoulder.lean	46
+Collatz.Weights.prob_pair	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Splitting.lean	41
+Collatz.Weights.prob_plunged	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Slices.lean	82
+Collatz.Weights.probe	def	Classical.choice Quot.sound propext		-		lean/Weights/PeakScale.lean	21
+Collatz.Weights.probe_cap	lemma	Classical.choice Quot.sound propext		-		lean/Weights/PeakScale.lean	49
+Collatz.Weights.probe_exp	lemma	Classical.choice Quot.sound propext		-		lean/Weights/PeakScale.lean	54
+Collatz.Weights.probe_zero	lemma	Classical.choice Quot.sound propext		-		lean/Weights/PeakScale.lean	40
+Collatz.Weights.product_bits	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Coins.lean	95
+Collatz.Weights.rad	def	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	20
+Collatz.Weights.rad_anti	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	22
+Collatz.Weights.rad_limit	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	24
+Collatz.Weights.rad_log	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Rulers.lean	78
+Collatz.Weights.rad_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	21
+Collatz.Weights.rad_strict	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Radii.lean	31
+Collatz.Weights.range_tail	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Decay.lean	65
+Collatz.Weights.rate	def	Classical.choice Quot.sound propext		-		lean/Weights/Frequency.lean	22
+Collatz.Weights.rateLevel	def	Classical.choice Quot.sound propext		-		lean/Weights/Frequency.lean	26
+Collatz.Weights.rateUpper	def	Classical.choice Quot.sound propext		-		lean/Weights/Frequency.lean	29
+Collatz.Weights.rate_bounds	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Spectrum.lean	114
+Collatz.Weights.rate_dim_upper	theorem	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Spectrum.lean	97
+Collatz.Weights.rate_le_maximal	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Levels.lean	144
+Collatz.Weights.rate_level_lower	theorem	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Frequency.lean	161
+Collatz.Weights.rate_mass	theorem	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Frequency.lean	125
+Collatz.Weights.rate_null	theorem	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Spectrum.lean	72
+Collatz.Weights.rate_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Frequency.lean	39
+Collatz.Weights.rate_sandwich	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Spectrum.lean	106
+Collatz.Weights.rate_slope	lemma	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Spectrum.lean	162
+Collatz.Weights.ratioShift	def	Classical.choice Quot.sound propext		-		lean/Weights/Ascending.lean	20
+Collatz.Weights.reach_probe	lemma	Classical.choice Quot.sound propext		-		lean/Weights/PeakScale.lean	72
+Collatz.Weights.read_short	lemma	Quot.sound propext		-		lean/Weights/Run.lean	37
+Collatz.Weights.realized	lemma	Classical.choice Quot.sound propext		-	5.1	lean/Weights/Realized.lean	119
+Collatz.Weights.realized_child_value	theorem	Classical.choice Quot.sound propext		-	2.2	lean/Weights/Interfaces.lean	173
+Collatz.Weights.realized_start	theorem	Classical.choice Quot.sound propext		-	5.1	lean/Weights/Passage.lean	19
+Collatz.Weights.remains	def	Classical.choice Quot.sound propext		-		lean/Weights/Run.lean	24
+Collatz.Weights.remains.meas	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Run.lean	34
+Collatz.Weights.remains_zero	theorem	Classical.choice Quot.sound propext		-	1.2	lean/Weights/Interfaces.lean	301
+Collatz.Weights.renewal_exists	theorem	Classical.choice Quot.sound propext	I	premise	5.3	lean/Weights/Contract.lean	108
+Collatz.Weights.reprice	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	92
+Collatz.Weights.retained_iff	lemma	Classical.choice Quot.sound propext		-	2.1	lean/Weights/Coding.lean	22
+Collatz.Weights.returnBlock	def	Classical.choice Quot.sound propext		-		lean/Weights/Returns.lean	19
+Collatz.Weights.return_decrement	lemma	Classical.choice Quot.sound propext		-	9.4	lean/Weights/OrbitRates.lean	20
+Collatz.Weights.return_rate	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/OrbitRates.lean	30
+Collatz.Weights.right_bias	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Partition.lean	23
+Collatz.Weights.right_law	theorem	Classical.choice Quot.sound propext		-	1.3	lean/Weights/Partition.lean	48
+Collatz.Weights.right_limit	theorem	Classical.choice Quot.sound propext		-	1.3	lean/Weights/Partition.lean	57
+Collatz.Weights.rising	def	Classical.choice Quot.sound propext		-		lean/Weights/Gains.lean	22
+Collatz.Weights.rising.dominates	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Subroot.lean	28
+Collatz.Weights.rising.pays	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Subroot.lean	49
+Collatz.Weights.rising.sublinear	lemma	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Spectrum.lean	135
+Collatz.Weights.rising.tends	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Subroot.lean	44
+Collatz.Weights.risingSet	def	Classical.choice Quot.sound propext		-		lean/Weights/Gains.lean	25
+Collatz.Weights.rising_dimension	theorem	Classical.choice Quot.sound propext		-	1.2 9.1	lean/Weights/Rising.lean	114
+Collatz.Weights.rising_higher	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Rising.lean	110
+Collatz.Weights.rising_integer	theorem	Classical.choice Quot.sound propext		-	1.2	lean/Weights/Integer.lean	41
+Collatz.Weights.rising_small	theorem	Classical.choice Quot.sound propext		-	9.1	lean/Weights/Subroot.lean	62
+Collatz.Weights.rising_sub	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Dimension.lean	73
+Collatz.Weights.rising_summable	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/PathSeries.lean	34
+Collatz.Weights.rootLog	def	Classical.choice Quot.sound propext		-		lean/Weights/PeakScale.lean	19
+Collatz.Weights.rootLog_ge	lemma	Classical.choice Quot.sound propext		-		lean/Weights/PeakScale.lean	29
+Collatz.Weights.rootLog_le	lemma	Classical.choice Quot.sound propext		-		lean/Weights/PeakScale.lean	35
+Collatz.Weights.rootLog_nn	lemma	Classical.choice Quot.sound propext		-		lean/Weights/PeakScale.lean	33
+Collatz.Weights.rootLog_sq	lemma	Classical.choice Quot.sound propext		-		lean/Weights/PeakScale.lean	26
+Collatz.Weights.route	def	propext		-		lean/Weights/Test.lean	23
+Collatz.Weights.route_bits	lemma	Classical.choice Quot.sound propext		-	5.1	lean/Weights/Realized.lean	60
+Collatz.Weights.route_left	lemma	Quot.sound propext		-		lean/Weights/Test.lean	40
+Collatz.Weights.route_right	lemma	Quot.sound propext		-		lean/Weights/Test.lean	49
+Collatz.Weights.row_sum	lemma	Classical.choice Quot.sound propext		-	5.5	lean/Weights/Moments.lean	53
+Collatz.Weights.row_sum_full	theorem	Classical.choice Quot.sound propext		-	7.3	lean/Weights/Interfaces.lean	190
+Collatz.Weights.rt_ratio	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Decay.lean	45
+Collatz.Weights.rt_span	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Scales.lean	34
+Collatz.Weights.run	def	Classical.choice Quot.sound propext		-		lean/Weights/Run.lean	23
+Collatz.Weights.run.meas	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Run.lean	29
+Collatz.Weights.run_clopen	lemma	Classical.choice Quot.sound propext		-	8.1	lean/Weights/Cylinders.lean	27
+Collatz.Weights.run_div_bias	theorem	Classical.choice Quot.sound propext		-	1.4	lean/Weights/Interfaces.lean	297
+Collatz.Weights.run_extend	lemma	Classical.choice Quot.sound propext		-	8.1	lean/Weights/Cylinders.lean	61
+Collatz.Weights.run_labels	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Run.lean	79
+Collatz.Weights.run_live	lemma	Classical.choice Quot.sound propext		-		lean/Weights/CenterUpper.lean	88
+Collatz.Weights.run_mass	lemma	Classical.choice Quot.sound propext		-	1.4 8.1	lean/Weights/Duration.lean	59
+Collatz.Weights.run_mono	lemma	Classical.choice Quot.sound propext		-	1.4	lean/Weights/Run.lean	99
+Collatz.Weights.run_odd	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Run.lean	104
+Collatz.Weights.run_times	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Run.lean	109
+Collatz.Weights.same_row_word	theorem	Classical.choice Quot.sound propext		-	2.1	lean/Weights/Interfaces.lean	57
+Collatz.Weights.same_word	theorem	Classical.choice Quot.sound propext		-	2.1	lean/Weights/Interfaces.lean	36
+Collatz.Weights.scaleAt	def	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	24
+Collatz.Weights.scaleAt_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	100
+Collatz.Weights.scale_rpow	lemma	Classical.choice Quot.sound propext		-	1.3	lean/Weights/Entropy.lean	104
+Collatz.Weights.seen	def	Classical.choice Quot.sound propext		-		lean/Weights/Count.lean	21
+Collatz.Weights.seen_iff	lemma	Classical.choice Quot.sound propext		-	1.1	lean/Weights/Count.lean	24
+Collatz.Weights.seen_mono	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Count.lean	34
+Collatz.Weights.seg_sub	lemma	Quot.sound propext		-		lean/Weights/Timed.lean	40
+Collatz.Weights.segment	def			-		lean/Weights/Timed.lean	24
+Collatz.Weights.selected	def	Classical.choice Quot.sound propext		-		lean/Weights/Coding.lean	53
+Collatz.Weights.selected_dur	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Null.lean	28
+Collatz.Weights.selected_zero	lemma	Classical.choice Quot.sound propext		-	2.1	lean/Weights/Coding.lean	58
+Collatz.Weights.seriesTail	def	Classical.choice Quot.sound propext		-		lean/Weights/Series.lean	86
+Collatz.Weights.series_iff_tends	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/Components.lean	82
+Collatz.Weights.series_threshold	theorem	Classical.choice Quot.sound propext	I	premise	1.1	lean/Weights/Threshold.lean	78
+Collatz.Weights.set_variation	theorem	Classical.choice Quot.sound propext	I	premise	7.1	lean/Weights/Powers.lean	126
+Collatz.Weights.set_variation_of_sum	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Powers.lean	86
+Collatz.Weights.sharp_endpoint	theorem	Classical.choice Quot.sound propext	I	premise	5.4	lean/Weights/Transfer.lean	114
+Collatz.Weights.shift	def			-		lean/Weights/Coins.lean	25
+Collatz.Weights.shrink	def	Classical.choice Quot.sound propext		-		lean/Weights/Reserve.lean	20
+Collatz.Weights.shrink_bias	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Reserve.lean	26
+Collatz.Weights.siblings	theorem	Classical.choice Quot.sound propext		-	2.2	lean/Weights/Children.lean	58
+Collatz.Weights.single	def			-		lean/Weights/Test.lean	75
+Collatz.Weights.sizeAt	def	Classical.choice Quot.sound propext		-		lean/Weights/Radii.lean	20
+Collatz.Weights.sizeAt_anti	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Radii.lean	25
+Collatz.Weights.sizeAt_limit	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Radii.lean	26
+Collatz.Weights.sizeAt_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Radii.lean	24
+Collatz.Weights.sizeAt_strict	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Radii.lean	34
+Collatz.Weights.slice_count	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Coding.lean	73
+Collatz.Weights.slices	theorem	Classical.choice Quot.sound propext	I	premise	5.5	lean/Weights/Tails.lean	51
+Collatz.Weights.slope_log	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	45
+Collatz.Weights.slowest_no_integer	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/OrbitRates.lean	153
+Collatz.Weights.smallA	def	Classical.choice Quot.sound propext		-		lean/Weights/Spikes.lean	29
+Collatz.Weights.small_entry	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Arrival.lean	88
+Collatz.Weights.small_gauge	theorem	Classical.choice Quot.sound propext	I	premise	9.1	lean/Weights/Dichotomy.lean	103
+Collatz.Weights.small_offset	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Scales.lean	63
+Collatz.Weights.small_window	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Tube.lean	22
+Collatz.Weights.smaller	def	Classical.choice Quot.sound propext		-		lean/Weights/Subroot.lean	20
+Collatz.Weights.smaller_at	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Subroot.lean	23
+Collatz.Weights.spanAt	def	propext		-		lean/Weights/Scales.lean	18
+Collatz.Weights.span_log	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Scales.lean	48
+Collatz.Weights.span_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Scales.lean	27
+Collatz.Weights.span_sq	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Scales.lean	30
+Collatz.Weights.span_succ	lemma	propext		-		lean/Weights/Scales.lean	28
+Collatz.Weights.spectrum_start	theorem	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Spectrum.lean	150
+Collatz.Weights.spike	def	Classical.choice Quot.sound propext		-		lean/Weights/Spikes.lean	20
+Collatz.Weights.spike_null	theorem	Classical.choice Quot.sound propext	I	premise	9.1	lean/Weights/Spikes.lean	53
+Collatz.Weights.spike_payment	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Spikes.lean	31
+Collatz.Weights.spikesOften	def	Classical.choice Quot.sound propext		-		lean/Weights/Spikes.lean	24
+Collatz.Weights.splice	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Transfer.lean	73
+Collatz.Weights.split_child	theorem	Classical.choice Quot.sound propext		-	2.2	lean/Weights/Interfaces.lean	161
+Collatz.Weights.split_duration	lemma	Classical.choice Quot.sound propext		-	3.4	lean/Weights/Elementary.lean	80
+Collatz.Weights.split_one	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Stopped.lean	47
+Collatz.Weights.sqrt_conv	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Splitting.lean	51
+Collatz.Weights.stamp	def	Classical.choice Quot.sound propext		-		lean/Weights/Gains.lean	19
+Collatz.Weights.stamp_at_max	lemma	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Extremes.lean	58
+Collatz.Weights.stamp_hit	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Gains.lean	29
+Collatz.Weights.stamp_log	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Gains.lean	64
+Collatz.Weights.stamp_range	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Gains.lean	40
+Collatz.Weights.stamp_top	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Gains.lean	46
+Collatz.Weights.stamps_strict	theorem	Classical.choice Quot.sound propext		-	1.2	lean/Weights/Interfaces.lean	105
+Collatz.Weights.stay_critical	lemma	Classical.choice Quot.sound propext		-	3.1	lean/Weights/CenterUpper.lean	24
+Collatz.Weights.step_l	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Test.lean	91
+Collatz.Weights.step_r	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Test.lean	89
+Collatz.Weights.step_residue	lemma	Classical.choice Quot.sound propext		-	5.1	lean/Weights/Realized.lean	46
+Collatz.Weights.step_rh	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Test.lean	93
+Collatz.Weights.stopped	def	Classical.choice Quot.sound propext		-		lean/Weights/Stopped.lean	24
+Collatz.Weights.stopped_flow	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Reserve.lean	47
+Collatz.Weights.stopped_flow_le	lemma	Classical.choice Quot.sound propext		-	5.3	lean/Weights/Reserve.lean	85
+Collatz.Weights.stopped_flow_sum	lemma	Classical.choice Quot.sound propext		-	5.3	lean/Weights/Reserve.lean	67
+Collatz.Weights.stopped_mono	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Reserve.lean	33
+Collatz.Weights.stopped_nn	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Stopped.lean	43
+Collatz.Weights.stretch	def	Classical.choice Quot.sound propext		-		lean/Weights/Reserve.lean	19
+Collatz.Weights.stretch_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Reserve.lean	24
+Collatz.Weights.subunit	theorem	Classical.choice Quot.sound propext		-	3.4	lean/Weights/Subunit.lean	88
+Collatz.Weights.sum_abs_mass	theorem	Classical.choice Quot.sound propext		-	7.1	lean/Weights/Interfaces.lean	196
+Collatz.Weights.sum_actual	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Slices.lean	45
+Collatz.Weights.sum_by_image	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Geometric.lean	69
+Collatz.Weights.sum_change	theorem	Classical.choice Quot.sound propext		-	7.1	lean/Weights/Interfaces.lean	206
+Collatz.Weights.sum_gain_tends	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/Components.lean	67
+Collatz.Weights.sum_norm_later	theorem	Classical.choice Quot.sound propext		-	7.3	lean/Weights/Interfaces.lean	220
+Collatz.Weights.sum_words	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Slices.lean	67
+Collatz.Weights.support_convergence	theorem	Classical.choice Quot.sound propext	I	premise	7.1	lean/Weights/Support.lean	51
+Collatz.Weights.support_eventual	lemma	Classical.choice Quot.sound propext		-	7.1	lean/Weights/Support.lean	24
+Collatz.Weights.support_of_sum	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Support.lean	32
+Collatz.Weights.survive	def	Classical.choice Quot.sound propext		-		lean/Weights/Duration.lean	56
+Collatz.Weights.survive_Z	theorem	Classical.choice Quot.sound propext		-	1.3	lean/Weights/Duration.lean	115
+Collatz.Weights.survive_bits	lemma	Classical.choice Quot.sound propext		-	3.1	lean/Weights/CenterUpper.lean	104
+Collatz.Weights.survive_geometric	theorem	Classical.choice Quot.sound propext		-	1.3	lean/Weights/Interfaces.lean	85
+Collatz.Weights.survive_le	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Duration.lean	66
+Collatz.Weights.survive_mono	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Duration.lean	76
+Collatz.Weights.survive_nn	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Duration.lean	82
+Collatz.Weights.survive_tends	lemma	Classical.choice Quot.sound propext		-	1.4	lean/Weights/Duration.lean	85
+Collatz.Weights.table_double	lemma	Classical.choice Quot.sound propext		-	5.1	lean/Weights/Realized.lean	24
+Collatz.Weights.tail_compare	lemma	Classical.choice Quot.sound propext	I	premise		lean/Weights/Series.lean	93
+Collatz.Weights.tail_lower	lemma	Classical.choice Quot.sound propext	I	premise	1.1	lean/Weights/Threshold.lean	93
+Collatz.Weights.tail_summable	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Series.lean	88
+Collatz.Weights.tail_upper	lemma	Classical.choice Quot.sound propext	I	premise	1.1	lean/Weights/Series.lean	99
+Collatz.Weights.takeBits	def			-		lean/Weights/Coins.lean	24
+Collatz.Weights.take_add	lemma	Quot.sound propext		-		lean/Weights/Coins.lean	34
+Collatz.Weights.take_parity	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	80
+Collatz.Weights.tends_iff_escape	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/Components.lean	74
+Collatz.Weights.term_eq	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Coding.lean	36
+Collatz.Weights.terminal_laws	theorem	Classical.choice Quot.sound propext	I	premise	5.4	lean/Weights/Passage.lean	61
+Collatz.Weights.test	def	Classical.choice Quot.sound propext		-		lean/Weights/Test.lean	29
+Collatz.Weights.test.last	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Test.lean	37
+Collatz.Weights.test.live	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Test.lean	38
+Collatz.Weights.test.start	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Test.lean	36
+Collatz.Weights.test_append	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Test.lean	58
+Collatz.Weights.theta_bound	lemma	Classical.choice Quot.sound propext	I	premise		lean/Weights/Decay.lean	40
+Collatz.Weights.theta_lt_one	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Birth.lean	20
+Collatz.Weights.theta_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	41
+Collatz.Weights.third	def	Classical.choice Quot.sound propext		-		lean/Weights/Gauge.lean	20
+Collatz.Weights.third_le	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Gauge.lean	32
+Collatz.Weights.third_nn	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Gauge.lean	24
+Collatz.Weights.thresh_ge	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Contract.lean	21
+Collatz.Weights.threshold	def	Classical.choice Quot.sound propext		-		lean/Weights/Contract.lean	19
+Collatz.Weights.tilt	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	78
+Collatz.Weights.tilt_bit	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Entropy.lean	87
+Collatz.Weights.tilted	def	Classical.choice Quot.sound propext		-		lean/Weights/Rising.lean	35
+Collatz.Weights.tilted_stamp	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Rising.lean	52
+Collatz.Weights.times	def	Classical.choice Quot.sound propext		-		lean/Weights/Slices.lean	61
+Collatz.Weights.tol	def	Classical.choice Quot.sound propext		-		lean/Weights/Scales.lean	20
+Collatz.Weights.tol_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Scales.lean	25
+Collatz.Weights.tol_sum	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Scales.lean	39
+Collatz.Weights.topLabel	def	Classical.choice Quot.sound propext		-		lean/Weights/Series.lean	22
+Collatz.Weights.top_diverges	theorem	Classical.choice Quot.sound propext		-	1.1	lean/Weights/Threshold.lean	69
+Collatz.Weights.top_entry	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Threshold.lean	54
+Collatz.Weights.top_le	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Series.lean	27
+Collatz.Weights.top_nn	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Series.lean	25
+Collatz.Weights.top_sum	lemma	Classical.choice Quot.sound propext	I	premise		lean/Weights/Series.lean	82
+Collatz.Weights.total_decrease	theorem	Classical.choice Quot.sound propext	I S L	premise	7.3	lean/Weights/Loss.lean	68
+Collatz.Weights.total_variation	lemma	Classical.choice Quot.sound propext		-	7.1	lean/Weights/Powers.lean	36
+Collatz.Weights.transfer	lemma	Classical.choice Quot.sound propext		-	5.4	lean/Weights/Transfer.lean	42
+Collatz.Weights.trapped	def	Classical.choice Quot.sound propext		-		lean/Weights/Gauge.lean	60
+Collatz.Weights.tree	def	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	107
+Collatz.Weights.tree_cover	lemma	Classical.choice Quot.sound propext		-	9.1	lean/Weights/Dichotomy.lean	94
+Collatz.Weights.tree_dimension	theorem	Classical.choice Quot.sound propext	I	premise	1.2	lean/Weights/Dimension.lean	82
+Collatz.Weights.truncate_sum	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Charge.lean	74
+Collatz.Weights.tube	def	Classical.choice Quot.sound propext		-		lean/Weights/Tube.lean	62
+Collatz.Weights.tube_add	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Tube.lean	64
+Collatz.Weights.tube_payment	lemma	Classical.choice Quot.sound propext		-	9.1	lean/Weights/Gauge.lean	62
+Collatz.Weights.tube_price	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Tube.lean	77
+Collatz.Weights.tube_rate	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Gauge.lean	42
+Collatz.Weights.twice_rt	lemma	Classical.choice Quot.sound propext		-		lean/Weights/CenterLower.lean	21
+Collatz.Weights.twice_top	lemma	Classical.choice Quot.sound propext		-		lean/Weights/CenterLower.lean	18
+Collatz.Weights.two_borel	instance	Classical.choice Quot.sound propext		-	8.1	lean/Weights/Covers.lean	20
+Collatz.Weights.two_measurable	instance	Classical.choice Quot.sound propext		-	8.1	lean/Weights/Covers.lean	19
+Collatz.Weights.typical_decay	lemma	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Frequency.lean	112
+Collatz.Weights.typical_gain	lemma	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Frequency.lean	99
+Collatz.Weights.typical_mass	lemma	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Frequency.lean	87
+Collatz.Weights.ultra	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Adic.lean	46
+Collatz.Weights.union_prob	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Transfer.lean	21
+Collatz.Weights.unique_record_class	theorem	Classical.choice Quot.sound propext		-	2.1	lean/Weights/Interfaces.lean	30
+Collatz.Weights.unitAt	def	Classical.choice Quot.sound propext		-		lean/Weights/Scales.lean	19
+Collatz.Weights.unit_ge	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Scales.lean	24
+Collatz.Weights.unit_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Scales.lean	23
+Collatz.Weights.unit_succ	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Scales.lean	29
+Collatz.Weights.unit_sum	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Scales.lean	44
+Collatz.Weights.unrestricted_variation	theorem	Classical.choice Quot.sound propext		-	7.1	lean/Weights/Subunit.lean	112
+Collatz.Weights.upperGain	def	Classical.choice Quot.sound propext		-		lean/Weights/Boundary.lean	25
+Collatz.Weights.upperGain_dimension	theorem	Classical.choice Quot.sound propext		-	9.2	lean/Weights/Boundary.lean	92
+Collatz.Weights.upperGain_eq	theorem	Classical.choice Quot.sound propext		-	9.2	lean/Weights/Boundary.lean	126
+Collatz.Weights.upperGain_integer	theorem	Classical.choice Quot.sound propext		-	9.4	lean/Weights/OrbitRates.lean	84
+Collatz.Weights.upperGain_sub	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Boundary.lean	88
+Collatz.Weights.upper_clock	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Arrival.lean	103
+Collatz.Weights.upper_often	lemma	Classical.choice Quot.sound propext		-	9.3	lean/Weights/Spectrum.lean	60
+Collatz.Weights.valueAt	def	Classical.choice Quot.sound propext		-		lean/Weights/Timed.lean	23
+Collatz.Weights.value_on	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Timed.lean	32
+Collatz.Weights.variation_of_sum	theorem	Classical.choice Quot.sound propext		-		lean/Weights/Powers.lean	78
+Collatz.Weights.watch	def			-		lean/Weights/Coins.lean	28
+Collatz.Weights.watch_eq	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Coins.lean	68
+Collatz.Weights.watch_mass	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Coins.lean	111
+Collatz.Weights.watch_meas	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Coins.lean	73
+Collatz.Weights.watch_split	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Cylinders.lean	31
+Collatz.Weights.weak_slice	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Shoulder.lean	20
+Collatz.Weights.weightedChange	def	Classical.choice Quot.sound propext		-		lean/Weights/Support.lean	19
+Collatz.Weights.weighted_fair	lemma	Classical.choice Quot.sound propext		-	3.4	lean/Weights/Subunit.lean	36
+Collatz.Weights.weighted_null	theorem	Classical.choice Quot.sound propext		-	9.2	lean/Weights/Rising.lean	58
+Collatz.Weights.weighted_slice	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Left.lean	57
+Collatz.Weights.width	def	Classical.choice Quot.sound propext		-		lean/Weights/Tube.lean	18
+Collatz.Weights.width_large	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Gauge.lean	80
+Collatz.Weights.width_le	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Tube.lean	20
+Collatz.Weights.width_pos	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Tube.lean	19
+Collatz.Weights.winning_representative	theorem	Classical.choice Quot.sound propext		-	2.1	lean/Weights/Interfaces.lean	45
+Collatz.Weights.word_margin	theorem	Classical.choice Quot.sound propext		-	2.1	lean/Weights/Interfaces.lean	23
+Collatz.Weights.wordsAt	def	Classical.choice Quot.sound propext		-		lean/Weights/Slices.lean	41
+Collatz.Weights.wt_norm	lemma	Classical.choice Quot.sound propext		-		lean/Weights/Duration.lean	107
+Collatz.Weights.Ω	abbrev			-		lean/Weights/Coins.lean	20

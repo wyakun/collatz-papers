@@ -1,0 +1,59 @@
+9 matching dependency revisions in five locks. 782 modules (130 Weights, 39 Histories, 159 Records, 454 Collatz).
+Explicit I Collatz.Weights.Grid.build_data
+Explicit I Collatz.Weights.Grid.direct_equivalence
+Explicit I Collatz.Weights.barrier_exists
+Explicit I Collatz.Weights.renewal_exists
+Explicit I Collatz.Weights.sharp_endpoint
+Explicit I Collatz.Weights.slices
+Explicit I Collatz.Weights.critical_moment
+Explicit I Collatz.Weights.left_law
+Explicit I Collatz.Weights.Law.at_entropy
+Explicit I Collatz.Weights.theta_bound
+Explicit I Collatz.Weights.dimension_upper
+Explicit I Collatz.Weights.Z_entropy
+Explicit I Collatz.Weights.entropy_null
+Explicit I Collatz.Weights.tree_dimension
+Explicit I Collatz.Weights.spike_null
+Explicit I Collatz.Weights.small_gauge
+Explicit I Collatz.Weights.partition
+Explicit I Collatz.Weights.law_one
+Explicit I Collatz.Weights.all_births
+Explicit I Collatz.Weights.total_decrease
+Explicit I Collatz.Weights.critical_sum_bound
+Explicit I Collatz.Weights.tail_upper
+Explicit I Collatz.Weights.top_sum
+Explicit I Collatz.Weights.tail_compare
+Explicit I Collatz.Weights.inv_sum
+Explicit I Collatz.Weights.entropy_summable
+Explicit I Collatz.Weights.tail_lower
+Explicit I Collatz.Weights.series_threshold
+Explicit I Collatz.Weights.count_both
+Explicit I Collatz.Weights.count_upper
+Explicit I Collatz.Weights.critical_tails
+Explicit I Collatz.Weights.label_count
+Explicit I Collatz.Weights.mass_convergence
+Explicit I Collatz.Weights.power_variation
+Explicit I Collatz.Weights.set_variation
+Explicit I Collatz.Weights.support_convergence
+Explicit I Collatz.Weights.all_moments
+Explicit I Collatz.Weights.crossing_kernel
+Explicit I Collatz.Weights.terminal_laws
+Explicit I Collatz.Weights.arrivals_at
+Explicit I Collatz.Weights.joint_laws
+Explicit I Collatz.Weights.all_moments_explicit
+Explicit I Collatz.Weights.largeLoss_dimension
+Explicit I Collatz.Weights.Grid.packed_suffices
+Checked the expanded types for I.
+Explicit S Collatz.Weights.total_decrease
+Explicit S Collatz.Weights.old_estimate
+Checked the expanded types for S.
+Explicit L Collatz.Weights.total_decrease
+Explicit L Collatz.Weights.old_estimate
+Checked the expanded types for L.
+Checked 11372 visible declarations from 782 project modules.
+Of these, 2799 declarations from 130 modules belong to Weights.
+Axioms used: [propext, Quot.sound, Classical.choice]
+I occurs explicitly in 44 named types. Grid.build_data Grid.direct_equivalence Grid.packed_suffices Law.at_entropy Z_entropy all_births all_moments all_moments_explicit arrivals_at barrier_exists count_both count_upper critical_moment critical_sum_bound critical_tails crossing_kernel dimension_upper entropy_null entropy_summable inv_sum joint_laws label_count largeLoss_dimension law_one left_law mass_convergence partition power_variation renewal_exists series_threshold set_variation sharp_endpoint slices small_gauge spike_null support_convergence tail_compare tail_lower tail_upper terminal_laws theta_bound top_sum total_decrease tree_dimension
+S occurs explicitly in 2 named types. old_estimate total_decrease
+L occurs explicitly in 2 named types. old_estimate total_decrease
+PASS including project proof bodies. Checked 11372 visible declarations from 782 project modules.

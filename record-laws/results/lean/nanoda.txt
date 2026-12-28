@@ -1,0 +1,32 @@
+Requested roots 1508
+Inventory SHA256 9fbe38192bf301f130a33ecdfe59ee72423070ec7f650066f0eb6cdee06b874c
+Nanoda configuration {"use_stdin": true, "permitted_axioms": ["Classical.choice", "Quot.sound", "propext"], "unpermitted_axiom_hard_error": true, "nat_extension": true, "string_extension": true, "print_success_message": true, "pp_to_stdout": true}
+Batch 1/2, 802 roots
+Batch inventory SHA256 ede5b29986a197b569872f252c8ff64f5baf4288d89b13a682dd011492221eaa
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9","version":"4.36.0"}}}
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 56743 declarations with no errors
+Size of streamed export (bytes) 444595149
+Stream SHA256 2a0e729beada7b211939aa0e1e714fa4c415eb82cc3e2dc80a902842637c0558
+Exit codes for exporter and checker 0 0
+Confirmed exported roots 802
+Batch 2/2, 706 roots
+Batch inventory SHA256 924479b604c57dd723583ede3494159facde1d327f6ea03f7c00f0e779cde5b1
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9","version":"4.36.0"}}}
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 50933 declarations with no errors
+Size of streamed export (bytes) 339868688
+Stream SHA256 e455af635cfd0bc7a6d0aff71edab487ec8b748543f492d2f360afa3f77259da
+Exit codes for exporter and checker 0 0
+Confirmed exported roots 706
+All requested roots exported and checked 1508

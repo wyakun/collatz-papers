@@ -2,7 +2,7 @@
 
 **Yakun Wang** · 26 December 2026 · Version 1
 
-[Paper (PDF)](paper/main.pdf) · [Single LaTeX source](paper/main.tex) · [Lean project](lean/Records.lean) · [Verification index](verification.md) · [Build and checks](#building-and-checking)
+[Hexagon v1](https://hexagonmath.org/2612.08529v1) · [Paper (PDF)](paper/main.pdf) · [Single LaTeX source](paper/main.tex) · [Lean project](lean/Records.lean) · [Verification index](verification.md) · [Build and checks](#building-and-checking)
 
 ## Which starts are selected?
 
@@ -33,7 +33,7 @@ The probability of selecting a record on the critical count slice is small. A bo
 
 ## What Lean verifies
 
-For the exact count and both orbit probabilities in the normalization of the paper, start with [`Starts.translated`](lean/Records/Translated.lean#L62) and [`Starts.mainTerm`](lean/Records/Translated.lean#L24). The joint statement [`records`](lean/Records/Synthesis.lean#L64) uses common band and margin thresholds for Theorems 1.1–1.4 and 10.1. Its integer component includes real translations and intervals, the forced endpoint bit, arbitrary future strings, and varying requests of common weight. [`Gaps.count_lists`](lean/Records/ListCounts.lean#L60) relates the count on input bits to lists of actual positive exponents. The cumulative repository uses the [ballot estimates](../shifted-powers/verification.md#r3-8) from the [first article](https://hexagonmath.org/2612.06536v1) and the [conditional block estimate](../fourier-rees/verification.md#r6-10), coding and gap laws from the [second](https://hexagonmath.org/2612.07147v1).
+For the exact count and both orbit probabilities in the normalization of the paper, start with [`Starts.translated`](lean/Records/Translated.lean#L62) and [`Starts.mainTerm`](lean/Records/Translated.lean#L24). The joint statement [`records`](lean/Records/Synthesis.lean#L64) uses common band and margin thresholds for Theorems 1.1–1.4 and 10.1. Its integer component includes real translations and intervals, the forced endpoint bit, arbitrary future strings, and varying requests of common weight. [`Gaps.count_lists`](lean/Records/ListCounts.lean#L60) relates the count on input bits to lists of actual positive exponents. The cumulative repository uses the [ballot estimates](../shifted-powers/verification.md#r3-8) from [First Descent](../shifted-powers/README.md) and the [conditional block estimate](../fourier-rees/verification.md#r6-10), coding and gap laws from [Joint Residue Laws](../fourier-rees/README.md).
 
 The [index](verification.md#scope) covers **44 numbered mathematical statements**, with the precise dependencies, proof differences and links to declarations. The band estimates [`Band.band_mass`](lean/Records/BandMass.lean#L61), weak survival [`weak_survival`](lean/Records/WindowSurvival.lean#L120), the drift [`strong_drift`](lean/Records/Strong.lean#L22), fixed-depth density [`Starts.natural_density`](lean/Records/Density.lean#L88), and the period identity [`Energy.whole_period`](lean/Records/OldStarts.lean#L72) have no external number-theoretic hypotheses. The digit estimates and their asymptotic consequences use the two inputs below.
 
@@ -127,6 +127,10 @@ For example, for $D=1$ both enumerations give the following values. These small 
 ### Version 1 check results
 
 The article has 44 numbered statements. The paper audit has 481 pairs of commands for 458 distinct names. The complete source audit checks the axiom reports for all 1,572 named declarations of this project and the two imported input definitions. The environment check covers 6,155 visible declarations in 661 project modules, including 2,468 declarations in 204 modules of this article. The only logical axioms found were `propext`, `Classical.choice` and `Quot.sound`. The outer-premise test covers 51 analytic statements. Ten are independent of the two external inputs and the other 41 require both. This count concerns the designated statements in the test, including intermediate estimates.
+
+## Related papers on Hexagon
+
+[Critical Weights](https://hexagonmath.org/2612.10504v1) · [Last Crossings](https://hexagonmath.org/2612.10223v1) · [Optimal Inverse Histories](https://hexagonmath.org/2612.09500v1) · [Joint Residue Laws](https://hexagonmath.org/2612.07147v1) · [First Descent](https://hexagonmath.org/2612.06536v1)
 
 ## Use of artificial intelligence
 

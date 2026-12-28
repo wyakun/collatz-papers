@@ -1,0 +1,610 @@
+section	item	TeX_line	statement_SHA256	declaration	Lean_source	line
+1.1	Theorem All labels	170	45524cf38be7be32f595965e1eed4f364fb95b601982fad37315239e86e8a583	Collatz.Weights.occurs_pos	lean/Weights/Arrival.lean	67
+1.1	Theorem All labels	170	45524cf38be7be32f595965e1eed4f364fb95b601982fad37315239e86e8a583	Collatz.Weights.arrival_fresh	lean/Weights/Arrival.lean	35
+1.1	Theorem All labels	170	45524cf38be7be32f595965e1eed4f364fb95b601982fad37315239e86e8a583	Collatz.Weights.fresh_arrival	lean/Weights/Arrival.lean	40
+1.1	Theorem All labels	170	45524cf38be7be32f595965e1eed4f364fb95b601982fad37315239e86e8a583	Collatz.Weights.peak_greatest	lean/Weights/Arrival.lean	64
+1.1	Theorem All labels	170	45524cf38be7be32f595965e1eed4f364fb95b601982fad37315239e86e8a583	Collatz.Weights.seen_iff	lean/Weights/Count.lean	24
+1.1	Theorem All labels	170	45524cf38be7be32f595965e1eed4f364fb95b601982fad37315239e86e8a583	Collatz.Weights.heavy_iff	lean/Weights/Count.lean	27
+1.1	Theorem All labels	170	45524cf38be7be32f595965e1eed4f364fb95b601982fad37315239e86e8a583	Collatz.Weights.count_both	lean/Weights/Count.lean	79
+1.1	Theorem All labels	170	45524cf38be7be32f595965e1eed4f364fb95b601982fad37315239e86e8a583	Collatz.Weights.count_upper	lean/Weights/Count.lean	105
+1.1	Theorem All labels	170	45524cf38be7be32f595965e1eed4f364fb95b601982fad37315239e86e8a583	Collatz.Weights.count_lower	lean/Weights/CountLower.lean	45
+1.1	Theorem All labels	170	45524cf38be7be32f595965e1eed4f364fb95b601982fad37315239e86e8a583	Collatz.Weights.many_heavy	lean/Weights/Labels.lean	62
+1.1	Theorem All labels	170	45524cf38be7be32f595965e1eed4f364fb95b601982fad37315239e86e8a583	Collatz.Weights.label_count	lean/Weights/Labels.lean	72
+1.1	Theorem All labels	170	45524cf38be7be32f595965e1eed4f364fb95b601982fad37315239e86e8a583	Collatz.Weights.entropy_summable	lean/Weights/Series.lean	69
+1.1	Theorem All labels	170	45524cf38be7be32f595965e1eed4f364fb95b601982fad37315239e86e8a583	Collatz.Weights.new_band	lean/Weights/Threshold.lean	21
+1.1	Theorem All labels	170	45524cf38be7be32f595965e1eed4f364fb95b601982fad37315239e86e8a583	Collatz.Weights.top_diverges	lean/Weights/Threshold.lean	69
+1.1	Theorem All labels	170	45524cf38be7be32f595965e1eed4f364fb95b601982fad37315239e86e8a583	Collatz.Weights.series_threshold	lean/Weights/Threshold.lean	78
+1.1	Theorem All labels	170	45524cf38be7be32f595965e1eed4f364fb95b601982fad37315239e86e8a583	Collatz.Weights.tail_upper	lean/Weights/Series.lean	99
+1.1	Theorem All labels	170	45524cf38be7be32f595965e1eed4f364fb95b601982fad37315239e86e8a583	Collatz.Weights.tail_lower	lean/Weights/Threshold.lean	93
+1.1	Theorem All labels	170	45524cf38be7be32f595965e1eed4f364fb95b601982fad37315239e86e8a583	Collatz.Weights.critical_tails	lean/Weights/Labels.lean	85
+1.2	Theorem Infinite records	206	014be58c7d784e2598be261fd2f39d1caa202c7f310c21e8e43012e6dbbed1c0	Collatz.Weights.address_dist	lean/Weights/Adic.lean	66
+1.2	Theorem Infinite records	206	014be58c7d784e2598be261fd2f39d1caa202c7f310c21e8e43012e6dbbed1c0	Collatz.Weights.address_parity	lean/Weights/Adic.lean	88
+1.2	Theorem Infinite records	206	014be58c7d784e2598be261fd2f39d1caa202c7f310c21e8e43012e6dbbed1c0	Collatz.Weights.parity_address	lean/Weights/Adic.lean	95
+1.2	Theorem Infinite records	206	014be58c7d784e2598be261fd2f39d1caa202c7f310c21e8e43012e6dbbed1c0	Collatz.Weights.patch_diameter	lean/Weights/Radii.lean	68
+1.2	Theorem Infinite records	206	014be58c7d784e2598be261fd2f39d1caa202c7f310c21e8e43012e6dbbed1c0	Collatz.Weights.integer_tree	lean/Weights/Integer.lean	24
+1.2	Theorem Infinite records	206	014be58c7d784e2598be261fd2f39d1caa202c7f310c21e8e43012e6dbbed1c0	Collatz.Weights.rising_integer	lean/Weights/Integer.lean	41
+1.2	Theorem Infinite records	206	014be58c7d784e2598be261fd2f39d1caa202c7f310c21e8e43012e6dbbed1c0	Collatz.Weights.path_measure	lean/Weights/PathMeasure.lean	68
+1.2	Theorem Infinite records	206	014be58c7d784e2598be261fd2f39d1caa202c7f310c21e8e43012e6dbbed1c0	Collatz.Weights.PathLaw.rises	lean/Weights/Dimension.lean	64
+1.2	Theorem Infinite records	206	014be58c7d784e2598be261fd2f39d1caa202c7f310c21e8e43012e6dbbed1c0	Collatz.Weights.rising_dimension	lean/Weights/Rising.lean	114
+1.2	Theorem Infinite records	206	014be58c7d784e2598be261fd2f39d1caa202c7f310c21e8e43012e6dbbed1c0	Collatz.Weights.entropy_null	lean/Weights/Null.lean	60
+1.2	Theorem Infinite records	206	014be58c7d784e2598be261fd2f39d1caa202c7f310c21e8e43012e6dbbed1c0	Collatz.Weights.tree_dimension	lean/Weights/Dimension.lean	82
+1.2	Theorem Infinite records	206	014be58c7d784e2598be261fd2f39d1caa202c7f310c21e8e43012e6dbbed1c0	Collatz.Weights.stamps_strict	lean/Weights/Interfaces.lean	105
+1.2	Theorem Infinite records	206	014be58c7d784e2598be261fd2f39d1caa202c7f310c21e8e43012e6dbbed1c0	Collatz.Weights.infinite_ones	lean/Weights/Interfaces.lean	117
+1.2	Theorem Infinite records	206	014be58c7d784e2598be261fd2f39d1caa202c7f310c21e8e43012e6dbbed1c0	Collatz.Weights.remains_zero	lean/Weights/Interfaces.lean	301
+1.2	Theorem Infinite records	206	014be58c7d784e2598be261fd2f39d1caa202c7f310c21e8e43012e6dbbed1c0	Collatz.Weights.PathLaw.countable_zero	lean/Weights/Interfaces.lean	278
+1.3	Theorem Weighted records	235	0408e2c9da80e7b3b84aed406a86f59cdb0e97ed29c3f5619fe128734fd1f761	Collatz.Weights.survive_Z	lean/Weights/Duration.lean	115
+1.3	Theorem Weighted records	235	0408e2c9da80e7b3b84aed406a86f59cdb0e97ed29c3f5619fe128734fd1f761	Collatz.Weights.identity	lean/Weights/Entropy.lean	47
+1.3	Theorem Weighted records	235	0408e2c9da80e7b3b84aed406a86f59cdb0e97ed29c3f5619fe128734fd1f761	Collatz.Weights.critical_eq	lean/Weights/Entropy.lean	51
+1.3	Theorem Weighted records	235	0408e2c9da80e7b3b84aed406a86f59cdb0e97ed29c3f5619fe128734fd1f761	Collatz.Weights.scale_rpow	lean/Weights/Entropy.lean	104
+1.3	Theorem Weighted records	235	0408e2c9da80e7b3b84aed406a86f59cdb0e97ed29c3f5619fe128734fd1f761	Collatz.Weights.band_lower	lean/Weights/Left.lean	85
+1.3	Theorem Weighted records	235	0408e2c9da80e7b3b84aed406a86f59cdb0e97ed29c3f5619fe128734fd1f761	Collatz.Weights.left_law	lean/Weights/Left.lean	112
+1.3	Theorem Weighted records	235	0408e2c9da80e7b3b84aed406a86f59cdb0e97ed29c3f5619fe128734fd1f761	Collatz.Weights.critical_law	lean/Weights/Partition.lean	40
+1.3	Theorem Weighted records	235	0408e2c9da80e7b3b84aed406a86f59cdb0e97ed29c3f5619fe128734fd1f761	Collatz.Weights.right_law	lean/Weights/Partition.lean	48
+1.3	Theorem Weighted records	235	0408e2c9da80e7b3b84aed406a86f59cdb0e97ed29c3f5619fe128734fd1f761	Collatz.Weights.near_transition	lean/Weights/Shoulder.lean	89
+1.3	Theorem Weighted records	235	0408e2c9da80e7b3b84aed406a86f59cdb0e97ed29c3f5619fe128734fd1f761	Collatz.Weights.right_limit	lean/Weights/Partition.lean	57
+1.3	Theorem Weighted records	235	0408e2c9da80e7b3b84aed406a86f59cdb0e97ed29c3f5619fe128734fd1f761	Collatz.Weights.partition	lean/Weights/Partition.lean	72
+1.3	Theorem Weighted records	235	0408e2c9da80e7b3b84aed406a86f59cdb0e97ed29c3f5619fe128734fd1f761	Collatz.Weights.joint_near	lean/Weights/Conclusions.lean	47
+1.3	Theorem Weighted records	235	0408e2c9da80e7b3b84aed406a86f59cdb0e97ed29c3f5619fe128734fd1f761	Collatz.Weights.joint_laws	lean/Weights/Conclusions.lean	42
+1.3	Theorem Weighted records	235	0408e2c9da80e7b3b84aed406a86f59cdb0e97ed29c3f5619fe128734fd1f761	Collatz.Weights.gap_product	lean/Weights/Interfaces.lean	69
+1.3	Theorem Weighted records	235	0408e2c9da80e7b3b84aed406a86f59cdb0e97ed29c3f5619fe128734fd1f761	Collatz.Weights.survive_geometric	lean/Weights/Interfaces.lean	85
+1.4	Theorem Survival	264	b3dd8d3609f474adb7f673acc7931e4cb603b83da8a50324cdddedc4cabaffc1	Collatz.Weights.cyl_mass	lean/Weights/Coins.lean	106
+1.4	Theorem Survival	264	b3dd8d3609f474adb7f673acc7931e4cb603b83da8a50324cdddedc4cabaffc1	Collatz.Weights.hit_iff	lean/Weights/Run.lean	46
+1.4	Theorem Survival	264	b3dd8d3609f474adb7f673acc7931e4cb603b83da8a50324cdddedc4cabaffc1	Collatz.Weights.hit_unique	lean/Weights/Run.lean	58
+1.4	Theorem Survival	264	b3dd8d3609f474adb7f673acc7931e4cb603b83da8a50324cdddedc4cabaffc1	Collatz.Weights.run_mono	lean/Weights/Run.lean	99
+1.4	Theorem Survival	264	b3dd8d3609f474adb7f673acc7931e4cb603b83da8a50324cdddedc4cabaffc1	Collatz.Weights.run_mass	lean/Weights/Duration.lean	59
+1.4	Theorem Survival	264	b3dd8d3609f474adb7f673acc7931e4cb603b83da8a50324cdddedc4cabaffc1	Collatz.Weights.survive_tends	lean/Weights/Duration.lean	85
+1.4	Theorem Survival	264	b3dd8d3609f474adb7f673acc7931e4cb603b83da8a50324cdddedc4cabaffc1	Collatz.Weights.negative_survival	lean/Weights/Negative.lean	56
+1.4	Theorem Survival	264	b3dd8d3609f474adb7f673acc7931e4cb603b83da8a50324cdddedc4cabaffc1	Collatz.Weights.center_lower	lean/Weights/CenterLower.lean	84
+1.4	Theorem Survival	264	b3dd8d3609f474adb7f673acc7931e4cb603b83da8a50324cdddedc4cabaffc1	Collatz.Weights.center_upper	lean/Weights/CenterUpper.lean	109
+1.4	Theorem Survival	264	b3dd8d3609f474adb7f673acc7931e4cb603b83da8a50324cdddedc4cabaffc1	Collatz.Weights.positive_survival	lean/Weights/Positive.lean	48
+1.4	Theorem Survival	264	b3dd8d3609f474adb7f673acc7931e4cb603b83da8a50324cdddedc4cabaffc1	Collatz.Weights.central_survival	lean/Weights/Conclusions.lean	81
+1.4	Theorem Survival	264	b3dd8d3609f474adb7f673acc7931e4cb603b83da8a50324cdddedc4cabaffc1	Collatz.Weights.full_gap_cylinder	lean/Weights/Interfaces.lean	95
+1.4	Theorem Survival	264	b3dd8d3609f474adb7f673acc7931e4cb603b83da8a50324cdddedc4cabaffc1	Collatz.Weights.run_div_bias	lean/Weights/Interfaces.lean	297
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Clock.sharp_duration	lean/Weights/Clock.lean	239
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.four_gaps	lean/Weights/Attain.lean	51
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.blocks	lean/Weights/Attain.lean	73
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.align	lean/Weights/Attain.lean	112
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.block_record	lean/Weights/Slow.lean	47
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.point_eq	lean/Weights/Slow.lean	30
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.point_bits	lean/Weights/Slow.lean	34
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.point_boundary	lean/Weights/Slow.lean	53
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.point_survives	lean/Weights/Slow.lean	62
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.advantage_exact	lean/Weights/Slow.lean	85
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.point_pattern	lean/Weights/Slow.lean	99
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.minimal_neg	lean/Weights/Slow.lean	117
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.all_times	lean/Weights/Slow.lean	124
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.rate_floor	lean/Weights/Slow.lean	130
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.point_rate	lean/Weights/Slow.lean	142
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.minimal_level	lean/Weights/Slow.lean	157
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.least_rate	lean/Weights/Slow.lean	160
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.min_rate	lean/Weights/Slow.lean	168
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.loss_range	lean/Weights/Slow.lean	171
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.point_not_nat	lean/Weights/Slow.lean	187
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Clock.near_minimum	lean/Weights/SlowDimension.lean	74
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Clock.slowest_null	lean/Weights/SlowDimension.lean	105
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Clock.slowest_dimension	lean/Weights/SlowDimension.lean	110
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Clock.min_dimension	lean/Weights/SlowDimension.lean	121
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.exact_actual	lean/Weights/OptimalCut.lean	71
+1.5	Theorem The lowest gain rate	278	56866925a6a76d8754e076e406276eb88b6621ec230b4bc9ef2ccdd65312c63a	Collatz.Weights.Slow.slowest_nonempty	lean/Weights/OptimalCut.lean	86
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Histories.offset_sum	../optimal-histories/lean/Histories/WordValues.lean	36
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Histories.bias_word	../optimal-histories/lean/Histories/WordValues.lean	50
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Histories.word_record	../optimal-histories/lean/Histories/WordValues.lean	65
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Histories.code_iff	../optimal-histories/lean/Histories/Code.lean	85
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Histories.periods	../optimal-histories/lean/Histories/Periods.lean	60
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Histories.maxima	../optimal-histories/lean/Histories/FullRows.lean	19
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Histories.row_unique	../optimal-histories/lean/Histories/Rows.lean	141
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Histories.margin_bounds	../optimal-histories/lean/Histories/Representative.lean	52
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Histories.margin_anti	../optimal-histories/lean/Histories/Representative.lean	69
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Histories.duration_bound	../optimal-histories/lean/Histories/ClockBound.lean	43
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Histories.displayed_iff	../optimal-histories/lean/Histories/FullRows.lean	28
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Weights.retained_iff	lean/Weights/Coding.lean	22
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Weights.margin_eq	lean/Weights/Coding.lean	30
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Weights.selected_zero	lean/Weights/Coding.lean	58
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Weights.duration_slice	lean/Weights/Coding.lean	62
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Weights.word_margin	lean/Weights/Interfaces.lean	23
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Weights.same_word	lean/Weights/Interfaces.lean	36
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Weights.winning_representative	lean/Weights/Interfaces.lean	45
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Weights.unique_record_class	lean/Weights/Interfaces.lean	30
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Weights.parent_same	lean/Weights/Interfaces.lean	52
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Weights.same_row_word	lean/Weights/Interfaces.lean	57
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Histories.word_endpoint	../optimal-histories/lean/Histories/WordValues.lean	58
+2.1	Lemma Coding and inheritance	351	24538330d3131e20d407419de37478fa1fa5ebfb5e4a0a9cb43157fc79376c45	Collatz.Histories.Win.prefix	../optimal-histories/lean/Histories/Rows.lean	153
+2.2	Lemma Children of a record	416	fb6003e79dfbefe794547540a703d3384c7b603aa0d03b736c96d7c96a9b7526	Collatz.Histories.child_unique	../optimal-histories/lean/Histories/Parent.lean	63
+2.2	Lemma Children of a record	416	fb6003e79dfbefe794547540a703d3384c7b603aa0d03b736c96d7c96a9b7526	Collatz.Histories.earlier_child	../optimal-histories/lean/Histories/Siblings.lean	81
+2.2	Lemma Children of a record	416	fb6003e79dfbefe794547540a703d3384c7b603aa0d03b736c96d7c96a9b7526	Collatz.Histories.paired_child	../optimal-histories/lean/Histories/Siblings.lean	107
+2.2	Lemma Children of a record	416	fb6003e79dfbefe794547540a703d3384c7b603aa0d03b736c96d7c96a9b7526	Collatz.Histories.lift_mod	../optimal-histories/lean/Histories/Parent.lean	85
+2.2	Lemma Children of a record	416	fb6003e79dfbefe794547540a703d3384c7b603aa0d03b736c96d7c96a9b7526	Collatz.Histories.sparse_card	../optimal-histories/lean/Histories/Sparse.lean	20
+2.2	Lemma Children of a record	416	fb6003e79dfbefe794547540a703d3384c7b603aa0d03b736c96d7c96a9b7526	Collatz.Weights.lifting	lean/Weights/Children.lean	22
+2.2	Lemma Children of a record	416	fb6003e79dfbefe794547540a703d3384c7b603aa0d03b736c96d7c96a9b7526	Collatz.Weights.siblings	lean/Weights/Children.lean	58
+2.2	Lemma Children of a record	416	fb6003e79dfbefe794547540a703d3384c7b603aa0d03b736c96d7c96a9b7526	Collatz.Weights.earlier_margin	lean/Weights/Children.lean	74
+2.2	Lemma Children of a record	416	fb6003e79dfbefe794547540a703d3384c7b603aa0d03b736c96d7c96a9b7526	Collatz.Weights.neighbour	lean/Weights/Children.lean	81
+2.2	Lemma Children of a record	416	fb6003e79dfbefe794547540a703d3384c7b603aa0d03b736c96d7c96a9b7526	Collatz.Weights.child_nonneg	lean/Weights/Interfaces.lean	136
+2.2	Lemma Children of a record	416	fb6003e79dfbefe794547540a703d3384c7b603aa0d03b736c96d7c96a9b7526	Collatz.Weights.child_order	lean/Weights/Interfaces.lean	143
+2.2	Lemma Children of a record	416	fb6003e79dfbefe794547540a703d3384c7b603aa0d03b736c96d7c96a9b7526	Collatz.Weights.childValue_eq	lean/Weights/Interfaces.lean	127
+2.2	Lemma Children of a record	416	fb6003e79dfbefe794547540a703d3384c7b603aa0d03b736c96d7c96a9b7526	Collatz.Weights.child_pairs	lean/Weights/Interfaces.lean	154
+2.2	Lemma Children of a record	416	fb6003e79dfbefe794547540a703d3384c7b603aa0d03b736c96d7c96a9b7526	Collatz.Weights.realized_child_value	lean/Weights/Interfaces.lean	173
+2.2	Lemma Children of a record	416	fb6003e79dfbefe794547540a703d3384c7b603aa0d03b736c96d7c96a9b7526	Collatz.Weights.split_child	lean/Weights/Interfaces.lean	161
+2.3	Proposition New labels	456	2e8e05853902c31a0e815243806d04623fdaf5f93f5475859a1434d1b0e8d01e	Collatz.Weights.new_lower	lean/Weights/Compare.lean	20
+2.3	Proposition New labels	456	2e8e05853902c31a0e815243806d04623fdaf5f93f5475859a1434d1b0e8d01e	Collatz.Weights.chosen_charge	lean/Weights/Compare.lean	34
+2.3	Proposition New labels	456	2e8e05853902c31a0e815243806d04623fdaf5f93f5475859a1434d1b0e8d01e	Collatz.Weights.group_compare	lean/Weights/Compare.lean	41
+2.3	Proposition New labels	456	2e8e05853902c31a0e815243806d04623fdaf5f93f5475859a1434d1b0e8d01e	Collatz.Weights.fresh_price	lean/Weights/Compare.lean	66
+2.3	Proposition New labels	456	2e8e05853902c31a0e815243806d04623fdaf5f93f5475859a1434d1b0e8d01e	Collatz.Weights.children_sum	lean/Weights/New.lean	80
+2.3	Proposition New labels	456	2e8e05853902c31a0e815243806d04623fdaf5f93f5475859a1434d1b0e8d01e	Collatz.Weights.admitted_lower	lean/Weights/Compare.lean	77
+2.3	Proposition New labels	456	2e8e05853902c31a0e815243806d04623fdaf5f93f5475859a1434d1b0e8d01e	Collatz.Weights.admitted_upper	lean/Weights/Compare.lean	93
+2.3	Proposition New labels	456	2e8e05853902c31a0e815243806d04623fdaf5f93f5475859a1434d1b0e8d01e	Collatz.Weights.inverse_upper	lean/Weights/New.lean	90
+2.4	Lemma Duration	496	75957696739999a191e6b992dbf9f2d46c34f359f8ff5281683a79000e3c23e9	Collatz.Weights.Clock.end_two	lean/Weights/Clock.lean	21
+2.4	Lemma Duration	496	75957696739999a191e6b992dbf9f2d46c34f359f8ff5281683a79000e3c23e9	Collatz.Weights.Clock.two_floor	lean/Weights/Clock.lean	26
+2.4	Lemma Duration	496	75957696739999a191e6b992dbf9f2d46c34f359f8ff5281683a79000e3c23e9	Collatz.Weights.Clock.four_floor	lean/Weights/Clock.lean	35
+2.4	Lemma Duration	496	75957696739999a191e6b992dbf9f2d46c34f359f8ff5281683a79000e3c23e9	Collatz.Weights.Clock.short_step	lean/Weights/Clock.lean	76
+2.4	Lemma Duration	496	75957696739999a191e6b992dbf9f2d46c34f359f8ff5281683a79000e3c23e9	Collatz.Weights.Clock.long_step	lean/Weights/Clock.lean	115
+2.4	Lemma Duration	496	75957696739999a191e6b992dbf9f2d46c34f359f8ff5281683a79000e3c23e9	Collatz.Weights.Clock.initial	lean/Weights/Clock.lean	159
+2.4	Lemma Duration	496	75957696739999a191e6b992dbf9f2d46c34f359f8ff5281683a79000e3c23e9	Collatz.Weights.Clock.PhaseOne.next	lean/Weights/Clock.lean	163
+2.4	Lemma Duration	496	75957696739999a191e6b992dbf9f2d46c34f359f8ff5281683a79000e3c23e9	Collatz.Weights.Clock.PhaseTwo.next	lean/Weights/Clock.lean	174
+2.4	Lemma Duration	496	75957696739999a191e6b992dbf9f2d46c34f359f8ff5281683a79000e3c23e9	Collatz.Weights.Clock.PhaseThree.next	lean/Weights/Clock.lean	183
+2.4	Lemma Duration	496	75957696739999a191e6b992dbf9f2d46c34f359f8ff5281683a79000e3c23e9	Collatz.Weights.Clock.PhaseFour.next	lean/Weights/Clock.lean	189
+2.4	Lemma Duration	496	75957696739999a191e6b992dbf9f2d46c34f359f8ff5281683a79000e3c23e9	Collatz.Weights.Clock.PhaseOne.round	lean/Weights/Clock.lean	206
+2.4	Lemma Duration	496	75957696739999a191e6b992dbf9f2d46c34f359f8ff5281683a79000e3c23e9	Collatz.Weights.Clock.PhaseOne.span	lean/Weights/Clock.lean	213
+2.4	Lemma Duration	496	75957696739999a191e6b992dbf9f2d46c34f359f8ff5281683a79000e3c23e9	Collatz.Weights.Clock.uniform	lean/Weights/Clock.lean	245
+2.4	Lemma Duration	496	75957696739999a191e6b992dbf9f2d46c34f359f8ff5281683a79000e3c23e9	Collatz.Weights.Clock.sharp_duration	lean/Weights/Clock.lean	239
+2.4	Lemma Duration	496	75957696739999a191e6b992dbf9f2d46c34f359f8ff5281683a79000e3c23e9	Collatz.Weights.Clock.through_thirteen	lean/Weights/Clock.lean	250
+2.4	Lemma Duration	496	75957696739999a191e6b992dbf9f2d46c34f359f8ff5281683a79000e3c23e9	Collatz.Histories.Win.prefix	../optimal-histories/lean/Histories/Rows.lean	153
+2.4	Lemma Duration	496	75957696739999a191e6b992dbf9f2d46c34f359f8ff5281683a79000e3c23e9	Collatz.Weights.Slow.maximal_time	lean/Weights/AllDepths.lean	111
+2.4	Lemma Duration	496	75957696739999a191e6b992dbf9f2d46c34f359f8ff5281683a79000e3c23e9	Collatz.Weights.Slow.all_prefix	lean/Weights/OptimalCut.lean	54
+3.1	Proposition Continuation	632	268ddb6c6c1395469f90b3b7531539ecfd8255590fd2f4032462f38489361d3c	Collatz.Weights.low_bound	lean/Weights/Splitting.lean	68
+3.1	Proposition Continuation	632	268ddb6c6c1395469f90b3b7531539ecfd8255590fd2f4032462f38489361d3c	Collatz.Weights.bottom_bound	lean/Weights/Splitting.lean	107
+3.1	Proposition Continuation	632	268ddb6c6c1395469f90b3b7531539ecfd8255590fd2f4032462f38489361d3c	Collatz.Weights.stay_critical	lean/Weights/CenterUpper.lean	24
+3.1	Proposition Continuation	632	268ddb6c6c1395469f90b3b7531539ecfd8255590fd2f4032462f38489361d3c	Collatz.Weights.minimum_split	lean/Weights/CenterUpper.lean	30
+3.1	Proposition Continuation	632	268ddb6c6c1395469f90b3b7531539ecfd8255590fd2f4032462f38489361d3c	Collatz.Weights.continuation	lean/Weights/CenterUpper.lean	50
+3.1	Proposition Continuation	632	268ddb6c6c1395469f90b3b7531539ecfd8255590fd2f4032462f38489361d3c	Collatz.Weights.survive_bits	lean/Weights/CenterUpper.lean	104
+3.1	Proposition Continuation	632	268ddb6c6c1395469f90b3b7531539ecfd8255590fd2f4032462f38489361d3c	Collatz.Weights.center_upper	lean/Weights/CenterUpper.lean	109
+3.2	Proposition Negative drift	659	6676bb9b7501a91e3b7e658aa88f7840cb9dc47e16c826e58a8cc78e044c3e32	Collatz.Weights.mg_small	lean/Weights/MomentGen.lean	26
+3.2	Proposition Negative drift	659	6676bb9b7501a91e3b7e658aa88f7840cb9dc47e16c826e58a8cc78e044c3e32	Collatz.Weights.descending	lean/Weights/Descending.lean	26
+3.2	Proposition Negative drift	659	6676bb9b7501a91e3b7e658aa88f7840cb9dc47e16c826e58a8cc78e044c3e32	Collatz.Weights.Down.contract	lean/Weights/Descending.lean	85
+3.2	Proposition Negative drift	659	6676bb9b7501a91e3b7e658aa88f7840cb9dc47e16c826e58a8cc78e044c3e32	Collatz.Weights.Down.killed	lean/Weights/Killed.lean	55
+3.2	Proposition Negative drift	659	6676bb9b7501a91e3b7e658aa88f7840cb9dc47e16c826e58a8cc78e044c3e32	Collatz.Weights.negative_survival	lean/Weights/Negative.lean	56
+3.2	Proposition Negative drift	659	6676bb9b7501a91e3b7e658aa88f7840cb9dc47e16c826e58a8cc78e044c3e32	Collatz.Weights.Down.exp_live	lean/Weights/Negative.lean	21
+3.3	Proposition A left neighbourhood	699	3e734953ec3c79c12957a28e6665491c603c9bc1260e26c58bbc71c857742d89	Collatz.B2.Band.critical_lower	../critical-records/lean/Records/BandLower.lean	91
+3.3	Proposition A left neighbourhood	699	3e734953ec3c79c12957a28e6665491c603c9bc1260e26c58bbc71c857742d89	Collatz.Weights.band_exists	lean/Weights/Left.lean	68
+3.3	Proposition A left neighbourhood	699	3e734953ec3c79c12957a28e6665491c603c9bc1260e26c58bbc71c857742d89	Collatz.Weights.band_lower	lean/Weights/Left.lean	85
+3.3	Proposition A left neighbourhood	699	3e734953ec3c79c12957a28e6665491c603c9bc1260e26c58bbc71c857742d89	Collatz.Weights.near_transition	lean/Weights/Shoulder.lean	89
+3.3	Proposition A left neighbourhood	699	3e734953ec3c79c12957a28e6665491c603c9bc1260e26c58bbc71c857742d89	Collatz.Weights.mild_tilt	lean/Weights/Rising.lean	31
+3.4	Corollary A dimension bound without the computation	718	870cf5504e7e9c9428ac78ed1d862988083477e57af1783401cfa20773648785	Collatz.Weights.labels_card	lean/Weights/Elementary.lean	20
+3.4	Corollary A dimension bound without the computation	718	870cf5504e7e9c9428ac78ed1d862988083477e57af1783401cfa20773648785	Collatz.Weights.price_split	lean/Weights/Elementary.lean	65
+3.4	Corollary A dimension bound without the computation	718	870cf5504e7e9c9428ac78ed1d862988083477e57af1783401cfa20773648785	Collatz.Weights.split_duration	lean/Weights/Elementary.lean	80
+3.4	Corollary A dimension bound without the computation	718	870cf5504e7e9c9428ac78ed1d862988083477e57af1783401cfa20773648785	Collatz.Weights.left_exponential	lean/Weights/Elementary.lean	92
+3.4	Corollary A dimension bound without the computation	718	870cf5504e7e9c9428ac78ed1d862988083477e57af1783401cfa20773648785	Collatz.Weights.by_length	lean/Weights/Elementary.lean	102
+3.4	Corollary A dimension bound without the computation	718	870cf5504e7e9c9428ac78ed1d862988083477e57af1783401cfa20773648785	Collatz.Weights.duration_exponential	lean/Weights/Elementary.lean	134
+3.4	Corollary A dimension bound without the computation	718	870cf5504e7e9c9428ac78ed1d862988083477e57af1783401cfa20773648785	Collatz.Weights.p_lower	lean/Weights/Elementary.lean	27
+3.4	Corollary A dimension bound without the computation	718	870cf5504e7e9c9428ac78ed1d862988083477e57af1783401cfa20773648785	Collatz.Weights.critical_upper	lean/Weights/Elementary.lean	43
+3.4	Corollary A dimension bound without the computation	718	870cf5504e7e9c9428ac78ed1d862988083477e57af1783401cfa20773648785	Collatz.Weights.elementaryBound_lt	lean/Weights/Elementary.lean	58
+3.4	Corollary A dimension bound without the computation	718	870cf5504e7e9c9428ac78ed1d862988083477e57af1783401cfa20773648785	Collatz.Weights.elementary_laws	lean/Weights/Elementary.lean	156
+3.4	Corollary A dimension bound without the computation	718	870cf5504e7e9c9428ac78ed1d862988083477e57af1783401cfa20773648785	Collatz.Weights.inverse_of_Z	lean/Weights/Subunit.lean	66
+3.4	Corollary A dimension bound without the computation	718	870cf5504e7e9c9428ac78ed1d862988083477e57af1783401cfa20773648785	Collatz.Weights.null_of_Z	lean/Weights/Null.lean	34
+3.4	Corollary A dimension bound without the computation	718	870cf5504e7e9c9428ac78ed1d862988083477e57af1783401cfa20773648785	Collatz.Weights.dimension_elementary	lean/Weights/Elementary.lean	179
+3.4	Corollary A dimension bound without the computation	718	870cf5504e7e9c9428ac78ed1d862988083477e57af1783401cfa20773648785	Collatz.Weights.fair_exp	lean/Weights/Subunit.lean	24
+3.4	Corollary A dimension bound without the computation	718	870cf5504e7e9c9428ac78ed1d862988083477e57af1783401cfa20773648785	Collatz.Weights.weighted_fair	lean/Weights/Subunit.lean	36
+3.4	Corollary A dimension bound without the computation	718	870cf5504e7e9c9428ac78ed1d862988083477e57af1783401cfa20773648785	Collatz.Weights.exponential_range	lean/Weights/Subunit.lean	47
+3.4	Corollary A dimension bound without the computation	718	870cf5504e7e9c9428ac78ed1d862988083477e57af1783401cfa20773648785	Collatz.Weights.subunit	lean/Weights/Subunit.lean	88
+3.4	Corollary A dimension bound without the computation	718	870cf5504e7e9c9428ac78ed1d862988083477e57af1783401cfa20773648785	Collatz.Weights.dimension_strict	lean/Weights/Subunit.lean	104
+4.1	Lemma Cost at a cut	805	d34bb526f9032e8dc9a3110beee0a22ffa4044f2c6418f6ae3f2df4b368eab0b	Collatz.B2.Band.rival_length	../critical-records/lean/Records/BandTransport.lean	33
+4.1	Lemma Cost at a cut	805	d34bb526f9032e8dc9a3110beee0a22ffa4044f2c6418f6ae3f2df4b368eab0b	Collatz.B2.Band.rival_image	../critical-records/lean/Records/BandTransport.lean	69
+4.1	Lemma Cost at a cut	805	d34bb526f9032e8dc9a3110beee0a22ffa4044f2c6418f6ae3f2df4b368eab0b	Collatz.B2.Band.shifts_card	../critical-records/lean/Records/BandTransport.lean	59
+4.1	Lemma Cost at a cut	805	d34bb526f9032e8dc9a3110beee0a22ffa4044f2c6418f6ae3f2df4b368eab0b	Collatz.B2.Band.rival_mass	../critical-records/lean/Records/BandCost.lean	55
+4.1	Lemma Cost at a cut	805	d34bb526f9032e8dc9a3110beee0a22ffa4044f2c6418f6ae3f2df4b368eab0b	Collatz.Weights.Up.im_cost	lean/Weights/Rivals.lean	24
+4.1	Lemma Cost at a cut	805	d34bb526f9032e8dc9a3110beee0a22ffa4044f2c6418f6ae3f2df4b368eab0b	Collatz.Weights.Up.rival_bound	lean/Weights/Rivals.lean	38
+4.1	Lemma Cost at a cut	805	d34bb526f9032e8dc9a3110beee0a22ffa4044f2c6418f6ae3f2df4b368eab0b	Collatz.Weights.Up.threats_bound	lean/Weights/Rivals.lean	97
+4.1	Lemma Cost at a cut	805	d34bb526f9032e8dc9a3110beee0a22ffa4044f2c6418f6ae3f2df4b368eab0b	Collatz.B2.num_injective	../critical-records/lean/Records/Numerator.lean	91
+4.1	Lemma Cost at a cut	805	d34bb526f9032e8dc9a3110beee0a22ffa4044f2c6418f6ae3f2df4b368eab0b	Collatz.B2.Band.shift_length	../critical-records/lean/Records/BandShift.lean	42
+4.1	Lemma Cost at a cut	805	d34bb526f9032e8dc9a3110beee0a22ffa4044f2c6418f6ae3f2df4b368eab0b	Collatz.B2.Band.shift_range	../critical-records/lean/Records/BandShift.lean	54
+4.1	Lemma Cost at a cut	805	d34bb526f9032e8dc9a3110beee0a22ffa4044f2c6418f6ae3f2df4b368eab0b	Collatz.B2.Band.shift_ratio	../critical-records/lean/Records/BandShift.lean	83
+4.1	Lemma Cost at a cut	805	d34bb526f9032e8dc9a3110beee0a22ffa4044f2c6418f6ae3f2df4b368eab0b	Collatz.B2.Band.shift_floor	../critical-records/lean/Records/BandShift.lean	121
+4.1	Lemma Cost at a cut	805	d34bb526f9032e8dc9a3110beee0a22ffa4044f2c6418f6ae3f2df4b368eab0b	Collatz.B2.Band.shift_displacement	../critical-records/lean/Records/BandShift.lean	143
+4.2	Lemma A sum over counts	826	95fcdd86a89581b962f687e1bfe47f0fc8ec61bcf0f67e8ad1f4ef1e3005486a	Collatz.B2.Band.jump_at_end	../critical-records/lean/Records/Election.lean	119
+4.2	Lemma A sum over counts	826	95fcdd86a89581b962f687e1bfe47f0fc8ec61bcf0f67e8ad1f4ef1e3005486a	Collatz.Weights.Change.weight	lean/Weights/Transport.lean	63
+4.2	Lemma A sum over counts	826	95fcdd86a89581b962f687e1bfe47f0fc8ec61bcf0f67e8ad1f4ef1e3005486a	Collatz.Weights.Change.represented_cost	lean/Weights/Transport.lean	111
+4.2	Lemma A sum over counts	826	95fcdd86a89581b962f687e1bfe47f0fc8ec61bcf0f67e8ad1f4ef1e3005486a	Collatz.Weights.many_hits	lean/Weights/Charge.lean	21
+4.2	Lemma A sum over counts	826	95fcdd86a89581b962f687e1bfe47f0fc8ec61bcf0f67e8ad1f4ef1e3005486a	Collatz.Weights.charge	lean/Weights/Charge.lean	56
+4.2	Lemma A sum over counts	826	95fcdd86a89581b962f687e1bfe47f0fc8ec61bcf0f67e8ad1f4ef1e3005486a	Collatz.Weights.fee_sum	lean/Weights/Charge.lean	40
+4.2	Lemma A sum over counts	826	95fcdd86a89581b962f687e1bfe47f0fc8ec61bcf0f67e8ad1f4ef1e3005486a	Collatz.Weights.bill_le	lean/Weights/Charge.lean	89
+4.2	Lemma A sum over counts	826	95fcdd86a89581b962f687e1bfe47f0fc8ec61bcf0f67e8ad1f4ef1e3005486a	Collatz.Weights.charged_lower	lean/Weights/Charge.lean	111
+4.2	Lemma A sum over counts	826	95fcdd86a89581b962f687e1bfe47f0fc8ec61bcf0f67e8ad1f4ef1e3005486a	Collatz.Weights.center_pay	lean/Weights/CenterLower.lean	26
+4.2	Lemma A sum over counts	826	95fcdd86a89581b962f687e1bfe47f0fc8ec61bcf0f67e8ad1f4ef1e3005486a	Collatz.Weights.center_lower	lean/Weights/CenterLower.lean	84
+4.2	Lemma A sum over counts	826	95fcdd86a89581b962f687e1bfe47f0fc8ec61bcf0f67e8ad1f4ef1e3005486a	Collatz.Weights.Up.enough_bill	lean/Weights/FreeEnd.lean	84
+4.2	Lemma A sum over counts	826	95fcdd86a89581b962f687e1bfe47f0fc8ec61bcf0f67e8ad1f4ef1e3005486a	Collatz.Weights.Up.paid	lean/Weights/Positive.lean	20
+4.2	Lemma A sum over counts	826	95fcdd86a89581b962f687e1bfe47f0fc8ec61bcf0f67e8ad1f4ef1e3005486a	Collatz.B2.Band.clean_code	../critical-records/lean/Records/BandCode.lean	86
+5.1	Lemma Realized states	998	38eb5df279a571503cc7dc4684bf817d58b3dee535ca86bb7deceff1084ff796	Collatz.Weights.table_double	lean/Weights/Realized.lean	24
+5.1	Lemma Realized states	998	38eb5df279a571503cc7dc4684bf817d58b3dee535ca86bb7deceff1084ff796	Collatz.Weights.step_residue	lean/Weights/Realized.lean	46
+5.1	Lemma Realized states	998	38eb5df279a571503cc7dc4684bf817d58b3dee535ca86bb7deceff1084ff796	Collatz.Weights.route_bits	lean/Weights/Realized.lean	60
+5.1	Lemma Realized states	998	38eb5df279a571503cc7dc4684bf817d58b3dee535ca86bb7deceff1084ff796	Collatz.Weights.odd_table	lean/Weights/Realized.lean	80
+5.1	Lemma Realized states	998	38eb5df279a571503cc7dc4684bf817d58b3dee535ca86bb7deceff1084ff796	Collatz.Weights.bit_table	lean/Weights/Realized.lean	99
+5.1	Lemma Realized states	998	38eb5df279a571503cc7dc4684bf817d58b3dee535ca86bb7deceff1084ff796	Collatz.Weights.realized	lean/Weights/Realized.lean	119
+5.1	Lemma Realized states	998	38eb5df279a571503cc7dc4684bf817d58b3dee535ca86bb7deceff1084ff796	Collatz.Weights.realized_start	lean/Weights/Passage.lean	19
+5.1	Lemma Realized states	998	38eb5df279a571503cc7dc4684bf817d58b3dee535ca86bb7deceff1084ff796	Collatz.Weights.later	lean/Weights/Realized.lean	68
+5.1	Lemma Realized states	998	38eb5df279a571503cc7dc4684bf817d58b3dee535ca86bb7deceff1084ff796	Collatz.Weights.Slow.boundary_fails	lean/Weights/OptimalCut.lean	22
+5.1	Lemma Realized states	998	38eb5df279a571503cc7dc4684bf817d58b3dee535ca86bb7deceff1084ff796	Collatz.Weights.Slow.last_failure	lean/Weights/OptimalCut.lean	35
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.width	lean/Weights/Numbers.lean	31
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.p_upper	lean/Weights/Numbers.lean	67
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.ceilRoot_iff	lean/Weights/Arithmetic.lean	34
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.pre_witness	lean/Weights/Flooring.lean	19
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.Checked.valid	lean/Weights/Checks.lean	74
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.build_data	lean/Weights/Checks.lean	95
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.lower_bound	lean/Weights/Finite.lean	64
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.U_rec	lean/Weights/Potential.lean	72
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.grid_cost	lean/Weights/Low.lean	104
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.band_bound	lean/Weights/High.lean	29
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.high_bound	lean/Weights/High.lean	59
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.high_cost	lean/Weights/High.lean	77
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.one_step	lean/Weights/Drift.lean	68
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.barrier	lean/Weights/Drift.lean	85
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.barrier_exists	lean/Weights/Drift.lean	104
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.decode_encode	lean/Weights/Bytes.lean	108
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.keep_iff	lean/Weights/Wire.lean	49
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.allowable_iff	lean/Weights/Wire.lean	59
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.direct_iff	lean/Weights/Wire.lean	97
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.direct_equivalence	lean/Weights/Wire.lean	129
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.pre_limit	lean/Weights/Bounds.lean	41
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.multiplier_bounds	lean/Weights/Bounds.lean	82
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.arithmetic_limits	lean/Weights/Bounds.lean	121
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.cutoff_limits	lean/Weights/Bounds.lean	126
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.rounded_iff	lean/Weights/Packet.lean	20
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.entryTest_iff	lean/Weights/Packet.lean	51
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.atWord_eq	lean/Weights/Packet.lean	72
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.packet_correct	lean/Weights/Packet.lean	82
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.table_nat	lean/Weights/Exact.lean	63
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.floorTable_exact	lean/Weights/Exact.lean	127
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.pre_exact	lean/Weights/Exact.lean	135
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.replay_exact	lean/Weights/Exact.lean	140
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.reverse_iff	lean/Weights/Reverse.lean	48
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.reverse_eq	lean/Weights/Reverse.lean	80
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.reverse_keep	lean/Weights/Reverse.lean	107
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.reverse_edge	lean/Weights/Reverse.lean	141
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.reverse_unit	lean/Weights/Reverse.lean	153
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.table_double_eq	lean/Weights/PairedCuts.lean	22
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.threshold_mono	lean/Weights/PairedCuts.lean	69
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.threshold_pair	lean/Weights/PairedCuts.lean	100
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.active_pair	lean/Weights/PairedCuts.lean	109
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.active_left	lean/Weights/PairedCuts.lean	76
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.active_up	lean/Weights/PairedCuts.lean	120
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.outlay_zero	lean/Weights/PairedCuts.lean	113
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.keep_38	lean/Weights/PairedCuts.lean	126
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.short_iff	lean/Weights/Short.lean	52
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.shorten_valid	lean/Weights/Short.lean	115
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.serial_bounds	lean/Weights/Packed.lean	54
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.serial_injective	lean/Weights/Packed.lean	67
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.serial_onto	lean/Weights/Packed.lean	79
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.code22_lt	lean/Weights/Packed.lean	141
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.parse22_code22	lean/Weights/Packed.lean	144
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.packed_iff	lean/Weights/Packed.lean	150
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.packed_suffices	lean/Weights/Packed.lean	159
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.mesh_succ	lean/Weights/Geometry.lean	27
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.big_step	lean/Weights/Geometry.lean	51
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.hits_two	lean/Weights/Geometry.lean	76
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.hits_close	lean/Weights/Geometry.lean	65
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.above_edge	lean/Weights/Geometry.lean	92
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.hits_empty_above	lean/Weights/Geometry.lean	110
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.bound_hits	lean/Weights/Geometry.lean	136
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.table_nat_sharp	lean/Weights/Exact.lean	48
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.floorTable_exact_sharp	lean/Weights/Exact.lean	88
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.depth_thirteen	lean/Weights/Exact.lean	131
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.keep_29	lean/Weights/PairedCuts.lean	141
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Clock.backward_ok	lean/Weights/ClockExample.lean	50
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Clock.example_orbit	lean/Weights/ClockExample.lean	102
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Clock.cut_sound	lean/Weights/ClockExample.lean	83
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Clock.cut13	lean/Weights/ClockExample.lean	106
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Clock.cut12	lean/Weights/ClockExample.lean	109
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Clock.example_win	lean/Weights/ClockExample.lean	116
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Clock.example_label	lean/Weights/ClockExample.lean	130
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Clock.example_height	lean/Weights/ClockExample.lean	136
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Clock.scale_minimal	lean/Weights/ClockExample.lean	141
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.last_column_value	lean/Weights/Extremes.lean	114
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.table_second	lean/Weights/Extremes.lean	144
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.active_last_iff	lean/Weights/Extremes.lean	231
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.field_window	lean/Weights/RoundTrip.lean	20
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.code22_parse22	lean/Weights/RoundTrip.lean	60
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.encode_decode	lean/Weights/RoundTrip.lean	89
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Slow.example_word	lean/Weights/OptimalCut.lean	58
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.omitted_column	lean/Weights/GridBoundary.lean	20
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.cut23	lean/Weights/GridBoundary.lean	35
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.value23	lean/Weights/GridBoundary.lean	37
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.equality_boundary	lean/Weights/GridBoundary.lean	44
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.equality_boundary29	lean/Weights/GridBoundary.lean	60
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.split_quotient	lean/Weights/GridSplit.lean	25
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.splitCap_iff	lean/Weights/GridSplit.lean	30
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.split_allowable	lean/Weights/GridSplit.lean	48
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.split_limits	lean/Weights/GridSplit.lean	52
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.floor29_bound	lean/Weights/GridSplit.lean	67
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.floor29_limits	lean/Weights/GridSplit.lean	78
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.active29	lean/Weights/GridSplit.lean	89
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.split_check	lean/Weights/GridSplit.lean	100
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.read_span	lean/Weights/GridReader.lean	33
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.fill_octets	lean/Weights/GridReader.lean	40
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.read_buffer	lean/Weights/GridReader.lean	45
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.read_field	lean/Weights/GridReader.lean	51
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.padding	lean/Weights/GridReader.lean	61
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.streamed_eq	lean/Weights/GridReader.lean	71
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.streamed_check	lean/Weights/GridReader.lean	75
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.position_bound	lean/Weights/GridReader.lean	83
+5.2	Lemma One-bit inequality	1025	4f042a28097c27f151b705869cbb5d85fa0b3e864c7d776b12e1269951faea4f	Collatz.Weights.Grid.reported_layout	lean/Weights/GridReader.lean	94
+5.3	Lemma Contraction at the crossing	1053	6a50997acbac5b499b40c0e9f51a17e8f51edd5bc727591b91097e5857e99897	Collatz.Weights.Barrier.stopped_sum	lean/Weights/Stopped.lean	141
+5.3	Lemma Contraction at the crossing	1053	6a50997acbac5b499b40c0e9f51a17e8f51edd5bc727591b91097e5857e99897	Collatz.Weights.stopped_flow_sum	lean/Weights/Reserve.lean	67
+5.3	Lemma Contraction at the crossing	1053	6a50997acbac5b499b40c0e9f51a17e8f51edd5bc727591b91097e5857e99897	Collatz.Weights.kernelCost_pos	lean/Weights/Reserve.lean	77
+5.3	Lemma Contraction at the crossing	1053	6a50997acbac5b499b40c0e9f51a17e8f51edd5bc727591b91097e5857e99897	Collatz.Weights.stopped_flow_le	lean/Weights/Reserve.lean	85
+5.3	Lemma Contraction at the crossing	1053	6a50997acbac5b499b40c0e9f51a17e8f51edd5bc727591b91097e5857e99897	Collatz.Weights.Barrier.stopped_boost	lean/Weights/Reserve.lean	114
+5.3	Lemma Contraction at the crossing	1053	6a50997acbac5b499b40c0e9f51a17e8f51edd5bc727591b91097e5857e99897	Collatz.Weights.Barrier.bound_sum	lean/Weights/Contract.lean	49
+5.3	Lemma Contraction at the crossing	1053	6a50997acbac5b499b40c0e9f51a17e8f51edd5bc727591b91097e5857e99897	Collatz.Weights.Barrier.toKernel	lean/Weights/Contract.lean	60
+5.3	Lemma Contraction at the crossing	1053	6a50997acbac5b499b40c0e9f51a17e8f51edd5bc727591b91097e5857e99897	Collatz.Weights.Kernel.renewal	lean/Weights/Contract.lean	95
+5.3	Lemma Contraction at the crossing	1053	6a50997acbac5b499b40c0e9f51a17e8f51edd5bc727591b91097e5857e99897	Collatz.Weights.renewal_exists	lean/Weights/Contract.lean	108
+5.3	Lemma Contraction at the crossing	1053	6a50997acbac5b499b40c0e9f51a17e8f51edd5bc727591b91097e5857e99897	Collatz.Weights.crossing_kernel	lean/Weights/Passage.lean	30
+5.4	Proposition Terminal level and depth	1110	108b8e2360b721e8d0c0702f55d04db024fa74d1fffb3db689d7283b5ee94b39	Collatz.Weights.Renewal.tilted	lean/Weights/Survival.lean	77
+5.4	Proposition Terminal level and depth	1110	108b8e2360b721e8d0c0702f55d04db024fa74d1fffb3db689d7283b5ee94b39	Collatz.Weights.Tilted.survival	lean/Weights/Survival.lean	128
+5.4	Proposition Terminal level and depth	1110	108b8e2360b721e8d0c0702f55d04db024fa74d1fffb3db689d7283b5ee94b39	Collatz.Weights.Tilted.endpoint	lean/Weights/Survival.lean	146
+5.4	Proposition Terminal level and depth	1110	108b8e2360b721e8d0c0702f55d04db024fa74d1fffb3db689d7283b5ee94b39	Collatz.Weights.transfer	lean/Weights/Transfer.lean	42
+5.4	Proposition Terminal level and depth	1110	108b8e2360b721e8d0c0702f55d04db024fa74d1fffb3db689d7283b5ee94b39	Collatz.Weights.Tilted.uniform	lean/Weights/Transfer.lean	79
+5.4	Proposition Terminal level and depth	1110	108b8e2360b721e8d0c0702f55d04db024fa74d1fffb3db689d7283b5ee94b39	Collatz.Weights.sharp_endpoint	lean/Weights/Transfer.lean	114
+5.4	Proposition Terminal level and depth	1110	108b8e2360b721e8d0c0702f55d04db024fa74d1fffb3db689d7283b5ee94b39	Collatz.Weights.terminal_laws	lean/Weights/Passage.lean	61
+5.4	Proposition Terminal level and depth	1110	108b8e2360b721e8d0c0702f55d04db024fa74d1fffb3db689d7283b5ee94b39	Collatz.Weights.plunged_as_completed	lean/Weights/Interfaces.lean	254
+5.5	Theorem Critical moment	1169	d05835cc0a749a92b710e48838037b7ff32e866287d6c1acc6a58b6889481e3c	Collatz.Weights.dip_iff	lean/Weights/Slices.lean	23
+5.5	Theorem Critical moment	1169	d05835cc0a749a92b710e48838037b7ff32e866287d6c1acc6a58b6889481e3c	Collatz.Weights.draw_both	lean/Weights/Moments.lean	37
+5.5	Theorem Critical moment	1169	d05835cc0a749a92b710e48838037b7ff32e866287d6c1acc6a58b6889481e3c	Collatz.Weights.plunged_price	lean/Weights/Slices.lean	95
+5.5	Theorem Critical moment	1169	d05835cc0a749a92b710e48838037b7ff32e866287d6c1acc6a58b6889481e3c	Collatz.Weights.slices	lean/Weights/Tails.lean	51
+5.5	Theorem Critical moment	1169	d05835cc0a749a92b710e48838037b7ff32e866287d6c1acc6a58b6889481e3c	Collatz.Weights.joint	lean/Weights/Tails.lean	85
+5.5	Theorem Critical moment	1169	d05835cc0a749a92b710e48838037b7ff32e866287d6c1acc6a58b6889481e3c	Collatz.Weights.moment_joint	lean/Weights/Moments.lean	43
+5.5	Theorem Critical moment	1169	d05835cc0a749a92b710e48838037b7ff32e866287d6c1acc6a58b6889481e3c	Collatz.Weights.row_sum	lean/Weights/Moments.lean	53
+5.5	Theorem Critical moment	1169	d05835cc0a749a92b710e48838037b7ff32e866287d6c1acc6a58b6889481e3c	Collatz.Weights.critical_moment	lean/Weights/Moments.lean	71
+5.5	Theorem Critical moment	1169	d05835cc0a749a92b710e48838037b7ff32e866287d6c1acc6a58b6889481e3c	Collatz.Weights.all_moments	lean/Weights/Passage.lean	74
+5.5	Theorem Critical moment	1169	d05835cc0a749a92b710e48838037b7ff32e866287d6c1acc6a58b6889481e3c	Collatz.Weights.all_moments_explicit	lean/Weights/Interfaces.lean	306
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.profile	lean/Weights/Scalar.lean	18
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.covered	lean/Weights/Scalar.lean	36
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.tent	lean/Weights/Scalar.lean	41
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.point	lean/Weights/Scalar.lean	43
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.tent_zero	lean/Weights/Scalar.lean	45
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.tent_top	lean/Weights/Scalar.lean	50
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.tent_mid	lean/Weights/Scalar.lean	55
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.tent_bounds	lean/Weights/Scalar.lean	60
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.margin	lean/Weights/Scalar.lean	66
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.margin_eq	lean/Weights/Scalar.lean	79
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.tent_cost	lean/Weights/Scalar.lean	88
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.price_floor	lean/Weights/Scalar.lean	92
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.numerator	lean/Weights/Scalar.lean	100
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.precedes	lean/Weights/Scalar.lean	102
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.dyadic	lean/Weights/Scalar.lean	116
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.small	lean/Weights/Scalar.lean	140
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.middle	lean/Weights/Scalar.lean	146
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.up_small	lean/Weights/Scalar.lean	152
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.up_middle	lean/Weights/Scalar.lean	159
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.sites	lean/Weights/Scalar.lean	166
+6.1	Proposition Residue dependence	1510	11e894ceccd3ab5e84270e6523445427191690c5ef1e1e89f88d985be479ee9c	Collatz.Weights.Scalar.residue_needed	lean/Weights/Scalar.lean	170
+7.1	Corollary Variation and limiting support	1640	6b70ceeebcb20e11910f78f511abaf01fdf2b775a53373a9dbb94ae93f1d4ca1	Collatz.Histories.stable_mass	../optimal-histories/lean/Histories/Stability.lean	111
+7.1	Corollary Variation and limiting support	1640	6b70ceeebcb20e11910f78f511abaf01fdf2b775a53373a9dbb94ae93f1d4ca1	Collatz.Weights.total_variation	lean/Weights/Powers.lean	36
+7.1	Corollary Variation and limiting support	1640	6b70ceeebcb20e11910f78f511abaf01fdf2b775a53373a9dbb94ae93f1d4ca1	Collatz.Weights.mass_convergence	lean/Weights/Powers.lean	118
+7.1	Corollary Variation and limiting support	1640	6b70ceeebcb20e11910f78f511abaf01fdf2b775a53373a9dbb94ae93f1d4ca1	Collatz.Weights.power_variation	lean/Weights/Powers.lean	122
+7.1	Corollary Variation and limiting support	1640	6b70ceeebcb20e11910f78f511abaf01fdf2b775a53373a9dbb94ae93f1d4ca1	Collatz.Weights.set_variation	lean/Weights/Powers.lean	126
+7.1	Corollary Variation and limiting support	1640	6b70ceeebcb20e11910f78f511abaf01fdf2b775a53373a9dbb94ae93f1d4ca1	Collatz.Weights.support_eventual	lean/Weights/Support.lean	24
+7.1	Corollary Variation and limiting support	1640	6b70ceeebcb20e11910f78f511abaf01fdf2b775a53373a9dbb94ae93f1d4ca1	Collatz.Weights.support_convergence	lean/Weights/Support.lean	51
+7.1	Corollary Variation and limiting support	1640	6b70ceeebcb20e11910f78f511abaf01fdf2b775a53373a9dbb94ae93f1d4ca1	Collatz.Weights.diverging_mass	lean/Weights/Threshold.lean	59
+7.1	Corollary Variation and limiting support	1640	6b70ceeebcb20e11910f78f511abaf01fdf2b775a53373a9dbb94ae93f1d4ca1	Collatz.Weights.unrestricted_variation	lean/Weights/Subunit.lean	112
+7.1	Corollary Variation and limiting support	1640	6b70ceeebcb20e11910f78f511abaf01fdf2b775a53373a9dbb94ae93f1d4ca1	Collatz.Weights.sum_abs_mass	lean/Weights/Interfaces.lean	196
+7.1	Corollary Variation and limiting support	1640	6b70ceeebcb20e11910f78f511abaf01fdf2b775a53373a9dbb94ae93f1d4ca1	Collatz.Weights.sum_change	lean/Weights/Interfaces.lean	206
+7.1	Corollary Variation and limiting support	1640	6b70ceeebcb20e11910f78f511abaf01fdf2b775a53373a9dbb94ae93f1d4ca1	Collatz.Weights.elementary_laws	lean/Weights/Elementary.lean	156
+7.2	Proposition Mean jumps and arrivals	1691	b6905d11f31172ebdb7233392de4c4a2a99148b5aa92caf239df957792e39332	Collatz.Histories.board_tsum	../optimal-histories/lean/Histories/Variation.lean	26
+7.2	Proposition Mean jumps and arrivals	1691	b6905d11f31172ebdb7233392de4c4a2a99148b5aa92caf239df957792e39332	Collatz.Weights.jump_factor	lean/Weights/Jumps.lean	29
+7.2	Proposition Mean jumps and arrivals	1691	b6905d11f31172ebdb7233392de4c4a2a99148b5aa92caf239df957792e39332	Collatz.Weights.marked_bounds	lean/Weights/Jumps.lean	47
+7.2	Proposition Mean jumps and arrivals	1691	b6905d11f31172ebdb7233392de4c4a2a99148b5aa92caf239df957792e39332	Collatz.Weights.Law.jumps	lean/Weights/Jumps.lean	68
+7.2	Proposition Mean jumps and arrivals	1691	b6905d11f31172ebdb7233392de4c4a2a99148b5aa92caf239df957792e39332	Collatz.Weights.cancellation	lean/Weights/Jumps.lean	82
+7.2	Proposition Mean jumps and arrivals	1691	b6905d11f31172ebdb7233392de4c4a2a99148b5aa92caf239df957792e39332	Collatz.Weights.order_one	lean/Weights/Entropy.lean	109
+7.2	Proposition Mean jumps and arrivals	1691	b6905d11f31172ebdb7233392de4c4a2a99148b5aa92caf239df957792e39332	Collatz.Weights.mean_eq	lean/Weights/Jumps.lean	89
+7.2	Proposition Mean jumps and arrivals	1691	b6905d11f31172ebdb7233392de4c4a2a99148b5aa92caf239df957792e39332	Collatz.Weights.birth_eq	lean/Weights/Birth.lean	28
+7.2	Proposition Mean jumps and arrivals	1691	b6905d11f31172ebdb7233392de4c4a2a99148b5aa92caf239df957792e39332	Collatz.Weights.all_births	lean/Weights/Birth.lean	54
+7.2	Proposition Mean jumps and arrivals	1691	b6905d11f31172ebdb7233392de4c4a2a99148b5aa92caf239df957792e39332	Collatz.Weights.band_ratio	lean/Weights/BandRatio.lean	23
+7.2	Proposition Mean jumps and arrivals	1691	b6905d11f31172ebdb7233392de4c4a2a99148b5aa92caf239df957792e39332	Collatz.Weights.Law.jump_law	lean/Weights/Conclusions.lean	33
+7.2	Proposition Mean jumps and arrivals	1691	b6905d11f31172ebdb7233392de4c4a2a99148b5aa92caf239df957792e39332	Collatz.Weights.arrivals_at	lean/Weights/Conclusions.lean	54
+7.3	Corollary Eventual strict decrease	1727	dc1c72aaec74223c451dc62b51e003450e3fe652fc823e76f28eecf908775d3c	Collatz.Histories.balance	../optimal-histories/lean/Histories/Accounting.lean	50
+7.3	Corollary Eventual strict decrease	1727	dc1c72aaec74223c451dc62b51e003450e3fe652fc823e76f28eecf908775d3c	Collatz.Weights.balance_loss	lean/Weights/Coding.lean	44
+7.3	Corollary Eventual strict decrease	1727	dc1c72aaec74223c451dc62b51e003450e3fe652fc823e76f28eecf908775d3c	Collatz.Weights.enhanced_eq	lean/Weights/Loss.lean	24
+7.3	Corollary Eventual strict decrease	1727	dc1c72aaec74223c451dc62b51e003450e3fe652fc823e76f28eecf908775d3c	Collatz.Weights.old_estimate	lean/Weights/Loss.lean	27
+7.3	Corollary Eventual strict decrease	1727	dc1c72aaec74223c451dc62b51e003450e3fe652fc823e76f28eecf908775d3c	Collatz.Weights.norm_control	lean/Weights/Variation.lean	55
+7.3	Corollary Eventual strict decrease	1727	dc1c72aaec74223c451dc62b51e003450e3fe652fc823e76f28eecf908775d3c	Collatz.Weights.later_le	lean/Weights/Variation.lean	73
+7.3	Corollary Eventual strict decrease	1727	dc1c72aaec74223c451dc62b51e003450e3fe652fc823e76f28eecf908775d3c	Collatz.Weights.future_relative	lean/Weights/Loss.lean	48
+7.3	Corollary Eventual strict decrease	1727	dc1c72aaec74223c451dc62b51e003450e3fe652fc823e76f28eecf908775d3c	Collatz.Weights.eventually_falls	lean/Weights/Loss.lean	54
+7.3	Corollary Eventual strict decrease	1727	dc1c72aaec74223c451dc62b51e003450e3fe652fc823e76f28eecf908775d3c	Collatz.Weights.total_decrease	lean/Weights/Loss.lean	68
+7.3	Corollary Eventual strict decrease	1727	dc1c72aaec74223c451dc62b51e003450e3fe652fc823e76f28eecf908775d3c	Collatz.Weights.row_sum_full	lean/Weights/Interfaces.lean	190
+7.3	Corollary Eventual strict decrease	1727	dc1c72aaec74223c451dc62b51e003450e3fe652fc823e76f28eecf908775d3c	Collatz.Weights.sum_norm_later	lean/Weights/Interfaces.lean	220
+8.1	Proposition Cylinder bound	1814	012acc392fcb5e1848fc3a702b53c3acf27ef50880d87f8d3cd2c2f0faba7d21	Collatz.Weights.run_mass	lean/Weights/Duration.lean	59
+8.1	Proposition Cylinder bound	1814	012acc392fcb5e1848fc3a702b53c3acf27ef50880d87f8d3cd2c2f0faba7d21	Collatz.Weights.run_clopen	lean/Weights/Cylinders.lean	27
+8.1	Proposition Cylinder bound	1814	012acc392fcb5e1848fc3a702b53c3acf27ef50880d87f8d3cd2c2f0faba7d21	Collatz.Weights.run_extend	lean/Weights/Cylinders.lean	61
+8.1	Proposition Cylinder bound	1814	012acc392fcb5e1848fc3a702b53c3acf27ef50880d87f8d3cd2c2f0faba7d21	Collatz.Weights.condition_apply	lean/Weights/Cylinders.lean	76
+8.1	Proposition Cylinder bound	1814	012acc392fcb5e1848fc3a702b53c3acf27ef50880d87f8d3cd2c2f0faba7d21	Collatz.Weights.cond_bound	lean/Weights/PathMeasure.lean	24
+8.1	Proposition Cylinder bound	1814	012acc392fcb5e1848fc3a702b53c3acf27ef50880d87f8d3cd2c2f0faba7d21	Collatz.Weights.clopen_limit	lean/Weights/PathMeasure.lean	56
+8.1	Proposition Cylinder bound	1814	012acc392fcb5e1848fc3a702b53c3acf27ef50880d87f8d3cd2c2f0faba7d21	Collatz.Weights.path_measure	lean/Weights/PathMeasure.lean	68
+8.1	Proposition Cylinder bound	1814	012acc392fcb5e1848fc3a702b53c3acf27ef50880d87f8d3cd2c2f0faba7d21	Collatz.Weights.two_measurable	lean/Weights/Covers.lean	19
+8.1	Proposition Cylinder bound	1814	012acc392fcb5e1848fc3a702b53c3acf27ef50880d87f8d3cd2c2f0faba7d21	Collatz.Weights.two_borel	lean/Weights/Covers.lean	20
+8.2	Lemma An upper exit	1862	2a51127f773c6c9734bf207499d3fa96927a9dada40e72349dcd5112ce10c97c	Collatz.Weights.Crossing.small_exp	lean/Weights/Exits.lean	29
+8.2	Lemma An upper exit	1862	2a51127f773c6c9734bf207499d3fa96927a9dada40e72349dcd5112ce10c97c	Collatz.Weights.Crossing.start	lean/Weights/Exits.lean	36
+8.2	Lemma An upper exit	1862	2a51127f773c6c9734bf207499d3fa96927a9dada40e72349dcd5112ce10c97c	Collatz.Weights.Crossing.finish	lean/Weights/Exits.lean	44
+8.2	Lemma An upper exit	1862	2a51127f773c6c9734bf207499d3fa96927a9dada40e72349dcd5112ce10c97c	Collatz.Weights.Crossing.centered	lean/Weights/Exits.lean	51
+8.2	Lemma An upper exit	1862	2a51127f773c6c9734bf207499d3fa96927a9dada40e72349dcd5112ce10c97c	Collatz.Weights.Crossing.step	lean/Weights/Exits.lean	78
+8.2	Lemma An upper exit	1862	2a51127f773c6c9734bf207499d3fa96927a9dada40e72349dcd5112ce10c97c	Collatz.Weights.Crossing.reach_cost	lean/Weights/Reach.lean	35
+8.2	Lemma An upper exit	1862	2a51127f773c6c9734bf207499d3fa96927a9dada40e72349dcd5112ce10c97c	Collatz.Weights.Crossing.reach_prob	lean/Weights/Reach.lean	75
+8.2	Lemma An upper exit	1862	2a51127f773c6c9734bf207499d3fa96927a9dada40e72349dcd5112ce10c97c	Collatz.Weights.exit_before_negative	lean/Weights/Interfaces.lean	224
+8.3	Proposition Growth under the limiting law	1894	f62534902fe35e936e910db45a092b32013cc64249a2b0484457643795f2e0eb	Collatz.Weights.cost_bound	lean/Weights/Timed.lean	60
+8.3	Proposition Growth under the limiting law	1894	f62534902fe35e936e910db45a092b32013cc64249a2b0484457643795f2e0eb	Collatz.Weights.PathLaw.temporal	lean/Weights/Timed.lean	74
+8.3	Proposition Growth under the limiting law	1894	f62534902fe35e936e910db45a092b32013cc64249a2b0484457643795f2e0eb	Collatz.Weights.PathLaw.few_lows	lean/Weights/Minima.lean	55
+8.3	Proposition Growth under the limiting law	1894	f62534902fe35e936e910db45a092b32013cc64249a2b0484457643795f2e0eb	Collatz.Weights.PathLaw.floor	lean/Weights/Minima.lean	76
+8.3	Proposition Growth under the limiting law	1894	f62534902fe35e936e910db45a092b32013cc64249a2b0484457643795f2e0eb	Collatz.Weights.PathLaw.returns	lean/Weights/Returns.lean	29
+8.3	Proposition Growth under the limiting law	1894	f62534902fe35e936e910db45a092b32013cc64249a2b0484457643795f2e0eb	Collatz.Weights.PathLaw.late_high	lean/Weights/Returns.lean	61
+8.3	Proposition Growth under the limiting law	1894	f62534902fe35e936e910db45a092b32013cc64249a2b0484457643795f2e0eb	Collatz.Weights.PathLaw.peaks	lean/Weights/Envelope.lean	44
+8.3	Proposition Growth under the limiting law	1894	f62534902fe35e936e910db45a092b32013cc64249a2b0484457643795f2e0eb	Collatz.Weights.PathLaw.envelope	lean/Weights/Envelope.lean	73
+8.3	Proposition Growth under the limiting law	1894	f62534902fe35e936e910db45a092b32013cc64249a2b0484457643795f2e0eb	Collatz.Weights.growth	lean/Weights/Dimension.lean	39
+8.3	Proposition Growth under the limiting law	1894	f62534902fe35e936e910db45a092b32013cc64249a2b0484457643795f2e0eb	Collatz.Weights.PathLaw.rises	lean/Weights/Dimension.lean	64
+9.1	Theorem Finer measures	1949	b0312e6e39fd672b9c24cb6ec7734635ebd14872ed138abf115d044a1032b31a	Collatz.Weights.diameter_scale	lean/Weights/Radii.lean	77
+9.1	Theorem Finer measures	1949	b0312e6e39fd672b9c24cb6ec7734635ebd14872ed138abf115d044a1032b31a	Collatz.Weights.null_patches	lean/Weights/Covers.lean	50
+9.1	Theorem Finer measures	1949	b0312e6e39fd672b9c24cb6ec7734635ebd14872ed138abf115d044a1032b31a	Collatz.Weights.mass_lower	lean/Weights/Mass.lean	50
+9.1	Theorem Finer measures	1949	b0312e6e39fd672b9c24cb6ec7734635ebd14872ed138abf115d044a1032b31a	Collatz.Weights.PathLaw.thin	lean/Weights/Density.lean	24
+9.1	Theorem Finer measures	1949	b0312e6e39fd672b9c24cb6ec7734635ebd14872ed138abf115d044a1032b31a	Collatz.Weights.PathLaw.large	lean/Weights/Density.lean	70
+9.1	Theorem Finer measures	1949	b0312e6e39fd672b9c24cb6ec7734635ebd14872ed138abf115d044a1032b31a	Collatz.Weights.PathLaw.above	lean/Weights/Density.lean	75
+9.1	Theorem Finer measures	1949	b0312e6e39fd672b9c24cb6ec7734635ebd14872ed138abf115d044a1032b31a	Collatz.Weights.rising_dimension	lean/Weights/Rising.lean	114
+9.1	Theorem Finer measures	1949	b0312e6e39fd672b9c24cb6ec7734635ebd14872ed138abf115d044a1032b31a	Collatz.Weights.cheap_null	lean/Weights/Rising.lean	89
+9.1	Theorem Finer measures	1949	b0312e6e39fd672b9c24cb6ec7734635ebd14872ed138abf115d044a1032b31a	Collatz.Weights.nonnegative_null	lean/Weights/Rising.lean	100
+9.1	Theorem Finer measures	1949	b0312e6e39fd672b9c24cb6ec7734635ebd14872ed138abf115d044a1032b31a	Collatz.Weights.rising_small	lean/Weights/Subroot.lean	62
+9.1	Theorem Finer measures	1949	b0312e6e39fd672b9c24cb6ec7734635ebd14872ed138abf115d044a1032b31a	Collatz.Weights.confined_bound	lean/Weights/Tube.lean	89
+9.1	Theorem Finer measures	1949	b0312e6e39fd672b9c24cb6ec7734635ebd14872ed138abf115d044a1032b31a	Collatz.Weights.tube_payment	lean/Weights/Gauge.lean	62
+9.1	Theorem Finer measures	1949	b0312e6e39fd672b9c24cb6ec7734635ebd14872ed138abf115d044a1032b31a	Collatz.Weights.confined_null	lean/Weights/Gauge.lean	83
+9.1	Theorem Finer measures	1949	b0312e6e39fd672b9c24cb6ec7734635ebd14872ed138abf115d044a1032b31a	Collatz.Weights.spike_null	lean/Weights/Spikes.lean	53
+9.1	Theorem Finer measures	1949	b0312e6e39fd672b9c24cb6ec7734635ebd14872ed138abf115d044a1032b31a	Collatz.Weights.no_spikes_confined	lean/Weights/Dichotomy.lean	73
+9.1	Theorem Finer measures	1949	b0312e6e39fd672b9c24cb6ec7734635ebd14872ed138abf115d044a1032b31a	Collatz.Weights.tree_cover	lean/Weights/Dichotomy.lean	94
+9.1	Theorem Finer measures	1949	b0312e6e39fd672b9c24cb6ec7734635ebd14872ed138abf115d044a1032b31a	Collatz.Weights.small_gauge	lean/Weights/Dichotomy.lean	103
+9.1	Theorem Finer measures	1949	b0312e6e39fd672b9c24cb6ec7734635ebd14872ed138abf115d044a1032b31a	Collatz.Weights.gauge_zero	lean/Weights/Interfaces.lean	251
+9.1	Theorem Finer measures	1949	b0312e6e39fd672b9c24cb6ec7734635ebd14872ed138abf115d044a1032b31a	Collatz.Weights.PathLaw.both_large	lean/Weights/Interfaces.lean	246
+9.2	Proposition Gain thresholds	2075	c8973f946e13807275376dd3a2e3235a96ff3f3e3b2c22efb257fedb59ae0e6a	Collatz.Weights.below_tilt	lean/Weights/Rising.lean	22
+9.2	Proposition Gain thresholds	2075	c8973f946e13807275376dd3a2e3235a96ff3f3e3b2c22efb257fedb59ae0e6a	Collatz.Weights.weighted_null	lean/Weights/Rising.lean	58
+9.2	Proposition Gain thresholds	2075	c8973f946e13807275376dd3a2e3235a96ff3f3e3b2c22efb257fedb59ae0e6a	Collatz.Weights.allowance_sum	lean/Weights/Boundary.lean	35
+9.2	Proposition Gain thresholds	2075	c8973f946e13807275376dd3a2e3235a96ff3f3e3b2c22efb257fedb59ae0e6a	Collatz.Weights.gain_price	lean/Weights/Boundary.lean	55
+9.2	Proposition Gain thresholds	2075	c8973f946e13807275376dd3a2e3235a96ff3f3e3b2c22efb257fedb59ae0e6a	Collatz.Weights.nearGain_null	lean/Weights/Boundary.lean	71
+9.2	Proposition Gain thresholds	2075	c8973f946e13807275376dd3a2e3235a96ff3f3e3b2c22efb257fedb59ae0e6a	Collatz.Weights.nearGain_dimension_le	lean/Weights/Boundary.lean	82
+9.2	Proposition Gain thresholds	2075	c8973f946e13807275376dd3a2e3235a96ff3f3e3b2c22efb257fedb59ae0e6a	Collatz.Weights.logarithmic_boundary	lean/Weights/Boundary.lean	112
+9.2	Proposition Gain thresholds	2075	c8973f946e13807275376dd3a2e3235a96ff3f3e3b2c22efb257fedb59ae0e6a	Collatz.Weights.upperGain_eq	lean/Weights/Boundary.lean	126
+9.2	Proposition Gain thresholds	2075	c8973f946e13807275376dd3a2e3235a96ff3f3e3b2c22efb257fedb59ae0e6a	Collatz.Weights.upperGain_dimension	lean/Weights/Boundary.lean	92
+9.2	Proposition Gain thresholds	2075	c8973f946e13807275376dd3a2e3235a96ff3f3e3b2c22efb257fedb59ae0e6a	Collatz.Weights.linear_drop	lean/Weights/Boundary.lean	170
+9.2	Proposition Gain thresholds	2075	c8973f946e13807275376dd3a2e3235a96ff3f3e3b2c22efb257fedb59ae0e6a	Collatz.Weights.largeGain_dimension	lean/Weights/Boundary.lean	197
+9.2	Proposition Gain thresholds	2075	c8973f946e13807275376dd3a2e3235a96ff3f3e3b2c22efb257fedb59ae0e6a	Collatz.Weights.largeLoss_dimension	lean/Weights/Boundary.lean	205
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.frequency_ae	lean/Weights/Frequency.lean	43
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.log_wt	lean/Weights/Frequency.lean	78
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.typical_mass	lean/Weights/Frequency.lean	87
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.typical_gain	lean/Weights/Frequency.lean	99
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.typical_decay	lean/Weights/Frequency.lean	112
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.rate_mass	lean/Weights/Frequency.lean	125
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.rate_level_lower	lean/Weights/Frequency.lean	161
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.light_sum	lean/Weights/Spectrum.lean	26
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.light_at	lean/Weights/Spectrum.lean	35
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.upper_often	lean/Weights/Spectrum.lean	60
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.rate_null	lean/Weights/Spectrum.lean	72
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.rate_dim_upper	lean/Weights/Spectrum.lean	97
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.positive_spectrum	lean/Weights/Spectrum.lean	126
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.rising.sublinear	lean/Weights/Spectrum.lean	135
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.spectrum_start	lean/Weights/Spectrum.lean	150
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.rate_slope	lean/Weights/Spectrum.lean	162
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.entropy_slope	lean/Weights/Spectrum.lean	165
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.entropy_continuous	lean/Weights/Spectrum.lean	167
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.maximal_dim	lean/Weights/Spectrum.lean	171
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Histories.ones_data	../optimal-histories/lean/Histories/Ones.lean	32
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Histories.ones_label	../optimal-histories/lean/Histories/Ones.lean	75
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Histories.ones_win	../optimal-histories/lean/Histories/Ones.lean	71
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Histories.ones_bias	../optimal-histories/lean/Histories/Ones.lean	53
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Histories.ones_eq	../optimal-histories/lean/Histories/Ones.lean	63
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Histories.table_bound	../optimal-histories/lean/Histories/Ones.lean	19
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.ones_run_bits	lean/Weights/Levels.lean	23
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.ones_run_margin	lean/Weights/Levels.lean	40
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.all_true_hit	lean/Weights/Levels.lean	58
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.maximal_gain	lean/Weights/Levels.lean	69
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.level_law	lean/Weights/Levels.lean	81
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.higher_level	lean/Weights/Levels.lean	117
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.gain_law	lean/Weights/Levels.lean	124
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.gain_empty	lean/Weights/Levels.lean	150
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.address_ones	lean/Weights/Extremes.lean	42
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.stamp_at_max	lean/Weights/Extremes.lean	58
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.maximal_singleton	lean/Weights/Extremes.lean	65
+9.3	Proposition Nonnegative gain levels	2148	2c07bd8efc1559a14d724d9dcf5eb5a626accb336908e2373000399cebbd2342	Collatz.Weights.gain_nonempty_iff	lean/Weights/Extremes.lean	103
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.X_zero	lean/Weights/PathSeries.lean	25
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.rising_summable	lean/Weights/PathSeries.lean	34
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.eventual_gain	lean/Weights/PathSeries.lean	42
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.finiteGain_sub	lean/Weights/PathSeries.lean	47
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.finiteGain_size	lean/Weights/PathSeries.lean	52
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.integer_energy	lean/Weights/PathSeries.lean	63
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.energy_exp	lean/Weights/PathSeries.lean	72
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.gain_sum_identity	lean/Weights/PathSeries.lean	80
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.integer_sum	lean/Weights/PathSeries.lean	92
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.return_decrement	lean/Weights/OrbitRates.lean	20
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.return_rate	lean/Weights/OrbitRates.lean	30
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.cyclic_slope	lean/Weights/OrbitRates.lean	60
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.near_zero_sub	lean/Weights/OrbitRates.lean	67
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.upperGain_integer	lean/Weights/OrbitRates.lean	84
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.near_zero_integer	lean/Weights/OrbitRates.lean	105
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.finiteGain_integer	lean/Weights/OrbitRates.lean	97
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.complement_integer	lean/Weights/OrbitRates.lean	110
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.integer_floor	lean/Weights/OrbitRates.lean	115
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.integer_other	lean/Weights/OrbitRates.lean	137
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.one_rate	lean/Weights/OrbitRates.lean	147
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.slowest_no_integer	lean/Weights/OrbitRates.lean	153
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.periodic_meets_one	lean/Weights/Components.lean	20
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.escape_test	lean/Weights/Components.lean	29
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.other_cycle_test	lean/Weights/Components.lean	39
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Histories.energy_clock	../optimal-histories/lean/Histories/Core.lean	139
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Histories.cost_lt_infinity	../optimal-histories/lean/Histories/First.lean	41
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Histories.infinity_limit	../optimal-histories/lean/Histories/First.lean	37
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Histories.not_escape_iff	../optimal-histories/lean/Histories/Orbits.lean	63
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Histories.Escapes.leaves	../optimal-histories/lean/Histories/Orbits.lean	94
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Histories.has_permanent	../optimal-histories/lean/Histories/Names.lean	23
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Histories.permanent_hits_one	../optimal-histories/lean/Histories/Fixed.lean	58
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Histories.permanent_one	../optimal-histories/lean/Histories/Fixed.lean	56
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Histories.Cyclic.transfer	../optimal-histories/lean/Histories/Orbits.lean	75
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Histories.Escapes.transfer	../optimal-histories/lean/Histories/Orbits.lean	83
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.escapes_tend	lean/Weights/Components.lean	56
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.sum_gain_tends	lean/Weights/Components.lean	67
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.tends_iff_escape	lean/Weights/Components.lean	74
+9.4	Proposition Ordinary integer paths	2220	9cbe858ced075d3f3411170ea0c2de38b9f1c0ecede03e45d08fc40646a5fecf	Collatz.Weights.series_iff_tends	lean/Weights/Components.lean	82
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.finite_guard	lean/Weights/Basin.lean	38
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.loop_sound	lean/Weights/Basin.lean	40
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.clear_sound	lean/Weights/Basin.lean	55
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.guard_value	lean/Weights/Basin.lean	68
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.first_entry	lean/Weights/Basin.lean	80
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.period_nine	lean/Weights/Basin.lean	101
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.antecedent	lean/Weights/Basin.lean	126
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.lift_link	lean/Weights/Lift431.lean	20
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.lift_record	lean/Weights/Lift431.lean	33
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.whole_project	lean/Weights/Projection.lean	33
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.dyadic_project	lean/Weights/Projection.lean	52
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.half_project	lean/Weights/Projection.lean	76
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.split_eighth	lean/Weights/Projection.lean	85
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.eighth_project	lean/Weights/Projection.lean	92
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.project_ready	lean/Weights/Price431.lean	84
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.earlier_price	lean/Weights/Price431.lean	59
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.attain_price	lean/Weights/Lift431.lean	106
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.price_top	lean/Weights/Price431.lean	106
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.price_previous	lean/Weights/Price431.lean	116
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.extreme_bits	lean/Weights/LongWord.lean	48
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.long_shape	lean/Weights/LongWord.lean	64
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.alignedAt.next	lean/Weights/LongWord.lean	26
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.ready_word	lean/Weights/LongWord.lean	117
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.Ready.optimal	lean/Weights/AllDepths.lean	25
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.long_label	lean/Weights/AllDepths.lean	51
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.top_hit	lean/Weights/AllDepths.lean	75
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.ready_exact	lean/Weights/AllDepths.lean	86
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.long_time	lean/Weights/AllDepths.lean	47
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.sharp_word	lean/Weights/AllDepths.lean	106
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.maximal_time	lean/Weights/AllDepths.lean	111
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.odd_value	lean/Weights/AllDepths.lean	131
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.scale_iff	lean/Weights/AllDepths.lean	149
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Grid.table_nat_sharp	lean/Weights/Exact.lean	48
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.cycle_iff	lean/Weights/Basin.lean	142
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.least_attaining	lean/Weights/Lift431.lean	77
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.every_minimal	lean/Weights/Lift431.lean	94
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.every_competitor	lean/Weights/OptimalCut.lean	61
+10.1	Proposition Exact durations and denominators	2298	d47cffb7e60eeef226227e127b55f9df4e00aa801cd39c063b577f12894c6563	Collatz.Weights.Slow.scale_odd	lean/Weights/AllDepths.lean	169
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.PhaseOne.back	lean/Weights/Rigidity.lean	21
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.PhaseTwo.back	lean/Weights/Rigidity.lean	48
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.PhaseThree.back	lean/Weights/Rigidity.lean	58
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.PhaseThree.high	lean/Weights/Rigidity.lean	107
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.PhaseOne.equality	lean/Weights/Rigidity.lean	133
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.PhaseOne.restart	lean/Weights/Rigidity.lean	145
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.PhaseOne.skip	lean/Weights/Rigidity.lean	158
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.regular_word	lean/Weights/Rigidity.lean	170
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.along	lean/Weights/Rigidity.lean	180
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.unique_extreme	lean/Weights/Rigidity.lean	188
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Slow.only_one	lean/Weights/AllDepths.lean	120
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Slow.maximal_repeated	lean/Weights/Slow.lean	201
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.PhaseOne.parse	lean/Weights/Parsing.lean	83
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.parses	lean/Weights/Parsing.lean	118
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.total_short	lean/Weights/ParseWeight.lean	63
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.total_pieces	lean/Weights/ParseWeight.lean	79
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.total_library	lean/Weights/ParseWeight.lean	88
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.total_codes	lean/Weights/ParseWeight.lean	109
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.total_labels	lean/Weights/Slack.lean	26
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.total_summable	lean/Weights/Slack.lean	52
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.charge_loss	lean/Weights/SlowDimension.lean	26
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.loss_cover	lean/Weights/SlowDimension.lean	47
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.near_minimum	lean/Weights/SlowDimension.lean	74
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.slowest_sub	lean/Weights/SlowDimension.lean	91
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.slowest_null	lean/Weights/SlowDimension.lean	105
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Clock.slowest_dimension	lean/Weights/SlowDimension.lean	110
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Slow.maximal_as_points	lean/Weights/OptimalCut.lean	89
+10.2	Proposition Near-maximal durations	2469	40def9483b03f165c68173916dee055f0de134d21d7cfc5c0b9b625bee5bd4e0	Collatz.Weights.Slow.near_minimum_explicit	lean/Weights/OptimalCut.lean	101

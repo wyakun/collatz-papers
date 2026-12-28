@@ -1,0 +1,28 @@
+name = "collatz"
+version = "0.1.0"
+defaultTargets = ["Histories"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# Only the elementary modules of the two companion projects are used.
+[[lean_lib]]
+name = "Collatz"
+srcDir = "../../fourier-rees/lean"
+roots = []
+globs = [
+  "Collatz.Basic.+",
+  "Collatz.Squares.Endpoints",
+  "Collatz.Squares.Itinerary",
+]
+
+[[lean_lib]]
+name = "Records"
+srcDir = "../../critical-records/lean"
+roots = []
+globs = ["Records.History", "Records.Bellman", "Records.Period"]
+
+[[lean_lib]]
+name = "Histories"
