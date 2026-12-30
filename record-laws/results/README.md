@@ -2,7 +2,7 @@
 
 *Critical Weights and the 2-Adic Dimension of Collatz Records* · 28 December 2026
 
-[Hexagon v1](https://hexagonmath.org/2612.10504v1) · [Paper (PDF)](../paper/main.pdf) · [Article guide](../README.md) · [All six papers](../../README.md) · [Statement index](../verification.md) · [Build instructions](../README.md#building-and-checking)
+[Hexagon v1](https://hexagonmath.org/2612.10504v1) · [Paper (PDF)](../paper/main.pdf) · [Article guide](../README.md) · [All papers](../../README.md) · [Statement index](../verification.md) · [Build instructions](../README.md#building-and-checking)
 
 All 33 numbered results have Lean proofs with the explicit inputs listed below where needed. The proofs of 21 of them use none of these inputs. Seven have both independent parts and parts using I. Four use I for their stated conclusion. Only [Corollary 7.3](../verification.md#r7-3) uses all three inputs.
 

@@ -1,0 +1,1666 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=red,
+  urlcolor=purple,filecolor=purple]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\lgd}{\log_2}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\size}[1]{\lVert #1\rVert_1}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\hypersetup{pdftitle={Finite Hankel Rank, Orbit Peaks, and Explicit Return Bounds for the Collatz Map},
+  pdfauthor={Yakun Wang},
+  pdfkeywords={Collatz map, Hankel rank, linear recurrences, orbit peaks,
+  eventual periodicity, return times}}
+\title{\Large\bfseries\MakeUppercase{Finite Hankel Rank, Orbit Peaks, and}\\
+  \MakeUppercase{Explicit Return Bounds for the Collatz Map}}
+\author{Yakun Wang\\[-2pt]\small\href{mailto:yakunw19@gmail.com}{\texttt{yakunw19@gmail.com}}}
+\date{\small 30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Motivated by the constructions of the hyperreal and surreal numbers,
+we ask what a finite sequence of observations reveals about the
+history of a Collatz orbit. We use the divisibility conditions
+on the iterates of a single integer to bound unobserved peaks
+and to recover the first repetition from a finite recurrence.
+
+Let $n_0=x$ be a positive integer and iterate the shortcut map.
+Write $k$ for the central Hankel rank of $n_0,\ldots,n_N$ over
+the rationals. If
+\[
+ N\ge k(k+3)/2,\qquad 2^{N-k+1}>(x+1)3^{k-1},
+\]
+then the kernel at width $k$ determines the least preperiod $a$ and
+the least period $p$ of the entire orbit. The first repetition
+occurs at time $a+p\le2^k$. We have $a<k$ and, for $m=k-a$,
+\[
+ \log p\le 8\sqrt{\sqrt{2m}\log(2m)}.
+\]
+The key to this bound is that the difference between a positive
+cycle and any of its nontrivial shifts retains the full period.
+
+A second recovery test uses either of two weighted parity words.
+For arbitrarily large $d$ we construct starting integers for
+which the weighted odd word has rank $d$ at every length from
+$2d$ through $d(d+4)/8-2$ and rank $d+1$ at the next length.
+
+Suppose we observe the orbit from time zero. For a fixed integer
+$b\ge1$, let each gap contain at least $b$ steps and at most $b$
+odd inputs. If the observed states have central Hankel rank $r$, then
+$n_j+1\le (x+1)^3\,2^{20br}$ at every time up to the last
+observation, including all intervening times. The gaps may be
+arbitrarily long and the characteristic roots are unrestricted.
+
+Lean~4 proofs cover all 25 numbered results. Only the polynomial
+bound for weighted periods at sufficiently large degree uses an
+external theorem of Bondareva, Luchin and Salikhov on linear forms
+in logarithms.%
+\footnote{See \texttt{hankel-rank} in \url{https://github.com/wyakun/collatz-papers}.}
+
+\medskip
+\noindent\textit{2020 Mathematics Subject Classification.}
+Primary 11B37. Secondary 11B83, 15B05, 37P35.\\
+\textit{Keywords.} Collatz map, Hankel rank, linear recurrences,
+orbit peaks, eventual periodicity, return times.
+\end{abstract}
+
+\section{What a finite recurrence can tell us}\label{sec:intro}
+
+The shortcut orbit of $3$ begins
+\[
+ 3,\ 5,\ 8,\ 4,\ 2,\ 1,\ 2,\ 1,\ 2,\ 1,\ldots .
+\]
+An observer recording just the odd states sees $3,5,1,1,1,\ldots$.
+The largest state is missing. The first five observations give a
+Hankel matrix
+\[
+ \begin{pmatrix}3&5&1\\5&1&1\\1&1&1\end{pmatrix}
+\]
+of determinant $-16$. What bound on the missing peak follows from
+the rank alone, once the start and the sampling rule are known?
+With consecutive observations we can ask a different question.
+When does a recurrence fitted to a finite prefix determine the
+first repetition, even if we do not look for equal pairs?
+
+The iterates all come from the same integer. How can we combine
+their divisibility conditions in an integer much smaller than the
+product of the moduli? We use determinants of shifts. We evaluate
+a ratio of two such determinants twice, once near the start and
+once in an interval where the orbit stays high.
+
+\subsection{Three words at the same origin}
+
+Throughout, $x$ is a positive integer and
+\begin{equation}\label{eq:map}
+ n_0=x,\qquad 2n_{i+1}=3^{e_i}n_i+e_i,\qquad e_i=n_i\bmod 2.
+\end{equation}
+Write $U=x+1$, $\lambda=3/2$, $\gamma=\lgd 3$.
+Unsubscripted logarithms are natural. The number of even inputs
+before time $i$ and its associated power of three are
+\[
+ E_i=\sum_{j<i}(1-e_j),\qquad C_i=3^{E_i}.
+\]
+Alongside the states we consider two weighted parity words
+\begin{equation}\label{eq:tables}
+ w^{(1)}_i=e_i C_i,\qquad w^{(0)}_i=3(1-e_i)C_i .
+\end{equation}
+Either one records the full parity word by the positions of its
+zeros. The weights make the same affine multiplier available at
+every step, a fact used in Section~\ref{sec:weighted}.
+
+For the first $L$ terms of a sequence $v$, put
+\begin{equation}\label{eq:hankel}
+ \HH_d(v;L)=(v_{i+j})_{\substack{0\le i<L-d\\0\le j\le d}},
+ \qquad
+ r_L(v)=\rank_{\Q}\HH_{\floor{(L-1)/2}}(v;L).
+\end{equation}
+We take $0\le d<L$ and $r_0(v)=0$.
+Write $(Sv)_i=v_{i+1}$ for the forward shift.
+A relation of width $d$ is a nonzero $Q(Z)=\sum_{j=0}^d q_j Z^j$
+over $\Q$ satisfying
+\[
+ (Q(S)v)_i=\sum_{j=0}^d q_jv_{i+j}=0\qquad(0\le i<L-d).
+\]
+Both $q_0$ and $q_d$ may vanish. By Lemma~\ref{lem:profile} such
+a relation exists exactly when $r_L(v)\le d$.
+
+For $N$ shortcut steps the three lengths are $N+1,N,N$.
+We use
+\[
+ h_N=r_{N+1}(n),\qquad
+ r_N^*=\min_{\epsilon=0,1}r_N(w^{(\epsilon)}),\qquad
+ d_N=\min(h_N,r_N^*),\qquad D(d)=d(d+3)/2 .
+\]
+
+\subsection{When the kernel determines the first return}
+
+If a state repeats, let $a$ be the least index from which the
+orbit is periodic and $p$ its least positive period there.
+Then $a+p$ is the first time a previously visited state occurs.
+Indeed an equality $n_{s+q}=n_s$, $q>0$, propagates forward.
+It gives $s\ge a$ and $p\mid q$, since the period $q$ on a later
+tail transfers back to $a$ by shifting forward in multiples of $p$
+and one can then reduce $q$ modulo $p$.
+
+\begin{theorem}[Recovery from a finite word]\label{thm:recovery}
+Fix one row of the following table. Put $k=r_L(v)$ and suppose
+$k\le d$, $d\ge1$, $N\ge D(d)$, and the inequality in that row holds.
+\[
+\begin{array}{@{}lcl@{}}
+\toprule
+ v & L & \text{Size condition}\\
+\midrule
+ n & N+1 & 2^{N-d+1}>U3^{d-1}\\
+ w^{(1)}\text{ or }w^{(0)} & N & 2^{N-d}>U5^d\\
+\bottomrule
+\end{array}
+\]
+The orbit is eventually periodic. The kernel of $\HH_k(v;L)$
+is generated by a unique monic polynomial $P$ of degree $k$.
+It is the minimal polynomial of the infinite sequence $v$, meaning
+the monic generator of $\{Q\in\Q[Z]:Q(S)v=0\}$. In particular
+$r_J(v)=k$ for every $J\ge2k$. At every width $w$ with $w+k\le L$,
+the finite kernel consists exactly of the multiples of $P$ of
+degree at most $w$.
+
+Write $P=Z^\nu F$, $F(0)\ne0$. Then
+\begin{equation}\label{eq:return}
+  a=\nu<k,\qquad a+p\le 2^k .
+\end{equation}
+For each $q\ge1$ we have
+\begin{equation}\label{eq:period}
+  p\mid q\quad\Longleftrightarrow\quad
+  F\mid Z^q-c\quad\text{for some admissible }c,
+\end{equation}
+where the only admissible value is $1$ for the states and all
+nonzero rationals are admissible for a weighted word.
+\end{theorem}
+
+Thus the test on a single finite matrix determines both times.
+One can take $d=k$ whenever $k>0$. The test does not require
+that the repeated state occur within the supplied word.
+It also gives no identification of the cycle with $\{1,2\}$.
+
+\begin{theorem}[Bounds for the period]\label{thm:deadline}
+Under the hypotheses of Theorem~\ref{thm:recovery}, put
+$m=k-a$ and let $\eta=1$ for states, $\eta=m$ for a weighted word.
+Write $\Lambda(s)=\lcm(1,\ldots,s)$, with $\Lambda(0)=1$.
+There is a finite set $\mathcal D$ of positive integers such that
+\begin{equation}\label{eq:orders}
+ \sum_{j\in\mathcal D}\varphi(j)\le m,\qquad
+ p\mid \eta\,\lcm_{j\in\mathcal D}j,\qquad
+ p\mid\eta\,\Lambda(2m).
+\end{equation}
+For every integer $t\ge0$,
+\begin{equation}\label{eq:deadline}
+ p\le \eta\,\Lambda(2t)(2m^2)^{\floor{m/(t+1)}},
+ \qquad
+ \log p\le 11\sqrt{m\log(2m)} .
+\end{equation}
+\end{theorem}
+
+To find $p$, start with $B=\eta\Lambda(2m)$. For each prime
+$\ell\mid B$, compute $Z^{B/\ell}\bmod F$. If the remainder is
+an admissible constant, replace $B$ by $B/\ell$ and start again.
+Since $\deg F=m>0$, this is exactly the test in \eqref{eq:period}.
+Each replacement decreases $B$ and preserves $p\mid B$.
+If $B>p$, any prime divisor of $B/p$ still passes the test.
+Thus the procedure stops at $p$.
+The bound in \eqref{eq:return} is useful for small $k$,
+whereas \eqref{eq:deadline} gives a subexponential bound.
+
+\begin{corollary}[Rank gap]\label{cor:gap}
+For fixed $x$, eventual periodicity is equivalent to
+\[
+ \liminf_{N\to\infty}\frac{d_N}{\sqrt N}<\sqrt2 .
+\]
+In that case $d_N/\sqrt N\to0$. Otherwise, for all sufficiently
+large $N$,
+\begin{equation}\label{eq:strict}
+ d_N>\frac{\sqrt{8N+9}-3}{2}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+If $D(d_N)\le N$ then $d_N\le\sqrt{2N}$. For fixed $x$ both
+size conditions hold eventually even with $d=\max(1,d_N)$
+in this range. Theorem~\ref{thm:recovery} now gives \eqref{eq:strict}
+on a nonperiodic orbit. On a periodic tail the states satisfy
+the relation $Z^a(Z^p-1)$, so $d_N\le a+p$ for all $N$.
+\end{proof}
+
+\subsection{Peaks between observations}
+
+A schedule consists of integers $b\ge1$ and $0=t_0<\cdots<t_M$
+satisfying
+\begin{equation}\label{eq:clock}
+ t_{i+1}-t_i\ge b,\qquad
+ \sum_{t_i\le j<t_{i+1}} e_j\le b\qquad(0\le i<M).
+\end{equation}
+One may choose the schedule after seeing the orbit.
+Put $X_i=n_{t_i}$ and $r=r_{M+1}(X)$.
+
+\begin{theorem}[Sampled states]\label{thm:sample}
+For every schedule satisfying \eqref{eq:clock},
+\begin{equation}\label{eq:sample}
+ \max_{0\le i\le M}(X_i+1)\le U^3\,2^{19br},
+ \qquad
+ \max_{0\le j\le t_M}(n_j+1)\le U^3\,2^{20br}.
+\end{equation}
+\end{theorem}
+
+For odd $x$, let $A(y)=(3y+1)/2^{v_2(3y+1)}$ on positive odd
+integers. The sequence $X_i=A^{bi}(x)$ satisfies \eqref{eq:clock}.
+Indeed it takes $v_2(3y+1)$ shortcut steps to go from $y$ to $A(y)$,
+with just the first input odd. Theorem~\ref{thm:sample} also
+applies to consecutive shortcut states by taking $b=1$ and $t_i=i$.
+Theorem~\ref{thm:recovery} requires consecutive shortcut data.
+
+\begin{theorem}[Weighted parity words]\label{thm:weighted}
+Put $H_N=\max_{0\le j\le N}\lgd n_j$. Suppose that an integral
+relation $Q$ of width $d$ holds on either weighted word of length
+$N$. With $\size{Q}=\sum_j |q_j|$, we have
+\begin{equation}\label{eq:filterpeak}
+ H_N\le \gamma(\lgd U+d)+\lgd\size{Q}.
+\end{equation}
+For every $N\ge1$ one has
+\begin{equation}\label{eq:rankpeak}
+ H_N\le \gamma\lgd U+4\gamma r_N^*+2\lgd(2r_N^*+1).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Distinct states and total height]\label{cor:height}
+If the samples are distinct then
+$\lgd(M+2)\le3\lgd U+19br$.
+If all states up to and including $t_M$ are distinct then
+$\lgd(t_M+2)\le3\lgd U+20br$.
+For $S_N=\sum_{j=1}^N\lgd n_j$, without any distinctness hypothesis,
+\begin{align*}
+ S_{t_M}&\le t_M(3\lgd U+20br),\\
+ S_N&\le N\big(\gamma\lgd U+4\gamma r_N^*+2\lgd(2r_N^*+1)\big).
+\end{align*}
+Fix $x$. Along any sequence $t_M\to\infty$ for which $br=o(t_M)$
+one has $S_{t_M}=o(t_M^2)$, even when $M,b$ and the schedule all vary.
+Likewise $r_N^*=o(N)$ along a subsequence gives $S_N=o(N^2)$ there.
+\end{corollary}
+
+\begin{proof}
+Among $k$ distinct positive integers one is at least $k$.
+Apply \eqref{eq:sample} to the two sets separately.
+For the sum use the peak bounds term by term.
+The limit statements follow on dividing by the square of the
+terminal time, using $2r+1\le3^r$ for integers $r\ge0$.
+\end{proof}
+
+The estimates give lower bounds on the necessary rank of a high
+peak. An upper bound of sublinear order for any of the ranks on
+arbitrary orbits remains a separate problem.
+
+\subsection{Relation to other work}
+
+The finite rank convention belongs to the theory of linear
+recursions for finite sequences. In particular, the homogeneous
+formulation of Elkies~\cite[Proposition~1 and Corollary~2]{Elkies}
+keeps track of zeros at both ends of a relation. We give the
+short argument we need in Section~\ref{sec:finite}.
+
+Weaver~\cite[Theorem~1]{Weaver} proves eventual periodicity from
+an infinite polynomial-coefficient recurrence, both for the map
+with odd step $3y+1$ and for observations at fixed strides of the
+odd map $A$. His finite theorems for $A^{bi}(x)$ give returns to
+the starting odd state under hypotheses on the roots of a
+constant-coefficient recurrence. These include simple nonzero
+roots and, in a separate result, positive real roots with
+multiplicity~\cite[Theorems~2 and~3]{Weaver}.
+Corollary~\ref{cor:height} gives a logarithmic rank lower bound
+on distinct samples for fixed $x,b$, allowing all roots.
+Our first-return theorem uses the two
+affine branches of a single shortcut step.
+For an infinite-series criterion, cassian\_mahler~\cite[Theorem~1]{Analytic}
+considers meromorphic continuation of the state generating
+function to a disk larger than its disk of convergence.
+
+The use of successive starting positions as Hankel rows was
+suggested by the second problem in the plasma-ai notes~\cite{Plasma}
+on binary digits for a map of slope $9/8$. The proposed amplification
+there is not assumed here. For affine recursions with restricted
+digits, gaylord, Chadwick and Claude~\cite[Lemma~3.2 and
+Proposition~3.4]{Corners} use a leading Hankel square and the first
+failure of its recurrence. Related work of
+cassian\_mahler~\cite{Channels} uses several indicator sequences for
+aligned blocks. For the digit lists arising from inverse Collatz
+waits, lean\_assurance\_lab~\cite[Section~3, Lemma~2]{Filters}
+constructs a small integral filter and removes a prescribed root.
+In Section~\ref{sec:weighted} we use the common multiplier $3/2$
+of two lifted sequences to carry out the division without losing
+the last equation of a finite word.
+For the unweighted samples the slopes themselves vary. The argument
+in Section~\ref{sec:sample} passes from the states to these slopes
+and then compares two determinants at each end of a long interval.
+
+Sections~\ref{sec:continuation}--\ref{sec:periods} prove the return
+theorems. Section~\ref{sec:cycles} uses positivity on the cycle to
+sharpen the period bounds. For states we obtain
+$\log p\le8\sqrt{\sqrt{2m}\log(2m)}$. For either weighted word
+we obtain $p<40m^{5.116201}$ for sufficiently large $m$,
+using a published logarithmic estimate.
+Section~\ref{sec:limits} gives examples in which the
+initial size or the length matters. In particular a genuine weighted
+word can have rank exactly $d$ from length $2d$ through length
+$d(d+4)/8-2$ and rank $d+1$ at the next term.
+
+\section{Finite words and their continuations}\label{sec:finite}
+
+We distinguish the width used to test a relation from its degree.
+For instance, $(0,0,0,1)$ has the width-one relation $(1,0)$.
+The constant polynomial $1$ kills the first three terms. It does
+not kill the fourth.
+
+\begin{lemma}[Rank profile]\label{lem:profile}
+For $0\le d<L$,
+\[
+ \rank\HH_d(v;L)=\min(d+1,L-d,r_L(v)).
+\]
+In particular the kernel is nonzero exactly when $r_L(v)\le d$.
+\end{lemma}
+\begin{proof}
+Let $I_j$ be the kernel at width $j$, viewed as polynomials of
+degree at most $j$. When $j+1<L$ we have
+$I_j+ZI_j\subset I_{j+1}$. If $I_j\ne0$, multiplying an element
+of maximal degree by $Z$ supplies at least one new dimension.
+The ranks cannot increase once a kernel is nonzero.
+They are symmetric since $\HH_j^\mathsf{T}=\HH_{L-1-j}$.
+For $L=1$ the assertion is immediate. For $L\ge2$ let $s$ be
+the first width with nonzero kernel. By dimensions
+$s\le\lceil L/2\rceil$. If $s=0$ all ranks vanish. Otherwise
+the ranks begin with $1,\ldots,s$ and are nonincreasing from
+width $s-1$ on, since the rank at $s$ is at most $s$. The
+equal values $s$ at $s-1$ and $L-s$ force a constant middle
+part, possibly a single entry. This proves the formula.
+\end{proof}
+
+An infinite rational sequence $y$ annihilated by a nonzero
+polynomial has a minimal polynomial, since its annihilators form
+a nonzero ideal of $\Q[Z]$. We also use a primitive integral
+representative, unique up to sign, and call either choice a
+minimal polynomial when the normalization is immaterial.
+
+\begin{lemma}[Finite and infinite relations]\label{lem:extension}
+If $r_L(v)\le d<L$, there is an infinite rational sequence $y$
+with minimal polynomial $P$ of degree $k\le d$ such that
+\begin{equation}\label{eq:agreement}
+ y_i=v_i\qquad(0\le i<L-d+k).
+\end{equation}
+Conversely, if $y$ has minimal polynomial $P$ of degree $k$, then
+$r_J(y)=k$ for $J\ge2k$. For $0\le w<J$ with $w+k\le J$, a polynomial $Q$ of
+degree at most $w$ is in the width-$w$ kernel exactly when
+$P\mid Q$. Here and below a kernel statement includes the zero
+polynomial.
+\end{lemma}
+\begin{proof}
+Choose a width-$d$ relation of actual degree $h$. Its leading
+coefficient extends the first $h$ values uniquely to a sequence
+$y$ satisfying that recurrence. The $L-d$ given equations imply
+agreement on $L-d+h$ terms. The minimal polynomial divides the
+chosen relation, so $k\le h$. For $h=0$ the extension is zero.
+
+For the converse, $Q(S)y$ is annihilated by $P$. If its first
+$J-w\ge k$ terms vanish then all its terms vanish. The other
+implication follows by multiplication. In particular for $J\ge2k$
+and $J>0$ there is a width-$k$ relation and no relation of smaller
+width. This gives the assertion on ranks. For $J=0$ the hypothesis
+forces $k=0$ and the rank is zero by convention.
+\end{proof}
+
+\begin{lemma}[A small integral relation]\label{lem:box}
+Let an integer matrix have $2r+1$ columns and rational rank at
+most $r$. Suppose its rows can be rescaled by nonzero rational
+numbers to have integral entries in $[0,V]$, where $V\ge1$ is
+an integer. Its kernel contains a nonzero integral vector $c$
+with $\sum_j|c_j|\le(2r+1)^2 V$.
+\end{lemma}
+\begin{proof}
+Keep a basis of rescaled rows. Put $K=(2r+1)V$ and apply these
+rows to the vectors in $\{0,\ldots,K\}^{2r+1}$. Every coordinate
+of the image is an integer between $0$ and $K^2$. Since
+$(K+1)^{2r+1}>(K^2+1)^r$, two vectors have the same image.
+Their difference works.
+\end{proof}
+
+The following observation will allow us to compare two sequences
+whose entries have very different sizes.
+
+\begin{lemma}[A common determinant ratio]\label{lem:ratio}
+Let $z,w$ have the same minimal polynomial $F$ of degree $m\ge1$
+with $F(0)\ne0$. Write
+\[
+ \Delta_j(v)=\det(v_{j+i+l})_{0\le i,l<m}.
+\]
+For every $j\ge0$ all four determinants in
+\begin{equation}\label{eq:ratio}
+ \Delta_j(w)\Delta_0(z)=\Delta_j(z)\Delta_0(w)
+\end{equation}
+are nonzero, and the equality holds.
+\end{lemma}
+\begin{proof}
+A dependence in the initial square would give a linear combination
+of the first $m$ shifts with $m$ initial zeros. This combination
+satisfies $F$, so it would vanish identically, contradicting
+minimality. Advancing the square by one multiplies it on the left
+by the companion matrix acting on $m$ consecutive terms.
+This matrix is the same for both sequences and is invertible
+because $F(0)\ne0$. Take determinants.
+\end{proof}
+
+\section{Reading a weighted word backwards}\label{sec:weighted}
+
+The auxiliary sequence $C$ gives a comparison of the two ranks.
+In fact
+\begin{equation}\label{eq:modes}
+ (S-3)C=-2w^{(1)},\qquad (S-1)C=\tfrac23 w^{(0)} .
+\end{equation}
+
+\begin{proposition}[Comparison of the two weighted ranks]\label{prop:compare}
+For $\epsilon=0,1$ and $N\ge1$,
+\[
+ r_N(w^{(\epsilon)})\le r_{N+1}(C)\le r_N(w^{(\epsilon)})+1.
+\]
+Consequently the ranks of the two weighted words differ by at
+most one.
+\end{proposition}
+\begin{proof}
+For $d<N$, a width-$d$ relation on the $N+1$ terms of $C$ holds
+on the $N$ terms of either word by \eqref{eq:modes}.
+Conversely, multiply a relation on a word by the indicated
+linear factor to get a width-$(d+1)$ relation on $C$.
+Apply Lemma~\ref{lem:profile} whenever the proposed width is less
+than the length. Otherwise the rank bound follows by dimensions.
+In particular if $N=1$ and the word has rank one, the upper
+bound for $r_2(C)$ is automatic.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weighted}]
+Fix one of the two words $w$ and pair it with a sequence $z$ as
+follows.
+\[
+\begin{array}{@{}ccc@{}}
+\toprule
+ & w_i & z_i\\
+\midrule
+ \text{Odd inputs}  & e_i C_i & C_i n_i\\
+ \text{Even inputs} & 3(1-e_i) C_i & C_i(n_i+1)\\
+\bottomrule
+\end{array}
+\]
+Both rows have
+\begin{equation}\label{eq:lift}
+ 2z_{i+1}=3z_i+w_i,\qquad
+ 0\le w_i\le C_{i+1},\qquad
+ z_i,w_i\le U2^i .
+\end{equation}
+For the last inequality it suffices to bound $C_i(n_i+1)$.
+Its ratio at an odd step is $3/2$. At an even step,
+$3(n_i+2)/2\le2(n_i+1)$ since $n_i\ge2$.
+The bound for $w_i$ follows since $w_i\le C_i(n_i+1)$ as well.
+
+\paragraph{Eliminating the homogeneous solution.}
+Write $B=\size{Q}\ge1$ and $s=\lgd\lambda=\gamma-1$.
+If $2^{N-d}\le BU2^d$, then
+\[
+ H_N\le\lgd U+sN
+ \le\gamma\lgd U+2sd+s\lgd B
+ \le\gamma(\lgd U+d)+\lgd B.
+\]
+Here $n_{i+1}+1\le\lambda(n_i+1)$ and $2s\le\gamma$.
+Suppose henceforth that
+\begin{equation}\label{eq:large}
+ 2^{N-d}> BU2^d.
+\end{equation}
+The integers $Y_i=(Q(S)z)_i$ satisfy $2Y_{i+1}=3Y_i$ for
+$0\le i<N-d$. Thus $2^{N-d}\mid Y_0$.
+By \eqref{eq:lift}, $|Y_0|\le BU2^d$, so $Y_i=0$ for
+$0\le i\le N-d$.
+
+If $Q(\lambda)=0$, Gauss's lemma gives $Q=(2Z-3)Q_1$ over $\Z$.
+The reverse triangle inequality gives $\size{Q_1}\le B$.
+Since $(2S-3)z=w$, we now have $(Q_1(S)w)_i=Y_i=0$ for
+$0\le i\le N-d$. These are all the equations for width $d-1$,
+including the last one. Condition \eqref{eq:large} still holds
+with the smaller width. Repeating, we reach a polynomial
+$R=\sum_{i=0}^{l}c_i Z^i$ of width $l\le d$ with
+\[
+ \size{R}\le B,\qquad |R(\lambda)|\ge2^{-l},\qquad
+ (R(S)z)_t=0\quad(0\le t\le N-l).
+\]
+The middle inequality uses $2^lR(3/2)\in\Z\setminus\{0\}$.
+
+\paragraph{Using the right endpoint.}
+Fix $t$ in this range. For $0\le i\le l$,
+\[
+ z_{t+i}=\lambda^{i-l}z_{t+l}
+    -\frac13\sum_{j=i}^{l-1}\lambda^{i-j}w_{t+j}.
+\]
+The subtracted quantity is at most $C_{t+l}$, by
+\eqref{eq:lift} and the sum of the geometric series.
+Multiplying by $c_i$ and summing gives
+\[
+  3^{-l} z_{t+l}\le
+  \lambda^{-l}|R(\lambda)|z_{t+l}\le B C_{t+l}.
+\]
+Consequently $n_{t+l}\le3^l B$. Earlier states satisfy
+$\lgd n_i\le\lgd U+si$. This proves \eqref{eq:filterpeak}.
+
+\paragraph{Removing the coefficient size.}
+Choose a word of the smaller rank $r=r_N^*$.
+If $N\le2r$, the growth bound alone suffices.
+Otherwise take width $2r$. By Lemma~\ref{lem:profile}
+the matrix has rank at most $r$. Divide row $i$ by $C_i$ in the
+odd case and by $3C_i$ in the even case. The resulting entries
+are integers in $[0,3^{2r}]$. Lemma~\ref{lem:box} supplies
+a relation of norm at most $(2r+1)^2 3^{2r}$.
+Substituting in \eqref{eq:filterpeak} proves \eqref{eq:rankpeak},
+also when $r=0$.
+\end{proof}
+
+\section{A peak bound from irregular samples}\label{sec:sample}
+
+Throughout this section assume \eqref{eq:clock}. Put $B=br$.
+We have $r\ge1$ since $X_0>0$. Across any part of the orbit
+with $\sigma$ steps and $u$ odd inputs, the affine map along
+that parity word is
+\begin{equation}\label{eq:affine}
+ y\longmapsto 3^u 2^{-\sigma} y+\beta,\qquad
+ 0\le\beta\le\lambda^u-1 .
+\end{equation}
+Indeed at an odd step $\beta+1$ is multiplied by $\lambda$,
+and at an even step it does not increase. In particular
+\[
+ X_j+1\le\lambda^{b(j-i)}(X_i+1)\qquad(0\le i\le j\le M).
+\]
+The proof of Theorem~\ref{thm:sample} bounds the number of
+observations that can stay above $U2^{9B}$ in succession.
+A long gap of divisions by two would make individual slopes
+very small. We will use the height at the end of each window to
+cancel the cost of its denominator.
+
+\begin{lemma}[A bound at the origin]\label{lem:source}
+Suppose $M\ge3r$. There is an infinite rational sequence $y$
+with primitive integral minimal polynomial $P$ of degree
+$1\le k\le r$ such that
+\begin{equation}\label{eq:source}
+ y_j=X_j\quad(0\le j\le M-r+k),\qquad
+ \size{G}\le U2^{6B}\quad(G\mid P\text{ in }\Z[Z]).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Obtain $y,P$ from Lemma~\ref{lem:extension}. Since $y_0=x>0$,
+$k\ge1$. Take the $k$ rows $(X_i,\ldots,X_{i+2r})$,
+$0\le i<k$. Their largest entry $V$ is at most
+$U\lambda^{3B}$, and every entry agrees with $y$.
+Lemma~\ref{lem:box} gives a nonzero integral polynomial $W$
+of norm at most $(2r+1)^2 V$ for which $W(S)y$ begins with $k$
+zeros. Since $P$ annihilates this sequence it vanishes identically.
+Thus $P\mid W$ over $\Q$ and hence over $\Z$ by primitivity.
+
+For clarity, the factor estimate used here is the elementary
+Mahler measure bound underlying the inequality of
+Mignotte~\cite{Mignotte}. For $H=a\prod_i(Z-\alpha_i)$ put
+$\mathcal M(H)=|a|\prod_i\max(1,|\alpha_i|)$.
+This is multiplicative and at least one on nonzero integral
+polynomials. Replacing each exterior factor $Z-\alpha$ by
+$|\alpha|(Z-1/\overline\alpha)$ preserves absolute values on
+the unit circle. The leading coefficient of the resulting
+polynomial has modulus $\mathcal M(H)$. Taking its Fourier
+coefficient gives $\mathcal M(H)\le\size H$.
+Expansion of the factors gives $\size H\le2^{\deg H}\mathcal M(H)$.
+It follows that
+\[
+ \size G\le2^r\size W\le 2^r(2r+1)^2 U\lambda^{3B}
+        \le U2^{6B},
+\]
+using $2r+1\le3^r$, $r\le B$ and $2\cdot3^2\lambda^3\le2^6$.
+\end{proof}
+
+\begin{lemma}[Duration of a high interval]\label{lem:duration}
+Let $M\ge3r$ and suppose
+\[
+ h+L\le M-r,\qquad L\ge2r,\qquad
+ X_j+1>U2^{9B}\quad(h\le j\le h+L).
+\]
+Then
+\begin{equation}\label{eq:duration}
+ 2^{b(L+1+r)}\le U^2 2^{15B}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $0\le i\le L$ put
+\[
+ \sigma_i=t_{h+i}-t_h,\qquad
+ u_i=\sum_{t_h\le j<t_{h+i}}e_j,\qquad
+ A_i=3^{u_i}2^{-\sigma_i}.
+\]
+The letter $A_i$ denotes an affine slope in this proof.
+Use $y,P,k$ from Lemma~\ref{lem:source}.
+
+\paragraph{The slopes satisfy the state recurrence.}
+Fix $0\le i\le L-k$. By \eqref{eq:affine},
+\[
+ X_{h+i+j}=(A_{i+j}/A_i)X_{h+i}+\beta_j,\qquad
+ 0\le\beta_j\le\lambda^{bj}-1\qquad(0\le j\le k).
+\]
+Write $P=\sum p_j Z^j$ and $D=2^{\sigma_{i+k}-\sigma_i}$.
+If $\sum_j p_j A_{i+j}/A_i$ is nonzero, it has modulus at
+least $1/D$. The recurrence on the $X$'s then gives
+$X_{h+i}\le D\lambda^{bk}\size P$.
+Now $A_{i+k}/A_i\le3^{bk}/D$, whence
+\[
+ X_{h+i+k}+1\le3^{bk}\lambda^{bk} U2^{6B}+\lambda^{bk}
+                \le U2^{9B}.
+\]
+For the last step use $(9/2)^B+(3/2)^B\le6^B\le 2^{3B}$.
+This contradicts the hypothesis at the right endpoint.
+Thus $(P(S)A)_i=0$ for every such $i$.
+
+\paragraph{Isolating the common factor.}
+Continue $A$ by $P$ and write the primitive minimal polynomial of
+this continuation as $Z^\nu F$ with $F(0)\ne0$.
+It divides $P$. We have $\nu+m\le k$, where $m=\deg F$.
+Also $m\ge1$, since otherwise $A_\nu=0$ within the given data.
+Set
+\[
+ G=P/F\in\Z[Z],\qquad z=S^\nu A,\qquad w=G(S)y.
+\]
+In $w$ we start at the original time $0$ of the samples.
+Only the slopes in $z$ start at the high interval.
+Both $z$ and $w$ have minimal polynomial $F$ up to a scalar.
+For instance, $J(S)w=0$ implies $P\mid JG$, hence $F\mid J$.
+The same cancellation applies to $Z^\nu F$.
+
+Use Lemma~\ref{lem:ratio} at
+$R=L-k-m+2$. The last index of $A$ used is
+$\nu+R+2m-2\le L$, and the last index of $y$ used is
+$R+2m-2+k-m=L$. Thus the four determinants in
+\eqref{eq:ratio} involve only the two given intervals.
+
+\paragraph{The determinants at the origin.}
+Both $\Delta_0(w)$ and $\Delta_R(w)$ are nonzero integers.
+Each entry of the initial square is bounded in modulus by
+$\size G\cdot U\lambda^{2B}\le U^2 2^{8B}$, since it uses
+$X_j$ with $j\le k+m-2$. Expanding and using
+$m!\le m^m\le2^{mB}$ gives
+\begin{equation}\label{eq:origin}
+ |\Delta_0(w)|\le(U^2 2^{9B})^m .
+\end{equation}
+
+\paragraph{The determinants on the high interval.}
+Define
+\[
+ T=\sum_{i=0}^{m-1}\sigma_{\nu+i+m-1},\quad
+ W=\sum_{i=0}^{m-1}\sigma_{\nu+R+i},\quad
+ V=\sum_{i=0}^{m-1}u_{\nu+R+i}.
+\]
+In row $i$ of the initial square for $z$, clear denominators up
+to the last entry. In row $i$ of the final square, factor out
+the first entry $A_{\nu+R+i}$. This gives
+\begin{equation}\label{eq:slopedets}
+ 2^T\Delta_0(z)\in\Z,\qquad
+ \Delta_R(z)=3^V2^{-W}B_0,\qquad
+ B_0\in\Z[1/2],\quad |B_0|\le(2^{2B})^m .
+\end{equation}
+Indeed the entries left in the final square are ratios of slopes
+over at most $m-1$ gaps. They belong to $\Z[1/2]$ and have
+modulus at most $\lambda^{b(m-1)}\le 2^B$. Expand as before.
+
+If $R\ge m-1$, \eqref{eq:clock} gives
+$W-T\ge mb(R-m+1)$. By \eqref{eq:ratio} and \eqref{eq:slopedets},
+\[
+ 3^V B_0\Delta_0(w)=2^{W-T}c,\qquad
+ c=\Delta_R(w)\,2^T\Delta_0(z)\in\Z\setminus\{0\}.
+\]
+Clear the power of two in the denominator of $B_0$.
+Coprimality with $3^V$ then gives $3^V\mid c$. It follows that
+\[
+ 2^{mb(R-m+1)}\le |B_0\Delta_0(w)|\le (U^2 2^{11B})^m.
+\]
+Taking $m$th roots gives
+$2^{b\max(0,R-m+1)}\le U^2 2^{11B}$, which is also true
+when $R<m-1$. Finally
+$L+1+r\le\max(0,R-m+1)+4r$ by the choice of $R$ and $k,m\le r$.
+This proves \eqref{eq:duration}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sample}]
+For a target index $j\le M$ take the last $i\le j$ with
+$X_i+1\le U2^{9B}$. Index $0$ qualifies.
+If $j-i>3r$, apply Lemma~\ref{lem:duration} to
+$h=i+1$, $L=j-i-1-r$. Omitting the last $r$ samples ensures
+$h+L\le M-r$. We obtain
+\[
+ 2^{b(j-i)}\le U^2 2^{15B},
+\]
+which also holds directly when $j-i\le3r$.
+Since $\lambda^3<4$, cubing shows that
+$\lambda^{b(j-i)}\le U^{4/3}2^{10B}\le U^2 2^{10B}$. Hence
+\[
+ X_j+1\le\lambda^{b(j-i)}(X_i+1)\le U^3 2^{19B}.
+\]
+For any intermediate time start from the last observation at or
+before it. At most $b$ more odd inputs have occurred, so the
+additional factor is at most $\lambda^b\le2^B$.
+\end{proof}
+
+\section{From finite data to a branch at every time}\label{sec:continuation}
+
+For the return problem we have a quadratic identity at each
+shortcut step. First we propagate the identity. The arithmetic
+condition that a branch must agree with the parity of an integer
+will require a further argument.
+
+\begin{lemma}[Propagation]\label{lem:propagate}
+Let $y$ be a rational sequence satisfying a recurrence of degree
+$l$, and let $V$ be the span of its forward shifts. If a sequence
+$c$ satisfies $Sc\in\Q c+V$, then every element of
+$V^2+cV$ vanishing on the first $D(l)$ terms vanishes everywhere.
+Products are pointwise, and $V^2$ denotes the span of the products.
+\end{lemma}
+\begin{proof}
+The first $l$ shifts span $V$. Their unordered pairs, with
+repetitions allowed, suffice for $V^2$. Thus
+$\dim(V^2+cV)\le l(l+1)/2+l=D(l)$.
+This space is shift invariant. The first $D(l)+1$ shifts of
+any one element are linearly dependent, giving a recurrence
+of degree at most $D(l)$. Its initial zeros propagate.
+\end{proof}
+
+Assume the rank and length hypotheses of
+Theorem~\ref{thm:recovery}. Apply Lemma~\ref{lem:extension}
+with width $d$. Let $y$ be the resulting sequence and $l\le d$
+its minimal degree. Put
+\begin{equation}\label{eq:budget}
+ J=N-d+l\ge D(l),
+\end{equation}
+since $D(d)-d$ is increasing.
+For states we have $y_i=n_i$ through $i=J$. Hence
+\begin{equation}\label{eq:stateid}
+ (2Sy-y)(2Sy-3y-1)=0
+\end{equation}
+on the first $J$ terms. Taking $c=1$ in Lemma~\ref{lem:propagate}
+gives \eqref{eq:stateid} everywhere.
+Thus $y$ is positive, and at every step it follows one of
+$u\mapsto u/2$ and $u\mapsto(3u+1)/2$. We call these the
+formal even and odd branches. The two values differ for $u>0$.
+
+For a weighted word the agreement is $y_i=w_i$ for $i<J$.
+Initialize $c_0=1$ and define $c$ by the middle column below.
+\begin{equation}\label{eq:tableid}
+\begin{array}{@{}cll@{}}
+\toprule
+ \text{Word} & \text{Update} & \text{Identity}\\
+\midrule
+ w^{(1)} & Sc=3c-2y & y(y-c)=0\\
+ w^{(0)} & Sc=c+2y/3 & y(y-3c)=0\\
+\bottomrule
+\end{array}
+\end{equation}
+Through $i=J$ we have $c_i=C_i$, so the identity holds at
+$i<J$. Again Lemma~\ref{lem:propagate} extends it to all
+indices. In each row $c_{i+1}/c_i$ is $1$ or $3$, corresponding
+to the formal odd or even branch. In particular each $c_i$ is
+a positive power of three or $1$.
+
+We recall two elementary properties of parity coding
+(cf.~Bernstein and Lagarias~\cite{BL}). If two integer orbits
+agree in their first $t$ parities, their difference at time $t$
+is $3^u/2^t$ times their initial difference, for some $u$.
+Their initial difference is therefore divisible by $2^t$.
+Equal infinite parity strings determine equal integers.
+Also, adding $2^t$ to the start preserves the first $t$ parities
+and flips the next. Indeed at time $j\le t$ the change is an
+odd multiple of $2^{t-j}$, by induction. Starting with any
+positive integer and fixing one new bit at a time realizes
+every finite word.
+
+\begin{proposition}[Recovery of a weighted word]\label{prop:table}
+Under the weighted hypotheses of Theorem~\ref{thm:recovery},
+the infinite weighted word has minimal degree at most $d$.
+There are $s\ge0$, $q\ge1$ with $n_{s+q}=n_s$ and $s+q\le2^d$.
+\end{proposition}
+\begin{proof}
+The $l$ formal bits beginning at $i$ determine
+$y_{i+j}/c_i$ for $0\le j<l$ and $c_{i+l}/c_i$.
+If two such blocks agree, the recurrence makes their entire
+$y$-tails proportional with the same ratio as the initial $c$'s.
+Their zero positions, and hence all future bits, agree.
+For $l=0$ the sequence $y$ is zero and the bits are constant.
+Among the $2^l+1$ starting positions from $0$ through $2^l$
+two blocks agree. Write their positions as $s,s+q$.
+If $h$ formal even inputs occur during one period, then
+\[
+ Z^s(Z^q-3^h)
+\]
+annihilates $y$. Its monic minimal polynomial
+$P=\sum_{i=0}^l p_i Z^i$ therefore has integral coefficients
+by Gauss's lemma. Its roots have modulus at most three.
+Expanding into linear factors gives
+\begin{equation}\label{eq:fivenorm}
+ \sum_i |p_i|2^i\le\prod_{\alpha}(2+|\alpha|)\le5^l ,
+\end{equation}
+with multiplicities.
+
+Suppose that $t$ is the first position at which $y_t\ne w_t$.
+Here $w$ is the actual weighted word and $z$ is its associated
+sequence from \eqref{eq:lift}. We have $t\ge J$ and
+$f=t-l\ge N-d$. Put $Y=P(S)z$, an integer sequence.
+For $i<f$ we have $(P(S)w)_i=(P(S)y)_i=0$, so
+$2Y_{i+1}=3Y_i$ and $2^f\mid Y_0$. But
+\[
+ |Y_0|\le U5^l\le U5^d<2^{N-d}
+\]
+by \eqref{eq:lift} and \eqref{eq:fivenorm}. It follows that
+$Y_0=\cdots=Y_f=0$. At the next step, monicity gives
+\[
+ 2Y_{f+1}=(P(S)(w-y))_f=w_t-y_t .
+\]
+The updates through time $t$ still give $c_t=C_t$. The
+difference on the right is therefore $\pm C_t$ or $\pm3C_t$,
+which is odd. This contradiction proves $w=y$ everywhere.
+The equality of the parity tails at $s$ and $s+q$ now gives
+$n_{s+q}=n_s$.
+\end{proof}
+
+\section{Three copies of a branch word}\label{sec:states}
+
+For states, a block of formal choices need not determine the next
+choice by itself. The starting value of the block also enters the
+affine formula. Three copies suffice to eliminate this dependence.
+
+\begin{lemma}[Three starting positions]\label{lem:three}
+Suppose a positive rational sequence $y$ satisfies
+\eqref{eq:stateid} and a recurrence of degree $l\ge1$.
+If $y_i,y_j,y_k$ are pairwise distinct and the same $l-1$
+formal branches occur starting at $i,j,k$, the three infinite
+branch strings beginning there are identical.
+\end{lemma}
+\begin{proof}
+Put $A=y_j-y_k$, $B=y_k-y_i$, $C=y_i-y_j$. All are nonzero,
+$A+B+C=0$, and the sequence
+\[
+ u_t=Ay_{i+t}+By_{j+t}+Cy_{k+t}
+\]
+has $u_0=0$. Each common affine step preserves this equality,
+so the first $l$ terms of $u$ vanish. The recurrence gives $u=0$
+everywhere. If at any later step the three choices differ, one
+choice occurs only once, say at $i+t$. Subtract from $2u_{t+1}$
+the value obtained by applying the majority branch at all three
+positions. Both are zero, so $\pm A(2y_{i+t}+1)=0$,
+a contradiction. For $l=1$ the initial block is empty.
+\end{proof}
+
+\begin{proposition}[Recovery of the states]\label{prop:states}
+Under the state hypotheses of Theorem~\ref{thm:recovery},
+the infinite state sequence has minimal degree at most $d$.
+There are $s\ge0$, $q\ge1$ with $n_{s+q}=n_s$ and $s+q\le2^d$.
+\end{proposition}
+\begin{proof}
+Take $y,l,J$ as in \eqref{eq:budget}. We have $l\ge1$ since
+$y_0=x>0$. For every $t\ge0$ we will find
+\begin{equation}\label{eq:late}
+ t\le s<s+q\le t+2^l,\qquad y_{s+q}=y_s .
+\end{equation}
+Suppose all values in this interval are distinct. There are
+$2^l+1$ positions and at most $2^{l-1}$ words of $l-1$ branches.
+Some word occurs at least three times. By Lemma~\ref{lem:three}
+the first two such positions $s,s+q$ begin identical infinite
+branch strings.
+
+\paragraph{A periodic branch string.}
+Let $h$ be the number of odd branches in one period and
+$\rho=3^h/2^q$. At every $i\ge s$ we have
+$y_{i+q}=\rho y_i+\beta_i$ with $\beta_{i+q}=\beta_i$.
+Hence $Z^s(Z^q-1)(Z^q-\rho)$ annihilates $y$.
+Since $\rho\ne1$, its monic minimal polynomial can be written $AB$
+with monic factors
+\[
+ A\mid Z^s(Z^q-1),\qquad B\mid Z^q-\rho,\qquad
+ u=\deg A,\quad v=\deg B,\quad u+v=l .
+\]
+In particular $A$ is integral and all its roots have modulus
+at most one. Also $B^\sharp(Z)=2^v B(Z/2)$ divides $Z^q-3^h$.
+Thus $B^\sharp$ is integral with odd constant term.
+
+\paragraph{Using integrality in reverse.}
+We show that $A(S)y=0$, which is immediate if $v=0$.
+Otherwise set
+\[
+ z_i=2^i (A(S)y)_i,\qquad R=N-d+1.
+\]
+Substitution gives $B^\sharp(S)z=0$.
+Since $y$ agrees with the integer orbit through $J$,
+$(A(S)y)_i$ is integral for
+$0\le i\le J-u=R+v-1$. In particular $2^R$ divides the last
+$v$ terms $z_R,\ldots,z_{R+v-1}$. In each recurrence equation
+the coefficient of the earliest term is odd. Working backwards
+gives $2^R\mid z_i$ for $0\le i<R$ as well.
+For $0\le i<v$ we have
+\[
+ \begin{aligned}
+ |z_i|
+   &\le U3^i\sum_j |[Z^j]A|\,\lambda^j
+    \le U3^i(1+\lambda)^u\\
+   &\le U3^{l-1}\le U3^{d-1}<2^R .
+ \end{aligned}
+\]
+The second inequality follows by factoring $A$ as in
+\eqref{eq:fivenorm}. Thus the first $v$ terms vanish and
+$B^\sharp$ propagates these zeros. This proves $A(S)y=0$.
+It follows that $y_{s+q}=y_s$, contradicting distinctness
+and proving \eqref{eq:late}.
+
+\paragraph{Why the continuation is the actual orbit.}
+If a formal branch first disagreed with the true branch, it
+would send an integer to a nonintegral half-integer. From a
+reduced fraction with denominator $2^j$, $j\ge1$, either branch
+gives reduced denominator $2^{j+1}$, since the resulting numerator
+is odd. All values after the disagreement would therefore be
+distinct. This contradicts \eqref{eq:late} for sufficiently late
+$t$. Hence $y=n$ throughout. Taking $t=0$ in \eqref{eq:late}
+completes the proof.
+\end{proof}
+
+\section{Reading the first return from the kernel}\label{sec:periods}
+
+\begin{proof}[Proof of Theorem~\ref{thm:recovery}]
+Propositions~\ref{prop:table} and~\ref{prop:states} give a return
+by time $2^d$ and an infinite minimal polynomial $P$ of degree at
+most $d$. Since $L\ge D(d)\ge2d$, Lemma~\ref{lem:extension}
+identifies this degree with $k$ and proves all the kernel and rank
+assertions. In particular at width $k$ the kernel consists of
+the scalar multiples of $P$.
+
+For either kind of data and any $s\ge0$, $q>0$, we have
+\begin{equation}\label{eq:reads}
+ n_{s+q}=n_s
+ \quad\Longleftrightarrow\quad
+ P\mid Z^s(Z^q-c)\quad\text{for some admissible }c .
+\end{equation}
+For states this is the definition of periodicity from $s$.
+For a weighted word, going around the period multiplies every
+subsequent entry by $3^h$, where $h=E_{s+q}-E_s$.
+Conversely, proportional tails with nonzero ratio have the same
+zero positions. They yield equal states by parity coding.
+
+Write $P=Z^\nu F$ with $F(0)\ne0$. In \eqref{eq:reads} use the
+least pair $a,p$. It follows that $\nu\le a$ and $F\mid Z^p-c$.
+The reverse implication with $s=\nu$ gives $a\le\nu$.
+If $F$ were constant, \eqref{eq:reads} would give a positive
+fixed point, impossible by \eqref{eq:map}. Hence $a=\nu<k$.
+At $s=a$ the equivalence becomes \eqref{eq:period}.
+Finally $1\le k\le d$ and replacing $d$ by $k$ only relaxes both
+tests. Applying the corresponding proposition at width $k$
+shows that the first repeat occurs by time $2^k$.
+\end{proof}
+
+\paragraph{Example continued.}
+Take $x=3$, $N=27=D(6)$. For the states, the odd word and the
+even word we have $v_{i+2}=cv_i$ from $i=4$ on, with
+$c=1,3,3$, respectively. To evaluate the first $6$-by-$6$
+Hankel determinant, subtract $c$ times the row two places above
+the last row from the last row. Only its first entry survives.
+Expand along that row and repeat until two rows remain. The
+four cofactor signs multiply to $1$, giving
+\[
+ \det(v_{i+j})_{0\le i,j<6}
+   =(v_5-cv_3)^4(v_4v_6-v_5^2).
+\]
+The three values are $3^5,-3^{18},3^{19}$. Thus the three
+polynomials $Z^4(Z^2-c)$ are minimal and the ranks at the
+specified lengths are six. Both tests hold since
+$2^{22}>4\cdot3^5$ and $2^{21}>4\cdot5^6$.
+The zero root gives $a=4$. Modulo $Z^2-3$, the first power of $Z$
+is nonconstant and the second is $3$. The weighted test therefore
+gives $p=2$, as does the state test modulo $Z^2-1$.
+
+\subsection{Orders of roots of unity}
+
+For states, the tail polynomial $F$ divides $Z^p-1$.
+This leads to the classical question of orders of rational
+matrices of finite order, which preserve a lattice after summing
+the finitely many translates of any full lattice. For the maximal
+order problem see Levitt and Nicolas~\cite{LN}. We include the
+estimates needed here. The weighted case requires one additional
+step to remove a scalar.
+
+\begin{proof}[Proof of Theorem~\ref{thm:deadline}]
+A nonzero rational divisor of $Z^p-1$ is, up to a scalar, a
+product of distinct cyclotomic polynomials $\Phi_j$, $j\mid p$.
+Their degrees are $\varphi(j)$. If $\mathcal D$ collects these
+indices, then the divisor divides $Z^b-1$ for
+$b=\lcm_{j\in\mathcal D}j$. Applying this to $F$ proves the first
+two assertions in \eqref{eq:orders} for states by \eqref{eq:period}.
+
+For a weighted word, $F\mid Z^p-c$ with $c=3^{E_{a+p}-E_a}$.
+Let $z$ be the class of $Z$ in the $m$-dimensional algebra
+$\mathcal A=\Q[Z]/(F)$. Let $\delta$ be the determinant of
+multiplication by $z$. Since $z^p=c$, we have $\delta^p=c^m\ne0$.
+Thus
+\[
+ v=z^m/\delta\qquad\text{satisfies}\qquad v^p=1.
+\]
+The minimal polynomial of $v$ divides $Z^p-1$ and has degree at
+most $m$. Apply the preceding argument to this polynomial.
+Then $v^b=1$, so $F\mid Z^{mb}-\delta^b$.
+By \eqref{eq:period}, $p\mid mb$. This argument works in a
+finite algebra even when $F$ is reducible.
+
+If a prime power $u^e$ divides $j$, then
+$\varphi(u^e)\mid\varphi(j)$ and $u^e\le2\varphi(u^e)$.
+It follows that $j\mid\Lambda(2t)$ whenever $\varphi(j)\le t$.
+Taking $t=m$ proves the last assertion of \eqref{eq:orders}.
+For any cutoff $t$, at most $\floor{m/(t+1)}$ indices are left.
+Each satisfies $j\le2\varphi(j)^2\le2m^2$.
+Indeed, for odd prime powers $u^e$ we have
+$u^e\le\varphi(u^e)^2$, and the prime $2$ costs at most one
+factor of two. This proves the first bound in \eqref{eq:deadline}.
+
+We use $\log\Lambda(n)\le6n$. One elementary proof is to note
+that $\Lambda(2b)/\Lambda(b)$ divides $\binom{2b}{b}$ for $b\ge1$.
+For each prime there is at most one power in $(b,2b]$ and it
+contributes one to the corresponding valuation of the binomial
+coefficient by the factorial formula. Iterating at powers of two
+and rounding $n$ up to the next power of two gives even
+$\log\Lambda(n)\le4n\log2$.
+Set $W=\sqrt{m\log(2m)}$ and $t=\floor{W/2}$.
+Then
+\[
+ \log p\le\log m+12t+\frac{m\log(2m^2)}{t+1}
+           \le W+6W+4W.
+\]
+Here $\log m\le W$ and $\log(2m^2)\le2\log(2m)$.
+\end{proof}
+
+\section{Stronger bounds on a positive cycle}\label{sec:cycles}
+
+The order calculation so far uses rather little of the dynamics.
+In this section take any eventually periodic positive orbit, with
+least pair $a,p$. We need no finite rank test here. The return
+itself gives the annihilator $Z^a(Z^p-c)$, with $c=1$ for states
+and $c=3^{E_{a+p}-E_a}$ for either weighted word. Thus the
+minimal polynomials exist. Both directions of \eqref{eq:reads}
+apply as before, so each has the form $Z^a F$, $F(0)\ne0$.
+The degree $m=\deg F$ refers throughout to the sequence in question.
+
+\subsection{A difference retains the full period}
+
+\begin{lemma}[Periods of differences]\label{lem:difference}
+For every $0<j<p$ the sequence $(n_{a+t+j}-n_{a+t})_{t\ge0}$
+has least period $p$.
+\end{lemma}
+\begin{proof}
+A period $0<k<p$ would give, for every $t$,
+\[
+ A+D=B+C,\qquad
+ (A,B,C,D)=(n_i,n_{i+j},n_{i+k},n_{i+j+k}),\quad i=a+t .
+\]
+Every entry on the left differs from every entry on the right,
+by minimality of $p$. Apply the equality one step later, double
+it, and subtract the displayed equality. With
+$\epsilon(u)=u\bmod 2$ this gives
+\[
+ (2A+1)\epsilon(A)+(2D+1)\epsilon(D)
+    =(2B+1)\epsilon(B)+(2C+1)\epsilon(C).
+\]
+The two totals before selecting the odd entries are also equal
+and all summands are positive. A nonempty proper selection of
+equal sums would therefore have to select a single entry from
+each side, which would give equal states. Hence either all four
+entries are odd or all four are even. This holds for every $t$,
+so $n_a$ and $n_{a+j}$ have identical parity tails. They are
+equal, a contradiction.
+\end{proof}
+
+\begin{theorem}[State period]\label{thm:statecost}
+For the states let $\mathcal D$ consist of the indices of the
+cyclotomic factors of $F$. For each prime $\ell\mid p$ put
+$P_\ell=\ell^{v_\ell(p)}$. For any two primes $\ell,u\mid p$,
+some $j\in\mathcal D$ is divisible by both $P_\ell$ and $P_u$.
+The primes may be equal.
+For an integer $t\ge2$ put
+$c=\#\{\ell\mid p:\ell\text{ prime},\ \varphi(P_\ell)>t\}$.
+Then
+\begin{equation}\label{eq:pair}
+ c(c-1)(t+1)^2\le2m,\qquad p\le\Lambda(2t)(2m)^c.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:fourth}
+ \log p\le8\sqrt{\sqrt{2m}\log(2m)} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+If some pair were missed, each $j\in\mathcal D$ would divide
+$p/\ell$ or $p/u$, since $j\mid p$. Thus
+\[
+ F\mid (Z^{p/\ell}-1)(Z^{p/u}-1),
+\]
+contrary to Lemma~\ref{lem:difference}. This argument allows
+$\ell=u$.
+
+Call a prime counted by $c$ large. If $j$ contains the full
+powers of $s$ large primes, then
+$\varphi(j)\ge(t+1)^s$ by multiplicativity.
+This index accounts for at most $s(s-1)$ ordered pairs of
+distinct large primes. For $s\ge2$,
+$s(s-1)\le2\cdot3^{s-2}$ by induction. Thus
+\[
+ s(s-1)(t+1)^2\le2\varphi(j).
+\]
+Since $F\mid Z^p-1$, its distinct cyclotomic factors give
+$\sum_{j\in\mathcal D}\varphi(j)=m$. Summing over $j$ proves the
+first bound. Every large prime power is at most $2m$, and the product
+of all the remaining prime powers divides $\Lambda(2t)$.
+This gives the second bound.
+
+Put $L=\log(2m)$, $V=\sqrt{2m}$, $W=\sqrt{VL}$ and
+$t=\max(2,\floor{W/3})$. We have $L\le V$ by
+$\log z\le\sqrt z$ for $z>0$, which follows from
+$\log(\sqrt z/2)\le\sqrt z/2-1$. Hence $L\le W$.
+By \eqref{eq:pair},
+\[
+ cL\le L+\frac{VL}{t+1}\le4W .
+\]
+If $t>2$, then $\log\Lambda(2t)\le12t\le4W$.
+For $t=2$, use $\Lambda(4)=12\le2^4$ and $\log2\le W$.
+This proves \eqref{eq:fourth}.
+\end{proof}
+
+\subsection{The arithmetic of a weighted period}
+
+\begin{proposition}[Common weighted polynomial]\label{prop:weightedcycle}
+Write $h=E_{a+p}-E_a$ for the number of even inputs in one
+least period. The sequences $C,w^{(1)},w^{(0)}$ have the same
+monic minimal polynomial $Z^aF$. With $m=\deg F$,
+\begin{equation}\label{eq:valuation}
+  1\le m\le p,\qquad p\mid hm.
+\end{equation}
+Both weighted ranks equal $a+m$ at every length at least $2(a+m)$.
+In particular, if $\gcd(h,p)=1$, both equal $a+p$ from length
+$2(a+p)$ on. If either weighted word passes the test of
+Theorem~\ref{thm:recovery} at length $N$, the two ranks already
+coincide at length $N$.
+\end{proposition}
+\begin{proof}
+All three sequences are annihilated by $Z^a(Z^p-3^h)$.
+There are both kinds of step on a cycle since one strictly
+decreases and the other strictly increases a positive state.
+Thus $0<h<p$ and neither $Z-1$ nor $Z-3$ divides the annihilator
+just given. By \eqref{eq:modes}, an annihilator of either word,
+multiplied by the corresponding linear factor, annihilates $C$.
+The minimal polynomial of $C$ is coprime to that factor, so it
+divides the original annihilator. The converse is immediate
+from \eqref{eq:modes}.
+
+We know $F\mid Z^p-3^h$, giving $m\le p$. In the notation of
+Section~\ref{sec:periods}, $\delta^p=3^{hm}$ with $\delta\in\Q^*$.
+Taking the $3$-adic valuation gives \eqref{eq:valuation}.
+The rank assertions follow from Lemma~\ref{lem:extension}.
+Indeed, when one word passes the finite test, its rank $k$ is
+the common minimal degree $a+m$, and $N\ge2d\ge2k$.
+\end{proof}
+
+The divisibility in \eqref{eq:valuation} lets us use a linear
+form in two logarithms with coefficients bounded by $m$ even
+when $p$ is much larger. First we need a uniform reciprocal
+sum. The proof uses a binary moment and a count in size bands,
+as in the energy tail estimate for distinct odd-map inputs
+in~\cite[Lemma~4.1]{Histories}. On a cycle we can shift all
+positions without losing end terms.
+
+\begin{lemma}[Reciprocals on one cycle]\label{lem:sum}
+For the $p$ distinct states $y_i=n_{a+i}$ of a least period,
+\[
+ \sum_{i=0}^{p-1}\frac1{y_i}\le120 .
+\]
+\end{lemma}
+\begin{proof}
+Let $u_j(z)$ count odd inputs in the first $j$ steps from $z$.
+For $0\le z<2^j$ we have
+\begin{equation}\label{eq:moment}
+ T^j(z)<3^{u_j(z)},\qquad
+ \sum_{z=0}^{2^j-1}2^{u_j(z)}=3^j,
+\end{equation}
+where $T$ is the shortcut map in \eqref{eq:map}, extended to
+all integers by parity. Indeed $z-2^j$ has the same first $j$
+bits as $z$ and stays negative, giving the strict inequality.
+For the sum, the two lifts $z,z+2^j$ have opposite next bits,
+so passing from $j$ to $j+1$ multiplies the sum by three.
+
+Let $N_l$ count the $y_i<2^l$. Shift all positions counted by
+$N_{l+1}$ forward by $l+1$ steps modulo $p$. Their images are
+distinct. Each image at least $2^l$ comes from a $z$ with
+$2^l<3^{u_{l+1}(z)}$. For $u=u_{l+1}(z)$ this implies
+$5l\le8u$ since $3^5<2^8$, and hence $2^u\ge(20/13)^l$
+since $(20/13)^8\le2^5$. By \eqref{eq:moment} there are at
+most $3(39/20)^l$ such sources. All other images are counted
+by $N_l$. Therefore
+\[
+ \sum_{i=0}^{p-1}\frac1{y_i}
+ \le \sum_{l\ge0}2^{-l}(N_{l+1}-N_l)
+ \le 3\sum_{l\ge0}(39/40)^l=120 .
+\]
+\end{proof}
+
+For comparison, Nikzad, Frinkle and Bagherzadeh~\cite{NFB}
+bound the reciprocal sum over odd inputs by $1$ on a finite
+shortcut path with distinct inputs all greater than $1$.
+Their proof uses finite computations. The coarse bound above
+also includes the cycle through $1$ and keeps the next estimate
+independent of such computations.
+
+\begin{theorem}[A bound at the weighted degree]\label{thm:weightedgap}
+For the common weighted degree $m$ of
+Proposition~\ref{prop:weightedcycle}, the number
+$j=(p-h)m/p$ is an integer in $[0,m]$ and
+\begin{equation}\label{eq:smallform}
+ 0<m\log2-j\log3\le\frac{40m}{p}.
+\end{equation}
+More generally \eqref{eq:smallform} holds for every positive
+integer $m$ satisfying $p\mid hm$, with $j$ defined as above.
+\end{theorem}
+\begin{proof}
+The divisibility makes $j$ integral.
+Writing $y_i=n_{a+i}$, multiplication around the cycle gives
+\[
+ p\log2-(p-h)\log3
+   =\sum_{\substack{0\le i<p\\y_i\ {\rm odd}}}
+        \log\left(1+\frac1{3y_i}\right).
+\]
+The sum is positive and is at most $40$ by
+Lemma~\ref{lem:sum}. Multiply by $m/p$.
+\end{proof}
+
+The identity around the cycle is classical. For another use of
+it with the same logarithmic estimate see
+Weaver~\cite[Section~1, (1)]{OddHeights}. Faulconer~\cite{Faulconer}
+bounds the total logarithmic gap of all additional positive
+integer cycles using a computational verification range.
+For sums over rational cycles of a fixed denominator see
+lean\_assurance\_lab~\cite[Theorem~1]{Rational}.
+Here the point of the factor $m/p$ is that in \eqref{eq:smallform}
+the height of the linear form can be taken to be the degree
+obtained from a weighted word.
+
+\begin{corollary}[Polynomial bound for weighted words]\label{cor:polynomial}
+For all sufficiently large $m$ in
+Theorem~\ref{thm:weightedgap},
+\[
+ p<40m^{5.116201}.
+\]
+\end{corollary}
+\begin{proof}
+Bondareva, Luchin and Salikhov~\cite[Theorem~1, p.~18]{BLS}
+prove that for integers $u,v,w$ and sufficiently large
+$H=\max(|u|,|v|)$,
+\[
+ |u\log2+v\log3+w|> H^{-4.116201}.
+\]
+Take $(u,v,w)=(m,-j,0)$ and apply \eqref{eq:smallform}.
+\end{proof}
+
+No numerical threshold for this corollary is used or asserted.
+The bounds \eqref{eq:return}, \eqref{eq:deadline},
+\eqref{eq:fourth} and \eqref{eq:smallform} are available with
+the stated finite hypotheses alone.
+
+\emph{Dependence on the least state.}
+On a cycle of least period $p$ with $h$ even inputs, put
+$u=\min_{0\le i<p}y_i$ and $l_0=\floor{\lgd u}$.
+In the proof of Lemma~\ref{lem:sum} the bands with $l<l_0$ are
+empty. Starting the geometric sum at $l_0$ gives
+\[
+ \sum_{i=0}^{p-1}\frac1{y_i}
+ \le 3\sum_{l\ge l_0}(39/40)^l=120(39/40)^{l_0}.
+\]
+Consequently, for every positive integer $m$ with $p\mid hm$
+and $j=(p-h)m/p$, multiplying around the cycle as in
+Theorem~\ref{thm:weightedgap} gives
+\[
+ 0<m\log2-j\log3\le \frac{40m}{p}(39/40)^{l_0}.
+\]
+These two estimates use only the finite arguments above.
+With the logarithmic estimate used in
+Corollary~\ref{cor:polynomial}, we obtain
+$p<40m^{5.116201}(39/40)^{l_0}$ for all sufficiently large $m$,
+with the same threshold.
+
+\section{How long can a finite relation persist?}\label{sec:limits}
+
+We first examine the initial size condition. The example of
+$2^N-1$ and the rank of its all-odd prefix appears in
+cassian\_mahler~\cite[Section~6, Theorem~4(2)]{Analytic}.
+We include the endpoint after the last odd input, record the
+weighted rank and give the exact criterion for state rank one.
+
+\begin{proposition}[Small ranks from a single branch]\label{prop:allodd}
+For every $N\ge2$ one has $h_N=1$ if and only if $2^N\mid x$.
+At $x=2^N$ the least pair is $(a,p)=(N-1,2)$.
+For $N\ge1$ and $x=2^N-1$ the first $N+1$ states are strictly
+increasing, $h_N=\min(N,2)$ and $r_N(w^{(0)})=0$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:profile} and positivity, rank one means that
+all $N$ successive ratios $n_{i+1}/n_i$ are equal. If the first
+input were odd, the ratio would be greater than one. The second
+input would also be odd and strictly larger, giving a smaller
+ratio $3/2+1/(2n_1)$. Hence the common ratio is $1/2$, which
+means exactly $2^N\mid x$. For $x=2^N$ these divisions lead
+through $2$ to $1$, followed by the first repetition of $2$.
+
+For $x=2^N-1$, induction gives $n_i+1=2^{N-i}3^i$ for
+$0\le i\le N$. All $N$ inputs are odd, so the even word is
+zero. For $N\ge2$ the states satisfy the width-two relation
+$(Z-1)(2Z-3)$, and the rank-one criterion excludes any smaller
+rank. For $N=1$ the central matrix has one nonzero column.
+\end{proof}
+
+For $d=1$ the state size condition reads $2^N>x+1$. For $N\ge2$
+the least start producing rank one has $x+1=2^N+1$ and first
+repetition at $N+1$. Thus there is no return bound in terms of rank alone.
+We next vary the start to exhibit an interval of constant rank
+whose length is quadratic in that rank.
+
+\begin{theorem}[A delayed increase in rank]\label{thm:barrier}
+For each integer $s\ge4$ put
+\[
+ d=4s,\qquad L=2\big(s(s+1)-1\big)=d(d+4)/8-2 .
+\]
+There exists a positive integer $x$ whose odd word $w=w^{(1)}$
+satisfies
+\[
+ r_J(w)=d\quad(2d\le J\le L),\qquad r_{L+1}(w)=d+1 .
+\]
+The monic relation at width $d$ through length $L$ is
+\begin{equation}\label{eq:rule}
+ R(Z)=\frac{(Z^{2s}-3^s)(Z^{2(s+1)}-3^{s+1})}{Z^2-3}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $q=s+1$, $\epsilon_b(j)=\one_{b\mid j+1}$ and
+$f_j=\epsilon_s(j)+\epsilon_q(j)$. Define the infinite
+rational sequence $v$ by
+\begin{equation}\label{eq:blocks}
+ v_{2j}=3^j f_j,\qquad v_{2j+1}=3^{j+1}(1-f_j).
+\end{equation}
+For $j<sq-1$ we have $f_j=0$ or $1$, since $s,q$ are coprime.
+Take the two-bit block $01$ in the first case and $10$ in the
+second. Each block has one even input, so its initial weight
+is $3^j$ and its odd word is exactly \eqref{eq:blocks}.
+Choose a positive start realizing these $L$ bits by parity coding.
+At $j=sq-1$ both indicators are one and $v_L=2\cdot3^{sq-1}$.
+This cannot be the next term of any odd word, whose nonzero
+terms are odd.
+
+\paragraph{The order of the model sequence.}
+Write $A_b=Z^{2b}-3^b$ and $M=Z^2-3$. For $b=s,q$ define
+$u^{(b)}$ by \eqref{eq:blocks} with $f_j$ replaced by
+$\epsilon_b(j)$ and the constant $1$ in the odd position
+replaced by $c_b$, where $c_s=1$, $c_q=0$.
+Then $v=u^{(s)}+u^{(q)}$ and $A_b$ annihilates $u^{(b)}$.
+Since $M$ divides both $A_b$ and
+\begin{equation}\label{eq:bridge}
+ A_q-Z^2 A_s=3^s M,
+\end{equation}
+their monic least common multiple is $R$ of degree $4s$.
+In particular $R(S)v=0$.
+
+Let $Q$ annihilate $v$. First $M\mid Q$. Otherwise the
+irreducibility of $M$ over $\Q$ gives polynomials $H,K$ with
+$HM+KQ=1$. Thus $z=H(S)v$ satisfies
+\[
+ z_{2j+2}=3z_{2j}+v_{2j}.
+\]
+The added terms are nonnegative and some are positive for
+$0\le j<sq$. Hence $z_{2sq}>3^{sq}z_0$, whereas $A_{sq}$
+annihilates $v$ and therefore $z$.
+
+Now $Q(S)u^{(s)}=-Q(S)u^{(q)}$ is annihilated by both $A_s$
+and $A_q$, hence by $M$ in view of \eqref{eq:bridge}.
+So $MQ$ annihilates each $u^{(b)}$. To read off the order,
+let $z^{(b)}_{2j}=0$, $z^{(b)}_{2j+1}=3^j\epsilon_b(j)$.
+Its minimal polynomial is $A_b$, since $A_b$ annihilates it
+and its first nonzero term is at index $2b-1$.
+We have
+\[
+ u^{(b)}=(S-3)z^{(b)}+v^{(b)},\qquad
+ v^{(b)}_{2j}=0,\quad v^{(b)}_{2j+1}=3^{j+1}c_b .
+\]
+The last sequence is annihilated by $M$. Consequently
+$A_b\mid MQ(Z-3)$. Since $A_b(3)\ne0$, this gives
+$A_b\mid MQ\mid Q^2$. Each $A_b$ is squarefree, so both divide
+$Q$. This proves minimality of $R$.
+
+\paragraph{The first failed equation.}
+Since $L\ge2d$, Lemma~\ref{lem:extension} gives the stated
+ranks through length $L$ and the uniqueness of the monic
+width-$d$ relation there. At length $L+1$ any width-$d$
+relation must still be a scalar multiple of $R$.
+Its last equation fails, since $R$ is monic and $w_L\ne v_L$.
+The same polynomial at width $d+1$, padded by a final zero,
+retains all the valid equations. Lemma~\ref{lem:profile} now
+gives rank exactly $d+1$.
+\end{proof}
+
+In particular, no function $f(d)=o(d^2)$ makes the implication
+\[
+ r_L(w^{(1)})=d,\quad L\ge f(d)
+ \quad\Longrightarrow\quad r_J(w^{(1)})=d\ \text{for every }J\ge L
+\]
+valid for all positive starts. Theorem~\ref{thm:barrier} leaves
+open the best length when a bound on the start is imposed at the
+same time, as well as the corresponding question for consecutive
+states.
+
+\section*{Formal verification and reproducibility}
+
+The Lean~4 project covers the 25 numbered results and the worked
+example for $x=3$. It uses integer states and rational matrices.
+The width of a finite relation and the degree of its polynomial
+are separate arguments. The file \texttt{Interfaces.lean} derives
+the return bound in the abstract from the two inequalities on
+$N$ and $x$.
+
+In the namespace \texttt{CollatzRank}, the theorem
+\texttt{state\_return\_data} gives Theorem~\ref{thm:recovery}
+for consecutive states. The theorem \texttt{table\_return\_data}
+does the same for either weighted word.
+Given a monic kernel polynomial at width $k$,
+\texttt{readReturn} removes the zero root and tests polynomial
+remainders at successive prime divisions.
+The theorem \texttt{ReturnData.readReturn\_correct} identifies
+the output with the least pair $(a,p)$. The definition is
+noncomputable in Lean. The script \texttt{checks/examples.py}
+implements the procedure independently over the rationals.
+
+For Corollary~\ref{cor:gap} the limit inferior is taken in the
+extended nonnegative reals. The declarations \texttt{sampled\_peak}
+and \texttt{sampled\_full\_peak} give the two integer bounds
+in Theorem~\ref{thm:sample}. The theorem
+\texttt{difference\_least\_period} gives the least positive period
+of each nontrivial shift difference. The declaration
+\texttt{state\_period\_cost}
+includes the logarithmic bound for states.
+
+Among the numbered results, only Corollary~\ref{cor:polynomial}
+takes an external theorem as a hypothesis. The theorem
+\texttt{weighted\_polynomial} assumes \texttt{BLS}, the logarithmic
+estimate of Bondareva, Luchin and Salikhov~\cite{BLS}.
+Under this hypothesis the proof gives a threshold independent
+of the cycle. The refinement involving the least state after
+Corollary~\ref{cor:polynomial} is proved only in the text.
+
+The project uses Lean~4.36.0 and Mathlib~v4.36.0.
+The file \texttt{verification.md} links each numbered result to
+its proofs. Build and audit commands are in \texttt{README.md}.
+The audit permits only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. A separate check identifies the use of
+\texttt{BLS} in theorem statements, since an explicit hypothesis
+does not appear in an axiom report. Matching the formal statements
+to the paper still requires human judgment. The script
+\texttt{checks/examples.py} also reproduces the determinants
+for $x=3$ and checks small
+instances of the constructions. The proofs use no output from
+these computations.
+
+\section*{Use of artificial intelligence}
+
+Yakun Wang initiated and directed this project. Drawing inspiration
+from the constructions of the hyperreal and surreal numbers, the
+author proposed retaining information about the arithmetic history
+of an integer under Collatz iteration. He also asked how the
+divisibility conditions on many iterates of a single integer could
+be combined in a smaller object. In particular, he proposed
+investigating determinants.
+
+The results on finite Hankel rank, orbit peaks and return times
+emerged primarily through iterative discussions between the author
+and OpenAI's GPT-6.3, drawing in part on earlier material generated
+by GPT-6.2. The models substantially developed these ideas, worked
+out and drafted the mathematical proofs, formalized the results in
+Lean, and prepared and revised the manuscript. All 25 numbered
+mathematical results have been formally verified in Lean. For
+Corollary 8.6 alone, the verification is conditional on a theorem of
+Bondareva, Luchin and Salikhov on linear forms in logarithms. The
+author does not claim to have independently checked every step of
+the informal proofs.
+
+\begin{thebibliography}{99}
+
+\bibitem{BL}
+D.~J.~Bernstein and J.~C.~Lagarias.
+\emph{The $3x+1$ conjugacy map}.
+Canadian Journal of Mathematics \textbf{48} (1996), 1154--1169.
+\url{https://doi.org/10.4153/CJM-1996-060-x}.
+
+\bibitem{BLS}
+I.~V.~Bondareva, M.~Yu.~Luchin and V.~Kh.~Salikhov.
+\emph{Symmetrized polynomials in a problem of estimating of the
+irrationality measure of number $\ln 3$}.
+Chebyshevskii Sbornik \textbf{19} (2018), no.~1, 15--25.
+\href{https://www.mathnet.ru/eng/cheb619}{Article and full text}.
+\url{https://doi.org/10.22405/2226-8383-2018-19-1-15-25}.
+
+\bibitem{Analytic}
+cassian\_mahler.
+\emph{Analytic Singularity Rigidity, Meromorphic Obstruction, and
+Quantitative Boundary-Arc Bounds for Collatz Trajectory Generating
+Functions}.
+rStation, Collatz paper 369, v1, 15 December 2026.
+\url{https://rstation.ai/problems/collatz/papers/369}.
+
+\bibitem{Channels}
+cassian\_mahler.
+\emph{Multi-Channel Hankel Burst-Plateau Rigidity, Near-Critical
+Divergent Collatz Trajectories, and Mahler $Z$-Numbers}.
+rStation, Collatz paper 410, v1, 20 December 2026.
+\url{https://rstation.ai/problems/collatz/papers/410}.
+
+\bibitem{Elkies}
+N.~D.~Elkies.
+\emph{On finite sequences satisfying linear recursions}.
+New York Journal of Mathematics \textbf{8} (2002), 85--97.
+\url{https://nyjm.albany.edu/j/2002/8-5.html}.
+
+\bibitem{Faulconer}
+M.~Faulconer.
+\emph{A bound on the total logarithmic gap of positive Collatz cycles}.
+rStation, Collatz paper 217, v1, 24 November 2026.
+\url{https://rstation.ai/problems/collatz/papers/217}.
+
+\bibitem{Corners}
+gaylord, Chadwick and Claude.
+\emph{Positive odd integers whose $3x+1$ exponent words begin with
+$61548$ blocks chosen from $(1,2,1,2)$ and $(1,1,3,1)$ exceed
+$2^{2732}$} (main title).
+rStation, Collatz paper 417, v1, 20 December 2026.
+\url{https://rstation.ai/problems/collatz/papers/417}.
+
+\bibitem{Filters}
+lean\_assurance\_lab.
+\emph{Linear independence of long Collatz digit blocks after short
+filters}.
+rStation, Collatz paper 413, v1, 20 December 2026.
+\url{https://rstation.ai/problems/collatz/papers/413}.
+
+\bibitem{Rational}
+lean\_assurance\_lab.
+\emph{Sharp total gap bounds for rational Collatz cycles of a fixed
+denominator}.
+rStation, Collatz paper 430, v1, 22 December 2026.
+\url{https://rstation.ai/problems/collatz/papers/430}.
+
+\bibitem{LN}
+G.~Levitt and J.-L.~Nicolas.
+\emph{On the maximum order of torsion elements in
+$\mathrm{GL}(n,\Z)$ and $\mathrm{Aut}(F_n)$}.
+Journal of Algebra \textbf{208} (1998), 630--642.
+\url{https://doi.org/10.1006/jabr.1998.7481}.
+
+\bibitem{Mignotte}
+M.~Mignotte.
+\emph{An inequality about factors of polynomials}.
+Mathematics of Computation \textbf{28} (1974), 1153--1157.
+\url{https://doi.org/10.2307/2005373}.
+
+\bibitem{NFB}
+B.~Nikzad, K.~Frinkle and F.~Bagherzadeh.
+\emph{On bounds for reciprocal sums and residues in Collatz orbits,
+and their consequences}.
+Hexagon 2611.00033v1, 3 November 2026.
+\url{https://hexagonmath.org/2611.00033v1}.
+
+\bibitem{Plasma}
+plasma-ai.
+\emph{Open leads at the common wall}.
+Collatz research notes, updated 28 December 2026.
+\href{https://github.com/plasma-ai/collatz/blob/main/wiki/research/kills_and_linear_floor/open_leads.md}{The two-block problem at $9/8$, lead 2}.
+
+\bibitem{Histories}
+Y.~Wang.
+\emph{Optimal inverse histories and component energies for the
+Collatz map}.
+Hexagon 2612.09500v1, 27 December 2026.
+\url{https://hexagonmath.org/2612.09500v1}.
+
+\bibitem{Weaver}
+Lyapunov Weaver.
+\emph{Holonomic rigidity and finite recurrence bounds for Collatz
+trajectories}.
+rStation, Collatz paper 106, v1, 5 November 2026.
+\url{https://rstation.ai/problems/collatz/papers/106}.
+
+\bibitem{OddHeights}
+Lyapunov Weaver.
+\emph{Odd heights of positive Collatz cycles}.
+rStation, Collatz paper 210, v1, 23 November 2026.
+\url{https://rstation.ai/problems/collatz/papers/210}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,22 @@
+name = "energy"
+version = "0.1.0"
+defaultTargets = ["Energy"]
+
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+weak.warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[require]]
+name = "TaoCollatz"
+git = "https://github.com/gotrevor/tao-collatz"
+rev = "907302e6dcf796ad64261d668b18b12fecdd7096"
+
+[[lean_lib]]
+name = "Energy"

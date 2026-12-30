@@ -1,0 +1,1928 @@
+declaration	kind	axioms	paper_links	source	line
+Energy.Adic.Stream	abbrev			lean/Energy/Adic/Series.lean	21
+Energy.Adic.Strong	structure	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	84
+Energy.Adic.Strong.at_one	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	214
+Energy.Adic.abs_pow_ct	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	91
+Energy.Adic.ae_converges	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	91
+Energy.Adic.affine	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	16
+Energy.Adic.affine_ct	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	22
+Energy.Adic.affine_layer	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	40
+Energy.Adic.affine_limit	theorem	Classical.choice Quot.sound propext	4.3	lean/Energy/Adic/Mixed.lean	44
+Energy.Adic.agree	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Conditioning.lean	25
+Energy.Adic.agree_mass	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy/Adic/Conditioning.lean	97
+Energy.Adic.agree_measurable	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Conditioning.lean	56
+Energy.Adic.atom	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Conditioning.lean	43
+Energy.Adic.block	def			lean/Energy/Adic/Tilted.lean	201
+Energy.Adic.block_law	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tilted.lean	210
+Energy.Adic.borelSpace	instance	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	21
+Energy.Adic.both	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Conditioning.lean	36
+Energy.Adic.both_mass	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Conditioning.lean	51
+Energy.Adic.both_measurable	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Conditioning.lean	39
+Energy.Adic.branch_check	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tilted.lean	45
+Energy.Adic.capped_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tail.lean	19
+Energy.Adic.capped_ct	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tail.lean	16
+Energy.Adic.capped_int	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tail.lean	23
+Energy.Adic.clipped	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Tail.lean	14
+Energy.Adic.clipped_diff	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tail.lean	71
+Energy.Adic.clipped_limit	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Adic/Tail.lean	40
+Energy.Adic.comparison	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy/Adic/Tilted.lean	297
+Energy.Adic.conditional_cdf	theorem	Classical.choice Quot.sound propext	1.4	lean/Energy/Adic/Conditioning.lean	127
+Energy.Adic.conditional_law	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy/Adic/Conditioning.lean	105
+Energy.Adic.conditional_list	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy/Adic/Tilted.lean	259
+Energy.Adic.conditional_projection	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy/Adic/Conditioning.lean	113
+Energy.Adic.conditional_tv	theorem	Classical.choice Quot.sound propext		lean/Energy/Adic/Conditioning.lean	134
+Energy.Adic.conditioned	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Conditioning.lean	28
+Energy.Adic.cons	def			lean/Energy/Adic/Tilted.lean	17
+Energy.Adic.cons_check	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tilted.lean	61
+Energy.Adic.cons_first	lemma	Quot.sound propext		lean/Energy/Adic/Tilted.lean	75
+Energy.Adic.converges	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Series.lean	34
+Energy.Adic.copies	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Conditioning.lean	19
+Energy.Adic.ct_int	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	88
+Energy.Adic.cut_measurable	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tail.lean	58
+Energy.Adic.cylinder	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	218
+Energy.Adic.cylinder_measurable	theorem	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	220
+Energy.Adic.density	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	153
+Energy.Adic.density_cylinder	theorem	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	263
+Energy.Adic.density_integrable	theorem	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	188
+Energy.Adic.density_integral	theorem	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	270
+Energy.Adic.density_measurable	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	160
+Energy.Adic.density_nonneg	theorem	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	184
+Energy.Adic.extend_first	lemma	Quot.sound		lean/Energy/Adic/Tilted.lean	70
+Energy.Adic.factor_three	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tilted.lean	36
+Energy.Adic.fatou_bound	theorem	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	116
+Energy.Adic.first	def			lean/Energy/Adic/Series.lean	59
+Energy.Adic.first_fst	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tilted.lean	256
+Energy.Adic.first_law	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Adic/Series.lean	117
+Energy.Adic.first_measurable	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tilted.lean	204
+Energy.Adic.fixed_eq	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Adic/Tail.lean	29
+Energy.Adic.fixed_squeeze	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tail.lean	83
+Energy.Adic.flag_int	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tail.lean	61
+Energy.Adic.gaps	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Series.lean	101
+Energy.Adic.haar	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	26
+Energy.Adic.haar_tail	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Adic/Tail.lean	99
+Energy.Adic.hard	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Tail.lean	130
+Energy.Adic.hard_eq	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tail.lean	132
+Energy.Adic.hard_limit	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Adic/Tail.lean	149
+Energy.Adic.higher_limits	theorem	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	200
+Energy.Adic.hit	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Conditioning.lean	30
+Energy.Adic.identical	def			lean/Energy/Adic/Tilted.lean	198
+Energy.Adic.identical_law	theorem	Classical.choice Quot.sound propext		lean/Energy/Adic/Tilted.lean	216
+Energy.Adic.identical_marginal	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tilted.lean	267
+Energy.Adic.identical_mass	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy/Adic/Tilted.lean	248
+Energy.Adic.identical_measurable	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tilted.lean	206
+Energy.Adic.identical_projection	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy/Adic/Tilted.lean	277
+Energy.Adic.iid_expect	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Adic/Tilted.lean	142
+Energy.Adic.iid_first_law	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Adic/Series.lean	105
+Energy.Adic.iid_gaps	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Adic/Series.lean	190
+Energy.Adic.iid_offset_law	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Adic/Series.lean	120
+Energy.Adic.integral_read	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Adic/Haar.lean	56
+Energy.Adic.integral_tends	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	250
+Energy.Adic.l1_rapid	theorem	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	192
+Energy.Adic.l1_read	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	168
+Energy.Adic.layer	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	151
+Energy.Adic.layer_ct	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	158
+Energy.Adic.layer_cylinder	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	239
+Energy.Adic.layer_eq	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	155
+Energy.Adic.layer_integral	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	165
+Energy.Adic.layer_limit	theorem	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	173
+Energy.Adic.layer_nonneg	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	163
+Energy.Adic.limit_value	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Series.lean	143
+Energy.Adic.list_square	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy/Adic/Tilted.lean	136
+Energy.Adic.measurableSpace	instance	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	20
+Energy.Adic.measurable_reduction	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Series.lean	98
+Energy.Adic.mixed	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	18
+Energy.Adic.mixedLayer	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	20
+Energy.Adic.mixed_diff	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	140
+Energy.Adic.mixed_exists	theorem	Classical.choice Quot.sound propext	4.3	lean/Energy/Adic/Mixed.lean	66
+Energy.Adic.mixed_integral	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	136
+Energy.Adic.mixed_measurable	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	24
+Energy.Adic.normalized_square	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tilted.lean	126
+Energy.Adic.observe	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Conditioning.lean	23
+Energy.Adic.observe_measurable	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Conditioning.lean	33
+Energy.Adic.offLayer	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	129
+Energy.Adic.offLimit	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	131
+Energy.Adic.off_ct	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	152
+Energy.Adic.off_exists	theorem	Classical.choice Quot.sound propext	4.3	lean/Energy/Adic/Mixed.lean	154
+Energy.Adic.off_integral	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	133
+Energy.Adic.offset	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Series.lean	26
+Energy.Adic.offset_cons	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tilted.lean	21
+Energy.Adic.offset_continuous	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Series.lean	45
+Energy.Adic.offset_density	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Adic/Series.lean	175
+Energy.Adic.offset_hasSum	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Adic/Series.lean	37
+Energy.Adic.offset_law	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Adic/Series.lean	129
+Energy.Adic.offset_mod	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Adic/Series.lean	71
+Energy.Adic.ordered_diff	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	146
+Energy.Adic.partition	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Conditioning.lean	65
+Energy.Adic.positive_agreement	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy/Adic/Conditioning.lean	101
+Energy.Adic.quotient_ext	theorem	Classical.choice Quot.sound propext		lean/Energy/Adic/Series.lean	167
+Energy.Adic.read	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	35
+Energy.Adic.read_continuous	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	42
+Energy.Adic.read_integrable	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	53
+Energy.Adic.read_stable	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	37
+Energy.Adic.read_wave	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Integral.lean	17
+Energy.Adic.reduction_cylinder	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Series.lean	91
+Energy.Adic.residue	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Series.lean	61
+Energy.Adic.residue_expect	lemma	Classical.choice Quot.sound propext	6.1	lean/Energy/Adic/Tilted.lean	164
+Energy.Adic.selects	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Tilted.lean	82
+Energy.Adic.selects_cons	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tilted.lean	84
+Energy.Adic.slope_identities	theorem	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	226
+Energy.Adic.squareDiff	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Integral.lean	15
+Energy.Adic.square_total	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Integral.lean	21
+Energy.Adic.strong_both	theorem	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	168
+Energy.Adic.strong_of_bounds	theorem	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	94
+Energy.Adic.term	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Series.lean	23
+Energy.Adic.term_continuous	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Series.lean	40
+Energy.Adic.term_norm	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Series.lean	28
+Energy.Adic.term_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Series.lean	64
+Energy.Adic.test_limit	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Series.lean	155
+Energy.Adic.tilt_cut	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Integral.lean	65
+Energy.Adic.tilt_statistic	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Integral.lean	46
+Energy.Adic.tiltedGap	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Tilted.lean	116
+Energy.Adic.tilted_apply	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tilted.lean	123
+Energy.Adic.tilted_expect	theorem	Classical.choice Quot.sound propext		lean/Energy/Adic/Tilted.lean	177
+Energy.Adic.tilted_law	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy/Adic/Tilted.lean	184
+Energy.Adic.two_inv	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Series.lean	52
+Energy.Adic.two_unit	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Series.lean	48
+Energy.Adic.upper	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Tail.lean	56
+Energy.Adic.upper_eq	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tail.lean	66
+Energy.Adic.value	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	33
+Energy.Adic.value_affine	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Mixed.lean	27
+Energy.Adic.value_mod	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	229
+Energy.Adic.wave_cut	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Integral.lean	51
+Energy.Adic.wave_statistic	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Integral.lean	38
+Energy.Adic.wave_test	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Integral.lean	24
+Energy.Adic.weight	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Tilted.lean	101
+Energy.Adic.weight_nonneg	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tilted.lean	103
+Energy.Adic.weight_sum	lemma	Classical.choice Quot.sound propext		lean/Energy/Adic/Tilted.lean	107
+Energy.Adic.whole	def	Classical.choice Quot.sound propext		lean/Energy/Adic/Haar.lean	23
+Energy.Binary.Allows	def	propext		lean/Energy/Shift/Row.lean	14
+Energy.Binary.Edge	def	propext		lean/Energy/Shift/Graph.lean	155
+Energy.Binary.Edge.back	lemma	Quot.sound propext	3.2	lean/Energy/Shift/Graph.lean	173
+Energy.Binary.Edge.matching	lemma	Quot.sound propext		lean/Energy/Shift/Graph.lean	198
+Energy.Binary.Edge.parity	lemma	Classical.choice Quot.sound propext	3.2	lean/Energy/Shift/Graph.lean	189
+Energy.Binary.Edge.safe	theorem	Classical.choice Quot.sound propext	3.2	lean/Energy/Shift/Graph.lean	207
+Energy.Binary.Edge.unique	lemma	Classical.choice Quot.sound propext	3.2	lean/Energy/Shift/Graph.lean	161
+Energy.Binary.Good	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	125
+Energy.Binary.Good.bounds	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	200
+Energy.Binary.Good.compare	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	210
+Energy.Binary.Good.fast	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	223
+Energy.Binary.Good.lift	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	232
+Energy.Binary.Good.lift2	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	240
+Energy.Binary.Holds	def	propext		lean/Energy/Shift/Readout.lean	116
+Energy.Binary.Safe	def			lean/Energy/Shift/Graph.lean	153
+Energy.Binary.State	structure			lean/Energy/Shift/Graph.lean	145
+Energy.Binary.Track	inductive	propext		lean/Energy/Shift/Graph.lean	225
+Energy.Binary.Track.formula	theorem	Classical.choice Quot.sound propext	3.1	lean/Energy/Shift/Graph.lean	267
+Energy.Binary.Track.head	lemma	propext		lean/Energy/Shift/Graph.lean	232
+Energy.Binary.Track.last	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Graph.lean	237
+Energy.Binary.Track.safe	theorem	Classical.choice Quot.sound propext	3.2	lean/Energy/Shift/Graph.lean	255
+Energy.Binary.Word	abbrev			lean/Energy/Clock.lean	15
+Energy.Binary.atom	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	17
+Energy.Binary.atom_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	19
+Energy.Binary.atom_odd	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	257
+Energy.Binary.atom_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	23
+Energy.Binary.atom_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	31
+Energy.Binary.atom_total	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	26
+Energy.Binary.bad	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	128
+Energy.Binary.bad_fast	theorem	Classical.choice Quot.sound propext	3.1	lean/Energy/Shift/Typical.lean	169
+Energy.Binary.bad_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	131
+Energy.Binary.bad_one	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	137
+Energy.Binary.boost	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	23
+Energy.Binary.boost_head	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	26
+Energy.Binary.boost_sum	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	30
+Energy.Binary.bound_entry	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Column.lean	104
+Energy.Binary.box	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	290
+Energy.Binary.box_card	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	307
+Energy.Binary.box_mem	theorem	Classical.choice Quot.sound propext	3.1	lean/Energy/Shift/Typical.lean	294
+Energy.Binary.bridge	def	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	18
+Energy.Binary.bridgeCost	def	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	19
+Energy.Binary.bridge_power	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	162
+Energy.Binary.bridge_rapid	theorem	Classical.choice Quot.sound propext	4.3	lean/Energy/Moment/Upgrade.lean	80
+Energy.Binary.capRate	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Column.lean	15
+Energy.Binary.capRate_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Column.lean	18
+Energy.Binary.capRate_total	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Column.lean	24
+Energy.Binary.changeCost	def	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	156
+Energy.Binary.change_estimate	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	165
+Energy.Binary.change_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	159
+Energy.Binary.change_rapid	theorem	Classical.choice Quot.sound propext	4.3	lean/Energy/Moment/Upgrade.lean	186
+Energy.Binary.clock_mass_sq	lemma	Classical.choice Quot.sound propext	4.1	lean/Energy/Clock.lean	353
+Energy.Binary.col	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	231
+Energy.Binary.col_bit	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Column.lean	29
+Energy.Binary.col_bound	theorem	Classical.choice Quot.sound propext	3.2	lean/Energy/Shift/Column.lean	58
+Energy.Binary.col_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	239
+Energy.Binary.collision_poly	theorem	Classical.choice Quot.sound propext	4.1	lean/Energy/Clock.lean	384
+Energy.Binary.cost	def	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	198
+Energy.Binary.cost_nonneg	lemma	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	203
+Energy.Binary.cost_rec	lemma	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	220
+Energy.Binary.count	def			lean/Energy/Clock.lean	17
+Energy.Binary.count_head	lemma	propext		lean/Energy/Shift/Graph.lean	260
+Energy.Binary.count_le	lemma	Quot.sound propext		lean/Energy/Clock.lean	27
+Energy.Binary.count_tail	lemma	Quot.sound propext		lean/Energy/Clock.lean	32
+Energy.Binary.cover_score	lemma	Classical.choice Quot.sound propext	3.2	lean/Energy/Shift/Column.lean	84
+Energy.Binary.cubic	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	97
+Energy.Binary.cut	def	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	95
+Energy.Binary.cut_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	127
+Energy.Binary.cut_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	234
+Energy.Binary.decay	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	222
+Energy.Binary.decay_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	226
+Energy.Binary.deep	def	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	410
+Energy.Binary.deep_coarse	lemma	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	418
+Energy.Binary.deep_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	415
+Energy.Binary.deep_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	412
+Energy.Binary.deep_slice	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	29
+Energy.Binary.deep_slice_odd	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	36
+Energy.Binary.delta_extra	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	131
+Energy.Binary.edge_cost	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	188
+Energy.Binary.edge_even	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	101
+Energy.Binary.edge_odd	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	146
+Energy.Binary.evenCost	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	23
+Energy.Binary.evenCost_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	44
+Energy.Binary.even_blocks	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	79
+Energy.Binary.exp_sum	theorem	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	73
+Energy.Binary.extra	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	19
+Energy.Binary.extra_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	36
+Energy.Binary.extra_square	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	140
+Energy.Binary.fibre	def	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	93
+Energy.Binary.fibre_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	180
+Energy.Binary.fibre_spec	lemma	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	102
+Energy.Binary.first	def			lean/Energy/Shift/Graph.lean	43
+Energy.Binary.flips	def	propext		lean/Energy/Shift/Graph.lean	86
+Energy.Binary.goodSum	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	274
+Energy.Binary.goodSum_fast	theorem	Classical.choice Quot.sound propext	3.1	lean/Energy/Shift/Readout.lean	313
+Energy.Binary.grain	def	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	196
+Energy.Binary.grain_nonneg	lemma	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	201
+Energy.Binary.grain_rec	lemma	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	212
+Energy.Binary.grain_sq	lemma	Classical.choice Quot.sound propext	4.1	lean/Energy/Clock.lean	205
+Energy.Binary.half_mean	theorem	Classical.choice Quot.sound propext	4.3	lean/Energy/Moment/Upgrade.lean	49
+Energy.Binary.half_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	33
+Energy.Binary.high_point	lemma	Classical.choice Quot.sound propext	4.1	lean/Energy/Clock.lean	436
+Energy.Binary.higher	def	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	231
+Energy.Binary.higher_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	258
+Energy.Binary.hybrids	def	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	288
+Energy.Binary.hybrids_ge	lemma	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	312
+Energy.Binary.hybrids_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	298
+Energy.Binary.hybrids_mean	theorem	Classical.choice Quot.sound propext	4.1	lean/Energy/Clock.lean	305
+Energy.Binary.hybrids_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	292
+Energy.Binary.integral_edge	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	133
+Energy.Binary.joint	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	346
+Energy.Binary.joint_fast	theorem	Classical.choice Quot.sound propext	3.1	lean/Energy/Shift/Readout.lean	385
+Energy.Binary.joint_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	349
+Energy.Binary.joint_upper	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	364
+Energy.Binary.keep	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	190
+Energy.Binary.keep_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	193
+Energy.Binary.large	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	221
+Energy.Binary.large_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	225
+Energy.Binary.lastBit	def			lean/Energy/Shift/Graph.lean	44
+Energy.Binary.layer_power	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	239
+Energy.Binary.link	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	271
+Energy.Binary.link_box	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	295
+Energy.Binary.link_score	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	277
+Energy.Binary.loss	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	187
+Energy.Binary.loss_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	203
+Energy.Binary.loss_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	197
+Energy.Binary.loss_odd	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	246
+Energy.Binary.loss_sum	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	236
+Energy.Binary.low_power	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	103
+Energy.Binary.mass	def	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	247
+Energy.Binary.mass_bounds	lemma	Classical.choice Quot.sound propext	4.1	lean/Energy/Clock.lean	269
+Energy.Binary.mass_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	250
+Energy.Binary.mass_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	265
+Energy.Binary.matched_cost	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	52
+Energy.Binary.mean_roots	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	45
+Energy.Binary.mgf	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	69
+Energy.Binary.mgf_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	91
+Energy.Binary.mgf_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	71
+Energy.Binary.mgf_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	89
+Energy.Binary.num	def	propext		lean/Energy/Clock.lean	22
+Energy.Binary.num_bit	lemma	propext		lean/Energy/Clock.lean	45
+Energy.Binary.num_head	lemma	propext		lean/Energy/Shift/Graph.lean	263
+Energy.Binary.num_tail	lemma	propext		lean/Energy/Clock.lean	37
+Energy.Binary.oddCost	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	26
+Energy.Binary.oddCost_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	48
+Energy.Binary.off_size	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	101
+Energy.Binary.offset_change	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	171
+Energy.Binary.on_size	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	117
+Energy.Binary.pair_height	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	245
+Energy.Binary.pair_max	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	171
+Energy.Binary.paired	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Graph.lean	46
+Energy.Binary.paired_sum	theorem	Classical.choice Quot.sound propext	3.2	lean/Energy/Shift/Column.lean	119
+Energy.Binary.part	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	38
+Energy.Binary.part_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	55
+Energy.Binary.part_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	43
+Energy.Binary.part_odd	theorem	Classical.choice Quot.sound propext	3.1	lean/Energy/Shift/Readout.lean	100
+Energy.Binary.part_total	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	71
+Energy.Binary.parts_sum	theorem	Classical.choice Quot.sound propext	3.1	lean/Energy/Shift/Readout.lean	87
+Energy.Binary.peel_bit	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	119
+Energy.Binary.pen	def	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	99
+Energy.Binary.piBit	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Graph.lean	66
+Energy.Binary.polynomial	theorem	Classical.choice Quot.sound propext	4.2	lean/Energy/Moment/Shells.lean	283
+Energy.Binary.pot	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	21
+Energy.Binary.pot_ge	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	59
+Energy.Binary.pow_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	167
+Energy.Binary.power_gap	theorem	Classical.choice Quot.sound propext	3.2	lean/Energy/Shift/Column.lean	82
+Energy.Binary.power_perturb	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	121
+Energy.Binary.prune	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	212
+Energy.Binary.put	def			lean/Energy/Clock.lean	72
+Energy.Binary.quadratic	theorem	Classical.choice Quot.sound propext	4.1	lean/Energy/Clock.lean	368
+Energy.Binary.radius	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	288
+Energy.Binary.rank_bound	lemma	Classical.choice Quot.sound propext	4.1	lean/Energy/Clock.lean	137
+Energy.Binary.ranks	lemma	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	159
+Energy.Binary.rapid_half	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	69
+Energy.Binary.rate	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Graph.lean	79
+Energy.Binary.rate_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Graph.lean	92
+Energy.Binary.ratio	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	59
+Energy.Binary.ratio_even	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	63
+Energy.Binary.ratio_odd	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	66
+Energy.Binary.ratio_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	61
+Energy.Binary.recover	theorem	Quot.sound propext	4.1	lean/Energy/Clock.lean	54
+Energy.Binary.remainder	lemma	Classical.choice Quot.sound propext	4.1	lean/Energy/Clock.lean	360
+Energy.Binary.rim	def	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	97
+Energy.Binary.rim_bound	theorem	Classical.choice Quot.sound propext	4.2	lean/Energy/Moment/Shells.lean	204
+Energy.Binary.rim_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	177
+Energy.Binary.rootC	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	20
+Energy.Binary.rootC_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	40
+Energy.Binary.rootC_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	29
+Energy.Binary.row	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	228
+Energy.Binary.row_bit	theorem	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	244
+Energy.Binary.row_bound	theorem	Classical.choice Quot.sound propext	3.2	lean/Energy/Shift/Row.lean	277
+Energy.Binary.row_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	234
+Energy.Binary.scale_four	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	178
+Energy.Binary.score	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Graph.lean	82
+Energy.Binary.score_factor	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Graph.lean	114
+Energy.Binary.score_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Graph.lean	95
+Energy.Binary.score_sq	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Graph.lean	125
+Energy.Binary.score_tail	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Graph.lean	103
+Energy.Binary.separate	lemma	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	77
+Energy.Binary.shallow	lemma	Classical.choice Quot.sound propext	4.1	lean/Energy/Clock.lean	422
+Energy.Binary.shape	def	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	194
+Energy.Binary.shape_fast	lemma	Classical.choice Quot.sound propext	4.2	lean/Energy/Moment/Shells.lean	200
+Energy.Binary.shape_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	196
+Energy.Binary.shift	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	24
+Energy.Binary.shift_even	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	40
+Energy.Binary.shift_odd	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	44
+Energy.Binary.shift_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	38
+Energy.Binary.shift_sum	theorem	Classical.choice Quot.sound propext	3.1	lean/Energy/Shift/Typical.lean	50
+Energy.Binary.size	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	18
+Energy.Binary.size_ge	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	31
+Energy.Binary.size_le_pot	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	70
+Energy.Binary.slice_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	15
+Energy.Binary.slice_odd	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	20
+Energy.Binary.small	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	220
+Energy.Binary.small_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Row.lean	224
+Energy.Binary.small_power	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	271
+Energy.Binary.spent	def	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	248
+Energy.Binary.spent_bound	lemma	Classical.choice Quot.sound propext	4.1	lean/Energy/Clock.lean	328
+Energy.Binary.spent_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	257
+Energy.Binary.sqrt_diff	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	21
+Energy.Binary.start	def			lean/Energy/Shift/Graph.lean	151
+Energy.Binary.start_holds	lemma	propext		lean/Energy/Shift/Readout.lean	175
+Energy.Binary.start_safe	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Graph.lean	217
+Energy.Binary.stateOf	def	Quot.sound propext		lean/Energy/Shift/Typical.lean	285
+Energy.Binary.support_path	theorem	Classical.choice Quot.sound propext	3.1	lean/Energy/Shift/Readout.lean	156
+Energy.Binary.tangent	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	114
+Energy.Binary.three_odd	lemma	Quot.sound propext		lean/Energy/Shift/Graph.lean	184
+Energy.Binary.threshold	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Column.lean	136
+Energy.Binary.tilt_rho	lemma	Classical.choice Quot.sound propext		lean/Energy/Clock.lean	397
+Energy.Binary.twin	def	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	54
+Energy.Binary.twin_mean	theorem	Classical.choice Quot.sound propext	4.2	lean/Energy/Moment/Shells.lean	79
+Energy.Binary.twin_slice	lemma	Classical.choice Quot.sound propext	4.2	lean/Energy/Moment/Shells.lean	56
+Energy.Binary.twoSquares	def	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	125
+Energy.Binary.two_losses	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Readout.lean	351
+Energy.Binary.two_mean	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Shells.lean	184
+Energy.Binary.words	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Graph.lean	14
+Energy.Binary.words_head	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Graph.lean	27
+Energy.Binary.words_length	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Graph.lean	18
+Energy.Binary.words_tail	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Graph.lean	32
+Energy.Binary.wt	def	Classical.choice Quot.sound propext		lean/Energy/Shift/Graph.lean	70
+Energy.Binary.wt_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Shift/Graph.lean	74
+Energy.Binary.wt_sum	theorem	Classical.choice Quot.sound propext		lean/Energy/Shift/Typical.lean	15
+Energy.CriticalTail	def	Classical.choice Quot.sound propext		lean/Energy/Inputs.lean	32
+Energy.Edge.Vanishes	def	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	253
+Energy.Edge.Vanishes.tendsto	theorem	Classical.choice Quot.sound propext	1.4	lean/Energy/Edge/Operator.lean	256
+Energy.Edge.abs_op	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	233
+Energy.Edge.amplitude	def	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	17
+Energy.Edge.amplitude_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	19
+Energy.Edge.away	theorem	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	164
+Energy.Edge.base	def	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	113
+Energy.Edge.bias_bottom	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	38
+Energy.Edge.bias_top	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	34
+Energy.Edge.bias_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	112
+Energy.Edge.cap_difference	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	302
+Energy.Edge.change	def	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	16
+Energy.Edge.change_bound	theorem	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	104
+Energy.Edge.change_near	theorem	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	116
+Energy.Edge.concave_ratio	lemma	Classical.choice Quot.sound propext	8.2	lean/Energy/Edge/Operator.lean	97
+Energy.Edge.coord	def	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	15
+Energy.Edge.coord_down	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	54
+Energy.Edge.coord_eq	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	30
+Energy.Edge.coord_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	58
+Energy.Edge.coord_move	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	259
+Energy.Edge.coord_right	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	45
+Energy.Edge.coord_top	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	47
+Energy.Edge.edgeConstant	def	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	331
+Energy.Edge.excess_profile	theorem	Classical.choice Quot.sound propext	1.4	lean/Energy/Edge/Profile.lean	240
+Energy.Edge.firstConstant	def	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	254
+Energy.Edge.hermite_top	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	29
+Energy.Edge.initial_bound	theorem	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	266
+Energy.Edge.kernel	def	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	93
+Energy.Edge.kernel_barrier	theorem	Classical.choice Quot.sound propext	8.2	lean/Energy/Edge/Operator.lean	121
+Energy.Edge.large_signed	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	181
+Energy.Edge.limit_top	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	152
+Energy.Edge.loc	def	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	14
+Energy.Edge.loc_down	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	39
+Energy.Edge.loc_right	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	33
+Energy.Edge.main	def	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	15
+Energy.Edge.main_eq	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	256
+Energy.Edge.major	def	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	172
+Energy.Edge.major_boundary	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	205
+Energy.Edge.major_ct	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	200
+Energy.Edge.major_law	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	175
+Energy.Edge.moving_tail	theorem	Classical.choice Quot.sound propext	1.4	lean/Energy/Edge/Profile.lean	353
+Energy.Edge.op	def	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	22
+Energy.Edge.pdf_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	150
+Energy.Edge.peak_lower	theorem	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	218
+Energy.Edge.peak_upper	theorem	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	203
+Energy.Edge.peak_value	theorem	Classical.choice Quot.sound propext	1.4	lean/Energy/Edge/Kolmogorov.lean	236
+Energy.Edge.profile	def	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	19
+Energy.Edge.profile_bottom	theorem	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	76
+Energy.Edge.profile_defect	theorem	Classical.choice Quot.sound propext	8.1	lean/Energy/Edge/Operator.lean	72
+Energy.Edge.profile_difference	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	264
+Energy.Edge.profile_split	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	67
+Energy.Edge.profile_step	lemma	Classical.choice Quot.sound propext	8.1	lean/Energy/Edge/Operator.lean	59
+Energy.Edge.profile_sub	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	373
+Energy.Edge.profile_top	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	51
+Energy.Edge.psi_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	158
+Energy.Edge.psi_top	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	14
+Energy.Edge.pulse	def	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	95
+Energy.Edge.pulse_barrier	theorem	Classical.choice Quot.sound propext	8.2	lean/Energy/Edge/Operator.lean	136
+Energy.Edge.pulse_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	161
+Energy.Edge.pulse_ct	theorem	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	147
+Energy.Edge.pulse_explicit	lemma	Classical.choice Quot.sound propext	8.2	lean/Energy/Edge/Operator.lean	152
+Energy.Edge.pulse_pos	theorem	Classical.choice Quot.sound propext	8.2	lean/Energy/Edge/Operator.lean	143
+Energy.Edge.pulse_vanishes	theorem	Classical.choice Quot.sound propext	8.2	lean/Energy/Edge/Operator.lean	164
+Energy.Edge.rational_drop	lemma	Classical.choice Quot.sound propext	8.2	lean/Energy/Edge/Operator.lean	107
+Energy.Edge.ref_small	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	87
+Energy.Edge.remainder	def	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	114
+Energy.Edge.remainder_ct	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	151
+Energy.Edge.remainder_left	theorem	Classical.choice Quot.sound propext	1.4	lean/Energy/Edge/Profile.lean	125
+Energy.Edge.remainder_right	theorem	Classical.choice Quot.sound propext	1.4	lean/Energy/Edge/Profile.lean	141
+Energy.Edge.scale_eq	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	49
+Energy.Edge.scaled_squeeze	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	333
+Energy.Edge.sharp_first	theorem	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	280
+Energy.Edge.sharp_second	theorem	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	261
+Energy.Edge.signed	def	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	14
+Energy.Edge.signed_eq	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	28
+Energy.Edge.small_range	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	50
+Energy.Edge.strict	def	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	329
+Energy.Edge.strict_profile	theorem	Classical.choice Quot.sound propext	1.4	lean/Energy/Edge/Profile.lean	378
+Energy.Edge.strip_compare	theorem	Classical.choice Quot.sound propext	1.4	lean/Energy/Edge/Operator.lean	182
+Energy.Edge.unit	def	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	16
+Energy.Edge.unit_drop	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	214
+Energy.Edge.unit_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	25
+Energy.Edge.unit_sq	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	27
+Energy.Edge.unit_vanishes	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Operator.lean	211
+Energy.Edge.unsigned	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Kolmogorov.lean	22
+Energy.Edge.upper_top	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	23
+Energy.Edge.wash_out	theorem	Classical.choice Quot.sound propext	1.4	lean/Energy/Edge/Operator.lean	280
+Energy.Edge.window_uniform	lemma	Classical.choice Quot.sound propext		lean/Energy/Edge/Profile.lean	116
+Energy.Entropy.Critical	def	Classical.choice Quot.sound propext		lean/Energy/Entropy/Critical.lean	19
+Energy.Entropy.FromBelow	def	Classical.choice Quot.sound propext		lean/Energy/Entropy/Limits.lean	13
+Energy.Entropy.HasDensity	def	Classical.choice Quot.sound propext		lean/Energy/Entropy/Density.lean	14
+Energy.Entropy.Regular	def	Classical.choice Quot.sound propext		lean/Energy/Entropy/Charge.lean	18
+Energy.Entropy.accumulated	lemma	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Loss.lean	65
+Energy.Entropy.approach	lemma	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Limits.lean	29
+Energy.Entropy.approximate	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Density.lean	71
+Energy.Entropy.balanced	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Critical.lean	103
+Energy.Entropy.charge	def	Classical.choice Quot.sound propext		lean/Energy/Entropy/Charge.lean	65
+Energy.Entropy.charge_cut	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Rare.lean	39
+Energy.Entropy.charge_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Charge.lean	70
+Energy.Entropy.charge_mean	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Charge.lean	118
+Energy.Entropy.charge_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Charge.lean	74
+Energy.Entropy.charge_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Charge.lean	83
+Energy.Entropy.cost_mul	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Charge.lean	77
+Energy.Entropy.cover	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Orbit.lean	79
+Energy.Entropy.cover_mean	lemma	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Orbit.lean	105
+Energy.Entropy.critical_bracket	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Numeric.lean	63
+Energy.Entropy.critical_cost	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Numeric.lean	81
+Energy.Entropy.critical_range	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Critical.lean	88
+Energy.Entropy.critical_unique	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Critical.lean	68
+Energy.Entropy.critical_value	lemma	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Critical.lean	91
+Energy.Entropy.cut_compare	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Density.lean	43
+Energy.Entropy.cut_read	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Density.lean	34
+Energy.Entropy.cut_sum	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Density.lean	18
+Energy.Entropy.deficit_lower	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Bounds.lean	10
+Energy.Entropy.deficit_upper	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Bounds.lean	23
+Energy.Entropy.density_iff	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Law.lean	89
+Energy.Entropy.divergence	def	Classical.choice Quot.sound propext		lean/Energy/Entropy/Charge.lean	22
+Energy.Entropy.divergence_continuous	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Critical.lean	32
+Energy.Entropy.divergence_pos	lemma	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Critical.lean	21
+Energy.Entropy.double_repeat	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Orbit.lean	25
+Energy.Entropy.entropy_bracket	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Numeric.lean	40
+Energy.Entropy.entropy_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Critical.lean	38
+Energy.Entropy.entropy_hi	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Critical.lean	60
+Energy.Entropy.entropy_lo	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Critical.lean	52
+Energy.Entropy.example_cost	lemma	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Numeric.lean	14
+Energy.Entropy.factor	def	Classical.choice Quot.sound propext		lean/Energy/Entropy/Charge.lean	68
+Energy.Entropy.factor_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Tangent.lean	16
+Energy.Entropy.gapEntropy	def	Classical.choice Quot.sound propext		lean/Energy/Entropy/Critical.lean	17
+Energy.Entropy.geomGap	def	Classical.choice Quot.sound propext		lean/Energy/Entropy/Law.lean	33
+Energy.Entropy.geomWeight	def	Classical.choice Quot.sound propext		lean/Energy/Entropy/Law.lean	15
+Energy.Entropy.geom_eval	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Law.lean	40
+Energy.Entropy.geom_nonneg	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Law.lean	18
+Energy.Entropy.geom_total	lemma	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Law.lean	25
+Energy.Entropy.geometric_expect	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Law.lean	68
+Energy.Entropy.geometric_gaps	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Law.lean	54
+Energy.Entropy.half_density	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Density.lean	124
+Energy.Entropy.hitFactor	def	Classical.choice Quot.sound propext		lean/Energy/Entropy/Charge.lean	67
+Energy.Entropy.hop	lemma	propext		lean/Energy/Entropy/Orbit.lean	13
+Energy.Entropy.improved_deficit	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Lower.lean	73
+Energy.Entropy.improved_overlap	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Lower.lean	51
+Energy.Entropy.larger_cap	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Loss.lean	62
+Energy.Entropy.law	def	Classical.choice Quot.sound propext		lean/Energy/Entropy/Law.lean	46
+Energy.Entropy.law_cylinder	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Law.lean	75
+Energy.Entropy.law_probability	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Law.lean	48
+Energy.Entropy.limits	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Limits.lean	39
+Energy.Entropy.log23	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Numeric.lean	28
+Energy.Entropy.loss_point	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Loss.lean	16
+Energy.Entropy.loss_small	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Loss.lean	40
+Energy.Entropy.lower	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Limits.lean	17
+Energy.Entropy.lower_period	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Orbit.lean	43
+Energy.Entropy.lower_ratio	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Sandwich.lean	15
+Energy.Entropy.mean_power	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Orbit.lean	69
+Energy.Entropy.orbitSum	def	Classical.choice Quot.sound propext		lean/Energy/Entropy/Orbit.lean	77
+Energy.Entropy.powers	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Lower.lean	16
+Energy.Entropy.productGaps	def	Classical.choice Quot.sound propext		lean/Energy/Entropy/Law.lean	43
+Energy.Entropy.rare	def	Classical.choice Quot.sound propext		lean/Energy/Entropy/Rare.lean	16
+Energy.Entropy.rare_bounds	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Rare.lean	19
+Energy.Entropy.rare_shift	lemma	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Rare.lean	54
+Energy.Entropy.rare_small	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Rare.lean	97
+Energy.Entropy.rare_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Rare.lean	22
+Energy.Entropy.rate_witness	lemma	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Upper.lean	14
+Energy.Entropy.regular_of_density	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Density.lean	87
+Energy.Entropy.row	def	Classical.choice Quot.sound propext		lean/Energy/Entropy/Charge.lean	16
+Energy.Entropy.row_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Charge.lean	29
+Energy.Entropy.row_mean	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Charge.lean	37
+Energy.Entropy.row_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Charge.lean	34
+Energy.Entropy.row_nonunit	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Charge.lean	50
+Energy.Entropy.row_of_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Charge.lean	56
+Energy.Entropy.row_series	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Density.lean	112
+Energy.Entropy.row_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Charge.lean	43
+Energy.Entropy.row_succ	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Charge.lean	26
+Energy.Entropy.row_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Charge.lean	24
+Energy.Entropy.sandwich	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Sandwich.lean	58
+Energy.Entropy.tangent	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Tangent.lean	21
+Energy.Entropy.tilt_scale	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Rare.lean	25
+Energy.Entropy.triple_shift	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Orbit.lean	30
+Energy.Entropy.unit_const	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Orbit.lean	56
+Energy.Entropy.units_double	lemma	propext		lean/Energy/Entropy/Orbit.lean	66
+Energy.Entropy.upper	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy/Entropy/Upper.lean	24
+Energy.Entropy.upper_ratio	lemma	Classical.choice Quot.sound propext		lean/Energy/Entropy/Sandwich.lean	36
+Energy.Entropy.waitFactor	def	Classical.choice Quot.sound propext		lean/Energy/Entropy/Charge.lean	66
+Energy.Fast	def	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	136
+Energy.Fast.add	theorem	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	149
+Energy.Fast.affine	theorem	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	187
+Energy.Fast.const_mul	theorem	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	158
+Energy.Fast.geom	theorem	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	146
+Energy.Fast.linear	theorem	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	172
+Energy.Fast.of_le	theorem	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	142
+Energy.Fast.rapid	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Refined.lean	30
+Energy.Fast.root	theorem	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	165
+Energy.Front.Evolution	structure	Classical.choice Quot.sound propext		lean/Energy/Front/Evolution.lean	17
+Energy.Front.Evolution.allowance	def	Classical.choice Quot.sound propext		lean/Energy/Front/Uniform.lean	107
+Energy.Front.Evolution.allowance_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Uniform.lean	113
+Energy.Front.Evolution.ap	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Evolution.lean	53
+Energy.Front.Evolution.aq	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Evolution.lean	54
+Energy.Front.Evolution.bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Evolution.lean	114
+Energy.Front.Evolution.budget	def	Classical.choice Quot.sound propext		lean/Energy/Front/Uniform.lean	111
+Energy.Front.Evolution.budget_base	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Uniform.lean	139
+Energy.Front.Evolution.budget_mono	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Uniform.lean	130
+Energy.Front.Evolution.cp	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Evolution.lean	55
+Energy.Front.Evolution.cu	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Evolution.lean	58
+Energy.Front.Evolution.diff	def	Classical.choice Quot.sound propext		lean/Energy/Front/Dissipation.lean	18
+Energy.Front.Evolution.diff_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Dissipation.lean	22
+Energy.Front.Evolution.diff_step	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Dissipation.lean	42
+Energy.Front.Evolution.diff_sum	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Dissipation.lean	36
+Energy.Front.Evolution.errors	def	Classical.choice Quot.sound propext		lean/Energy/Front/Uniform.lean	109
+Energy.Front.Evolution.errors_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Uniform.lean	117
+Energy.Front.Evolution.errors_sum	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Uniform.lean	120
+Energy.Front.Evolution.flat	theorem	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Uniform.lean	194
+Energy.Front.Evolution.flat_rescale	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Barrier.lean	40
+Energy.Front.Evolution.fourth	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Dissipation.lean	144
+Energy.Front.Evolution.fourth_invert	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Uniform.lean	41
+Energy.Front.Evolution.fourth_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Dissipation.lean	136
+Energy.Front.Evolution.full_mass	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Uniform.lean	143
+Energy.Front.Evolution.leakage	def	Classical.choice Quot.sound propext		lean/Energy/Front/Moment.lean	105
+Energy.Front.Evolution.leakage_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Moment.lean	107
+Energy.Front.Evolution.mass	def	Classical.choice Quot.sound propext		lean/Energy/Front/Dissipation.lean	16
+Energy.Front.Evolution.mass_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Dissipation.lean	20
+Energy.Front.Evolution.mass_split	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Moment.lean	159
+Energy.Front.Evolution.mass_sum	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Evolution.lean	91
+Energy.Front.Evolution.moment	def	Classical.choice Quot.sound propext		lean/Energy/Front/Moment.lean	20
+Energy.Front.Evolution.moment_step	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Moment.lean	112
+Energy.Front.Evolution.moments	theorem	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Uniform.lean	161
+Energy.Front.Evolution.near	theorem	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Barrier.lean	127
+Energy.Front.Evolution.point_bound	theorem	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Uniform.lean	55
+Energy.Front.Evolution.point_of_square	theorem	Classical.choice Quot.sound propext		lean/Energy/Front/Dissipation.lean	156
+Energy.Front.Evolution.predecessor	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Evolution.lean	97
+Energy.Front.Evolution.small_mass	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Uniform.lean	19
+Energy.Front.Evolution.sobolev	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Dissipation.lean	78
+Energy.Front.Evolution.square	def	Classical.choice Quot.sound propext		lean/Energy/Front/Dissipation.lean	17
+Energy.Front.Evolution.square_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Dissipation.lean	29
+Energy.Front.Evolution.square_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Dissipation.lean	21
+Energy.Front.Evolution.square_sum	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Dissipation.lean	24
+Energy.Front.Evolution.start	def	Classical.choice Quot.sound propext		lean/Energy/Front/Moment.lean	54
+Energy.Front.Evolution.start_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Moment.lean	56
+Energy.Front.Evolution.start_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Moment.lean	62
+Energy.Front.Evolution.top	def	Classical.choice Quot.sound propext		lean/Energy/Front/Evolution.lean	62
+Energy.Front.Evolution.top_exp	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Evolution.lean	66
+Energy.Front.Evolution.top_gap	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Evolution.lean	82
+Energy.Front.Evolution.top_mono	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Evolution.lean	76
+Energy.Front.Evolution.top_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Evolution.lean	64
+Energy.Front.Evolution.wall_base	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Barrier.lean	50
+Energy.Front.Evolution.wall_right	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Barrier.lean	63
+Energy.Front.Evolution.wall_step	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Barrier.lean	30
+Energy.Front.Evolution.wall_strip	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Barrier.lean	90
+Energy.Front.Evolution.weight	def	Classical.choice Quot.sound propext		lean/Energy/Front/Moment.lean	16
+Energy.Front.Evolution.weight_left	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Moment.lean	94
+Energy.Front.Evolution.weight_right	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Moment.lean	81
+Energy.Front.Evolution.weighted	def	Classical.choice Quot.sound propext		lean/Energy/Front/Moment.lean	18
+Energy.Front.Evolution.weighted_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Moment.lean	25
+Energy.Front.Evolution.weighted_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Moment.lean	22
+Energy.Front.Evolution.weighted_sum	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Moment.lean	50
+Energy.Front.GridSum	def	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	14
+Energy.Front.GridSum.add	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	27
+Energy.Front.GridSum.back	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	64
+Energy.Front.GridSum.mul	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	33
+Energy.Front.GridSum.shift	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	45
+Energy.Front.GridSum.sub	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	30
+Energy.Front.aa	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Prefix.lean	118
+Energy.Front.arc	def	Classical.choice Quot.sound propext		lean/Energy/Front/Barrier.lean	13
+Energy.Front.arc_large	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Barrier.lean	22
+Energy.Front.arc_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Barrier.lean	17
+Energy.Front.atThreshold	def	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	204
+Energy.Front.band	def	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	174
+Energy.Front.band_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	176
+Energy.Front.base_choice	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Mixed.lean	62
+Energy.Front.bb	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Prefix.lean	124
+Energy.Front.bump	def	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	162
+Energy.Front.capRow	def	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	92
+Energy.Front.cap_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	95
+Energy.Front.cap_split	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	110
+Energy.Front.center	def	Classical.choice Quot.sound propext		lean/Energy/Front/Estimate.lean	74
+Energy.Front.center_mul	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Estimate.lean	126
+Energy.Front.correction	def	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	20
+Energy.Front.correction_eq	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Calibration.lean	57
+Energy.Front.correction_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	50
+Energy.Front.cost	def	Classical.choice Quot.sound propext		lean/Energy/Front/Prefix.lean	104
+Energy.Front.costScale	def	Classical.choice Quot.sound propext		lean/Energy/Front/Powers.lean	17
+Energy.Front.cost_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Mixed.lean	81
+Energy.Front.cost_fast	theorem	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Mixed.lean	109
+Energy.Front.cost_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Powers.lean	19
+Energy.Front.cube_2p	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Prefix.lean	24
+Energy.Front.cube_p	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Prefix.lean	21
+Energy.Front.cutoff	theorem	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Calibration.lean	224
+Energy.Front.decay_lt	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	89
+Energy.Front.exact_coarse	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Prefix.lean	76
+Energy.Front.exponent	def	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	19
+Energy.Front.exponent_range	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Calibration.lean	45
+Energy.Front.fractional	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Estimate.lean	16
+Energy.Front.geo_linear	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	97
+Energy.Front.geo_sum	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	94
+Energy.Front.geom	def	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	87
+Energy.Front.geom_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	91
+Energy.Front.grid	def	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	16
+Energy.Front.gridSum_int	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	114
+Energy.Front.grid_add	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	36
+Energy.Front.grid_back	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	60
+Energy.Front.grid_geom	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	120
+Energy.Front.grid_int	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	54
+Energy.Front.grid_mono	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	20
+Energy.Front.grid_mul	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	42
+Energy.Front.grid_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	24
+Energy.Front.grid_parts	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	70
+Energy.Front.grid_rebase	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	79
+Energy.Front.grid_shift	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	49
+Energy.Front.grid_sub	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	39
+Energy.Front.height	def	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	163
+Energy.Front.height_left	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	196
+Energy.Front.index_bound	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Estimate.lean	97
+Energy.Front.joint	def	Classical.choice Quot.sound propext		lean/Energy/Front/Prefix.lean	99
+Energy.Front.joint_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Prefix.lean	130
+Energy.Front.joint_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Prefix.lean	106
+Energy.Front.joint_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Prefix.lean	150
+Energy.Front.jump_exp	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Calibration.lean	67
+Energy.Front.jump_log	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Calibration.lean	74
+Energy.Front.mixed_cut	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Mixed.lean	18
+Energy.Front.moment_bound	theorem	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Powers.lean	71
+Energy.Front.move_hit	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	167
+Energy.Front.move_wait	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	174
+Energy.Front.p	def	Classical.choice Quot.sound propext		lean/Energy/Front/Prefix.lean	15
+Energy.Front.ph	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Prefix.lean	18
+Energy.Front.pick_index	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Estimate.lean	77
+Energy.Front.pp	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Prefix.lean	17
+Energy.Front.prefixPower	def	Classical.choice Quot.sound propext		lean/Energy/Front/Prefix.lean	39
+Energy.Front.prefix_bound	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Prefix.lean	60
+Energy.Front.prefix_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Prefix.lean	43
+Energy.Front.prefix_mean	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Prefix.lean	54
+Energy.Front.prefix_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Prefix.lean	48
+Energy.Front.prefix_step	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Prefix.lean	68
+Energy.Front.product	def	Classical.choice Quot.sound propext		lean/Energy/Front/Prefix.lean	100
+Energy.Front.product_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Prefix.lean	110
+Energy.Front.psi	def	Classical.choice Quot.sound propext		lean/Energy/Front/Prefix.lean	103
+Energy.Front.psi_bound	theorem	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Mixed.lean	140
+Energy.Front.psi_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Prefix.lean	115
+Energy.Front.psi_step	theorem	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Prefix.lean	163
+Energy.Front.pu	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Prefix.lean	19
+Energy.Front.rad	def	Classical.choice Quot.sound propext		lean/Energy/Front/Evolution.lean	35
+Energy.Front.rad_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Evolution.lean	44
+Energy.Front.rad_one	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Evolution.lean	37
+Energy.Front.rad_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Evolution.lean	40
+Energy.Front.rad_sq	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Evolution.lean	42
+Energy.Front.rad_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Evolution.lean	48
+Energy.Front.rightTail	def	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	161
+Energy.Front.right_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Grid.lean	163
+Energy.Front.scaleAt	def	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	21
+Energy.Front.scaleAt_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	55
+Energy.Front.scale_slices	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Powers.lean	44
+Energy.Front.scaled_estimate	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Estimate.lean	42
+Energy.Front.sharp_deficit	theorem	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Estimate.lean	136
+Energy.Front.sharp_overlap	theorem	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Estimate.lean	117
+Energy.Front.slicing	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Powers.lean	21
+Energy.Front.small_rate	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Prefix.lean	27
+Energy.Front.speed	def	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	18
+Energy.Front.speed_gt	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Calibration.lean	34
+Energy.Front.speed_lt	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	29
+Energy.Front.speed_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	26
+Energy.Front.step_height	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Calibration.lean	178
+Energy.Front.trial	def	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	93
+Energy.Front.trial_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	98
+Energy.Front.trial_one	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	101
+Energy.Front.trial_scale	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	105
+Energy.Front.trial_step	lemma	Classical.choice Quot.sound propext	6.2	lean/Energy/Front/Calibration.lean	142
+Energy.Front.wait_exp	lemma	Classical.choice Quot.sound propext		lean/Energy/Front/Calibration.lean	64
+Energy.Front.wall	def	Classical.choice Quot.sound propext		lean/Energy/Front/Barrier.lean	14
+Energy.Gaussian.Decay	def	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	145
+Energy.Gaussian.Decay.add	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	258
+Energy.Gaussian.Decay.bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	151
+Energy.Gaussian.Decay.mul	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	162
+Energy.Gaussian.Decay.shift	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	169
+Energy.Gaussian.Decay.sub	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	154
+Energy.Gaussian.area	def	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	19
+Energy.Gaussian.area_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	54
+Energy.Gaussian.area_eq	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	37
+Energy.Gaussian.area_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	59
+Energy.Gaussian.area_sum	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	47
+Energy.Gaussian.bell	def	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	18
+Energy.Gaussian.bell_ct	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	24
+Energy.Gaussian.bell_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	30
+Energy.Gaussian.bell_int	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	26
+Energy.Gaussian.bell_neg	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	23
+Energy.Gaussian.bell_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	22
+Energy.Gaussian.bell_vanishes	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	61
+Energy.Gaussian.bias	def	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	243
+Energy.Gaussian.biasChange	def	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Residual.lean	56
+Energy.Gaussian.bias_bound	theorem	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	283
+Energy.Gaussian.bias_change	theorem	Classical.choice Quot.sound propext	8.1	lean/Energy/Gaussian/Residual.lean	83
+Energy.Gaussian.bias_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	269
+Energy.Gaussian.bias_jet	theorem	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Residual.lean	31
+Energy.Gaussian.b₁	def	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	244
+Energy.Gaussian.b₁_decay	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	263
+Energy.Gaussian.b₁_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	273
+Energy.Gaussian.b₂	def	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	245
+Energy.Gaussian.b₂_decay	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	264
+Energy.Gaussian.b₂_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	278
+Energy.Gaussian.b₃	def	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	246
+Energy.Gaussian.b₃_decay	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	266
+Energy.Gaussian.callChange	def	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Residual.lean	53
+Energy.Gaussian.call_change	theorem	Classical.choice Quot.sound propext	8.1	lean/Energy/Gaussian/Residual.lean	64
+Energy.Gaussian.call_jet	theorem	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Residual.lean	13
+Energy.Gaussian.cancellation	theorem	Classical.choice Quot.sound propext	8.1	lean/Energy/Gaussian/Residual.lean	105
+Energy.Gaussian.dilation	def	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Taylor.lean	131
+Energy.Gaussian.dilation_bounds	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Taylor.lean	133
+Energy.Gaussian.dilation_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Taylor.lean	153
+Energy.Gaussian.hermite	def	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	143
+Energy.Gaussian.hermite_decay	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	215
+Energy.Gaussian.hermite_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	250
+Energy.Gaussian.h₁	def	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	241
+Energy.Gaussian.h₁_decay	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	248
+Energy.Gaussian.h₁_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	254
+Energy.Gaussian.local_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Taylor.lean	34
+Energy.Gaussian.m1	def	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	93
+Energy.Gaussian.m1_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	105
+Energy.Gaussian.m1_int	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	94
+Energy.Gaussian.m1_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	100
+Energy.Gaussian.mass	def	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	17
+Energy.Gaussian.mass_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	21
+Energy.Gaussian.pdf	def	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	141
+Energy.Gaussian.pdf_decay	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	175
+Energy.Gaussian.pdf_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	217
+Energy.Gaussian.pdf_jet	theorem	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Residual.lean	23
+Energy.Gaussian.pdf_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	197
+Energy.Gaussian.psi	def	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	118
+Energy.Gaussian.psi_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	227
+Energy.Gaussian.psi_eq	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	211
+Energy.Gaussian.psi_int	theorem	Classical.choice Quot.sound propext	8.1	lean/Energy/Gaussian/Functions.lean	119
+Energy.Gaussian.psi_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	123
+Energy.Gaussian.psi_reflect	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	127
+Energy.Gaussian.psi_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	125
+Energy.Gaussian.scale_bias	theorem	Classical.choice Quot.sound propext	8.1	lean/Energy/Gaussian/Taylor.lean	223
+Energy.Gaussian.scale_call	theorem	Classical.choice Quot.sound propext	8.1	lean/Energy/Gaussian/Taylor.lean	211
+Energy.Gaussian.segment_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Taylor.lean	22
+Energy.Gaussian.shift_abs	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Residual.lean	60
+Energy.Gaussian.slope_jet	theorem	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Residual.lean	36
+Energy.Gaussian.stretch	def	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Taylor.lean	189
+Energy.Gaussian.stretch_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Taylor.lean	193
+Energy.Gaussian.stretch₁	def	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Taylor.lean	190
+Energy.Gaussian.stretch₁_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Taylor.lean	202
+Energy.Gaussian.stretch₂	def	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Taylor.lean	191
+Energy.Gaussian.taylor_four	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Taylor.lean	115
+Energy.Gaussian.taylor_four_on	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Taylor.lean	86
+Energy.Gaussian.taylor_three	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Taylor.lean	109
+Energy.Gaussian.taylor_three_on	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Taylor.lean	64
+Energy.Gaussian.taylor_two	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Taylor.lean	52
+Energy.Gaussian.upper	def	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	142
+Energy.Gaussian.upper_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	222
+Energy.Gaussian.upper_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	204
+Energy.Gaussian.upper_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	199
+Energy.Gaussian.upper_symm	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	201
+Energy.Gaussian.upper_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	206
+Energy.Gaussian.weighted_int	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	27
+Energy.Gaussian.weighted_tail	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	77
+Energy.Gaussian.weighted_vanishes	lemma	Classical.choice Quot.sound propext		lean/Energy/Gaussian/Functions.lean	68
+Energy.Height.EventuallyBounded	def	Classical.choice Quot.sound propext		lean/Energy/Tail/Translation.lean	80
+Energy.Height.EventuallyBounded.bounds	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Translation.lean	88
+Energy.Height.EventuallyBounded.neg	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Translation.lean	85
+Energy.Height.Harmonic	def	Classical.choice Quot.sound propext		lean/Energy/Tail/Translation.lean	18
+Energy.Height.Harmonic.diff	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Translation.lean	23
+Energy.Height.Harmonic.negative	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Translation.lean	34
+Energy.Height.Summit	def	Classical.choice Quot.sound propext		lean/Energy/Tail/Translation.lean	43
+Energy.Height.Summit.chain	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Translation.lean	106
+Energy.Height.Summit.iterate	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Translation.lean	98
+Energy.Height.Summit.step	theorem	Classical.choice Quot.sound propext		lean/Energy/Tail/Translation.lean	46
+Energy.Height.a	def	Classical.choice Quot.sound propext		lean/Energy/Height.lean	17
+Energy.Height.a_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	20
+Energy.Height.above	def	Classical.choice Quot.sound propext		lean/Energy/Height.lean	145
+Energy.Height.above_eq	theorem	Classical.choice Quot.sound propext	1.4	lean/Energy/Height.lean	159
+Energy.Height.above_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	179
+Energy.Height.above_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	174
+Energy.Height.abs_lap	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Bounds.lean	189
+Energy.Height.affine_lap	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Bounds.lean	40
+Energy.Height.all_later	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Limits.lean	54
+Energy.Height.alpha	def	Classical.choice Quot.sound propext		lean/Energy/Height.lean	72
+Energy.Height.alpha_drift	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	77
+Energy.Height.alpha_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	74
+Energy.Height.asymPeriods	def	Classical.choice Quot.sound propext		lean/Energy/Tail/Translation.lean	196
+Energy.Height.asym_dense	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Translation.lean	221
+Energy.Height.at_edge	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	223
+Energy.Height.b	def	Classical.choice Quot.sound propext		lean/Energy/Height.lean	18
+Energy.Height.b_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	21
+Energy.Height.below_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	234
+Energy.Height.bounded_residual	theorem	Classical.choice Quot.sound propext		lean/Energy/Tail/Bounds.lean	201
+Energy.Height.charge	def	Classical.choice Quot.sound propext		lean/Energy/Height.lean	71
+Energy.Height.charge_decay	theorem	Classical.choice Quot.sound propext	7.1	lean/Energy/Height.lean	115
+Energy.Height.charge_limit	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Bounds.lean	45
+Energy.Height.charge_nn	theorem	Classical.choice Quot.sound propext	7.1	lean/Energy/Height.lean	112
+Energy.Height.constant_limit	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Tail/Limits.lean	61
+Energy.Height.critical_tail	theorem	Classical.choice Quot.sound propext		lean/Energy/Tail/Limits.lean	153
+Energy.Height.dense_steps	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Translation.lean	240
+Energy.Height.distance	def	Classical.choice Quot.sound propext		lean/Energy/Height.lean	198
+Energy.Height.distance_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	215
+Energy.Height.drift_eq	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	22
+Energy.Height.drift_pos	theorem	Classical.choice Quot.sound propext		lean/Energy/Height.lean	26
+Energy.Height.energy_offset	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	127
+Energy.Height.exact_slope	theorem	Classical.choice Quot.sound propext		lean/Energy/Tail/Limits.lean	160
+Energy.Height.excess	def	Classical.choice Quot.sound propext		lean/Energy/Height.lean	70
+Energy.Height.excess_balance	theorem	Classical.choice Quot.sound propext	7.1	lean/Energy/Height.lean	99
+Energy.Height.excess_eq	theorem	Classical.choice Quot.sound propext	1.4	lean/Energy/Height.lean	148
+Energy.Height.exp_harmonic	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Bounds.lean	197
+Energy.Height.finitePart	def	Classical.choice Quot.sound propext		lean/Energy/Tail/Limits.lean	17
+Energy.Height.fixed	def	Classical.choice Quot.sound propext		lean/Energy/Tail/Bounds.lean	13
+Energy.Height.fixed_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Bounds.lean	154
+Energy.Height.fixed_difference	theorem	Classical.choice Quot.sound propext		lean/Energy/Tail/Translation.lean	256
+Energy.Height.fixed_limit	theorem	Classical.choice Quot.sound propext		lean/Energy/Tail/Bounds.lean	16
+Energy.Height.fixed_mono	theorem	Classical.choice Quot.sound propext		lean/Energy/Tail/Bounds.lean	29
+Energy.Height.fixed_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Bounds.lean	151
+Energy.Height.full_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Translation.lean	192
+Energy.Height.half_line	theorem	Classical.choice Quot.sound propext	7.2	lean/Energy/Tail/Bounds.lean	127
+Energy.Height.irrational_ratio	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Translation.lean	167
+Energy.Height.jump_limit	theorem	Classical.choice Quot.sound propext		lean/Energy/Tail/Translation.lean	145
+Energy.Height.jump_upper	theorem	Classical.choice Quot.sound propext		lean/Energy/Tail/Translation.lean	130
+Energy.Height.kappa	def	Classical.choice Quot.sound propext		lean/Energy/Tail/Limits.lean	85
+Energy.Height.kolmogorov	def	Classical.choice Quot.sound propext		lean/Energy/Height.lean	199
+Energy.Height.lap	def	Classical.choice Quot.sound propext		lean/Energy/Tail/Bounds.lean	34
+Energy.Height.lap_decay	theorem	Classical.choice Quot.sound propext		lean/Energy/Tail/Bounds.lean	65
+Energy.Height.lap_limit	theorem	Classical.choice Quot.sound propext		lean/Energy/Tail/Bounds.lean	75
+Energy.Height.lap_sub	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Bounds.lean	36
+Energy.Height.logCDF	def	Classical.choice Quot.sound propext		lean/Energy/Distribution.lean	14
+Energy.Height.logDistance	def	Classical.choice Quot.sound propext		lean/Energy/Distribution.lean	19
+Energy.Height.log_cdf_sum	theorem	Classical.choice Quot.sound propext	1.4	lean/Energy/Distribution.lean	21
+Energy.Height.log_distance_eq	theorem	Classical.choice Quot.sound propext	1.4	lean/Energy/Distribution.lean	48
+Energy.Height.mesh	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Limits.lean	27
+Energy.Height.no_exponential	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Bounds.lean	167
+Energy.Height.ref_bounds	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	201
+Energy.Height.ref_nonpos	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	210
+Energy.Height.reference	def	Classical.choice Quot.sound propext		lean/Energy/Height.lean	196
+Energy.Height.residual	def	Classical.choice Quot.sound propext		lean/Energy/Tail/Bounds.lean	14
+Energy.Height.residual_sign	theorem	Classical.choice Quot.sound propext		lean/Energy/Tail/Bounds.lean	137
+Energy.Height.residual_step	theorem	Classical.choice Quot.sound propext		lean/Energy/Tail/Limits.lean	19
+Energy.Height.scaled_ref	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	228
+Energy.Height.shiftDiff	def	Classical.choice Quot.sound propext		lean/Energy/Tail/Translation.lean	16
+Energy.Height.shift_top	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Translation.lean	20
+Energy.Height.sigma	def	Classical.choice Quot.sound propext		lean/Energy/Height.lean	254
+Energy.Height.sigma_pos	theorem	Classical.choice Quot.sound propext		lean/Energy/Height.lean	256
+Energy.Height.squeeze_width	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Limits.lean	87
+Energy.Height.strict_cap	lemma	Classical.choice Quot.sound propext	7.2	lean/Energy/Tail/Bounds.lean	94
+Energy.Height.survivor	def	Classical.choice Quot.sound propext		lean/Energy/Height.lean	195
+Energy.Height.tail_log	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Limits.lean	133
+Energy.Height.uniformCDF	def	Classical.choice Quot.sound propext		lean/Energy/Distribution.lean	17
+Energy.Height.uniform_cdf_sum	theorem	Classical.choice Quot.sound propext	1.4	lean/Energy/Distribution.lean	36
+Energy.Height.wall	def	Classical.choice Quot.sound propext		lean/Energy/Height.lean	41
+Energy.Height.wall_balance	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	48
+Energy.Height.wall_mono	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	45
+Energy.Height.wall_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	43
+Energy.Height.width	def	Classical.choice Quot.sound propext		lean/Energy/Height.lean	258
+Energy.Height.width_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	260
+Energy.Height.window	def	Classical.choice Quot.sound propext		lean/Energy/Height.lean	69
+Energy.Height.window_end	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	91
+Energy.Height.window_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	82
+Energy.Height.window_mono	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	86
+Energy.Height.window_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Height.lean	79
+Energy.Height.window_squeeze	lemma	Classical.choice Quot.sound propext		lean/Energy/Tail/Limits.lean	109
+Energy.Increment.Control	structure	Classical.choice Quot.sound propext		lean/Energy/Increment/Probe.lean	64
+Energy.Increment.Family	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Center.lean	16
+Energy.Increment.Fits	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	52
+Energy.Increment.Fits.add	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	69
+Energy.Increment.Fits.mul	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	79
+Energy.Increment.Fits.sub	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	74
+Energy.Increment.Grid.Bracket	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Restart.lean	115
+Energy.Increment.Grid.Transfer	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Extrema.lean	63
+Energy.Increment.Grid.abs_int	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Rows.lean	41
+Energy.Increment.Grid.accumulate	lemma	Classical.choice Quot.sound propext	9.4	lean/Energy/Increment/Restart.lean	93
+Energy.Increment.Grid.add	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Rows.lean	50
+Energy.Increment.Grid.advance	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Grid.lean	23
+Energy.Increment.Grid.approx	def	Classical.choice Quot.sound propext		lean/Energy/Increment/ShiftJet.lean	64
+Energy.Increment.Grid.barrier	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Grid.lean	110
+Energy.Increment.Grid.barrier_bounds	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Grid.lean	112
+Energy.Increment.Grid.bias_step	lemma	Classical.choice Quot.sound propext	9.2	lean/Energy/Increment/MomentGap.lean	38
+Energy.Increment.Grid.bound_lower	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Endpoint.lean	72
+Energy.Increment.Grid.bound_upper	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Endpoint.lean	54
+Energy.Increment.Grid.boxSize	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Quadratic.lean	15
+Energy.Increment.Grid.boxSize_mono	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Quadratic.lean	20
+Energy.Increment.Grid.boxSize_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Quadratic.lean	17
+Energy.Increment.Grid.box_cube	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Precision.lean	20
+Energy.Increment.Grid.bracket_by_cells	lemma	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Candidates.lean	96
+Energy.Increment.Grid.bracket_dist	lemma	Classical.choice Quot.sound propext	9.4	lean/Energy/Increment/CutMetric.lean	95
+Energy.Increment.Grid.cancellation	lemma	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/GridError.lean	75
+Energy.Increment.Grid.cell_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Predict.lean	34
+Energy.Increment.Grid.cell_expansion	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Precision.lean	26
+Energy.Increment.Grid.center_mixed	lemma	Classical.choice Quot.sound propext	9.4	lean/Energy/Increment/Discrepancy.lean	29
+Energy.Increment.Grid.centeredRow	def	Classical.choice Quot.sound propext		lean/Energy/Increment/TiltMean.lean	17
+Energy.Increment.Grid.centeredRow_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/TiltMean.lean	19
+Energy.Increment.Grid.centeredRow_mean	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/TiltMean.lean	24
+Energy.Increment.Grid.charge	def	Classical.choice Quot.sound propext		lean/Energy/Increment/MomentGap.lean	55
+Energy.Increment.Grid.charge_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/MomentGap.lean	63
+Energy.Increment.Grid.charge_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/MomentGap.lean	57
+Energy.Increment.Grid.choose_t	lemma	Classical.choice Quot.sound propext	9.2	lean/Energy/Increment/MomentGap.lean	23
+Energy.Increment.Grid.clock	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Phase.lean	39
+Energy.Increment.Grid.clock_above	lemma	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/Phase.lean	66
+Energy.Increment.Grid.clock_bounds	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Phase.lean	41
+Energy.Increment.Grid.clock_cell	lemma	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/Phase.lean	54
+Energy.Increment.Grid.clock_eq	lemma	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/Phase.lean	44
+Energy.Increment.Grid.clock_round	lemma	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/Phase.lean	95
+Energy.Increment.Grid.coefficients	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/GridError.lean	88
+Energy.Increment.Grid.compare_guard	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/ShiftJet.lean	22
+Energy.Increment.Grid.const	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Rows.lean	29
+Energy.Increment.Grid.converge_mean	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/TiltMean.lean	101
+Energy.Increment.Grid.converge_peak	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Stabilize.lean	63
+Energy.Increment.Grid.converge_side	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Stabilize.lean	55
+Energy.Increment.Grid.coord_position	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Discrepancy.lean	25
+Energy.Increment.Grid.corr	def	Classical.choice Quot.sound propext		lean/Energy/Increment/ShiftJet.lean	43
+Energy.Increment.Grid.corr_at	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Formula.lean	54
+Energy.Increment.Grid.corr_decay	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/ShiftJet.lean	48
+Energy.Increment.Grid.corr_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/ShiftJet.lean	53
+Energy.Increment.Grid.cost	lemma	Classical.choice Quot.sound propext	9.4	lean/Energy/Increment/CutMetric.lean	114
+Energy.Increment.Grid.crest	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Formula.lean	16
+Energy.Increment.Grid.crest_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Sign.lean	79
+Energy.Increment.Grid.crest_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Formula.lean	21
+Energy.Increment.Grid.crest_upper	lemma	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Formula.lean	26
+Energy.Increment.Grid.cube	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Precision.lean	16
+Energy.Increment.Grid.cube_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Precision.lean	18
+Energy.Increment.Grid.cumulative	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Grid.lean	15
+Energy.Increment.Grid.cumulative_limit	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Grid.lean	17
+Energy.Increment.Grid.curve	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Curve.lean	20
+Energy.Increment.Grid.curve_compare	lemma	Classical.choice Quot.sound propext	9.2	lean/Energy/Increment/Curve.lean	80
+Energy.Increment.Grid.curve_eq	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Curve.lean	25
+Energy.Increment.Grid.c₁	def	Classical.choice Quot.sound propext		lean/Energy/Increment/ShiftJet.lean	44
+Energy.Increment.Grid.c₁_decay	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/ShiftJet.lean	49
+Energy.Increment.Grid.c₁_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/ShiftJet.lean	58
+Energy.Increment.Grid.c₂	def	Classical.choice Quot.sound propext		lean/Energy/Increment/ShiftJet.lean	45
+Energy.Increment.Grid.c₂_decay	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/ShiftJet.lean	50
+Energy.Increment.Grid.c₂_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/ShiftJet.lean	61
+Energy.Increment.Grid.c₃	def	Classical.choice Quot.sound propext		lean/Energy/Increment/ShiftJet.lean	46
+Energy.Increment.Grid.c₃_decay	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/ShiftJet.lean	51
+Energy.Increment.Grid.decay_near	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/ShiftJet.lean	32
+Energy.Increment.Grid.denom	def	Classical.choice Quot.sound propext		lean/Energy/Increment/ShiftJet.lean	16
+Energy.Increment.Grid.denom_decay	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/GridError.lean	81
+Energy.Increment.Grid.denom_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/ShiftJet.lean	19
+Energy.Increment.Grid.deviationAt	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Discrepancy.lean	58
+Energy.Increment.Grid.diagonal	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Peak.lean	126
+Energy.Increment.Grid.dilation_depth	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Recenter.lean	75
+Energy.Increment.Grid.dilation_lip	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Predict.lean	14
+Energy.Increment.Grid.directed	def	Classical.choice Quot.sound propext		lean/Energy/Increment/CutMetric.lean	56
+Energy.Increment.Grid.directed_bounds	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/CutMetric.lean	64
+Energy.Increment.Grid.directed_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/CutMetric.lean	61
+Energy.Increment.Grid.directed_rate	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Rate.lean	67
+Energy.Increment.Grid.distance	def	Classical.choice Quot.sound propext		lean/Energy/Increment/CutMetric.lean	16
+Energy.Increment.Grid.distance_ge	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/CutMetric.lean	22
+Energy.Increment.Grid.distance_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/CutMetric.lean	18
+Energy.Increment.Grid.distance_max	lemma	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/CutMetric.lean	74
+Energy.Increment.Grid.eliminate_gap	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Endpoint.lean	32
+Energy.Increment.Grid.endpoint	lemma	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/Grid.lean	71
+Energy.Increment.Grid.evaluate	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Formula.lean	17
+Energy.Increment.Grid.evaluate_peak	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Formula.lean	102
+Energy.Increment.Grid.extremum	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Curve.lean	93
+Energy.Increment.Grid.extremum_ge	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Curve.lean	98
+Energy.Increment.Grid.extremum_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Curve.lean	95
+Energy.Increment.Grid.finite_evaluation	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Formula.lean	108
+Energy.Increment.Grid.finite_extrema	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Candidates.lean	114
+Energy.Increment.Grid.finite_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Candidates.lean	66
+Energy.Increment.Grid.flaw	def	Classical.choice Quot.sound propext		lean/Energy/Increment/GridError.lean	65
+Energy.Increment.Grid.flaw_decay	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/GridError.lean	69
+Energy.Increment.Grid.floorConstant	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Peak.lean	50
+Energy.Increment.Grid.floor_le	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Peak.lean	61
+Energy.Increment.Grid.floor_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Peak.lean	52
+Energy.Increment.Grid.fromLeft	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Candidates.lean	50
+Energy.Increment.Grid.fromLeft_le	lemma	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Candidates.lean	75
+Energy.Increment.Grid.fromRight	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Candidates.lean	47
+Energy.Increment.Grid.fromRight_ge	lemma	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Candidates.lean	91
+Energy.Increment.Grid.guard	def	Classical.choice Quot.sound propext		lean/Energy/Increment/ShiftJet.lean	17
+Energy.Increment.Grid.guard_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/ShiftJet.lean	20
+Energy.Increment.Grid.height	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Rows.lean	78
+Energy.Increment.Grid.height_interval	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Rows.lean	80
+Energy.Increment.Grid.height_tilt	lemma	Classical.choice Quot.sound propext	9.4	lean/Energy/Increment/CutMetric.lean	42
+Energy.Increment.Grid.height_wave	lemma	Classical.choice Quot.sound propext	9.4	lean/Energy/Increment/CutMetric.lean	28
+Energy.Increment.Grid.int_error	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Rows.lean	61
+Energy.Increment.Grid.int_gap	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Rows.lean	66
+Energy.Increment.Grid.integrate	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Rows.lean	15
+Energy.Increment.Grid.interval	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Rows.lean	36
+Energy.Increment.Grid.jet	def	Classical.choice Quot.sound propext		lean/Energy/Increment/ShiftJet.lean	66
+Energy.Increment.Grid.jump	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Stabilize.lean	14
+Energy.Increment.Grid.lattice	theorem	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/Grid.lean	133
+Energy.Increment.Grid.lattice_tail	theorem	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/Lattice.lean	15
+Energy.Increment.Grid.lead	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Predict.lean	28
+Energy.Increment.Grid.lead_eq	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Peak.lean	57
+Energy.Increment.Grid.left	def	Classical.choice Quot.sound propext		lean/Energy/Increment/GridError.lean	14
+Energy.Increment.Grid.left_cost	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Candidates.lean	34
+Energy.Increment.Grid.limitPeak	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Stabilize.lean	16
+Energy.Increment.Grid.limit_max	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Stabilize.lean	70
+Energy.Increment.Grid.mass_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Rows.lean	19
+Energy.Increment.Grid.mass_one	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Rows.lean	24
+Energy.Increment.Grid.match_mean	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Discrepancy.lean	40
+Energy.Increment.Grid.mean_bottom	lemma	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Sign.lean	63
+Energy.Increment.Grid.mean_bound	theorem	Classical.choice Quot.sound propext	9.2	lean/Energy/Increment/MomentGap.lean	91
+Energy.Increment.Grid.mean_top	lemma	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Sign.lean	53
+Energy.Increment.Grid.minus_center_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Sign.lean	87
+Energy.Increment.Grid.minus_limit_bound	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Sign.lean	99
+Energy.Increment.Grid.mixed	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Restart.lean	16
+Energy.Increment.Grid.mixed_exact	lemma	Classical.choice Quot.sound propext	9.4	lean/Energy/Increment/Restart.lean	29
+Energy.Increment.Grid.mixed_interval	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Restart.lean	19
+Energy.Increment.Grid.mixed_zero	lemma	Classical.choice Quot.sound propext	9.4	lean/Energy/Increment/Restart.lean	23
+Energy.Increment.Grid.mono	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Rows.lean	32
+Energy.Increment.Grid.move_extremum	lemma	Classical.choice Quot.sound propext	9.2	lean/Energy/Increment/Extrema.lean	83
+Energy.Increment.Grid.mul	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Rows.lean	54
+Energy.Increment.Grid.negative_coefficient	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Formula.lean	78
+Energy.Increment.Grid.nextFlaw	def	Classical.choice Quot.sound propext		lean/Energy/Increment/GridError.lean	67
+Energy.Increment.Grid.next_decay	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/GridError.lean	73
+Energy.Increment.Grid.numerator	lemma	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/GridError.lean	26
+Energy.Increment.Grid.observe	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Rows.lean	75
+Energy.Increment.Grid.op	def	Classical.choice Quot.sound propext		lean/Energy/Increment/GridError.lean	16
+Energy.Increment.Grid.pair_bound	lemma	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Sign.lean	40
+Energy.Increment.Grid.pdf_at	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Formula.lean	45
+Energy.Increment.Grid.pdf_max	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Formula.lean	50
+Energy.Increment.Grid.peak	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Peak.lean	20
+Energy.Increment.Grid.peak_bounds	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Stabilize.lean	105
+Energy.Increment.Grid.peak_control	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Extrema.lean	111
+Energy.Increment.Grid.peak_ge	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Peak.lean	45
+Energy.Increment.Grid.peak_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Peak.lean	42
+Energy.Increment.Grid.peak_limit	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Stabilize.lean	92
+Energy.Increment.Grid.peak_max	lemma	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Peak.lean	93
+Energy.Increment.Grid.peak_stabilizes	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Stabilize.lean	45
+Energy.Increment.Grid.phase	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Phase.lean	15
+Energy.Increment.Grid.phaseMean	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Peak.lean	15
+Energy.Increment.Grid.phaseMean_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Peak.lean	25
+Energy.Increment.Grid.phaseSum	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Predict.lean	32
+Energy.Increment.Grid.phaseSum_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Predict.lean	37
+Energy.Increment.Grid.phase_bounds	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Phase.lean	17
+Energy.Increment.Grid.phase_decompose	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Candidates.lean	15
+Energy.Increment.Grid.phase_difference	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Candidates.lean	26
+Energy.Increment.Grid.phase_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Phase.lean	22
+Energy.Increment.Grid.phase_pair	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Sign.lean	18
+Energy.Increment.Grid.phase_select	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Phase.lean	30
+Energy.Increment.Grid.phase_small	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Candidates.lean	20
+Energy.Increment.Grid.phase_translate	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Phase.lean	26
+Energy.Increment.Grid.plus_center_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Sign.lean	72
+Energy.Increment.Grid.plus_limit_bound	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Sign.lean	93
+Energy.Increment.Grid.point_eq	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Phase.lean	91
+Energy.Increment.Grid.position	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Discrepancy.lean	19
+Energy.Increment.Grid.position_loc	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Discrepancy.lean	21
+Energy.Increment.Grid.positive_cells	lemma	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Candidates.lean	55
+Energy.Increment.Grid.positive_coefficient	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Formula.lean	61
+Energy.Increment.Grid.positive_limit	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Sign.lean	105
+Energy.Increment.Grid.positive_uniform	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Sign.lean	113
+Energy.Increment.Grid.precise	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Precision.lean	123
+Energy.Increment.Grid.precise_distance	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Endpoint.lean	102
+Energy.Increment.Grid.prediction	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Phase.lean	89
+Energy.Increment.Grid.principle	lemma	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/Grid.lean	47
+Energy.Increment.Grid.profileAt	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Peak.lean	18
+Energy.Increment.Grid.profile_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Peak.lean	29
+Energy.Increment.Grid.profile_integral	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Precision.lean	58
+Energy.Increment.Grid.pulse	def	Classical.choice Quot.sound propext		lean/Energy/Increment/GridError.lean	19
+Energy.Increment.Grid.pulse_step	lemma	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/GridError.lean	44
+Energy.Increment.Grid.pulse_unit	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/GridError.lean	21
+Energy.Increment.Grid.quad	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Quadratic.lean	29
+Energy.Increment.Grid.quad_control	lemma	Classical.choice Quot.sound propext	9.2	lean/Energy/Increment/Quadratic.lean	83
+Energy.Increment.Grid.quad_factor	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Quadratic.lean	31
+Energy.Increment.Grid.quad_lip	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Quadratic.lean	41
+Energy.Increment.Grid.quad_order	lemma	Classical.choice Quot.sound propext	9.2	lean/Energy/Increment/Quadratic.lean	47
+Energy.Increment.Grid.quad_step	lemma	Classical.choice Quot.sound propext	9.2	lean/Energy/Increment/Quadratic.lean	76
+Energy.Increment.Grid.quad_sub	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Quadratic.lean	37
+Energy.Increment.Grid.quadraticResponse	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Precision.lean	55
+Energy.Increment.Grid.rapid_series	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Stabilize.lean	22
+Energy.Increment.Grid.rebase	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Recenter.lean	91
+Energy.Increment.Grid.recOp	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Grid.lean	26
+Energy.Increment.Grid.rec_coeff	lemma	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/Grid.lean	35
+Energy.Increment.Grid.rec_eq	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Grid.lean	30
+Energy.Increment.Grid.rec_zero	lemma	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/Grid.lean	42
+Energy.Increment.Grid.residual	lemma	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/GridError.lean	98
+Energy.Increment.Grid.resize	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Recenter.lean	17
+Energy.Increment.Grid.response_bound	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Precision.lean	83
+Energy.Increment.Grid.restart	lemma	Classical.choice Quot.sound propext	9.4	lean/Energy/Increment/Restart.lean	118
+Energy.Increment.Grid.rho_of_tilt	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/TiltMean.lean	29
+Energy.Increment.Grid.right	def	Classical.choice Quot.sound propext		lean/Energy/Increment/GridError.lean	15
+Energy.Increment.Grid.round	lemma	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/Phase.lean	73
+Energy.Increment.Grid.safe	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Quadratic.lean	23
+Energy.Increment.Grid.safe_down	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Quadratic.lean	25
+Energy.Increment.Grid.secondAt	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Curve.lean	15
+Energy.Increment.Grid.secondBias	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Curve.lean	18
+Energy.Increment.Grid.secondBias_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Curve.lean	31
+Energy.Increment.Grid.secondJet	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Recenter.lean	38
+Energy.Increment.Grid.second_expansion	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Precision.lean	70
+Energy.Increment.Grid.second_integral	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Precision.lean	63
+Energy.Increment.Grid.second_near_extremum	theorem	Classical.choice Quot.sound propext	9.2	lean/Energy/Increment/MomentGap.lean	69
+Energy.Increment.Grid.select_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Rate.lean	15
+Energy.Increment.Grid.sharp_rate	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Rate.lean	96
+Energy.Increment.Grid.shift_eventual	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Sign.lean	135
+Energy.Increment.Grid.short	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Precision.lean	15
+Energy.Increment.Grid.sideJump	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Stabilize.lean	18
+Energy.Increment.Grid.sideLimit	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Stabilize.lean	20
+Energy.Increment.Grid.sidePeak	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Peak.lean	72
+Energy.Increment.Grid.sidePeak_bounds	lemma	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Peak.lean	83
+Energy.Increment.Grid.sidePeak_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Peak.lean	80
+Energy.Increment.Grid.side_comparison	lemma	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Peak.lean	110
+Energy.Increment.Grid.side_extremum	lemma	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Extrema.lean	99
+Energy.Increment.Grid.side_limit	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Stabilize.lean	77
+Energy.Increment.Grid.side_stabilizes	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Stabilize.lean	38
+Energy.Increment.Grid.signed_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Peak.lean	77
+Energy.Increment.Grid.sixth_root	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Rate.lean	49
+Energy.Increment.Grid.sizeApprox	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Recenter.lean	15
+Energy.Increment.Grid.slopeCut	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Restart.lean	37
+Energy.Increment.Grid.slopeCut_between	lemma	Classical.choice Quot.sound propext	9.4	lean/Energy/Increment/Restart.lean	42
+Energy.Increment.Grid.slopeCut_control	lemma	Classical.choice Quot.sound propext	9.4	lean/Energy/Increment/Restart.lean	58
+Energy.Increment.Grid.slopeCut_interval	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Restart.lean	39
+Energy.Increment.Grid.small_error	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Rate.lean	32
+Energy.Increment.Grid.smear	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Restart.lean	70
+Energy.Increment.Grid.smear_bounds	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Restart.lean	73
+Energy.Increment.Grid.smear_step	lemma	Classical.choice Quot.sound propext	9.4	lean/Energy/Increment/Restart.lean	78
+Energy.Increment.Grid.smoothScore	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Quadratic.lean	94
+Energy.Increment.Grid.smooth_change	lemma	Classical.choice Quot.sound propext	9.2	lean/Energy/Increment/Quadratic.lean	96
+Energy.Increment.Grid.soft	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Stairs.lean	32
+Energy.Increment.Grid.soft_box	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Quadratic.lean	61
+Energy.Increment.Grid.soft_bracket	lemma	Classical.choice Quot.sound propext	9.2	lean/Energy/Increment/Stairs.lean	53
+Energy.Increment.Grid.soft_compare	lemma	Classical.choice Quot.sound propext	9.2	lean/Energy/Increment/Curve.lean	40
+Energy.Increment.Grid.soft_lip	lemma	Classical.choice Quot.sound propext	9.2	lean/Energy/Increment/Stairs.lean	95
+Energy.Increment.Grid.soft_ordered	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Stairs.lean	70
+Energy.Increment.Grid.soft_size	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Stairs.lean	102
+Energy.Increment.Grid.soft_translate	lemma	Classical.choice Quot.sound propext	9.2	lean/Energy/Increment/Stairs.lean	35
+Energy.Increment.Grid.spend_spread	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Precision.lean	101
+Energy.Increment.Grid.spreadAt	def	Classical.choice Quot.sound propext		lean/Energy/Increment/MomentGap.lean	15
+Energy.Increment.Grid.spread_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/MomentGap.lean	110
+Energy.Increment.Grid.spread_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/MomentGap.lean	20
+Energy.Increment.Grid.stair_bounds	lemma	Classical.choice Quot.sound propext	9.2	lean/Energy/Increment/Stairs.lean	14
+Energy.Increment.Grid.stair_box	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Quadratic.lean	67
+Energy.Increment.Grid.stair_order	lemma	Classical.choice Quot.sound propext	9.2	lean/Energy/Increment/Stairs.lean	19
+Energy.Increment.Grid.stationary	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Formula.lean	15
+Energy.Increment.Grid.stationary_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Formula.lean	19
+Energy.Increment.Grid.step_all	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Rows.lean	84
+Energy.Increment.Grid.strong	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Grid.lean	120
+Energy.Increment.Grid.sub	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Rows.lean	46
+Energy.Increment.Grid.swap	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Sign.lean	28
+Energy.Increment.Grid.taylor	lemma	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/ShiftJet.lean	69
+Energy.Increment.Grid.testQuad	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Quadratic.lean	74
+Energy.Increment.Grid.tilt_base	lemma	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/TiltMean.lean	89
+Energy.Increment.Grid.tilt_mono	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/TiltMean.lean	80
+Energy.Increment.Grid.tilt_peak	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/Sign.lean	142
+Energy.Increment.Grid.tilt_shift	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/TiltMean.lean	108
+Energy.Increment.Grid.tilted_point	lemma	Classical.choice Quot.sound propext	1.6	lean/Energy/Increment/TiltMean.lean	32
+Energy.Increment.Grid.transfers	lemma	Classical.choice Quot.sound propext	9.2	lean/Energy/Increment/Extrema.lean	68
+Energy.Increment.Grid.translate_size	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Recenter.lean	41
+Energy.Increment.Grid.uniform_lip	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Endpoint.lean	16
+Energy.Increment.Grid.unit_two	lemma	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/Predict.lean	30
+Energy.Increment.Grid.widths	lemma	Classical.choice Quot.sound propext	9.2	lean/Energy/Increment/Extrema.lean	14
+Energy.Increment.SlopeBound	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Adjoint.lean	100
+Energy.Increment.Uniform	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Weight.lean	113
+Energy.Increment.average	theorem	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/Clock.lean	137
+Energy.Increment.avg	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Adjoint.lean	17
+Energy.Increment.avg_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Adjoint.lean	33
+Energy.Increment.avg_const	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Adjoint.lean	19
+Energy.Increment.avg_mul	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Adjoint.lean	26
+Energy.Increment.avg_sub	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Adjoint.lean	22
+Energy.Increment.avg_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Adjoint.lean	42
+Energy.Increment.below_tail	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Concentration.lean	80
+Energy.Increment.branch_cost	theorem	Classical.choice Quot.sound propext	9.1	lean/Energy/Increment/Probe.lean	69
+Energy.Increment.budget	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Probe.lean	179
+Energy.Increment.budget_rapid	lemma	Classical.choice Quot.sound propext	9.1	lean/Energy/Increment/Probe.lean	181
+Energy.Increment.cell_in	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Probe.lean	47
+Energy.Increment.cell_left	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Probe.lean	52
+Energy.Increment.cell_log	lemma	Classical.choice Quot.sound propext	9.1	lean/Energy/Increment/Probe.lean	15
+Energy.Increment.cell_right	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Probe.lean	59
+Energy.Increment.center_difference	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Center.lean	89
+Energy.Increment.centered	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Adjoint.lean	56
+Energy.Increment.centered_control	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Adjoint.lean	142
+Energy.Increment.centered_lip	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Adjoint.lean	118
+Energy.Increment.centered_step	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Adjoint.lean	58
+Energy.Increment.change	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Center.lean	23
+Energy.Increment.change_control	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Center.lean	56
+Energy.Increment.change_eq	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Center.lean	51
+Energy.Increment.common	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Concentration.lean	25
+Energy.Increment.common_estimate	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Concentration.lean	43
+Energy.Increment.common_project	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Concentration.lean	27
+Energy.Increment.concentrated	theorem	Classical.choice Quot.sound propext	9.1	lean/Energy/Increment/Concentration.lean	96
+Energy.Increment.cut	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Law.lean	15
+Energy.Increment.cut_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Law.lean	17
+Energy.Increment.cut_mul	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Law.lean	29
+Energy.Increment.deviation	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Adjoint.lean	48
+Energy.Increment.deviations	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Adjoint.lean	146
+Energy.Increment.discriminant	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Weight.lean	31
+Energy.Increment.displacement	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Smoothing.lean	15
+Energy.Increment.exp_add	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	90
+Energy.Increment.exp_const	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	134
+Energy.Increment.exp_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	107
+Energy.Increment.exp_mul	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	102
+Energy.Increment.exp_sub	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	96
+Energy.Increment.exp_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	87
+Energy.Increment.expansion	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Center.lean	132
+Energy.Increment.expect	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	50
+Energy.Increment.factor	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Adjoint.lean	96
+Energy.Increment.factor_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Adjoint.lean	98
+Energy.Increment.fee	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Cost.lean	17
+Energy.Increment.fee_bound	theorem	Classical.choice Quot.sound propext		lean/Energy/Increment/Cost.lean	51
+Energy.Increment.fee_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Cost.lean	38
+Energy.Increment.fee_rapid	theorem	Classical.choice Quot.sound propext	9.1	lean/Energy/Increment/Cost.lean	72
+Energy.Increment.fits_const	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	84
+Energy.Increment.fits_id	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	67
+Energy.Increment.fits_one	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	66
+Energy.Increment.fits_power	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	54
+Energy.Increment.fits_unit	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Kernel.lean	24
+Energy.Increment.flag	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Kernel.lean	20
+Energy.Increment.flag_bounds	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Kernel.lean	21
+Energy.Increment.full_comparison	lemma	Classical.choice Quot.sound propext	9.4	lean/Energy/Increment/Kernel.lean	61
+Energy.Increment.h₂	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Jet.lean	14
+Energy.Increment.h₂_decay	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Jet.lean	18
+Energy.Increment.h₂_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Jet.lean	27
+Energy.Increment.h₃	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Jet.lean	15
+Energy.Increment.h₃_decay	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Jet.lean	21
+Energy.Increment.h₃_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Jet.lean	33
+Energy.Increment.h₄	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Jet.lean	16
+Energy.Increment.h₄_decay	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Jet.lean	24
+Energy.Increment.in_range	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Adjoint.lean	85
+Energy.Increment.kernel	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Kernel.lean	30
+Energy.Increment.kernel_bounds	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Kernel.lean	32
+Energy.Increment.kernel_rec	lemma	Classical.choice Quot.sound propext	9.4	lean/Energy/Increment/Kernel.lean	40
+Energy.Increment.kernel_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Kernel.lean	37
+Energy.Increment.leftShift	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Probe.lean	113
+Energy.Increment.locValue	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Kernel.lean	29
+Energy.Increment.loss	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Cost.lean	14
+Energy.Increment.loss_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Cost.lean	31
+Energy.Increment.loss_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Cost.lean	25
+Energy.Increment.loss_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Cost.lean	22
+Energy.Increment.mass_step	theorem	Classical.choice Quot.sound propext		lean/Energy/Increment/Weight.lean	134
+Energy.Increment.meet_cut	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Cost.lean	40
+Energy.Increment.merged	lemma	Classical.choice Quot.sound propext	9.1	lean/Energy/Increment/Probe.lean	116
+Energy.Increment.nb	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	15
+Energy.Increment.nb_bounds	theorem	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	28
+Energy.Increment.nb_first	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	23
+Energy.Increment.nb_formula	theorem	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/Clock.lean	162
+Energy.Increment.nb_next	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	25
+Energy.Increment.nb_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	48
+Energy.Increment.nb_ratio	lemma	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/Clock.lean	185
+Energy.Increment.nb_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	21
+Energy.Increment.next_point	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	209
+Energy.Increment.observedAt	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Probe.lean	105
+Energy.Increment.observed_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Probe.lean	108
+Energy.Increment.pair_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Cost.lean	19
+Energy.Increment.point	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	201
+Energy.Increment.point_fits	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	213
+Energy.Increment.point_mean	lemma	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/Clock.lean	216
+Energy.Increment.point_second	lemma	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/Clock.lean	221
+Energy.Increment.poly_change	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Jet.lean	133
+Energy.Increment.poly_scale	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Jet.lean	85
+Energy.Increment.poly_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Jet.lean	71
+Energy.Increment.probe	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Probe.lean	106
+Energy.Increment.probe_step	theorem	Classical.choice Quot.sound propext	9.1	lean/Energy/Increment/Probe.lean	184
+Energy.Increment.pull_out	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Weight.lean	72
+Energy.Increment.r	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	200
+Energy.Increment.r_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	202
+Energy.Increment.r_sq	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	204
+Energy.Increment.radius	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Probe.lean	38
+Energy.Increment.radius_ge	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Probe.lean	43
+Energy.Increment.radius_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Probe.lean	40
+Energy.Increment.rangeSlope	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Adjoint.lean	80
+Energy.Increment.rangeSlope_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Adjoint.lean	82
+Energy.Increment.rapid_mid	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Concentration.lean	66
+Energy.Increment.recurrence_point	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Probe.lean	159
+Energy.Increment.recursion	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Clock.lean	111
+Energy.Increment.remainder	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Probe.lean	154
+Energy.Increment.remainder_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Probe.lean	156
+Energy.Increment.rightShift	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Probe.lean	114
+Energy.Increment.row_limit	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Center.lean	27
+Energy.Increment.second	theorem	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/Clock.lean	148
+Energy.Increment.shift	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Center.lean	25
+Energy.Increment.shiftAt	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Center.lean	21
+Energy.Increment.shiftAt_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Center.lean	46
+Energy.Increment.shift_limit	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Center.lean	106
+Energy.Increment.shift_lipschitz	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Smoothing.lean	32
+Energy.Increment.slopeAt	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Smoothing.lean	17
+Energy.Increment.slope_lip	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Adjoint.lean	104
+Energy.Increment.slope_lipschitz	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Smoothing.lean	21
+Energy.Increment.small	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Concentration.lean	88
+Energy.Increment.small_rapid	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Concentration.lean	91
+Energy.Increment.smooth	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Jet.lean	152
+Energy.Increment.smoothTail	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Center.lean	129
+Energy.Increment.smooth_expansion	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Center.lean	149
+Energy.Increment.smooth_finite	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Center.lean	135
+Energy.Increment.smooth_step	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Jet.lean	154
+Energy.Increment.smoothed	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Smoothing.lean	173
+Energy.Increment.smoothed_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Smoothing.lean	143
+Energy.Increment.smoothing	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Smoothing.lean	175
+Energy.Increment.stabilized	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Center.lean	71
+Energy.Increment.stage	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Smoothing.lean	99
+Energy.Increment.stage_bound	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Smoothing.lean	117
+Energy.Increment.stage_residual	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Smoothing.lean	125
+Energy.Increment.statistic	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Center.lean	18
+Energy.Increment.statistic_limit	lemma	Classical.choice Quot.sound propext	9.1	lean/Energy/Increment/Center.lean	42
+Energy.Increment.step	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Adjoint.lean	46
+Energy.Increment.step_linear	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Adjoint.lean	50
+Energy.Increment.tail_eq	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Law.lean	34
+Energy.Increment.tail_limit	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Law.lean	72
+Energy.Increment.tangent	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Smoothing.lean	19
+Energy.Increment.tangent_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Smoothing.lean	55
+Energy.Increment.tangent_deriv	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Smoothing.lean	46
+Energy.Increment.tiltedTail	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Law.lean	26
+Energy.Increment.total	theorem	Classical.choice Quot.sound propext	9.3	lean/Energy/Increment/Clock.lean	127
+Energy.Increment.tower	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Concentration.lean	15
+Energy.Increment.translate	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Jet.lean	55
+Energy.Increment.uniform	theorem	Classical.choice Quot.sound propext	9.1	lean/Energy/Increment/Weight.lean	116
+Energy.Increment.uniform_tail	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Law.lean	60
+Energy.Increment.unit_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Smoothing.lean	105
+Energy.Increment.unit_change	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Smoothing.lean	78
+Energy.Increment.unit_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Smoothing.lean	101
+Energy.Increment.unscaled	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Weight.lean	83
+Energy.Increment.unscaled_bound	theorem	Classical.choice Quot.sound propext	9.1	lean/Energy/Increment/Weight.lean	91
+Energy.Increment.unscaled_mean	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Weight.lean	88
+Energy.Increment.unscaled_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Weight.lean	85
+Energy.Increment.upper_jet	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Jet.lean	39
+Energy.Increment.upper_lipschitz	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Kernel.lean	14
+Energy.Increment.upper_scale	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Jet.lean	49
+Energy.Increment.upper_step	lemma	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Jet.lean	57
+Energy.Increment.value	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Adjoint.lean	15
+Energy.Increment.walk_diff	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Weight.lean	54
+Energy.Increment.walk_one	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Weight.lean	22
+Energy.Increment.walk_squares	theorem	Classical.choice Quot.sound propext	9.1	lean/Energy/Increment/Weight.lean	44
+Energy.Increment.walk_sub	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Weight.lean	14
+Energy.Increment.walk_trits	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Weight.lean	63
+Energy.Increment.waveTail	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Law.lean	22
+Energy.Increment.weight	def	Classical.choice Quot.sound propext		lean/Energy/Increment/Weight.lean	101
+Energy.Increment.weight_bound	theorem	Classical.choice Quot.sound propext	9.1	lean/Energy/Increment/Weight.lean	124
+Energy.Increment.weight_error	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy/Increment/Law.lean	41
+Energy.Increment.weight_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Weight.lean	106
+Energy.Increment.weight_mean	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Weight.lean	109
+Energy.Increment.weight_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Increment/Weight.lean	103
+Energy.Increment.weight_project	lemma	Classical.choice Quot.sound propext	9.1	lean/Energy/Increment/Concentration.lean	37
+Energy.Increment.weight_step	theorem	Classical.choice Quot.sound propext	9.1	lean/Energy/Increment/Weight.lean	140
+Energy.Level	abbrev	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	15
+Energy.LogRapid	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Refined.lean	13
+Energy.Mixing	def	Classical.choice Quot.sound propext		lean/Energy/Inputs.lean	18
+Energy.Overlap.a	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Fractional.lean	15
+Energy.Overlap.a_lt	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Fractional.lean	23
+Energy.Overlap.a_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Fractional.lean	22
+Energy.Overlap.b	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Fractional.lean	16
+Energy.Overlap.b_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Fractional.lean	24
+Energy.Overlap.bounds_of_limit	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Numeric.lean	50
+Energy.Overlap.choose_base	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Rates.lean	40
+Energy.Overlap.cost	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Penalty.lean	15
+Energy.Overlap.cost_add	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Penalty.lean	29
+Energy.Overlap.cost_eq	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Penalty.lean	22
+Energy.Overlap.cost_nonneg	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Penalty.lean	19
+Energy.Overlap.cost_scale	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Penalty.lean	48
+Energy.Overlap.deficit_rates	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Rates.lean	208
+Energy.Overlap.fractional_bound	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy/Projection/Fractional.lean	159
+Energy.Overlap.growth	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Penalty.lean	17
+Energy.Overlap.growth_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Penalty.lean	99
+Energy.Overlap.limit_mono	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Rates.lean	95
+Energy.Overlap.limit_point	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Numeric.lean	79
+Energy.Overlap.loss	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Penalty.lean	160
+Energy.Overlap.loss_mean	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Penalty.lean	162
+Energy.Overlap.loss_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Penalty.lean	174
+Energy.Overlap.lower_powers	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Rates.lean	103
+Energy.Overlap.off_cap	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Penalty.lean	127
+Energy.Overlap.ordinary	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Fractional.lean	19
+Energy.Overlap.ordinary_envelope	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Fractional.lean	94
+Energy.Overlap.ordinary_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Fractional.lean	42
+Energy.Overlap.ordinary_step_ge	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Fractional.lean	63
+Energy.Overlap.overlap_rates	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Rates.lean	172
+Energy.Overlap.parameter	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy/Projection/Numeric.lean	17
+Energy.Overlap.power31	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Numeric.lean	13
+Energy.Overlap.rate	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Fractional.lean	17
+Energy.Overlap.rate_eq	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Fractional.lean	28
+Energy.Overlap.rate_formula	lemma	Classical.choice Quot.sound propext	1.3	lean/Energy/Projection/Fractional.lean	31
+Energy.Overlap.rate_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Fractional.lean	25
+Energy.Overlap.rho_of_tilt_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Penalty.lean	54
+Energy.Overlap.split_power	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Fractional.lean	134
+Energy.Overlap.tangent	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Rates.lean	16
+Energy.Overlap.tilt_step_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Fractional.lean	45
+Energy.Overlap.tilted	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Fractional.lean	18
+Energy.Overlap.tilted_coarse	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Fractional.lean	113
+Energy.Overlap.tilted_envelope	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Fractional.lean	85
+Energy.Overlap.tilted_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Fractional.lean	40
+Energy.Overlap.tilted_loss	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Rates.lean	54
+Energy.Overlap.tilted_mean	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Fractional.lean	104
+Energy.Overlap.total_loss	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy/Projection/Penalty.lean	197
+Energy.Overlap.upper_powers	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Rates.lean	126
+Energy.Overlap.weight	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Penalty.lean	16
+Energy.Overlap.weight_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Penalty.lean	59
+Energy.Overlap.weight_mean	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy/Projection/Penalty.lean	104
+Energy.Overlap.weight_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Penalty.lean	63
+Energy.PairMoment	def	Classical.choice Quot.sound propext		lean/Energy/Inputs.lean	24
+Energy.Rapid	def	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	27
+Energy.Rapid.absoluteTail	theorem	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	87
+Energy.Rapid.add	theorem	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	44
+Energy.Rapid.index_mul	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Refined.lean	41
+Energy.Rapid.mul_left	theorem	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	53
+Energy.Rapid.of_le	theorem	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	38
+Energy.Rapid.remainder	theorem	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	115
+Energy.Rapid.shift	theorem	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	60
+Energy.Rapid.sum_block	theorem	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	109
+Energy.Rapid.summable	theorem	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	79
+Energy.Rapid.tail_split	theorem	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	104
+Energy.Rapid.tends	theorem	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	84
+Energy.Rapid.weighted	theorem	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	66
+Energy.Results.critical_law	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy.lean	219
+Energy.Results.deficit_rates	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy.lean	139
+Energy.Results.density_example	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy.lean	192
+Energy.Results.density_law	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy.lean	31
+Energy.Results.edge_laws	theorem	Classical.choice Quot.sound propext	1.4	lean/Energy.lean	226
+Energy.Results.entropy_ceiling	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy.lean	185
+Energy.Results.entropy_limits	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy.lean	179
+Energy.Results.entropy_lower	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy.lean	172
+Energy.Results.entropy_threshold	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy.lean	156
+Energy.Results.entropy_upper	theorem	Classical.choice Quot.sound propext	6.1	lean/Energy.lean	165
+Energy.Results.increment_center	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy.lean	248
+Energy.Results.increment_coefficients	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy.lean	312
+Energy.Results.increment_direction	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy.lean	336
+Energy.Results.increment_gaussian	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy.lean	274
+Energy.Results.increment_sides	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy.lean	292
+Energy.Results.increment_sign	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy.lean	321
+Energy.Results.increment_smoothing	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy.lean	255
+Energy.Results.kolmogorov_law	theorem	Classical.choice Quot.sound propext	1.4	lean/Energy.lean	233
+Energy.Results.lattice_constant	theorem	Classical.choice Quot.sound propext	1.5	lean/Energy.lean	264
+Energy.Results.local_expansion	theorem	Classical.choice Quot.sound propext	1.2	lean/Energy.lean	86
+Energy.Results.logarithmic_deficit	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy.lean	107
+Energy.Results.logarithmic_upper	theorem	Classical.choice Quot.sound propext	6.2	lean/Energy.lean	213
+Energy.Results.moments	theorem	Classical.choice Quot.sound propext	4.3	lean/Energy.lean	29
+Energy.Results.overlap_control	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy.lean	119
+Energy.Results.overlap_rates	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy.lean	132
+Energy.Results.primitive_expansion	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy.lean	74
+Energy.Results.products	theorem	Classical.choice Quot.sound propext	4.3	lean/Energy.lean	42
+Energy.Results.projection_expansion	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy.lean	125
+Energy.Results.projection_law	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy.lean	113
+Energy.Results.projection_limits	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy.lean	146
+Energy.Results.scalar_expansion	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy.lean	64
+Energy.Results.slope_formula	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy.lean	57
+Energy.Results.square_transport	theorem	Classical.choice Quot.sound propext	1.2	lean/Energy.lean	78
+Energy.Results.tilted_cutoff	theorem	Classical.choice Quot.sound propext	6.2	lean/Energy.lean	201
+Energy.Results.tilted_moments	theorem	Classical.choice Quot.sound propext	6.2	lean/Energy.lean	207
+Energy.Results.tilted_shift	theorem	Classical.choice Quot.sound propext	1.6	lean/Energy.lean	329
+Energy.Results.variation_expansion	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy.lean	97
+Energy.Results.variation_overlap	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy.lean	102
+Energy.Row	abbrev	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	14
+Energy.Small.comparison	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy/Small.lean	89
+Energy.Small.first	def	Classical.choice Quot.sound propext		lean/Energy/Small.lean	25
+Energy.Small.first_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Small.lean	32
+Energy.Small.first_rows	lemma	Classical.choice Quot.sound propext	1.3	lean/Energy/Small.lean	41
+Energy.Small.one_digit	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy/Small.lean	72
+Energy.Small.second	def	Classical.choice Quot.sound propext		lean/Energy/Small.lean	27
+Energy.Small.second_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Small.lean	36
+Energy.Small.second_rows	lemma	Classical.choice Quot.sound propext	1.3	lean/Energy/Small.lean	55
+Energy.Small.tabulate	lemma	Classical.choice Quot.sound propext		lean/Energy/Small.lean	13
+Energy.Step	def	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	18
+Energy.abs_mean	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	45
+Energy.adjacent_capped	lemma	Classical.choice Quot.sound propext		lean/Energy/Clipping.lean	96
+Energy.adjacent_rapid	theorem	Classical.choice Quot.sound propext		lean/Energy/Tao.lean	91
+Energy.affinity	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	108
+Energy.affinity_decay	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	110
+Energy.allowance	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Approximation.lean	136
+Energy.branch	def			lean/Energy/Rows/Table.lean	26
+Energy.cap_dilate	lemma	Classical.choice Quot.sound propext		lean/Energy/Clipping.lean	68
+Energy.cap_lip	lemma	Classical.choice Quot.sound propext		lean/Energy/Clipping.lean	73
+Energy.capped	def	Classical.choice Quot.sound propext		lean/Energy/Clipping.lean	15
+Energy.cappedMean	def	Classical.choice Quot.sound propext		lean/Energy/Clipping.lean	17
+Energy.capped_balance	theorem	Classical.choice Quot.sound propext	7.1	lean/Energy/Clipping.lean	157
+Energy.capped_point	lemma	Classical.choice Quot.sound propext		lean/Energy/Clipping.lean	143
+Energy.centered	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	16
+Energy.centered_add	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	38
+Energy.centered_bound	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	24
+Energy.centered_density	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	49
+Energy.centered_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Approximation.lean	85
+Energy.changeInEnergy	def	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	14
+Energy.changes_rapid	theorem	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	20
+Energy.chunks	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	253
+Energy.closed_branch	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	64
+Energy.coarse	def	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	86
+Energy.coarse_abs	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	125
+Energy.coarse_add	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	92
+Energy.coarse_contraction	theorem	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	178
+Energy.coarse_id	lemma	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	245
+Energy.coarse_mean	theorem	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	165
+Energy.coarse_mul	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	108
+Energy.coarse_nonneg	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	116
+Energy.coarse_order	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	131
+Energy.coarse_periodic	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	88
+Energy.coarse_rho	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	153
+Energy.coarse_root	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	192
+Energy.coarse_self	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	139
+Energy.coarse_send	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	157
+Energy.coarse_stable	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	148
+Energy.coarse_sub	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	100
+Energy.coarse_test	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	141
+Energy.coarse_tilt	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Approximation.lean	14
+Energy.coarse_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	135
+Energy.collision	def	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	185
+Energy.collision_cross_difference	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	294
+Energy.collision_difference	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	277
+Energy.collision_one_le	theorem	Classical.choice Quot.sound propext		lean/Energy/Inputs.lean	79
+Energy.collision_second_difference	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	313
+Energy.collision_step	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	221
+Energy.collision_strict	theorem	Classical.choice Quot.sound propext		lean/Energy/Inputs.lean	76
+Energy.collision_zero	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	225
+Energy.comparison_scaled	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	143
+Energy.congr_affine	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	227
+Energy.congr_double	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	224
+Energy.congr_periodic	lemma	Quot.sound propext		lean/Energy/Rows/Table.lean	45
+Energy.coprime	lemma	Quot.sound propext		lean/Energy/Rows/Table.lean	36
+Energy.cost_estimate	lemma	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	160
+Energy.cost_nonneg	theorem	Classical.choice Quot.sound propext		lean/Energy/Inputs.lean	89
+Energy.cost_rapid	theorem	Classical.choice Quot.sound propext	1.2	lean/Energy/Squares.lean	179
+Energy.crossMean	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Overlap.lean	20
+Energy.crossRoot	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Overlap.lean	18
+Energy.cross_cut	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Overlap.lean	128
+Energy.cross_estimate	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Overlap.lean	143
+Energy.cross_fast	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Overlap.lean	172
+Energy.cross_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Overlap.lean	26
+Energy.cross_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Overlap.lean	31
+Energy.cutDepth	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Refined.lean	52
+Energy.cut_depth_bounds	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Refined.lean	66
+Energy.cut_tends	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Refined.lean	79
+Energy.cutoffCost	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Refined.lean	53
+Energy.cutoff_fast	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Refined.lean	55
+Energy.cutoff_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Refined.lean	64
+Energy.cycleLength	def	propext		lean/Energy/Rows/Table.lean	28
+Energy.cycle_close	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	38
+Energy.defectCost	def	Classical.choice Quot.sound propext		lean/Energy/Inputs.lean	86
+Energy.deficit_explicit	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	266
+Energy.den_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	91
+Energy.densitySq	def	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	69
+Energy.density_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	75
+Energy.density_max	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	157
+Energy.density_step	theorem	Classical.choice Quot.sound propext	2.1	lean/Energy/Squares.lean	81
+Energy.density_walk	theorem	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	108
+Energy.dev_value	lemma	Classical.choice Quot.sound propext		lean/Energy/Fourier.lean	28
+Energy.diagonal_series	theorem	Classical.choice Quot.sound propext	2.1	lean/Energy/Gaps.lean	63
+Energy.diff_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Inputs.lean	82
+Energy.diff_power	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	279
+Energy.difference_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	85
+Energy.doubling_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	69
+Energy.doubling_compare	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	83
+Energy.drift	def	Classical.choice Quot.sound propext		lean/Energy/Inputs.lean	36
+Energy.energy_limit	theorem	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	49
+Energy.energy_rapid	theorem	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	38
+Energy.exceed	def	Classical.choice Quot.sound propext		lean/Energy/Inputs.lean	27
+Energy.finite_error	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Approximation.lean	155
+Energy.fourier	def	Classical.choice Quot.sound propext		lean/Energy/Fourier.lean	16
+Energy.full_parseval	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Fourier.lean	20
+Energy.gap	def	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	16
+Energy.gap_coarse	lemma	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	36
+Energy.gap_mean	lemma	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	31
+Energy.gap_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	18
+Energy.gap_scale	lemma	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	41
+Energy.gap_self	lemma	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	29
+Energy.gap_symm	lemma	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	26
+Energy.gap_tri	lemma	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	21
+Energy.geometric	def	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	331
+Energy.geometric_eq	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	339
+Energy.geometric_hasSum	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	358
+Energy.geometric_sum	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	349
+Energy.highRate	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	166
+Energy.high_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	169
+Energy.higher_uniform	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	257
+Energy.increment	def	Classical.choice Quot.sound propext		lean/Energy/Inputs.lean	38
+Energy.increment_diff	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Inputs.lean	50
+Energy.increment_error	theorem	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	103
+Energy.increment_nonneg	theorem	Classical.choice Quot.sound propext		lean/Energy/Inputs.lean	54
+Energy.increment_pair	theorem	Classical.choice Quot.sound propext	2.1	lean/Energy/Inputs.lean	47
+Energy.increment_pos	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Inputs.lean	58
+Energy.increments_limit	theorem	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	34
+Energy.increments_rapid	theorem	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	26
+Energy.interaction	def	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	187
+Energy.intercept	def	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	18
+Energy.layer_mean	lemma	Classical.choice Quot.sound propext		lean/Energy/Clipping.lean	39
+Energy.layer_ratio	lemma	Classical.choice Quot.sound propext		lean/Energy/Clipping.lean	47
+Energy.layer_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Clipping.lean	19
+Energy.length_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	34
+Energy.level_abs	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	73
+Energy.level_prod	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	79
+Energy.level_sq	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	76
+Energy.level_sub	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	82
+Energy.linearRow	def	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	271
+Energy.localChange	def	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	266
+Energy.localConstant	def	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	269
+Energy.local_bound	lemma	Classical.choice Quot.sound propext	1.2	lean/Energy/Limits.lean	299
+Energy.local_constant_bound	theorem	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	354
+Energy.local_constant_mean	theorem	Classical.choice Quot.sound propext	1.2	lean/Energy/Limits.lean	363
+Energy.local_constant_zero	theorem	Classical.choice Quot.sound propext	1.2	lean/Energy/Limits.lean	359
+Energy.local_expansion	theorem	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	342
+Energy.local_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	295
+Energy.local_overlap	lemma	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	187
+Energy.local_partial	lemma	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	324
+Energy.local_summable	theorem	Classical.choice Quot.sound propext	1.2	lean/Energy/Limits.lean	311
+Energy.local_tail	lemma	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	335
+Energy.logRapid_at	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Refined.lean	16
+Energy.log_comparison	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	253
+Energy.logpow_small	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Refined.lean	184
+Energy.lowRate	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	165
+Energy.low_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	168
+Energy.lower_choice	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	171
+Energy.marginal	def	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	80
+Energy.marginal_eq	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	99
+Energy.marginal_periodic	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	85
+Energy.masses	def	Classical.choice Quot.sound propext		lean/Energy/Fourier.lean	15
+Energy.mean_add	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	19
+Energy.mean_branch	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	50
+Energy.mean_const	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	35
+Energy.mean_double	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	55
+Energy.mean_le	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	39
+Energy.mean_mul	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	27
+Energy.mean_mul_right	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	31
+Energy.mean_nonneg	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	42
+Energy.mean_odd	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	59
+Energy.mean_of_sum	lemma	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	319
+Energy.mean_residues	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	214
+Energy.mean_rho	theorem	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	70
+Energy.mean_send	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	122
+Energy.mean_sub	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	23
+Energy.mean_walk	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	188
+Energy.meetRow	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Overlap.lean	15
+Energy.meet_ineq	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Overlap.lean	40
+Energy.meet_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Overlap.lean	22
+Energy.meet_point	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Overlap.lean	61
+Energy.mixed_cauchy	theorem	Classical.choice Quot.sound propext	4.3	lean/Energy/Moment/Upgrade.lean	291
+Energy.mixed_powers	theorem	Classical.choice Quot.sound propext	4.3	lean/Energy/Moment/Upgrade.lean	268
+Energy.mixed_root	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	203
+Energy.nextRow	def	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	82
+Energy.nextRow_eq	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	108
+Energy.nextRow_periodic	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	98
+Energy.normOne	def	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	14
+Energy.normalized_variation	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Refined.lean	191
+Energy.observed	def	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	264
+Energy.observedError	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Refined.lean	115
+Energy.observed_mean	theorem	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	289
+Energy.observed_nonneg	theorem	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	292
+Energy.observed_step	theorem	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	276
+Energy.observed_sum	theorem	Classical.choice Quot.sound propext	1.2	lean/Energy/Limits.lean	281
+Energy.observed_zero	theorem	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	273
+Energy.off	def	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	309
+Energy.off_diff	theorem	Classical.choice Quot.sound propext	4.3	lean/Energy/Moment/Upgrade.lean	370
+Energy.off_eq	theorem	Classical.choice Quot.sound propext	2.1	lean/Energy/Moment/Upgrade.lean	314
+Energy.off_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	311
+Energy.off_mean	theorem	Classical.choice Quot.sound propext	2.1	lean/Energy/Moment/Upgrade.lean	322
+Energy.off_nonneg	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	318
+Energy.off_ordered	theorem	Classical.choice Quot.sound propext	2.1	lean/Energy/Gaps.lean	74
+Energy.off_power	theorem	Classical.choice Quot.sound propext	4.3	lean/Energy/Moment/Upgrade.lean	364
+Energy.off_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	326
+Energy.offset	def	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	335
+Energy.offset_eq	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	377
+Energy.oscill	def	Classical.choice Quot.sound propext		lean/Energy/Inputs.lean	15
+Energy.oscill_block	lemma	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	173
+Energy.oscill_masses	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Tao.lean	78
+Energy.oscill_nonneg	lemma	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	157
+Energy.overlap	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Overlap.lean	16
+Energy.overlapLimit	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Overlap.lean	200
+Energy.overlap_bdd	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Overlap.lean	205
+Energy.overlap_converges	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy/Projection/Overlap.lean	216
+Energy.overlap_le_limit	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Overlap.lean	212
+Energy.overlap_limit_error	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Refined.lean	98
+Energy.overlap_mono	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Overlap.lean	209
+Energy.overlap_nonneg	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Overlap.lean	202
+Energy.overlap_stabilizes	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Overlap.lean	220
+Energy.overlap_step	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy/Projection/Overlap.lean	108
+Energy.pair	def	Classical.choice Quot.sound propext		lean/Energy/Inputs.lean	20
+Energy.pairMoment_of_mixing	theorem	Classical.choice Quot.sound propext	4.3	lean/Energy/Moment/Upgrade.lean	275
+Energy.pair_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Inputs.lean	43
+Energy.pair_lower	lemma	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	163
+Energy.pair_nonneg	lemma	Classical.choice Quot.sound propext		lean/Energy/Inputs.lean	40
+Energy.pair_power_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	236
+Energy.pair_source	lemma	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	154
+Energy.part	def	Classical.choice Quot.sound propext		lean/Energy/Gaps.lean	58
+Energy.part_series	theorem	Classical.choice Quot.sound propext		lean/Energy/Gaps.lean	60
+Energy.periodic_branch	lemma	Quot.sound propext		lean/Energy/Rows/Table.lean	56
+Energy.periodic_mul	lemma	Quot.sound propext		lean/Energy/Rows/Table.lean	48
+Energy.periodic_upgrade	lemma	Quot.sound propext		lean/Energy/Rows/Table.lean	52
+Energy.perturb_centered	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy/Projection/Approximation.lean	125
+Energy.perturb_point	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Approximation.lean	95
+Energy.piece	def	Classical.choice Quot.sound propext		lean/Energy/Gaps.lean	19
+Energy.point_norm	lemma	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	303
+Energy.positive_overlap	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Limits.lean	196
+Energy.powerGap	def	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	233
+Energy.power_cut	lemma	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	128
+Energy.pre	def			lean/Energy/Rows/Table.lean	24
+Energy.pre_congr	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	36
+Energy.pre_eq	lemma	Quot.sound propext		lean/Energy/Rows/Table.lean	30
+Energy.pre_of_row	lemma	Quot.sound propext		lean/Energy/Rows/Table.lean	32
+Energy.primitiveEnergy	def	Classical.choice Quot.sound propext		lean/Energy/Fourier.lean	17
+Energy.primitive_parseval	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Fourier.lean	41
+Energy.prob	def	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	160
+Energy.prob_cycle	lemma	Classical.choice Quot.sound propext		lean/Energy/Tao.lean	18
+Energy.prob_eq	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	184
+Energy.prob_le	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	303
+Energy.prob_nonneg	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	176
+Energy.prob_periodic	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	168
+Energy.prob_sum	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	289
+Energy.prob_syracZ	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Tao.lean	67
+Energy.prob_zero	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	163
+Energy.product_cut	lemma	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	135
+Energy.profile	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	22
+Energy.profile_estimate	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	80
+Energy.profile_shared	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	87
+Energy.projected_wave	theorem	Classical.choice Quot.sound propext	1.2	lean/Energy/Limits.lean	98
+Energy.projection	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	112
+Energy.projectionError	def	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	89
+Energy.projection_law	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	293
+Energy.projection_nonneg	theorem	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	95
+Energy.projection_rapid	theorem	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	91
+Energy.qtr_factor	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	18
+Energy.qtr_fourth	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	36
+Energy.qtr_moment	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	76
+Energy.qtr_nn	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	16
+Energy.qtr_product	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	47
+Energy.qtr_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	50
+Energy.qtr_subadd	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	23
+Energy.qtr_upper	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	40
+Energy.quadratic	def	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	46
+Energy.quadratic_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	48
+Energy.quadratic_step	theorem	Classical.choice Quot.sound propext	2.1	lean/Energy/Squares.lean	54
+Energy.quarter_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	331
+Energy.refined_variation	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Refined.lean	151
+Energy.rho	def	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	158
+Energy.rho_child	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	182
+Energy.rho_eq	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	179
+Energy.rho_le	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	307
+Energy.rho_nonneg	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	172
+Energy.rho_periodic	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	165
+Energy.rho_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	52
+Energy.rho_sum	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	298
+Energy.rho_unique	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	191
+Energy.rho_upgrade	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	311
+Energy.rho_zero	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	162
+Energy.rho_zero_nonunit	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	279
+Energy.root_le_rho	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Overlap.lean	35
+Energy.root_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	177
+Energy.rowDiff	def	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	299
+Energy.rowDiff_periodic	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	301
+Energy.rowDiff_step	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	305
+Energy.rowMean	def	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	183
+Energy.rowMean_project	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	236
+Energy.rowMean_stable	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	270
+Energy.rowMean_succ	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	260
+Energy.row_sum	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	262
+Energy.scalar_uniform	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	133
+Energy.scale	def	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	16
+Energy.scale_mono	lemma	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	22
+Energy.scale_one	lemma	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	18
+Energy.scale_pos	lemma	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	20
+Energy.send	def	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	14
+Energy.send_abs	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	138
+Energy.send_contraction	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	150
+Energy.send_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	23
+Energy.send_mono	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	101
+Energy.send_mul	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	113
+Energy.send_nonneg	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	57
+Energy.send_rho	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	188
+Energy.send_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	31
+Energy.send_sub	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	129
+Energy.shared	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	213
+Energy.shared_log_bounds	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	224
+Energy.shared_lower	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	313
+Energy.shared_nonneg	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Approximation.lean	138
+Energy.shared_small	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	162
+Energy.shared_upper	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	225
+Energy.short_error	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Approximation.lean	141
+Energy.short_row	theorem	Classical.choice Quot.sound propext	1.3	lean/Energy/Projection/Approximation.lean	51
+Energy.short_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Approximation.lean	33
+Energy.signed_power	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	343
+Energy.slice	def	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	19
+Energy.slice_branch	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	48
+Energy.slice_double	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	31
+Energy.slice_periodic	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	24
+Energy.slope	def	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	16
+Energy.slope_nonneg	theorem	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	62
+Energy.slope_pos	theorem	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	241
+Energy.spill	def	Classical.choice Quot.sound propext		lean/Energy/Clipping.lean	105
+Energy.spillRow	def	Classical.choice Quot.sound propext		lean/Energy/Clipping.lean	137
+Energy.spill_bounds	lemma	Classical.choice Quot.sound propext	7.1	lean/Energy/Clipping.lean	108
+Energy.spill_cut	lemma	Classical.choice Quot.sound propext		lean/Energy/Clipping.lean	179
+Energy.spill_estimate	lemma	Classical.choice Quot.sound propext	7.1	lean/Energy/Clipping.lean	198
+Energy.spill_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Clipping.lean	139
+Energy.spill_zero	lemma	Classical.choice Quot.sound propext	7.1	lean/Energy/Clipping.lean	129
+Energy.split_point	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	216
+Energy.sqrt_bound	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	88
+Energy.sqrt_step	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	157
+Energy.sqrt_subsolution	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	180
+Energy.square_step	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	190
+Energy.step_series	theorem	Classical.choice Quot.sound propext	2.1	lean/Energy/Gaps.lean	21
+Energy.step_unique	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	88
+Energy.sum_affine	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	233
+Energy.sum_branch	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	271
+Energy.sum_double	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	250
+Energy.sum_mask_branch	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	89
+Energy.sum_residues	theorem	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	204
+Energy.syracZ_eq	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Tao.lean	28
+Energy.table	def	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	85
+Energy.table_eq	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	127
+Energy.table_nonneg	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	131
+Energy.table_periodic	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	122
+Energy.tail	def	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	30
+Energy.tail_nonneg	theorem	Classical.choice Quot.sound propext		lean/Energy/Rapid.lean	32
+Energy.telescope_change	lemma	Classical.choice Quot.sound propext		lean/Energy/Moment/Upgrade.lean	239
+Energy.term	def	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	80
+Energy.term_shift	lemma	Classical.choice Quot.sound propext		lean/Energy/Rows/Table.lean	94
+Energy.ternary_branch	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	154
+Energy.ternary_double	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	141
+Energy.ternary_geometric	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	137
+Energy.ternary_unit_pos	theorem	Classical.choice Quot.sound propext		lean/Energy/Rows/Projection.lean	160
+Energy.threeQuarters	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	14
+Energy.tilt	def	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	212
+Energy.tilt_branch	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	256
+Energy.tilt_domination	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	293
+Energy.tilt_double	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	247
+Energy.tilt_floor	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	262
+Energy.tilt_level	theorem	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	219
+Energy.tilt_mean	theorem	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	227
+Energy.tilt_nonneg	theorem	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	224
+Energy.tilt_series	theorem	Classical.choice Quot.sound propext	2.1	lean/Energy/Gaps.lean	49
+Energy.tilt_step	theorem	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	232
+Energy.tilt_succ	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	216
+Energy.tilt_zero	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	214
+Energy.totalVariation	def	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	19
+Energy.transport	theorem	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	85
+Energy.transportError	def	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	65
+Energy.transport_block	theorem	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	70
+Energy.transport_rapid	theorem	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	67
+Energy.twist	def			lean/Energy/Limits.lean	117
+Energy.twist_close	lemma	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	148
+Energy.twist_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	119
+Energy.twist_mean	lemma	Classical.choice Quot.sound propext		lean/Energy/Limits.lean	125
+Energy.twist_power	lemma	Quot.sound propext		lean/Energy/Limits.lean	141
+Energy.uniform_comparison	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	94
+Energy.uniform_finite	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Refined.lean	118
+Energy.upper_choice	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	194
+Energy.value_reduce	lemma	Classical.choice Quot.sound propext		lean/Energy/Averages.lean	218
+Energy.variation_le_one	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	119
+Energy.variation_mass	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	65
+Energy.variation_nonneg	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Deficit.lean	116
+Energy.verified_mixing	theorem	Classical.choice Quot.sound propext	1.1	lean/Energy/Tao.lean	122
+Energy.walk	def	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	179
+Energy.walk_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	183
+Energy.walk_mono	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	200
+Energy.walk_mul	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	206
+Energy.walk_nonneg	lemma	Classical.choice Quot.sound propext		lean/Energy/Transfer.lean	194
+Energy.walk_project	theorem	Classical.choice Quot.sound propext	1.2	lean/Energy/Transfer.lean	237
+Energy.walk_tilt	theorem	Classical.choice Quot.sound propext		lean/Energy/Projection/Comparison.lean	308
+Energy.wave	def	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	70
+Energy.wave_domination	lemma	Classical.choice Quot.sound propext		lean/Energy/Projection/Approximation.lean	19
+Energy.wave_error	theorem	Classical.choice Quot.sound propext	1.2	lean/Energy/Squares.lean	94
+Energy.wave_level	lemma	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	72
+Energy.wave_mean	lemma	Classical.choice Quot.sound propext		lean/Energy/Squares.lean	78
+Energy.wave_step	theorem	Classical.choice Quot.sound propext	1.2	lean/Energy/Squares.lean	90
+PMF.iid	upstream	Classical.choice Quot.sound propext		TaoCollatz	
+TaoCollatz.fine_scale_mixing	upstream	Classical.choice Quot.sound propext		TaoCollatz	
+TaoCollatz.geomHalf	upstream	Classical.choice Quot.sound propext		TaoCollatz	
+TaoCollatz.syracZ	upstream	Classical.choice Quot.sound propext		TaoCollatz	

@@ -1,6 +1,6 @@
 # Integer verification
 
-[Hexagon v1](https://hexagonmath.org/2612.10504v1) · [Paper (PDF)](../paper/main.pdf) · [Article guide](../README.md) · [All six papers](../../README.md)
+[Hexagon v1](https://hexagonmath.org/2612.10504v1) · [Paper (PDF)](../paper/main.pdf) · [Article guide](../README.md) · [All papers](../../README.md)
 
 The main calculation in Section 6 of the [article](../paper/main.tex) uses two comparisons of natural numbers. The only free entries are the integers $v_{i,u}$. The Lean proofs derive the potential, the renewal inequality, the moment bound and the estimates at unbounded heights from these comparisons. This directory checks the two comparisons independently of Lean's evaluation machinery.
 

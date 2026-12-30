@@ -1,0 +1,2658 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=red,
+  urlcolor=purple,filecolor=purple]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\surv}{\overline\Phi}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\hypersetup{pdftitle={Exact Collision Energy and Increment Asymptotics for the Ternary Syracuse Law},
+  pdfauthor={Yakun Wang},
+  pdfkeywords={Collatz map, Syracuse random variable, collision energy,
+  primitive Fourier energy, total variation, Gaussian approximation}}
+\title{\Large\bfseries\MakeUppercase{Exact Collision Energy and Increment}\\
+  \MakeUppercase{Asymptotics for the Ternary Syracuse Law}}
+\author{Yakun Wang\\[-2pt]\small\href{mailto:yakunw19@gmail.com}{\texttt{yakunw19@gmail.com}}}
+\date{\small 30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Motivated by the constructions of the hyperreal and surreal numbers,
+we ask how much of an integer's arithmetic history a ternary
+residue retains. Form two lists by drawing all gaps independently,
+with probability $2^{-e}$ for a gap of size $e\ge1$.
+Conditioning on agreement of the Syracuse offsets modulo $3^n$
+gives the collision law of the common residue. Requiring the
+first $n$ gaps to agree term by term gives a second law, with
+gap probabilities $3\cdot4^{-e}$. The two laws agree on the
+lowest digit. On all $n$ digits their total variation distance
+tends to one.
+
+Let $\rho_n$ be the offset density at depth $n$ relative to Haar
+probability and $\CC_n=\int\rho_n^2$. By tracking the squares
+of the signed increments $W_j=\rho_{j+1}-\rho_j$, we recover
+$\CC_n=\DD n+\DD_0+O_A(n^{-A})$ and
+$\CC_{n+1}-\CC_n=\DD+O_A(n^{-A})$ for every $A>0$.
+We obtain a two-term expansion in $L^1$ for the projection of
+$\rho_n^2$ onto the lowest $m$ digits. At this resolution the
+total variation distance $V_{n,m}$ between the two laws satisfies
+\[
+ m-nV_{n,m}\asymp\log m
+ \qquad(m\longrightarrow\infty,\ n\ge m).
+\]
+We determine the dependence of this correction on $n$ up to every
+inverse power of $\log m$. At the entropy threshold we sharpen
+the upper bound by a term of order $\log\log m$.
+
+Under the collision law, $\log\rho_n/n$ tends in distribution to
+the uniform law on $[0,\mu]$, where $\mu=\log3-\tfrac43\log2$.
+A two-term Gaussian expansion at the upper endpoint gives the
+Kolmogorov distance to this uniform law as
+\[
+ \frac{2\log 2}{3\mu\sqrt{2\pi n}}
+ +\frac{\DD_0-\gamma}{2\DD n}+o(n^{-1}),
+\]
+where $\gamma$ is the finite part of the second moment of the
+limiting density under a hard cutoff.
+
+With weight proportional to $W_{m+d}^2$, the centered and scaled
+$\log\rho_m$ has Kolmogorov distance $\KK_d/\sqrt m+O(m^{-1})$
+from the standard normal law, uniformly in $d\ge0$. Finite formulas
+approximate both one-sided coefficients to every inverse power
+of the depth. We give a sufficient condition for the excess
+in the upper tail to dominate the shortfall.
+
+Lean~4 proofs cover all 22 numbered results, using Morris's
+formalization of Tao's fine-scale mixing theorem. One numerical
+lower bound also uses an external result on absolute continuity.%
+\footnote{See \texttt{collision-energy} in \url{https://github.com/wyakun/collatz-papers}.}
+
+\medskip
+\noindent\textit{2020 Mathematics Subject Classification.}
+Primary 11B37. Secondary 11K55, 60F05, 60G42.\\
+\textit{Keywords.} Collatz map, Syracuse random variable, collision
+energy, primitive Fourier energy, total variation, Gaussian approximation.
+\end{abstract}
+
+\section{What is visible at a collision?}\label{sec:intro}
+
+We study the comparison in Avitia's collision experiment
+\cite[Section~1.1]{avitia}. Consider two independent lists of
+positive integers, each recording how many divisions by two
+occur between successive odd steps. Suppose the two affine
+offsets agree modulo $3^n$. Squaring the probability
+of each \emph{individual list} and normalizing gives a simple law
+for a shared list. Squaring the probability of each \emph{residue}
+also counts distinct lists with the same offset. At depth one the
+two procedures give the same residue law. At depth $n$ their total
+variation distance tends to one. We quantify the difference at
+every intermediate resolution.
+
+In the inverse-history problem of \cite{histories}, we compare
+paths to the same integer. Redistributing divisions by two can
+change the affine intercept while preserving the endpoint.
+The largest intercept selects a winning history. Here the endpoint
+information is a congruence. Every pair of histories with the same
+residue contributes to the energy, with its probability weight.
+We use ordinary real and $3$-adic analysis throughout.
+
+\subsection{The law and its energy}
+
+Let $e_1,e_2,\ldots$ be independent, with
+$\PP(e_i=e)=2^{-e}$ for $e\ge1$. Set $s_j=e_1+\cdots+e_j$ and
+\begin{equation}\label{eq:law}
+ Y=\sum_{j\ge1}3^{j-1}2^{-s_j}\in\Z_3,\qquad
+ \rho_n(x)=3^n\PP(Y\equiv x\bmod 3^n),\qquad \rho_0=1 .
+\end{equation}
+The first $n$ summands suffice modulo $3^n$. Their sum is the
+intercept of the composition of the maps $z\mapsto(3z+1)/2^{e_j}$
+in order from the outside in.
+Reversing an independent list gives the order used for the
+Syracuse offset in \cite{tao}. No assertion about independent
+gaps on an individual integer orbit is needed.
+
+We write $\lambda$ for Haar probability on \emph{all} of $\Z_3$,
+$\avg f=\int f\,d\lambda$, and $E_m$ for averaging on residue
+classes modulo $3^m$. A function constant on these classes is
+called a row of level $m$. Its integral is the arithmetic mean
+of its $3^m$ entries. Define
+\begin{equation}\label{eq:energy}
+ \CC_n=\avg{\rho_n^2},\qquad
+ \Delta_n=\CC_{n+1}-\CC_n,\qquad W_n=\rho_{n+1}-\rho_n .
+\end{equation}
+The collision probability is $3^{-n}\CC_n$. The law of the common
+residue has density $\rho_n^2/\CC_n$. We call it the collision law
+and denote it by $\PP_n$.
+
+All logarithms are natural. Write
+\[
+ a=\log2,\qquad b=\log(3/2),\qquad
+ \mu=b-a/3>0,\qquad \sigma=2a/3 .
+\]
+We call an error \emph{rapid} in $n$ if it is $O_A((n+1)^{-A})$
+for every $A>0$. Constants in uniform estimates are independent of
+all the displayed depths. All depths are nonnegative integers unless
+a positive depth is specified.
+
+\begin{theorem}[Energy and increments]\label{thm:energy}
+The law of $Y$ has a density $\rho$. The rows $\rho_n=E_n\rho$
+converge to $\rho$ almost everywhere and rapidly in $L^1$.
+For some $\DD>0$ and every $A>0$,
+\begin{align}
+ \Delta_n&=\avg{W_n^2}=\DD+O_A((n+1)^{-A}),\label{eq:inc}\\
+ \CC_n&=\DD n+\DD_0+O_A((n+1)^{-A}),\qquad
+ \DD_0=1+\sum_{j\ge0}(\Delta_j-\DD).\label{eq:scalar}
+\end{align}
+The series is absolutely convergent. The constants satisfy
+\begin{equation}\label{eq:D}
+ \DD=\frac23\int\rho(x)\rho(3x+1)\,d\lambda(x)
+     =2\mu\kappa,\qquad
+ \kappa=\lim_{t\to\infty}t^2\lambda\{\rho>t\}.
+\end{equation}
+Both limits
+\begin{equation}\label{eq:parts}
+ \Gamma=\lim_{t\to\infty}\big(\avg{\min(\rho^2,t^2)}-2\kappa\log t\big),
+ \qquad
+ \gamma=\lim_{t\to\infty}
+ \left(\int_{\rho\le t}\rho^2\,d\lambda-2\kappa\log t\right)
+\end{equation}
+exist and $\gamma=\Gamma-\kappa$.
+\end{theorem}
+
+The Fourier transform of the probability masses at depth $n+1$
+has squared norm $\CC_{n+1}$ for counting measure on the dual.
+The primitive frequencies alone contribute $\Delta_n$. In
+particular there is no shift of one in the constant $\DD_0$ when
+the trivial character is included in $\CC_n$.
+
+\subsection{The spatial distribution of the increments}
+
+For $e\ge1$ let $T_e$ send a density to its image under
+$z\mapsto(3z+1)/2^e$. Thus
+\[
+ T_e f(x)=3\one_{2^e x\equiv1\bmod3}
+        f\big((2^e x-1)/3\big),
+ \qquad
+ L=\sum_{e\ge1}2^{-e}T_e,\quad
+ P=\sum_{e\ge1}3\cdot4^{-e}T_e .
+\]
+The value of $T_e f$ off the indicated class is zero.
+The two laws of interest have rows $\rho_n=L^n1$ and
+$r_n=P^n1$. We call $r_n$ the tilted density. The tilted gap
+law is the normalized square of the original one. Under it,
+$\log3-e\log2$ has mean $\mu$ and variance $\sigma^2$.
+
+\begin{theorem}[Local energy]\label{thm:local}
+For all $d,m\ge0$, uniformly in $m$,
+\begin{align}
+ \norm{W_{d+m}^2-P^m W_d^2}_1
+ +\norm{E_m W_{d+m}^2-\DD r_m}_1
+ &\ll_A(d+1)^{-A},\label{eq:transport}\\
+ \norm{E_m\rho_{m+d}^2-d\DD r_m-B_m}_1
+ &\ll_A(d+1)^{-A}.\label{eq:local}
+\end{align}
+Here
+\begin{equation}\label{eq:B}
+ B_m=\rho_m^2+\sum_{j\ge0}\big(E_m W_{m+j}^2-\DD r_m\big).
+\end{equation}
+The sum of the $L^1$ norms of the summands is bounded independently
+of $m$, and $\avg{B_m}=\DD m+\DD_0$.
+\end{theorem}
+
+In particular $B_0=\DD_0$. A projection of a squared difference
+has a simple limiting shape even though the corresponding signed
+difference projects to zero.
+
+\subsection{The cost of discarding the higher digits}
+
+For $0\le m\le n$ put
+\begin{equation}\label{eq:V}
+ V_{n,m}=\frac12\norm{\frac{E_m\rho_n^2}{\CC_n}-r_m}_1 .
+\end{equation}
+This is the total variation distance between the two probability
+laws observed modulo $3^m$. At $m=n=1$, in residue order $0,1,2$,
+the two densities agree since
+\[
+ \rho_1=(0,1,2),\qquad \CC_1=5/3,\qquad
+ r_1=(0,3/5,12/5)=\rho_1^2/\CC_1 .
+\]
+In fact $V_{n,1}=0$ for every $n\ge1$, as observed in
+\cite[end of Section~4]{avitia}. By \eqref{eq:square} below
+$\rho_n^2=P f$ for a row $f$ with $\avg f=\CC_n$, so
+\eqref{eq:project} gives $E_1\rho_n^2=\CC_n r_1$.
+
+At $m=n=2$ the distinction is visible. In residue
+order the ordinary and tilted rows are
+\[
+ 7\rho_2=(0,8,16,0,11,4,0,2,22),\quad
+ 455r_2=(0,192,768,0,615,48,0,12,2460),
+\]
+so that $\CC_2=15/7$ and $V_{2,2}=272/2457$. These rows can
+be computed from \eqref{eq:step} below.
+For general $m$ we use the common mass at a variable multiplier $H$,
+\[
+ S_m(H)=\avg{\min(\rho_m^2,Hr_m)},\qquad
+ S(H)=\sup_{m\ge0} S_m(H)\qquad(H\ge0).
+\]
+
+\begin{theorem}[Projected collision law]\label{thm:tv}
+For fixed $H\ge0$, $S_m(H)$ is nondecreasing in $m$ and
+converges to $S(H)$. There is a
+$c\in(0,1)$ such that
+\begin{equation}\label{eq:stable}
+ 0\le S(H)-S_m(H)\ll \sqrt H\,c^m
+ \qquad(H\ge0,\ m\ge0).
+\end{equation}
+As $m\to\infty$, uniformly for all $n\ge m$ and each $A>0$,
+\begin{align}
+ \CC_n V_{n,m}
+   &=\CC_m-S(\CC_m)+O_A((\log m)^{-A}),\label{eq:precise}\\
+ \DD(m-nV_{n,m})
+   &=S(\CC_m)-\DD_0(1-m/n)+O_A((\log m)^{-A}).\label{eq:projected}
+\end{align}
+In particular $m-nV_{n,m}\asymp\log m$. More precisely, let
+$U>4/3$, $R>1$ and $1/2\le s\le1$ satisfy
+\begin{equation}\label{eq:bases}
+ R^s q(s)<1,\qquad q(s)=\frac{3^{2s-1}}{4^s-1}.
+\end{equation}
+For a constant $K$ depending on these parameters,
+\begin{align}
+ \frac{\DD\log H}{\log U}-K\le S(H)
+ &\le \frac{\DD\log H}{\log R}+K \qquad (H\ \text{large}),\label{eq:logH}\\
+ \frac{\log m}{\log U}-K\le m-nV_{n,m}
+ &\le \frac{\log m}{\log R}+K\qquad(n\ge m,\ m\ \text{large}).
+ \label{eq:logm}
+\end{align}
+\end{theorem}
+
+At full resolution, $1-V_{m,m}=S_m(\CC_m)/\CC_m$. Thus the
+overlap that remains at full resolution determines the correction
+at all larger depths. For example, if $m$ tends to infinity along
+any sequence with $n\ge m$, every limit point of
+$(m-nV_{n,m})/\log m$ lies between
+\[
+ \frac{1}{\log(4/3)}
+ \quad\text{and}\quad
+ \frac{s}{-\log q(s)}\qquad(1/2\le s\le1,\ q(s)<1).
+\]
+For instance $s=21/31$, $R=108197/100000$ give an upper
+bound below $12.70$, while the lower bound is about $3.4761$.
+One can check \eqref{eq:bases} by raising the inequalities
+$(9R)^s/3<1.557684<4^s-1$ to integer powers after rearranging.
+Also $\log R\ge2(R-1)/(R+1)>10/127$.
+Proposition~\ref{prop:entropy} relates this interval to the entropy
+of a geometric gap law. It yields the upper bound
+$12.692715$.
+The absolute continuity result in \cite[Theorem~2(2)]{mahler}
+gives a lower bound of $6.03949$.
+Theorem~\ref{thm:front} improves the critical upper bound for
+$m-nV_{n,m}$ by a positive multiple of $\log\log m$. Whether
+there is a single limiting coefficient remains open here. For fixed $m$, \eqref{eq:local} gives
+\begin{equation}\label{eq:fixedm}
+ \CC_n V_{n,m}
+ =\tfrac12\norm{B_m-\avg{B_m}r_m}_1
+     +O_A((1+n-m)^{-A}) .
+\end{equation}
+In fact the error here is uniform in $m$ as well.
+
+\subsection{The upper end of the logarithmic distribution}
+
+Define
+\[
+ \phi(y)=\frac{e^{-y^2/2}}{\sqrt{2\pi}},\quad
+ \surv(y)=\int_y^\infty\phi(v)\,dv,\quad
+ \psi(y)=\phi(y)-y\surv(y)=\int_y^\infty(v-y)\phi(v)\,dv .
+\]
+For $n\ge1$, $x\in\R$ and $\beta\in\R$ put
+\begin{align}
+ y&=\frac{x-\mu n}{\sigma\sqrt n},\qquad
+ \alpha=\DD/\mu=2\kappa,\qquad A_*=\alpha\sigma,\label{eq:y}\\
+ \NN_n(x;\beta)&=A_*\sqrt n\,\psi(y)+\beta\surv(y)
+                 -\frac{5A_*}{12}y\phi(y).\label{eq:profile}
+\end{align}
+Two different cuts of the energy are relevant. The excess above
+$e^{2x}$ and the entire energy on the strict upper set are
+\[
+ T_n(x)=\avg{\pos{\rho_n^2-e^{2x}}},\qquad
+ A_n(x)=\int_{\rho_n>e^x}\rho_n^2\,d\lambda .
+\]
+
+\begin{theorem}[Upper endpoint and Kolmogorov distance]\label{thm:edge}
+Jointly as $n\to\infty$ and $x\to\infty$,
+\begin{align}
+ T_n(x)&=\NN_n(x;\DD_0-\Gamma)+o(1),\label{eq:excess}\\
+ e^{2x}\lambda\{\rho_n>e^x\}&=\kappa\surv(y)+o(1),\label{eq:moving}\\
+ A_n(x)&=\NN_n(x;\DD_0-\gamma)+o(1).\label{eq:above}
+\end{align}
+The errors tend to zero uniformly for $n\ge N$ and $x\ge X$
+as $\min(N,X)\to\infty$. Under $\PP_n$ let $Z_n=\log\rho_n/n$,
+with any value assigned on the zero cells. Write $d_n$ for the
+Kolmogorov distance of its law from the uniform law on $[0,\mu]$.
+Then
+\begin{equation}\label{eq:kol}
+ d_n=\frac{\sigma}{\mu\sqrt{2\pi n}}
+      +\frac{\DD_0-\gamma}{2\DD n}+o(n^{-1}).
+\end{equation}
+\end{theorem}
+
+The uniformity covers $x=\mu n+O(\sqrt n)$ as well as sequences
+that leave this range in either direction. The error in
+\eqref{eq:above} is additive before division by $\CC_n$.
+The distinction between the two cuts matters even at $x=\mu n$,
+where their difference tends to $\kappa/2$.
+
+\subsection{The height seen by one increment}
+
+How high is the density at a cell selected by a single
+increment of the energy? For $d\ge0$ and for the
+limiting case $d=\infty$, use the probability densities
+\begin{equation}\label{eq:weights}
+ p_{m,d}=\frac{E_m W_{m+d}^2}{\Delta_{m+d}},\qquad
+ p_{m,\infty}=r_m .
+\end{equation}
+Every $\Delta_j$ is positive, as will also follow from
+Lemma~\ref{lem:squares}. Write $\EE_{m,d}$ for expectation with
+this density and set
+\[
+ X_m=\frac{\log\rho_m-\mu m}{\sigma},\qquad
+ \delta_{m,d}=\sup_{x\in\R}\left|
+  \int_{\rho_m>e^x} p_{m,d}\,d\lambda-
+  \surv\left(\frac{x-\mu m}{\sigma\sqrt m}\right)\right|
+ \quad(m\ge1).
+\]
+Zero cells have zero mass under \eqref{eq:weights}. In particular
+$\delta_{m,d}$ is the Kolmogorov distance from $X_m/\sqrt m$
+to a standard normal variable.
+
+For a sharp constant we need the position of the cut within a
+lattice interval. Set $h=3/2$ and $\{v\}_h=v-h\floor{v/h}$, with
+values in $[0,h)$. Define
+\begin{align}
+ G_k(u,z)&=z+\{u+k/2-z\}_h,\qquad
+ a_{k,d}(u)=\EE_{k,d}G_k(u,X_k),\label{eq:phase}\\
+ B_*(y)&=-\left(\tfrac13+\tfrac5{12}y^2\right)\phi(y),\qquad
+ \KK_{k,d}=\sup_{u,y\in\R}
+       |B_*(y)+\phi(y)a_{k,d}(u)|.\label{eq:latticepeak}
+\end{align}
+Here $G_k(u,z)$ is the least point of $u+k/2+h\Z$ at least $z$.
+
+\begin{theorem}[Gaussian law for the increments]\label{thm:increments}
+There are constants $\KK_d$ and $\xi_d$, for $0\le d\le\infty$,
+such that for all $m\ge1$, uniformly in $d$,
+\begin{equation}\label{eq:sharp}
+ \delta_{m,d}=\frac{\KK_d}{\sqrt m}+O(m^{-1}),
+ \qquad \frac{5\phi(0)}{6(1+\exp(1))}\le\KK_d\le C .
+\end{equation}
+For every $A>0$,
+\begin{align}
+ \sup_{0\le d\le\infty}|\KK_{m,d}-\KK_d|
+       +|\KK_m-\KK_\infty|&\ll_A(m+1)^{-A},\label{eq:latticelimit}\\
+ \sup_{0\le d\le\infty}|\EE_{m,d}X_m-\xi_d|
+       +|\xi_m-\xi_\infty|&\ll_A(m+1)^{-A}.\label{eq:mean}
+\end{align}
+For integers $M\ge2m$, $w\in\R$ and $y=w/\sqrt M$, we have
+uniformly in $m,M,w,d$
+\begin{equation}\label{eq:smooth}
+ \EE_{m,d}\surv\left(\frac{w+X_m}{\sqrt{M-m}}\right)
+ =\surv(y)-\phi(y)\left(\frac{\xi_d}{\sqrt M}
+     +\frac{5m(1-y^2)}{12M^{3/2}}\right)+O(m^{-1}).
+\end{equation}
+\end{theorem}
+
+Gaussian smoothing in \eqref{eq:smooth} leaves a displacement
+and the same third-order coefficient $5/12$ as in
+\eqref{eq:profile}. For a strict cut there is also a rounding
+term. It affects the two signs differently. For $s=\pm1$,
+define $\delta^s_{m,d}$ and $\KK^s_{k,d}$ by replacing $|v|$
+in the defining suprema by $\pos{sv}=\max(0,sv)$.
+Thus $+$ measures the excess of the strict upper tail over
+the Gaussian tail. We can evaluate both coefficients by a
+finite calculation.
+
+\begin{corollary}[The two sides of the Gaussian approximation]\label{cor:coefficient}
+Write $U=\sup_u a_{k,d}(u)$ and $L=\inf_u a_{k,d}(u)$.
+For the values $x_i$ of $X_k$ on cells of positive mass,
+\begin{align}
+ U&=\max_i\EE_{k,d}\big(X_k+h-\{X_k-x_i\}_h\big),\qquad
+ L=\min_i\EE_{k,d}\big(X_k+\{x_i-X_k\}_h\big).\label{eq:finitephase}
+\end{align}
+With $w(c)=\max(0,1-6c/5)$ and $H(c)=e^{-w(c)}(c+5w(c)/6)$,
+\begin{equation}\label{eq:finiteK}
+ \KK^+_{k,d}=\phi(0)\pos{U-1/3},\qquad
+ \KK^-_{k,d}=\phi(0)H(1/3-L).
+\end{equation}
+The limits $\KK^s_d=\lim_k\KK^s_{k,d}$ satisfy
+\eqref{eq:latticelimit} with $\KK^s$ in place of $\KK$, and
+\begin{equation}\label{eq:sided}
+ \delta^s_{m,d}=\frac{\KK^s_d}{\sqrt m}+O(m^{-1}),\qquad
+ \KK_d=\max(\KK^+_d,\KK^-_d)
+\end{equation}
+uniformly in $d$. We have
+\[
+ \KK^+_d\ge\phi(0)(\xi_d+5/12).
+\]
+If $\xi_d>1/12$, then $\KK^-_d\le\phi(0)/2<\KK^+_d$.
+For every $c>1/12$ we have $\delta^+_{m,d}>\delta^-_{m,d}$
+for all sufficiently large $m$, uniformly over $\xi_d\ge c$.
+In particular $\xi_\infty>4/5$ and $\KK_\infty>73\phi(0)/60$.
+The inequality $\xi_d>4/5$ also holds for all sufficiently large
+finite $d$.
+\end{corollary}
+
+The maximum in the formula for $U$ uses the left limits at
+the jumps, even when several cells give the same phase.
+The estimates do not require that the constants for different
+extra depths be distinct.
+
+\subsection{Prior results and the role of the scalar asymptotic}
+
+Theorems~\ref{thm:energy}--\ref{thm:increments},
+Corollary~\ref{cor:coefficient} and Theorem~\ref{thm:front}
+use one prior estimate about the
+Syracuse law, Tao's fine-scale mixing bound
+\cite[Proposition~1.14]{tao}. The numerical application after
+Proposition~\ref{prop:entropy} also uses a density result for
+a different gap law \cite[Theorem~2(2)]{mahler}.
+The injectivity of a word at fixed binary duration used below is
+closely related to Tao's Lemma~6.2. Weaver \cite[Lemma~3 and
+Theorems~5, 8 and 9]{weaver9} gives counting and coding estimates
+for the tilted law, studies cross terms from unequal first gaps,
+and determines higher moment growth rates. See also the attribution
+there to El Jaouhari \cite{jaouhari} for the quadratic bound on
+$\CC_n$ and the sharp $L^p$ threshold. Weaver's Gaussian transition
+in \cite[Theorem~1]{weaver9} concerns the ternary residue under
+conditioning on a large \emph{real} intercept. Our threshold is on
+the value of the ternary density itself.
+
+Weaver \cite[Sections~7--9]{weaver146} proves $\CC_n\asymp n$ and
+the positive critical tail in \eqref{eq:D}, identifying $2\mu\kappa$
+with a branch interaction. Using the linear upper bound, JMDJYS
+\cite[Theorem~1.1 and its corollary]{jmd} proves convergence of the
+primitive energy to this constant by a cylinder overlap argument.
+The total energy in \cite{jmd} is $\CC_n-1$. The affine-shift
+identity in \cite[(29)]{weaver9}, also used in \cite{jmd}, groups
+unequal first gaps by their difference.
+
+Farrior and Sultanow \cite[Proposition~13.5, Corollary~13.27
+and Table~6]{fs} give the higher moment route to a rapid error
+and state the scalar estimates \eqref{eq:inc}--\eqref{eq:scalar}.
+They explicitly flag the status of the stopped-shell and carry
+arguments in that version. Their Sections~13.7--13.8 use reversed
+binary words, Hellinger weights and an affine carry potential.
+These ideas are relevant to our proof of separation in
+Section~\ref{sec:affinity}. We estimate a fixed-length overlap of
+two tilted rows. We bound the sum of weights from one initial
+state by a one-step inequality and the sum into one final state
+by parity. A pointwise bound for $\rho_n^2$ then lets us pass
+directly to higher moments at finite depth. We use no stopped-shell
+or first-passage estimate from \cite{fs}.
+
+Avitia \cite[Lemma~3]{avitia} proves $L^1$ convergence of the
+ordered interaction $J_n$ defined in \eqref{eq:Q}, as well as the
+increment limit. Theorems~1 and~2 of \cite{avitia} give the
+uniform first-order equivalence $V_{n,m}\sim m/n$ as
+$m\to\infty$, and a stopped Brownian limit for the log densities
+along a collision. The latter implies the uniform limit for $Z_n$.
+That paper also estimates how much of a shared list can be
+recovered from the common residue. In particular, for a full
+shared list, Lemma~4 of \cite{avitia} compares the log density
+under the tilted law with the independent sum up to an error
+of order $\log m$ with probability tending to one. This already
+implies the qualitative normal limit for $d=\infty$ in
+Theorem~\ref{thm:increments}.
+
+We take the qualitative limits and the scalar rates above as prior
+results for purposes of comparison. The questions here are how
+the \emph{signed} increments transport energy, what is lost in
+the first-order projection formula, how the uniform law ends
+on the scale $n^{-1/2}$, and what can be detected in a single
+increment. We give proofs starting from Tao's
+estimate so that the local and scalar conclusions have the same
+analytic input. A difference equation for the clipped energy
+will give both finite parts in \eqref{eq:parts} and the two-term
+approximation \eqref{eq:profile}.
+
+\emph{Individual residues.}
+How much can a few cells contribute to the energy increment?
+For any set $S$ of $K$ residues modulo $3^{n+1}$ we have
+\[
+ 3^{-(n+1)}\sum_{x\in S} W_n(x)^2
+       \ll K(n+1)(4/5)^n .
+\]
+Indeed, a nonzero residue modulo three fixes the parity of the
+first gap. The largest probabilities of a parity class are
+$2/3$ for the ordinary gaps and $4/5$ for the tilted gaps.
+It follows that $\norm{Lf}_\infty\le 3(2/3)\norm f_\infty$
+and $\norm{Pf}_\infty\le 3(4/5)\norm f_\infty$.
+Thus the row $H_n=\sum_{i=0}^n P^i\rho_{n-i}$ of
+Section~\ref{sec:higher} satisfies
+\[
+ 3^{-n}\norm{H_n}_\infty
+   \le \sum_{i=0}^n(4/5)^i(2/3)^{n-i}\le6(4/5)^n .
+\]
+Apply \eqref{eq:major} at the two adjacent depths and use
+$W_n^2\le\rho_{n+1}^2+\rho_n^2$. Even a polynomial number of
+cells therefore contributes exponentially little to $\Delta_n$.
+The asymptotic formula for this Haar average alone gives no
+control of the sign of $W_n$ along the orbit of a specified
+positive integer.
+
+\section{Finite rows and the square identity}\label{sec:rows}
+
+\subsection{Two geometric recursions}
+
+For a function $f$ put
+\[
+ \mathcal B f(x)=\one_{x\equiv2\bmod3}\,f((2x-1)/3).
+\]
+Both $L$ and $P$ are positive integral-preserving contractions
+on $L^1$. More generally let $L_z=\sum_{j\ge0}(1-z)z^j T_{j+1}$
+for $0<z<1$. If $f$ is of level $n$, $g=L_z f$ is the unique
+row of level $n+1$ satisfying
+\begin{equation}\label{eq:step}
+ g(x)=z g(2x)+3(1-z)\mathcal B f(x).
+\end{equation}
+Indeed, iterate, using boundedness. The factor of three in
+$T_e$ accounts for the measure of its image. In particular
+$L=L_{1/2}$ and $P=L_{1/4}$. A finite evaluation of
+\eqref{eq:step} uses the period $2\cdot3^n$ of doubling modulo
+$3^{n+1}$ and divides the sum over that period by
+$1-z^{2\cdot3^n}$.
+
+For $0\le m\le n$, averaging on each class gives
+\begin{equation}\label{eq:project}
+ E_{m+1} L_z f=L_z E_m f,\quad
+ E_m P^m f=\avg f r_m,\quad E_m\rho_n=\rho_m,\quad E_m r_n=r_m.
+\end{equation}
+For the first identity, on the supporting class of $T_e$ the
+inverse affine map sends a class modulo $3^{m+1}$ onto a class
+modulo $3^m$ and preserves normalized averages. Iteration proves
+the other identities. In particular $E_nW_n=0$ and
+\begin{equation}\label{eq:orth}
+ \avg{(\rho_n-\rho_m)^2}=\CC_n-\CC_m,\qquad
+ E_m\rho_n^2=\rho_m^2+\sum_{j=m}^{n-1}E_m W_j^2 .
+\end{equation}
+
+If $p_n(x)=3^{-n}\rho_n(x)$ on $\Z/3^n\Z$, write
+$\widehat p_n(h)=\sum_x p_n(x)\exp(-2\pi i hx/3^n)$.
+Parseval gives $\sum_h|\widehat p_n(h)|^2=\CC_n$.
+Since $\widehat p_{n+1}(3h)=\widehat p_n(h)$, the sum over
+$3\nmid h$ at level $n+1$ equals $\Delta_n$.
+
+By \cite[Proposition~1.14, (1.26)]{tao}, applied to adjacent
+levels,
+\begin{equation}\label{eq:mix}
+ \avg{|W_n|}\ll_A(n+1)^{-A}.
+\end{equation}
+Tao's oscillation here is the sum of absolute differences of
+probability masses, with three equal pieces per parent mass.
+We absorb $n=0$ into the constant. The series of absolute
+increments is integrable. Its tails prove rapid $L^1$ convergence
+and almost sure convergence to a nonnegative $\rho$ of integral
+one. For each residue class the integral of $\rho$ over it is its
+probability under \eqref{eq:law}, by \eqref{eq:project} and $L^1$
+convergence. This proves the density assertion of
+Theorem~\ref{thm:energy}.
+
+\subsection{One affine comparison}
+
+\begin{lemma}[Squares]\label{lem:squares}
+For a real row $f$ of level $n$ put $g=Lf$. Then
+\begin{equation}\label{eq:square}
+ g^2=P\big(f^2+\tfrac23 f(\cdot)g(3\cdot+1)\big).
+\end{equation}
+In particular put
+\begin{equation}\label{eq:Q}
+ Q_n(x)=\rho_n(x)\rho_{n+1}(3x+1),\qquad
+ J_n=\rho_{n+1}^2-P\rho_n^2 .
+\end{equation}
+Then $J_n=\tfrac23 P Q_n$ and
+\begin{equation}\label{eq:ordered}
+ J_n=\sum_{e\ne f} (2^{-e}T_e\rho_n)(2^{-f}T_f\rho_n),\qquad
+ \Delta_n=\avg{J_n}=\tfrac23\avg{Q_n}.
+\end{equation}
+The sum is over ordered pairs of positive gaps.
+\end{lemma}
+\begin{proof}
+Square $2g(x)=g(2x)+3\mathcal B f(x)$. In the cross term,
+when $v=(2x-1)/3$ is integral, $g(2x)=g(3v+1)$.
+The resulting equation is \eqref{eq:step} with $z=1/4$
+and input $f^2+\tfrac23 f(\cdot)g(3\cdot+1)$. Also
+$(2^{-e}T_e\rho_n)^2=3\cdot4^{-e}T_e(\rho_n^2)$.
+Subtracting these squares leaves \eqref{eq:ordered}. Distinct
+gaps still count separately when their maps agree on a finite
+quotient. Integrate to finish.
+\end{proof}
+
+The same identity applies to $f=W_n$ and $g=W_{n+1}$.
+Unlike $J_n$, the resulting interaction can change sign.
+The next two sections prove the uniform higher moment estimate
+for $Q_n$ that controls both interactions.
+
+\section{Separation under the tilted law}\label{sec:affinity}
+
+Write $\pi_k=3^{-k}r_k$ for the tilted probability masses.
+We need a bound on their Hellinger affinity along one affine
+relation. No ordinary density or mixing estimate occurs in this
+bound.
+
+\begin{proposition}[Tilted affinity]\label{prop:affinity}
+For some $0<\theta<1$,
+\begin{equation}\label{eq:affinity}
+ \HH_k:=\sum_{0\le x<3^k}
+       \sqrt{\pi_k(x)\pi_{k+1}(3x+1)}\ll\theta^k .
+\end{equation}
+\end{proposition}
+
+\subsection{Reading two binary words}
+
+A gap $e$ is a string of $e-1$ zeros followed by a one. Under the
+tilted law the individual bits have probabilities $p_0=1/4$,
+$p_1=3/4$. The maps for the bits are $F_i(x)=(3^ix+i)/2$,
+$i=0,1$. In particular the probability of a gap is
+$p_0^{e-1}p_1=3\cdot4^{-e}$. A word $w$ of $k$ bits, read from
+the outside in, has mass $p(w)$ equal to the product of its
+bit probabilities. Write $u(w)$ for the number of ones and
+\begin{equation}\label{eq:num}
+ F_w(x)=\frac{3^{u(w)}x+N_w}{2^k},\qquad
+ N_{wi}=2N_w+i3^{u(w)},\qquad N_\varnothing=0.
+\end{equation}
+For $k$ at most the depth, the part of the tilted mass at $x$
+with specified first $k$ bits is obtained by removing the bits
+one at a time. A zero replaces $x$ by $2x$ at the same depth.
+A one requires $x\equiv2\bmod3$ and replaces $x$ by $(2x-1)/3$
+one level down. Each step incurs its bit probability. The
+remaining row supplies the mass after the last removal.
+The parts sum to the original mass by \eqref{eq:step}, and the
+total of the part for $w$ is $p(w)$.
+
+Keep an equation
+\begin{equation}\label{eq:state}
+ 3^B y=3^A x+C,\qquad A,B\in\N,\quad \min(A,B)=0,\quad C\in\Z .
+\end{equation}
+The initial state is $s_0=(1,0,1)$. Removing $i,j$ on the two
+sides gives a transition from $s=(A,B,C)$ to $s'=(A',B',C')$
+if
+\begin{equation}\label{eq:path}
+ \begin{split}
+ h&=\min(A+i,B+j),\quad A'=A+i-h,\quad B'=B+j-h,\\
+ 3^h C'&=2C+3^A i-3^B j .
+ \end{split}
+\end{equation}
+We keep only integral $C'$. For each bit pair the new state is
+unique if it exists. Conversely, from $s'$ and $i,j$ one
+recovers $A-B=A'-B'-i+j$, hence $A,B,h,C$. Moreover $C'$ is
+even exactly when $i=j$. The identity state $(0,0,0)$ cannot
+be reached from a different state. Indeed an incoming pair
+would have to be equal, so $A=B=0$ and then $C=0$.
+
+This exact integer description applies to the sum
+\eqref{eq:affinity}. Start with the representatives $x$ and
+$y=3x+1$. The removal rules above preserve integrality whenever
+both parts are positive, even if a new representative exceeds
+the current modulus. Every contributing pair of words therefore
+gives a path in \eqref{eq:path}.
+
+\subsection{Bounds from the two ends}
+
+Give a step $i,j$ weight $p_i$ for $i=j$ and $4z/9$ for
+$i\ne j$. Write $w_z$ for the product of these weights along
+a path. At $z=1$ this dominates the geometric mean of the two
+word probabilities since $\sqrt{3}/4<4/9$.
+
+\begin{lemma}[Path bounds]\label{lem:paths}
+For an initial state $s\ne(0,0,0)$ and a finite set $\mathcal T$
+of terminal states, the total $w_1$ of paths of length $k$ from
+$s$ into $\mathcal T$ is at most
+\begin{equation}\label{eq:paths}
+ X^{100}(99/100)^k V(s)+X^{-1}\#\mathcal T\qquad(X>0),
+\end{equation}
+where $V$ is the positive function defined below. Paths are
+counted with their bit labels.
+\end{lemma}
+\begin{proof}
+For the incoming sum take $z_+=9/8$. From a terminal state
+with even $C'$ the two possible equal labels have weights
+$1/4,3/4$. For odd $C'$ the two unequal labels each have
+weight $1/2$. Backwards uniqueness gives total incoming weight
+at most one, also after $k$ steps.
+
+For the outgoing sum take $z_-=10^{-5}$. Put
+\[
+ D_s=3^A+3^B,\quad E_s=D_s\one_{A\ne B},\quad U_s=\sqrt{|C|}.
+\]
+Call $s$ admissible for $11$ if $3\mid 2C+3^A-3^B$, and set
+\[
+ V(s)=U_s+
+ \begin{cases}
+   32 E_s &\text{if $11$ is admissible},\\
+   16 E_s &\text{otherwise}.
+ \end{cases}
+\]
+Off the identity $V\ge1$ and $D_s\le2V(s)$. The next values
+of $V$ for matching pairs satisfy the following bounds.
+A missing transition contributes zero.
+\[
+\begin{array}{c@{\qquad}cc}
+ \toprule
+ &00&11\\
+ \midrule
+ 11\ \text{admissible}&(71/50)U_s+16E_s&(41/50)U_s+33E_s\\
+ 11\ \text{inadmissible}&(71/50)U_s+32E_s&0\\
+ \bottomrule
+\end{array}
+\]
+Indeed $00$ doubles $C$. If $A\ne B$ and $11$ was admissible,
+it ceases to be admissible after this doubling, since
+$3^A-3^B$ is a unit modulo three. A step $11$ gives
+$U_{s'}\le\sqrt{2/3}\,U_s+\sqrt{|3^A-3^B|/3}$, whose second
+term is at most $E_s$. Both equal pairs preserve $A,B$.
+Multiplying the columns by $1/4,3/4$ and adding gives at most
+$0.98V(s)$ in either row.
+
+For any transition $D_{s'}\le3D_s$ and
+$|C'|\le2|C|+D_s$. Thus $U_{s'}\le3V(s)$ and
+$V(s')\le210V(s)$. Adding the two possible unequal pairs
+costs at most $2(4/9)10^{-5}\cdot210V(s)$. The outgoing
+weighted sum of $V(s')$ is at most $0.99V(s)$. Iteration and
+$V\ge1$ give the outgoing bound $(99/100)^kV(s)$ for $w_{z_-}$.
+
+If there are $d$ unequal pairs, $w_z=z^d w_1$. Since
+$z_-z_+^{100}\ge1$, splitting at $z_+^d=X$ gives
+$w_1\le X^{100}w_{z_-}+X^{-1}w_{z_+}$ on each path. Summing
+the outgoing and incoming bounds proves \eqref{eq:paths}.
+\end{proof}
+
+\subsection{The possible terminal states}
+
+\begin{proof}[Proof of Proposition~\ref{prop:affinity}]
+Fix $\eta>1$ sufficiently close to one that
+$\eta^{400}(99/100)<1$. A word of $k$ bits is good if
+\begin{equation}\label{eq:good}
+ \eta^{-k}\le 3^{4u(w)}/27^k\le\eta^k,\qquad
+ N_w/3^{u(w)}\le\eta^k.
+\end{equation}
+The probability of failure is exponentially small. For the
+first condition, the logarithm of the middle expression is a
+sum of independent centered bounded variables. For either sign,
+the one-step exponential moment at a small positive parameter
+$p$ is less than $\eta^p$ by differentiation at zero.
+For the second condition, the two expectations
+\[
+ \EE\frac{2^k}{3^{u(w)}}=1,\qquad
+ \EE\frac{N_w}{3^{u(w)}}=k/4
+\]
+follow by prepending a bit. A one adds
+$2^k/(3\cdot3^{u(w)})$ to the second variable when prepended
+to $w$, and a zero leaves it unchanged. Markov's inequality
+suffices.
+
+Let $w,v$ be a good pair connected by a path from $s_0$.
+For the terminal state, \eqref{eq:num} and \eqref{eq:path} give
+\[
+ h=\min(1+u(w),u(v)),\quad
+ A'=1+u(w)-h,\quad B'=u(v)-h,\quad
+ 3^h C'=2^k+3N_w-N_v .
+\]
+Both ratios of $3^{u(w)}$ and $3^{u(v)}$ are at most
+$\eta^{2k}$ by \eqref{eq:good}. Also
+$2^k/3^{u(w)}\le\eta^k$ since $2^4<27$, and likewise for $v$.
+Consequently $A',B'\le k+1$ and $|C'|\le5\eta^{3k}$.
+There are at most $11(k+2)^2\eta^{3k}$ possible terminal states.
+
+In \eqref{eq:affinity}, split the two masses into good and bad
+parts. By Cauchy--Schwarz, terms involving a bad part cost at
+most twice the square root of the probability of a bad word.
+For the good parts use $\sqrt{\sum a_i}\le\sum\sqrt{a_i}$
+on each side. For each pair $w,v$ the sum over $x$ is at most
+$\sqrt{p(w)p(v)}$ by Cauchy--Schwarz. On the second side
+$x\mapsto3x+1$ is injective into the finer quotient. A positive
+contribution requires a path as above. Lemma~\ref{lem:paths}
+with $X=\eta^{4k}$ now bounds the good contribution by
+\[
+ V(s_0)\big(\eta^{400}\cdot99/100\big)^k
+    +11(k+2)^2\eta^{-k}.
+\]
+Both terms decay exponentially, as required.
+\end{proof}
+
+\section{Higher moments of the interaction}\label{sec:higher}
+
+The tilted affinity involves $r_k$, whereas $Q_n$ is built from
+the ordinary law. We bridge the two by keeping the binary duration
+of an ordinary word. The resulting polynomial loss is harmless
+because \eqref{eq:mix} holds for every power.
+
+\subsection{A fixed-duration bound}
+
+Set
+\[
+ H_n=\sum_{i=0}^n P^i\rho_{n-i},\qquad D_{d,k}=P^kH_d .
+\]
+Here $H_0=1$, $H_{n+1}=\rho_{n+1}+P H_n$ and $\avg{H_n}=n+1$.
+The row $D_{d,k}$ collects the terms of $H_{d+k}$ with at least
+$k$ initial tilted gaps.
+
+\begin{lemma}[Comparison of squares]\label{lem:clock}
+Pointwise,
+\begin{align}
+ \rho_n^2&\le64(n+1)H_n,\qquad \CC_n\le64(n+1)^2,\label{eq:major}\\
+ \rho_{d+k}^2&\le128(d+k+1)D_{d,k}
+ \quad\text{where }\rho_{d+k}\ge128(d+k+1)2^k .\label{eq:high}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $n\ge1$, stop a binary word at its $n$th one. At a fixed
+duration $t$ consider the words giving residue $x$ modulo $3^n$.
+With $M$ their number, their contribution to the density is
+$g_t=3^n M/2^t$. All their numerators in \eqref{eq:num} are
+congruent to $2^t x$ modulo $3^n$. They are distinct. Indeed the
+last bit is the parity of the numerator, and $n$ then determines
+the power of three to subtract before dividing by two. Repetition
+recovers the whole word. This is the fixed-duration spacing
+argument of \cite[Lemma~6.2]{tao} and \cite[Lemma~3]{weaver9}.
+For the sum of ranks used next see also the proof of
+\cite[Theorem~8, before (24)]{weaver9}.
+
+The last bit is one, so $N_w\ge3^{n-1}$. The number of these
+numerators at most $N_w$ is at most
+$1+N_w/3^n\le4N_w/3^n$. Summing their ranks gives
+\[
+ 3^n M^2\le8\sum_w N_w,\qquad
+ g_t^2\le8\sum_w\frac{3^n}{2^t}\frac{N_w}{2^t}.
+\]
+The sum is over words, including all with the same residue.
+For a stopped word $N_w/2^t=\frac13\sum_{i=1}^n 3^i/2^{s_i}$.
+Multiplication by $3^i/2^{s_i}$ changes the first $i$ density
+factors from $3\cdot2^{-e}$ to $9\cdot4^{-e}$. Consequently the
+sum over all durations of the last word sum is
+$(H_n(x)-\rho_n(x))/3$. An upper bound by this quantity for
+any finite set of durations suffices.
+
+Retain $t<8n$. Cauchy--Schwarz bounds the square of the retained
+density by $(64n/3)H_n$. The remaining density is at most
+$3^n\PP(s_n\ge8n)\le6^n(3/4)^{8n}\le1$ since
+$\EE(4/3)^{e_1}=2$. Its square is therefore at most $\rho_n$.
+Adding the two parts proves \eqref{eq:major}, including the
+immediate case $n=0$. Integrating gives the stated energy bound.
+
+Since $3\cdot4^{-e}\le2\cdot2^{-e}$, positivity gives
+$P^i\rho_{n-i}\le2^i\rho_n$. Thus
+$H_{d+k}-D_{d,k}\le(2^k-1)\rho_{d+k}$. On the indicated set its
+contribution to \eqref{eq:major} can be absorbed into half the
+left side. This proves \eqref{eq:high}.
+\end{proof}
+
+\subsection{Simultaneously large values}
+
+\begin{lemma}[A polynomial moment bound]\label{lem:rim}
+There are $\theta_1\in(0,1)$ and $p\in(0,1)$ such that
+\begin{equation}\label{eq:rim}
+ \int_{Q_n>16^k} Q_n\,d\lambda\ll(n+2)^4\theta_1^k
+ \quad(n,k\ge0),\qquad
+ \avg{Q_n^{1+p}}\ll(n+2)^4 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $n=d+k$. By \eqref{eq:project},
+$E_k D_{d,k}=(d+1)r_k$. On each class modulo $3^k$,
+Cauchy--Schwarz applied to the two square roots gives
+\begin{equation}\label{eq:twin}
+ \int\sqrt{D_{d,k}(x)D_{d,k+1}(3x+1)}\,d\lambda(x)
+ \le \sqrt3\,(d+1)\HH_k.
+\end{equation}
+Indeed on the class of $v$, the first function under the root
+has integral $(d+1)\pi_k(v)$. For the second the integral is
+$3(d+1)\pi_{k+1}(3v+1)$, by the change of variable $x\mapsto3x+1$.
+
+Write $X=\rho_n(x)$ and $Y=\rho_{n+1}(3x+1)$. On $XY>16^k$,
+if $X\le256(n+2)2^k$ then
+\[
+ XY\le16^{-k}X^2Y^2\le256^2(n+2)^2\,4^{-k}Y^2 .
+\]
+The same argument applies with $X,Y$ interchanged.
+By \eqref{eq:major}, $\avg{X^2+Y^2}\le\CC_n+3\CC_{n+1}
+\ll(n+2)^2$. If both values exceed $256(n+2)2^k$, use
+\eqref{eq:high} at $(d,k)$ and $(d,k+1)$. Their product is
+at most $128(n+2)$ times the integrand in \eqref{eq:twin}.
+Proposition~\ref{prop:affinity} now gives the first bound.
+If $k>n$ the set is empty since $\rho_j\le3^j$.
+Choose $p\in(0,1)$ with $16^p\theta_1<1$. Sum over
+$16^k<Q_n\le16^{k+1}$ and include $Q_n\le1$ to obtain the
+second bound.
+\end{proof}
+
+\subsection{Removal of the polynomial loss}
+
+\begin{proposition}[Higher interaction limits]\label{prop:product}
+There exist $\delta>0$ and $J\in L^{1+\delta}$ such that, with
+$Q(x)=\rho(x)\rho(3x+1)$,
+\begin{align}
+ \sup_n\avg{Q_n^{1+\delta}+J_n^{1+\delta}}&<\infty,\qquad
+ Q\in L^{1+\delta},\label{eq:positive}\\
+ \int\big(|Q_n-Q|^{1+\delta}+|J_n-J|^{1+\delta}\big)\,d\lambda
+ &\ll_A(n+1)^{-A}.\label{eq:strong}
+\end{align}
+Both sequences also converge almost everywhere.
+\end{proposition}
+\begin{proof}
+Put $Z=\sqrt{Q_n}$ and $Z'=\sqrt{Q_{n+1}}$ in this proof.
+Subtract the products of square roots, use
+$|\sqrt u-\sqrt v|^2\le|u-v|$ and apply Cauchy--Schwarz.
+Since $\int f(3x+1)\,d\lambda(x)\le3\avg f$ for $f\ge0$, this gives
+\[
+ \avg{|Z'-Z|}\le \sqrt{3\avg{|W_n|}}+\sqrt{3\avg{|W_{n+1}|}} .
+\]
+This error is rapid. Let $p$ be as in Lemma~\ref{lem:rim},
+$\delta=p/2$, and take $h=1$ or $1+\delta$.
+For $M\ge1$ the derivative of $z^{2h}$ on $[0,M]$ is bounded
+by $3M^2$. When the larger argument exceeds $M$, bound its
+$2h$th power by its $(2+2p)$th power times $M^{-2(1+p-h)}$.
+Thus
+\[
+ \avg{|Q_{n+1}^{h}-Q_n^h|}
+ \ll M^2\avg{|Z'-Z|}
+      +M^{-2(1+p-h)}(n+2)^4 .
+\]
+Given a desired power take $M$ to be a sufficiently large fixed
+power of $n+2$, then use \eqref{eq:mix} at a higher power.
+The errors are rapid, so their absolute tails are rapid.
+
+This proves the uniform bound for the mixed products. For
+$h=1+\delta$, use $|u-v|^h\le|u^h-v^h|$ for $u,v\ge0$
+and sum differences. We obtain a bound for
+$\avg{|Q_n-Q_m|^h}$ rapid in $n$, uniformly for $m\ge n$.
+The almost sure convergence of $\rho_n$ also holds after
+composition with $3x+1$, by the same change of variable. Fatou's
+lemma gives the claim for $Q$.
+
+For the other sequence note that if $G=\tfrac23 P F$, then
+$G(x)=\tfrac14 G(2x)+\tfrac34(2\mathcal B F(x))$.
+Convexity and integration give, for $h\ge1$,
+\begin{equation}\label{eq:offmoment}
+ \avg{|G|^h}\le\frac{2^h}{3}\avg{|F|^h}.
+\end{equation}
+Apply this to $Q_n$ and to differences. The adjacent $L^1$
+errors for $J_n$ are summable, giving the almost sure limit
+$J$, and Fatou again gives the stated power estimate.
+\end{proof}
+
+\section{The slope and the local constant}\label{sec:local}
+
+\subsection{Positivity and the scalar expansion}
+
+By \eqref{eq:ordered} and Proposition~\ref{prop:product},
+$\Delta_n-\DD$ is rapid, where
+\[
+ \DD=\avg J=\tfrac23\avg Q .
+\]
+We give a positivity argument using only the $L^1$ approximation.
+Write $F(v)=4v+1$. For every $k\ge1$ the gap $2k$ contributes
+\[
+ \rho_{n+1}(3v+1)\ge3\cdot4^{-k}\rho_n(F^k v),
+ \qquad 3F^k v+1=4^k(3v+1).
+\]
+Take $j$ large enough that $\norm{\rho_n-\rho_j}_1<1/4$ for
+all $n\ge j$ and put $k=3^j$. Then $F^k v\equiv v\bmod 3^j$
+since $4^{3^j}\equiv1\bmod 3^{j+1}$. The map $F$ preserves Haar
+measure, so $\norm{\rho_n\circ F^k-\rho_j}_1<1/4$ also.
+For $u,v\ge0$ we have
+\[
+ uv\ge\min(u,v)^2\ge z-|u-z|-|v-z|-\tfrac14 .
+\]
+With $z=\rho_j$ this gives $\avg{\rho_n(\rho_n\circ F^k)}\ge1/4$.
+Thus $\Delta_n\ge 4^{-k}/2$ for $n\ge j$ and $\DD>0$.
+
+Since $\CC_0=1$, the sum of the increments gives
+\[
+ \CC_n-\DD n-\DD_0=-\sum_{j\ge n}(\Delta_j-\DD).
+\]
+The tail is absolutely convergent and rapid. This proves
+\eqref{eq:inc} and \eqref{eq:scalar}. The relation with the critical
+tail and the two finite parts will follow in Section~\ref{sec:tail}.
+
+\subsection{Transport of squared differences}
+
+The equality $W_{j+1}=LW_j$ and Lemma~\ref{lem:squares} give
+\begin{equation}\label{eq:defect}
+ \norm{W_{j+1}^2-PW_j^2}_1\le b_j,\qquad
+ b_j=\tfrac23\int |W_j(v) W_{j+1}(3v+1)|\,d\lambda(v).
+\end{equation}
+Since $0\le\rho_{j+1}\le3\rho_j$, we have $|W_j|\le2\rho_j$.
+The absolute product in \eqref{eq:defect} is at most $4Q_j$.
+For $M\ge1$ its integral on $Q_j>M$ is $O(M^{-\delta})$ by
+\eqref{eq:positive}. On the complement at least one of
+$\rho_j(v),\rho_{j+1}(3v+1)$ is at most $M$, giving an integral
+bounded by $2M(\norm{W_j}_1+3\norm{W_{j+1}}_1)$.
+Taking $M$ to be a large power of $j+1$ proves that $b_j$ is rapid.
+
+Iterating \eqref{eq:defect} by contraction gives
+\[
+ \norm{W_{d+m}^2-P^mW_d^2}_1\le\sum_{j\ge d} b_j .
+\]
+Project onto the first $m$ digits.
+By \eqref{eq:project}, $E_m P^m W_d^2=\Delta_d r_m$.
+Consequently the second norm in \eqref{eq:transport} is at most
+\begin{equation}\label{eq:cost}
+ c_d=\sum_{j\ge d} b_j+|\Delta_d-\DD| .
+\end{equation}
+Neither bound depends on $m$.
+
+Inserting this estimate in \eqref{eq:orth} proves absolute $L^1$
+convergence in \eqref{eq:B}, and bounds the error in
+\eqref{eq:local} by $\sum_{j\ge d}c_j$. Taking means gives
+$\avg{B_m}=\CC_m+\sum_{j\ge m}(\Delta_j-\DD)=\DD m+\DD_0$.
+This proves Theorem~\ref{thm:local}.
+
+It is convenient to set
+\begin{equation}\label{eq:centered}
+ F_m(f)=\tfrac12\norm{f-\avg f r_m}_1
+       =\avg{\pos{f-\avg f r_m}} .
+\end{equation}
+The second equality follows from zero mean after centering.
+This functional is $1$-Lipschitz in $L^1$ and unchanged upon adding
+a multiple of $r_m$. Since $\CC_nV_{n,m}=F_m(E_m\rho_n^2)$,
+\eqref{eq:local} proves \eqref{eq:fixedm}.
+
+\section{The correction to total variation}\label{sec:tv}
+
+Theorem~\ref{thm:local} already gives $\CC_n V_{n,m}=\CC_m-
+S_m(\CC_m)+O(1)$, by \eqref{eq:orth}, \eqref{eq:cost} and
+\eqref{eq:centered}. The bounded error is of the same size as the
+constant term we want to retain. We first study $S_m(H)$, then
+use transport a second time to reduce this error.
+
+\subsection{Stabilization of the common mass}
+
+For a list $w$ of $\ell$ gaps let $d_w$ be its contribution to
+$\rho_\ell$. Thus $d_w$ equals $3^\ell 2^{-s_\ell}$ on the image
+class of the list and is zero elsewhere. Squaring each contribution
+before summing gives $r_\ell=\sum_w d_w^2$. In particular
+$\sqrt{r_\ell}\le\rho_\ell$ and the supports agree.
+For $1/2\le s\le1$ we have
+\begin{equation}\label{eq:frac}
+ \avg{r_t^s}\le q(s)^t,\qquad E_\ell r_{t+\ell}^s
+       \le q(s)^t\rho_\ell^{2s}.
+\end{equation}
+Indeed, subadditivity gives the first bound with one-gap factor
+$3^{2s-1}\sum_{e\ge1}4^{-es}=q(s)$. For the second, separate
+the first $\ell$ gaps. On the image class the rest has normalized
+average $\avg{r_t^s}$ after taking the power. Apply subadditivity
+and use $\sum_w d_w^{2s}\le(\sum_w d_w)^{2s}$.
+Taking $s=3/4$ gives $q(s)<1$. Hence, for some $c_0<1$,
+\begin{equation}\label{eq:root}
+ \avg{\sqrt{r_j}}\le\avg{r_j^{3/4}}^{2/3}\le c_0^j .
+\end{equation}
+
+For $x,y,u,v\ge0$ we use
+\begin{equation}\label{eq:meet}
+ 0\le\min((x+y)^2,u^2+v^2)-\min(x^2,u^2)-\min(y^2,v^2)
+ \le3(xv+yu).
+\end{equation}
+The lower bound follows by comparison with each entry of the
+first minimum. If both $x\le u$ and $y\le v$, the difference is
+at most $2xy$. If both inequalities are reversed, it is zero.
+For $x\le u$, $y\ge v$, the difference is at most
+$\min(2xy+y^2,u^2)$, bounded by $3yu$ on considering $y\le u$
+and $y>u$. The other case follows by symmetry.
+
+Use \eqref{eq:step} at $z=1/2,1/4$ in \eqref{eq:meet}, with
+\[
+ (x,y)=(3\mathcal B\rho_j(w),\rho_{j+1}(2w)),\qquad
+ (u,v)=\sqrt H\,\big(3\sqrt{\mathcal B r_j(w)},\sqrt{r_{j+1}(2w)}\big).
+\]
+The integral of the middle expression of \eqref{eq:meet} is
+$3(S_{j+1}(H)-S_j(H))$. Writing $X=\rho_j(z)$,
+$Y=\rho_{j+1}(3z+1)$ now gives
+\[
+ 0\le S_{j+1}(H)-S_j(H)
+ \le\sqrt H\int\big(X\sqrt{r_{j+1}(3z+1)}+Y\sqrt{r_j(z)}\big)\,d\lambda(z).
+\]
+For $0\le v\le Y$ and $M\ge1$,
+\[
+ Xv\le M^2v+X/M+M^{-\delta}(XY)^{1+\delta}.
+\]
+Use the first term if $X\le M^2$, the last if $XY\ge M$ and
+the middle one otherwise. Apply this and its symmetric version,
+then \eqref{eq:positive} and \eqref{eq:root}. The integral is
+$O(M^2c_0^j+M^{-1}+M^{-\delta})$. With $M$ growing exponentially
+at a sufficiently small rate the bound decays exponentially.
+Summation proves \eqref{eq:stable}.
+
+\subsection{Two logarithmic bounds}
+
+Since $q(1/2)=q(1)=1$, condition \eqref{eq:bases} forces
+$1/2<s<1$. For nonnegative $x,y,z$ we use
+\[
+ \min(x^2,z)\le (x-y)^2+2(y^2)^{1-s}z^s .
+\]
+If $z\le y^2$ the last term suffices. Otherwise it is at least
+$2y\sqrt z$, which suffices on considering $x\le\sqrt z$ and
+$x\ge\sqrt z$ separately. Take $x=\rho_{t+\ell}$, $y=\rho_\ell$,
+$z=Hr_{t+\ell}$, average and apply \eqref{eq:orth} and
+\eqref{eq:frac} to get
+\begin{equation}\label{eq:upper}
+ S_{t+\ell}(H)\le\CC_{t+\ell}-\CC_\ell+2H^s q(s)^t\CC_\ell .
+\end{equation}
+Set $H=R^t$ and $\ell=kt$, where $k\ge1$ is a fixed integer
+large enough that $\sqrt R\,c^{k+1}<1$ in \eqref{eq:stable}.
+The last term of \eqref{eq:upper} tends to zero by \eqref{eq:bases}.
+Thus $S(R^t)\le\DD t+O(1)$.
+
+For the other direction we estimate the cost of putting a cap on
+each interaction $J_{j-1}$ separately. Fix $0<u<1$. The integral
+\[
+ I_j(u)=\int\rho_j(\rho_j/r_j)^u\,d\lambda
+\]
+uses a zero integrand where $r_j=0$. By convexity of $x^{1+u}$,
+on the support of $r_j$ we can bound the integrand by using
+weights $d_w^2/r_j$ and arguments $1/d_w$, omitting zero terms.
+It follows that
+\begin{equation}\label{eq:penalty}
+ I_j(u)\le\sum_w\avg{d_w^{1-u}}=g(u)^j,\qquad
+ g(u)=\frac{(2/3)^u}{2-2^u}.
+\end{equation}
+The expression for $g$ comes from summation over one gap.
+
+For $H>0$ and $M\ge1$, \eqref{eq:positive} gives
+\begin{equation}\label{eq:cap}
+ \avg{\pos{J_{j-1}-Hr_j}}
+ \le M^2H^{-u}g(u)^j+O(M^{-\delta}).
+\end{equation}
+In fact the part with $J_{j-1}\ge M$ costs $O(M^{-\delta})$.
+On $Hr_j<J_{j-1}<M$ we have
+$J_{j-1}\le\min(M,\rho_j^2)\le M\rho_j$ and
+$H^u\le M(\rho_j/r_j)^u$. This gives the first term.
+Iterate $\rho_j^2=P\rho_{j-1}^2+J_{j-1}$, retain $r_t$ from
+the initial value, and replace $J_{j-1}$ by $\min(J_{j-1},Hr_j)$
+before applying $P^{t-j}$. The resulting sum is at most both
+$\rho_t^2$ and $(1+tH)r_t$. Hence
+\[
+ 0\le\CC_t-S_t(1+tH)\le
+ \sum_{j=1}^t\avg{\pos{J_{j-1}-Hr_j}} .
+\]
+Choose $4/3<z<U$. Since $g(0)=1$ and
+$(\log g)'(0)=\log(4/3)$, we may choose $u>0$ small and then
+$h>1$ close to one so that $h^2\max(1,g(u))<z^u$.
+With $M=h^t$ and $H=z^t$, the sum is exponentially small.
+Eventually $1+tz^t\le U^t$, so $S(U^t)\ge\DD t-O(1)$.
+Monotonicity in the multiplier, using the two consecutive
+powers bracketing it in each bound, proves \eqref{eq:logH}.
+
+\subsection{Passing from full to partial resolution}
+
+Let $n=m+d$ and assume $m$ is large. Put
+\[
+ \ell=\floor{\frac{\log\CC_m}{\log65536}},\qquad
+ e=\min(d,\ell),\qquad B=\ell\,256^{\ell+2}.
+\]
+Then $1\le\ell<m$, $\ell\asymp\log m$ and $B\ll \ell\sqrt{\CC_m}$.
+By \eqref{eq:fixedm} we can replace $d$ by $e$ in
+$F_m(E_m\rho_{m+d}^2)$ with an error rapid in $\ell$. Indeed there
+is nothing to do for $d\le\ell$, and otherwise both expressions
+are within a rapid error of $F_m(B_m)$.
+
+Every unit $v\in\Z_3$ satisfies $r_t(v)\ge(9/256)^t$. To see this,
+choose a gap $i$ equal to $1$ or $2$ with $2^i v\equiv1\bmod3$.
+If $(2^iv-1)/3$ is a nonunit, increasing $i$ by two makes it a
+unit. Iterate this choice, retaining a factor at least $9/256$
+each time. On the nonunits both $\rho_{\ell+1}$ and $\rho_{\ell+2}$
+vanish. Using $\rho_j\le3^j$ we obtain
+\[
+ W_{\ell+1}^2\le 256^{\ell+2}r_{\ell+2}.
+\]
+For $0\le j<e$, replace $W_{m+j}^2$ in \eqref{eq:orth} by
+$P^{m+j-\ell-1}W_{\ell+1}^2$ and project onto level $m$.
+By \eqref{eq:transport} the total $L^1$ error is rapid in $\ell$.
+By positivity and \eqref{eq:project} the sum $f$ of these projected
+replacements satisfies $0\le f\le B r_m$. We have proved
+\[
+ \CC_n V_{n,m}=F_m(\rho_m^2+f)+O_A((1+\ell)^{-A}).
+\]
+
+For large $m$ we have $2B\le\CC_m$. In the positive part in
+\eqref{eq:centered} the perturbation $f-\avg f r_m$ is bounded
+in absolute value by $B r_m$. Both positive parts vanish where
+$\rho_m^2<\CC_m r_m/2$. On the complementary set,
+$B r_m\le(2B/\CC_m)\min(\rho_m^2,\CC_m r_m)$. It follows that
+\[
+ |F_m(\rho_m^2+f)-F_m(\rho_m^2)|
+ \le\frac{2B}{\CC_m} S_m(\CC_m)
+ \ll \frac{(\log m)^2}{\sqrt m}.
+\]
+Since $F_m(\rho_m^2)=\CC_m-S_m(\CC_m)$, \eqref{eq:stable}
+gives \eqref{eq:precise}.
+
+By \eqref{eq:scalar} and \eqref{eq:logH} we first deduce
+$V_{n,m}=m/n+O((\log m)/n)$. Now expand both energies in
+\eqref{eq:precise}. The term $\DD_0 V_{n,m}$ can be replaced by
+$\DD_0 m/n$ with an error $O((\log m)/m)$. This proves
+\eqref{eq:projected}. Finally $\log\CC_m=\log m+O(1)$ gives
+\eqref{eq:logm} and completes the proof of Theorem~\ref{thm:tv}.
+
+\subsection{The entropy threshold and the coefficient of the logarithm}
+
+A density for a different choice of gaps can improve the lower bound
+in \eqref{eq:logm}. Give gap $e\ge1$ probability
+$p_\theta(e)=\theta(1-\theta)^{e-1}$, where $0<\theta<1$.
+Write $\nu_\theta$ for the resulting law in \eqref{eq:law} and
+$f_{\theta,j}=L_{1-\theta}^j\one$ for its density on level $j$.
+The one-gap entropy and the relative entropy with respect to
+$p_{3/4}$ are
+\[
+ h(\theta)=-\log\theta-\frac{1-\theta}{\theta}\log(1-\theta),
+ \qquad
+ \mathcal I(\theta)=\log\frac{4\theta}{3}
+          +\frac{1-\theta}{\theta}\log(4(1-\theta)).
+\]
+Indeed, the mean of $e-1$ is $(1-\theta)/\theta$.
+Let $\theta_*$ be the unique solution of $h(\theta_*)=\log3$
+in $(1/2,3/4)$. The endpoint values straddle $\log3$ and
+$h'(\theta)=\theta^{-2}\log(1-\theta)<0$.
+Put $I_*=\mathcal I(\theta_*)=(\log4)/\theta_*-2\log3$.
+
+\begin{proposition}[Bounds from geometric gap laws]\label{prop:entropy}
+For every $0<\eta<I_*$,
+\begin{equation}\label{eq:entupper}
+ S(H)\le\frac{\DD\log H}{\eta}+O_\eta(1),\qquad
+ m-nV_{n,m}\le\frac{\log m}{\eta}+O_\eta(1).
+\end{equation}
+If $0<\theta<3/4$ and $\nu_\theta$ is absolutely continuous
+with respect to $\lambda$, then for every $\eta>\mathcal I(\theta)$,
+\begin{equation}\label{eq:entlower}
+ S(H)\ge\frac{\DD\log H}{\eta}-O_{\theta,\eta}(1),\qquad
+ m-nV_{n,m}\ge\frac{\log m}{\eta}-O_{\theta,\eta}(1).
+\end{equation}
+In particular, if there are parameters below $\theta_*$ tending
+to $\theta_*$ for which $\nu_\theta$ is absolutely continuous, then
+\begin{equation}\label{eq:entlimit}
+ \lim_{H\to\infty}\frac{S(H)}{\log H}=\frac{\DD}{I_*},
+ \qquad
+ \lim_{m\to\infty}\frac{m-nV_{n,m}}{\log m}=\frac1{I_*}.
+\end{equation}
+All statements involving $n$ are uniform in $n\ge m$.
+\end{proposition}
+
+\begin{proof}
+For $0<\theta<3/4$, $\mathcal I(\theta)>0$ by the strict
+relative entropy inequality. Put
+$s=-\log(1-\theta_*)/\log4$. Then $1/2<s<1$ and
+$4^s-1=\theta_* /(1-\theta_*)$. Substitution of
+$h(\theta_*)=\log3$ gives $\log q(s)=-sI_*$. Thus $R=e^\eta$
+satisfies \eqref{eq:bases} for $0<\eta<I_*$.
+
+For the lower bound write $f_j=f_{\theta,j}$. In
+\eqref{eq:penalty} we can replace the numerator row $\rho_j$
+by $f_j$, keeping the denominator $r_j$. For all sufficiently
+small $u>0$,
+\begin{equation}\label{eq:entcost}
+ \int f_j(f_j/r_j)^u\,d\lambda\le g_\theta(u)^j,\qquad
+ g_\theta(u)=
+ \frac{\theta(4\theta/3)^u}{1-(1-\theta)(4(1-\theta))^u}.
+\end{equation}
+As before the integrand is zero off the common support.
+In fact, if $d_{\theta,w}$ is the contribution of a list to $f_j$,
+convexity with weights $d_w^2/r_j$ now uses arguments
+$d_{\theta,w}/d_w^2$. On the image class this is the likelihood ratio
+of the list under $p_\theta$ and $p_{3/4}$. Averaging gives
+the $j$th power of
+$\sum_e p_\theta(e)(p_\theta(e)/p_{3/4}(e))^u$, as claimed.
+We have $g_\theta(0)=1$ and $(\log g_\theta)'(0)=\mathcal I(\theta)$.
+
+Choose $\mathcal I(\theta)<\log x<\zeta<\eta$ and then $u>0$
+with $g_\theta(u)<x^u$. We claim, for each fixed $M\ge1$, that
+\[
+ \mathcal R_j(M)=\{v\in\Z_3^\times:x^j r_j(v)\le M\}
+ \quad\text{satisfies}\quad \lambda(\mathcal R_j(M))\longrightarrow0.
+\]
+Indeed, $r_j(2^iv)\le4^i r_j(v)$ by \eqref{eq:step}, for $j\ge1$.
+For $\eps>0$ and each fixed $i\ge0$, splitting at
+$f_j(2^iv)=\eps$ and using \eqref{eq:entcost} gives
+\[
+ \int_{\mathcal R_j(M)}f_j(2^iv)\,d\lambda(v)
+ \le \eps+(4^iM/\eps)^u\big(g_\theta(u)/x^u\big)^j .
+\]
+Absolute continuity makes $f_j$ Cauchy in $L^1$. Indeed, these
+are the cylinder averages of the density, and locally constant
+functions are dense in $L^1$. Fix $k\ge1$ with
+$\norm{f_k-f_j}_1\le\eps$ for $j\ge k$. We may replace $f_j$
+on the left by $f_k$ at cost at most $\eps$. Average over
+$0\le i<2\cdot3^{k-1}$. The powers of two run through the units
+modulo $3^k$, since $2$ has order two modulo three and
+$3^{l+1}$ exactly divides $4^{3^l}-1$ by induction.
+The average of $f_k(2^iv)$ is therefore $3/2$ on the units.
+Taking $j\to\infty$ with $k$ fixed gives
+$\tfrac32\limsup_j\lambda(\mathcal R_j(M))\le2\eps$. This proves the
+claim without a positivity assumption on the limiting density.
+
+The cap loss at level $j$ is now bounded by
+\[
+ \avg{\pos{J_{j-1}-x^j r_j}}\le M\lambda(\mathcal R_j(M))+O(M^{-\delta})
+\]
+by \eqref{eq:positive}. Let $j\to\infty$ and then $M\to\infty$.
+Summing these losses as in the proof of \eqref{eq:logH}, using
+$x^j\le x^t$ for $j\le t$, gives
+$\CC_t-S_t(1+tx^t)=o(t)$. Since $1+tx^t\le e^{\zeta t}$ eventually,
+$t=\floor{\log H/\zeta}$ gives
+$S(H)\ge(\DD/\zeta+o(1))\log H$. The strict inequality $\zeta<\eta$
+absorbs the error. Equation~\eqref{eq:projected} proves the
+second inequality of \eqref{eq:entlower}.
+Finally $\mathcal I$ is continuous. Under the last hypothesis,
+every $\eta>I_*$ is admissible in \eqref{eq:entlower} for some
+fixed $\theta$. Letting $\eta$ approach $I_*$ from both sides
+proves \eqref{eq:entlimit}.
+\end{proof}
+
+The threshold satisfies $0.6090897679<\theta_*<0.6090897680$
+and $12.692714<1/I_*<12.692715$. Thus the normalized deficit
+is eventually less than $12.692715$ unconditionally.
+At $\theta=1/2$ we recover the lower coefficient
+$1/\log(4/3)$. As a separate application, we use
+\cite[Theorem~2(2)]{mahler}, which gives a density for
+$\theta_0=110539/200000$. This yields, uniformly for
+$n\ge m$ and all sufficiently large $m$,
+\[
+ \frac{m-nV_{n,m}}{\log m}>6.03949,
+ \qquad 6.03949<1/\mathcal I(\theta_0)<6.03950 .
+\]
+These parameter bounds follow, for example, by bracketing the
+logarithms with the series for $\log((1+y)/(1-y))$.
+The interval in \cite{mahler} stops short of $\theta_*$.
+Weaver \cite[Theorem~1(1)]{weaver135} proves singularity
+at $\theta_*$ itself. The approximation hypothesis in
+\eqref{eq:entlimit} remains a separate question.
+
+\subsection{A double logarithm in the upper bound}
+
+At the critical exponent the condition in \eqref{eq:bases}
+becomes an equality. We can still use this exponent, and gain
+a term tending to infinity below the corresponding straight
+line in $\log H$. Put
+\[
+ s_*=\frac{-\log(1-\theta_*)}{\log4},\qquad
+ \Lambda_j=e^{I_*j}(j+1)^{3/(2s_*)},\qquad
+ T(H)=\frac{\log H-\tfrac{3}{2s_*}\log\log H}{I_*}
+ \quad(H>1).
+\]
+
+\begin{theorem}[An upper bound at the entropy threshold]\label{thm:front}
+For $j\ge0$ and $z\ge0$ we have
+\begin{equation}\label{eq:front}
+ \avg{\min(1,4^{-z}\Lambda_j r_j)}
+       \ll (1+z)4^{-s_* z}.
+\end{equation}
+In particular $\sup_j\avg{(\Lambda_j r_j)^p}<\infty$
+for every $0<p<s_*$. There is an absolute constant $C$ such that
+\begin{equation}\label{eq:double}
+ S(H)\le\DD T(H)+C\quad(H>1),\qquad
+ m-nV_{n,m}\le T(m)+C\quad(n\ge m\ge2).
+\end{equation}
+\end{theorem}
+
+The theorem requires no density hypothesis. We do not know
+whether the double logarithm has the optimal coefficient.
+In the coordinate $s_*\log\Lambda_j$, the shift from the linear
+term is $\tfrac32\log(j+1)$. The same factor occurs in the
+centering of the minimum of a non-lattice branching random walk
+in the boundary case, as in \cite[Theorem~1.1]{aidekon}. Here the
+inverse branches use the same ternary input. The proof below
+uses a deterministic inequality for their truncated sum.
+
+\begin{proof}
+\emph{A centered recursion.}
+Write $\tau=1-\theta_*$, $w=-\log\tau$ and $c=\tau/\theta_*$.
+For $x\in\R$ let
+\[
+ u_j(x)=e^{-wx}\avg{\min(1,e^{I_*j}4^x r_j)},\qquad
+ b_j=\frac{3}{2w}\log(j+1).
+\]
+We first prove
+\begin{equation}\label{eq:wallgoal}
+ u_j(b_j-z)\ll(1+z)(j+1)^{-3/2}\qquad (z\ge0).
+\end{equation}
+Since $\avg{r_j}=1$, we have
+$0\le u_j(x)\le\min(e^{-wx},e^{I_*j+(\log4-w)x})$.
+The identities
+\[
+ I_*+\log(9/4)=c\log4,\qquad e^{wc}=3\theta_*
+\]
+follow from the entropy equation. Apply \eqref{eq:step} with
+$z=1/4$ there. Truncating at one preserves order and is
+subadditive. The two terms have coefficients $1/4$ and $9/4$
+before truncation, and the second term is supported on one
+of the three classes. Thus
+\begin{equation}\label{eq:heat}
+ \tau u_{j+1}(x-1)\le u_{j+1}(x)
+ \le\tau u_{j+1}(x-1)+\theta_* u_j(x+c).
+\end{equation}
+The displacements cancel since $\theta_*c=\tau$.
+
+\emph{Square sums.}
+Fix any real $v$ and take the lattice
+$\mathcal G_j=v-cj+\Z$ at time $j$. In the following sums
+$x$ runs over $\mathcal G_j$. Set
+\[
+ L_j=\sum_x u_j(x),\quad N_j=\sum_x u_j(x)^2,\quad
+ D_j=\sum_x(u_j(x)-u_j(x-1))^2,\quad
+ U_j=\sup_x u_j(x).
+\]
+All sums converge by the exponential bounds on the two tails.
+The estimates will be independent of $v$.
+Taking suprema gives $U_{j+1}\le U_j\le1$.
+By \emph{both} inequalities in \eqref{eq:heat} we may square
+$u_{j+1}(x)-\tau u_{j+1}(x-1)\le\theta_*u_j(x+c)$.
+Summing, using invariance under a unit shift, gives
+\[
+ N_{j+1}+\frac{\tau}{\theta_*^2}D_{j+1}\le N_j .
+\]
+Telescoping $u_j(x)^2$ from the left and applying
+Cauchy--Schwarz gives $U_j^4\le4N_jD_j$. Consequently
+\begin{equation}\label{eq:fourth}
+ (j-k)U_j^4\le 16 N_k^2 \qquad (0\le k<j)
+\end{equation}
+by summing over levels $k+1,\ldots,j$ and using $\tau>1/4$.
+
+\emph{First moments.}
+Write $d_j(x)=\pos{b_j-x}$ and
+$M_j=\sum_x(c+d_j(x))u_j(x)$. Then
+\begin{align}
+ M_{j+1}&\le M_j+(b_{j+1}-b_j)L_j+O((j+2)^{-3/2}),
+   \label{eq:firstmoment}\\
+ L_j&\le M_j/R+(R+1)U_j+O((j+1)^{-3/2})\qquad (R>0).
+   \label{eq:masssplit}
+\end{align}
+For the first inequality multiply \eqref{eq:heat} by
+$d_{j+1}(x)$ and sum. In the first translated sum use
+\[
+ d_{j+1}(x+1)\le d_{j+1}(x)-1+\one_{x\ge b_{j+1}-1},
+\]
+and in the other use $d_{j+1}(x-c)\le d_j(x)+c+b_{j+1}-b_j$.
+The indicator costs $O(e^{-wb_{j+1}})$ by geometric summation.
+Moving terms to the left and dividing by $\theta_*$ proves
+\eqref{eq:firstmoment}. Splitting the lattice at $b_j-R$ and
+$b_j$ proves \eqref{eq:masssplit}.
+
+We give the details closing these estimates. Fix a horizon $n$
+and set $K=1+\max_{i\le n} M_i$. For a sufficiently large
+absolute $A$ we claim
+\[
+ U_j\le AK/(j+1)\qquad(0\le j\le n).
+\]
+This holds for $j+1\le A$. Otherwise let $k=\floor{j/2}$
+and use the induction hypothesis at $k$. With
+$R=\sqrt{(k+1)/A}>1/\sqrt2$, \eqref{eq:masssplit} gives
+$L_k\ll\sqrt A\, K/\sqrt{k+1}$. Thus
+$N_k\le L_k U_k\ll A^{3/2}K^2/(k+1)^{3/2}$.
+By \eqref{eq:fourth}, $U_j\ll A^{3/4}K/(j+1)$,
+which closes the induction since the implicit constant is
+independent of $A$.
+
+Taking the horizon equal to $j$ and writing $K_j$ for the
+resulting $K$, we get $L_j\ll K_j/\sqrt{j+1}$ by
+\eqref{eq:masssplit}. Since $b_{j+1}-b_j\ll1/(j+1)$,
+\eqref{eq:firstmoment} implies
+$K_{j+1}\le K_j(1+O((j+1)^{-3/2}))$. The initial value is
+uniformly bounded by the two exponential tails. The product
+therefore stays bounded. We have proved $u_j(x)\le A_0/(j+1)$
+for every real $x$ and some $A_0\ge1$.
+
+\emph{The estimate near $b_n$.}
+Fix $n\ge1$, put $r=\sqrt{n+1}$ and for
+$\floor{n/2}\le j\le n$ define the quadratic function
+\[
+ W(j,z)=r+2A_0\big(4(n-j)+(z+1)(80r-16(z+1))\big).
+\]
+We claim $r^4u_j(b_n-z)\le W(j,z)$ on $-1\le z\le r+1$.
+Indeed $r^4u_j\le2A_0 r^2$ throughout this time interval.
+This suffices at the initial time, since
+$4(n-\floor{n/2})\ge r^2$, and for $r\le z\le r+1$,
+since the quadratic term inside the parentheses is then at
+least $r^2$. On $-1\le z\le0$, the exponential bound
+$u_j(b_n-z)\le e^{-wb_n}=r^{-3}$ suffices.
+
+On the interior $0<z<r$,
+\[
+ W(j,z)-\tau W(j,z+1)-\theta_*W(j-1,z-c)
+ =2A_0\big(16(\tau+\theta_*c^2)-4\theta_*\big)\ge0.
+\]
+Here $0<c<1$. At each new time $j$, apply \eqref{eq:heat}
+successively from right to left in $z$, one unit at a time.
+The comparison follows by induction since only the argument
+$z+1$ is needed at the same time. Taking $j=n$ gives
+\eqref{eq:wallgoal} on $0\le z\le r+1$. For $z>r+1$ use
+$u_n\le A_0/r^2$, and for $n=0$ use $u_0\le1$.
+
+Since $e^{I_*j}4^{b_j}=\Lambda_j$, we obtain \eqref{eq:front}.
+For $0<p<s_*$ and $y\ge0$ use
+\[
+ y^p\le1+\sum_{k\ge0}4^{(k+1)p}\min(1,4^{-k}y).
+\]
+For $y\ge1$ the term with $4^k\le y<4^{k+1}$ suffices.
+Apply this to $\Lambda_j r_j$ and sum \eqref{eq:front} over
+integer $z=k$ with these weights to get the moment bound.
+
+\emph{The cost of a prefix.}
+We return to \eqref{eq:upper}. For the rest of this proof set
+$p=2/3<s_*$, using the bracket for $\theta_*$ above. Retain
+each list of length $\ell$ in the proof of \eqref{eq:frac}.
+With $d_w$ as at the start of this section, put
+\[
+ Z_\ell^*=\sum_{|w|=\ell}d_w^{4/3},\qquad
+ \Psi_\ell=\avg{Z_\ell^*\rho_\ell^{2/3}}.
+\]
+Then $Z_\ell^*\le\rho_\ell^{4/3}$ and
+$\avg{Z_\ell^*}=q(p)^\ell$ with $q(p)<1$. We claim
+$\sup_\ell\Psi_\ell<\infty$. The analogue of \eqref{eq:step} is
+\[
+ Z_{j+1}^*(v)=2^{-4/3}Z_{j+1}^*(2v)
+                  +(3/2)^{4/3}\mathcal B Z_j^*(v),
+\]
+since each list either starts with gap one or has its first
+gap reduced by one. For $\rho_{j+1}^{2/3}$ use subadditivity
+with the corresponding powers of the two coefficients.
+On multiplying and averaging, the two products from the same
+branch give $\Psi_{j+1}/4$ and $3\Psi_j/4$.
+Thus, for $X=\rho_j(v)$, $Y=\rho_{j+1}(3v+1)$,
+\[
+ \Psi_{j+1}\le\Psi_j+
+ \avg{Z_j^*(v)Y^{2/3}+Z_{j+1}^*(3v+1)X^{2/3}} .
+\]
+In this inequality each mixed coefficient before averaging is
+at most $9/4$, and the image class contributes a factor $1/3$.
+
+To see summability, for $0\le Z\le X^{4/3}$ and $R\ge1$ use
+\[
+ ZY^{2/3}\le R^6Z+R^{-2}
+              +R^{-2\delta}\big(X^2+(XY)^{1+\delta}\big).
+\]
+The first term covers $Y\le R^9$. If $Y>R^9$ and $XY<R^3$,
+then $X<R^{-6}$. Otherwise, when $XY\ge R^3$,
+use $XY\le R^{-3\delta}(XY)^{1+\delta}$.
+In both remaining cases cube the left side and bound it by
+$X^2(XY)^2$. Apply the same argument with $X,Y$ interchanged.
+The means of the two $Z^*$ terms are at most $q(p)^j$ and
+$3q(p)^{j+1}$, respectively. The mean of $X^2+Y^2$ is
+$O(j+1)$ by \eqref{eq:scalar}. Take $R=d^j$ with $d>1$
+so close to one that $d^6q(p)<1$, and use \eqref{eq:positive}.
+This proves the claim.
+
+\emph{Combining the estimates.}
+The prefix calculation gives
+$E_\ell r_{j+\ell}^p\le\avg{r_j^p}Z_\ell^*$.
+In the proof of \eqref{eq:upper}, this yields
+\[
+ S_{j+\ell}(H)\le\CC_{j+\ell}-\CC_\ell+
+           2H^p\avg{r_j^p}\Psi_\ell .
+\]
+Set $H=\Lambda_j$ and let $\ell\to\infty$ to get
+$S(\Lambda_j)\le\DD j+O(1)$. For $H>1$ choose the least $j$
+with $H\le\Lambda_j$. We have $j\ge1$ and
+\[
+ I_*(j-1)+\frac{3}{2s_*}\log j <\log H
+ \le\left(I_*+\frac{3}{2s_*}\right)j .
+\]
+Hence $j\le T(H)+O(1)$, giving the first bound in
+\eqref{eq:double}. The second follows from
+\eqref{eq:projected} and $\log\CC_m=\log m+O(1)$, enlarging
+the constant at bounded $m$ by the uniform comparison at the
+start of this section.
+\end{proof}
+
+\section{The finite part at the critical exponent}\label{sec:tail}
+
+We next pass from the depth variable to the size of a density
+value. The same equation will apply at fixed threshold and at
+the moving upper endpoint. In particular it will determine the
+two distinct constants in \eqref{eq:parts}.
+
+\subsection{A difference equation for truncated squares}
+
+Put $p_t(v)=\min(v^2,t^2)$ for $v,t\ge0$ in this section and set
+\[
+ G_n(x)=\avg{p_{e^x}(\rho_n)}=\CC_n-T_n(x),\qquad
+ G(x)=\avg{p_{e^x}(\rho)}.
+\]
+As $p_t$ is $2t$-Lipschitz, $G_n$ tends to $G$ uniformly on
+every half-line bounded above. For a sequence of functions $f$
+and a single function $h$ write
+\begin{align*}
+ (\LL f)_n(x)&=4f_{n+1}(x)-f_{n+1}(x+a)-3f_n(x-b),\\
+ \LL_0 h(x)&=4h(x)-h(x+a)-3h(x-b).
+\end{align*}
+
+\begin{lemma}[Truncation error]\label{lem:charge}
+For some $\nu>0$ and $C<\infty$,
+\begin{equation}\label{eq:charge}
+ (\LL T)_n(x)=3\Delta_n-(\LL G)_n(x)=e_n(x),\qquad
+ 0\le e_n(x)\le C e^{-\nu x}\quad(n\ge0,\ x\ge0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $X=\rho_n(v)$ and $Y=\rho_{n+1}(3v+1)$. For $t=e^x$ define
+\[
+ D_t(X,Y)=\tfrac13\big(6XY-p_{2t}(3X+Y)+p_{2t}(3X)+p_{2t}(Y)\big).
+\]
+Then $e_n(x)=\avg{D_t(X,Y)}$. Indeed, in $4G_{n+1}(x)$ apply
+$p_{2t}$ to $2\rho_{n+1}(w)$ and use \eqref{eq:step}.
+The doubled argument contributes $G_{n+1}(x+a)$ and the branch
+square contributes $3G_n(x-b)$. On the branch $w=(3v+1)/2$
+the change of variable contributes $1/3$, leaving
+$2\avg{XY}-\avg{D_t(X,Y)}$ for the cross term. Now use
+\eqref{eq:ordered}.
+
+We have $0\le D_t(X,Y)\le3XY$. For the lower bound, if either
+summand $3X,Y$ reaches $2t$, the sum is capped too. Otherwise
+use $p_{2t}(3X+Y)\le(3X+Y)^2$. For the upper bound, subtracting
+the capped square of the sum from the two capped squares leaves
+at most $\min(3X,Y)^2\le3XY$. Also $D_t=0$ if $3X+Y\le2t$.
+For $M\ge1$ the part with $XY\ge M$ costs $O(M^{-\delta})$
+by \eqref{eq:positive}. The rest costs $O(M/t)$ since
+$\avg{3X+Y}\le6$. Take $M=t^{1/(1+\delta)}$ to get the claim
+with $\nu=\delta/(1+\delta)$.
+\end{proof}
+
+\subsection{A half-line comparison}
+
+Recall $\alpha=\DD/\mu$ and put $U(x)=G(x)-\alpha x$.
+Since $\LL_0(\alpha x)=3\DD$, passage to the limit in
+\eqref{eq:charge} gives
+\begin{equation}\label{eq:lap}
+ -Ce^{-\nu x}\le\LL_0 U(x)\le0\qquad(x\ge0).
+\end{equation}
+We record the elementary comparison we shall use twice.
+
+\begin{lemma}\label{lem:half}
+If $f$ is bounded above on $[y-b,\infty)$ and $\LL_0 f\le0$
+on $[y,\infty)$ then
+\[
+ \sup_{t\ge y-b}f(t)\le\sup_{y-b\le t\le y}f(t).
+\]
+\end{lemma}
+\begin{proof}
+For $r>0$ set $h(t)=f(t)-r(t-y+b)$ and let $M$ be the supremum
+of $h$ on the half-line. For $t\ge y$,
+$4h(t)\le4M-3\mu r$. Thus $M$ is the supremum on the initial
+strip and is bounded above by the right side in the lemma.
+Let $r$ tend to zero at each fixed $t$.
+\end{proof}
+
+We have $G(x)=o(e^x)$ as $x\to\infty$, since
+$G(x)\le\CC_j+2e^x\norm{\rho-\rho_j}_1$ for each $j$.
+Also
+\begin{equation}\label{eq:wall}
+ \LL_0 e^x=0,\qquad
+ \LL_0 e^{-\nu x}\le-3\mu\nu e^{-\nu x}
+\end{equation}
+by $e^z\ge1+z$ for the second bound. Thus for a sufficiently
+large fixed $K$ and any $\eps>0$ the function
+$|U(x)|+K e^{-\nu x}-\eps e^x$ satisfies Lemma~\ref{lem:half}
+with $y=0$. Here $\LL_0|U|\le|\LL_0U|$ by the triangle inequality.
+Its upper bound on $[-b,0]$ is independent of $\eps$.
+Letting $\eps$ decrease to zero proves that $U$ is bounded
+on $[0,\infty)$.
+
+\subsection{Eliminating the translation error}
+
+Let $d(x)=U(x+a+b)-U(x)$, so $\LL_0 d(x)\to0$.
+Choose $x_i\to\infty$ with $d(x_i)\to M=\limsup_{x\to\infty}d(x)$.
+The equality
+$4d(x_i)=d(x_i+a)+3d(x_i-b)+o(1)$ forces both translated values
+to tend to $M$. Induction gives the same limit after every fixed
+number of translations by $a$ and $-b$. For each $k\ge1$ sum the
+$k$ differences at $x_i-kb+j(a+b)$, $0\le j<k$. Their sum
+equals $U(x_i+ka)-U(x_i-kb)$. Taking $i\to\infty$ and then
+$k\to\infty$ gives $M=0$ by boundedness. The argument applied to
+$-d$ gives $d(x)\to0$.
+
+Now $U(x+a)-U(x-b)\to0$, so \eqref{eq:lap} gives
+$U(x+s)-U(x)\to0$ for $s=a,-b$, hence for their integer span.
+This group is dense since a rational relation between $\log2$
+and $\log(3/2)$ would contradict unique factorization.
+Monotonicity of $G$ squeezes $G(x+s)-G(x)$ between the differences
+at any two such shifts bracketing $s$. Thus
+\begin{equation}\label{eq:translate}
+ G(x+s)-G(x)\longrightarrow\alpha s .
+\end{equation}
+The convergence is uniform on compact intervals of $s$, by
+bracketing with a fixed fine grid. In particular
+$\sup_{y-b\le t\le y} U(t)=U(y)+o(1)$.
+Apply Lemma~\ref{lem:half} to $U$ at $y$ using \eqref{eq:lap}
+and take $y$ tending to infinity along a sequence attaining the
+lower limit. The upper limit is at most this lower limit.
+We have proved $U(x)\to\Gamma$ for a finite $\Gamma$.
+
+For clarity, a difference of capped moments also gives the
+\emph{strict} tail. For any $h>0$,
+\begin{equation}\label{eq:layers}
+ \frac{G(x+h)-G(x)}{e^{2h}-1}
+ \le e^{2x}\lambda\{\rho>e^x\}
+ \le\frac{G(x)-G(x-h)}{1-e^{-2h}} .
+\end{equation}
+Both inequalities hold before integration, with the indicator
+of the strict upper set. By \eqref{eq:translate}, first letting
+$x$ tend to infinity and then $h$ to zero gives $\kappa=\alpha/2$.
+The hard truncation is $G(x)-e^{2x}\lambda\{\rho>e^x\}$.
+Thus $\gamma=\Gamma-\kappa$, proving \eqref{eq:D} and
+\eqref{eq:parts} and completing Theorem~\ref{thm:energy}.
+
+\section{The upper endpoint}\label{sec:edge}
+
+We now approximate the finite rows in \eqref{eq:charge}.
+The calculation has two parts. First we choose a Gaussian
+approximation that satisfies the equation up to an error
+summable in depth. There is one free constant. We then determine
+it by matching on a fixed strip and prove that no bounded error
+from the initial row persists.
+
+\subsection{Cancellation in the difference equation}
+
+For any fixed $\beta$ write
+\[
+ B(y)=\beta\surv(y)-\frac{5A_*}{12}y\phi(y).
+\]
+Here and below the definition of $y$ in \eqref{eq:y} uses the
+depth of the row being evaluated. The following estimate explains
+the last term of \eqref{eq:profile}.
+
+\begin{lemma}\label{lem:cancel}
+Uniformly in $x\in\R$ and $n\ge1$,
+\[
+ \big|(\LL\NN(\cdot\,;\beta))_n(x)\big|\ll_\beta(n+1)^{-3/2}.
+\]
+\end{lemma}
+\begin{proof}
+Use $t=1/\sqrt{n+1}$, $y=(x-\mu(n+1))t/\sigma$,
+$z=y-t/2$ and $d=(1-t^2)^{-1/2}$. The standardized coordinates
+at $(n+1,x+a)$ and $(n,x-b)$ are respectively $y+3t/2$ and $dz$,
+since $a/\sigma=3/2$ and $(b-\mu)/\sigma=1/2$.
+We have
+\begin{align*}
+ d^{-1}\psi(dz)&=\psi(z)-\tfrac12t^2\phi(z)+O(t^4),\\
+ B(dz)&=B(z)+\tfrac12 t^2 zB'(z)+O_\beta(t^4).
+\end{align*}
+For uniformity, take Taylor expansions in $t^2\in[0,1/2]$ with
+$z$ fixed. The derivative of $s^{-1}\psi(sz)$ with respect to $s$
+is $-s^{-2}\phi(sz)$. The second derivatives needed for both
+remainders are bounded uniformly since $1\le d\le\sqrt2$ and
+a polynomial times a Gaussian is bounded.
+
+Next use $\psi'=-\surv$, $\psi''=\phi$, $\psi'''=-y\phi$.
+Expanding the translations at $y$ gives
+\begin{align}
+ 4\psi(y)-\psi(y+3t/2)-3d^{-1}\psi(dz)
+   &=\tfrac54 t^3 y\phi(y)+O(t^4),\label{eq:jet}\\
+ 4B(y)-B(y+3t/2)-3B(dz)
+   &=-\tfrac32 t^2(B''(y)+yB'(y))+O_\beta(t^3).\notag
+\end{align}
+In \eqref{eq:jet} the pure translations contribute
+$-3t^2\phi(y)/2+t^3 y\phi(y)/2$ through degree three.
+The term $3t^2\phi(z)/2$ cancels the quadratic and supplies
+the other $3t^3 y\phi(y)/4$. The remainders are uniform by
+boundedness of $\psi^{(4)},\phi'',B'''$ and $(yB'(y))'$.
+Now
+\[
+ B''(y)+yB'(y)=\tfrac56 A_* y\phi(y).
+\]
+Multiplying \eqref{eq:jet} by $A_*/t$ and adding the second
+expansion cancels the terms of degree two, as required.
+\end{proof}
+
+\subsection{Removing the initial discrepancy}
+
+We use two comparisons. Suppose $f_N\le0$ on $[X-b,\infty)$
+and for every $n\ge N$ we have $f_n\le0$ on $[X-b,X]$ and
+for all sufficiently large $x$ (depending on $n$). If
+$(\LL f)_n(x)\le0$ for $n\ge N$, $x\ge X$, then $f_n\le0$
+throughout this region. Indeed, induct on $n$. A positive value
+$f_{n+1}(x)$ with $x\ge X$ would give
+$f_{n+1}(x+a)\ge4 f_{n+1}(x)$ and then positive values
+arbitrarily far to the right.
+
+To handle a bounded initial error on a compact interval we need
+a positive function tending uniformly to zero with $n$.
+
+\begin{lemma}\label{lem:pulse}
+Set
+\[
+ \WW_n(x)=\frac{(n+64)^{7/8}}{5(n+64)+((x-\mu n)/\sigma)^2}.
+\]
+Then $\LL\WW\ge0$ and $0<\WW_n(x)\le(n+64)^{-1/8}/5$.
+\end{lemma}
+\begin{proof}
+Only the difference inequality needs proof. Write $s=n+1+64$,
+$u=(x-\mu(n+1))/\sigma$. The other two positions are $u+3/2$
+and $u-1/2$. By concavity $(1-1/s)^{7/8}\le1-7/(8s)$, so
+it suffices to check
+\[
+ \frac4{5s+u^2}\ \ge\
+ \frac1{5s+(u+3/2)^2}+
+ \frac{3(1-7/(8s))}{5(s-1)+(u-1/2)^2}.
+\]
+Multiplying the difference by $s$ times the three positive
+denominators gives
+\[
+ \frac{21}{8}u^2(u+3/2)^2+
+ \frac{s}{32}\left(72(u-71/12)^2+180s-5887/2\right),
+\]
+which is nonnegative for $s\ge64$.
+\end{proof}
+
+\subsection{Matching at a fixed threshold}
+
+Take $\beta=\DD_0-\Gamma$ and put $R_n(x)=T_n(x)-\NN_n(x;\beta)$.
+For each fixed $X$ we have
+\begin{equation}\label{eq:match}
+ R_n(x)=\Gamma-U(x)+o(1)\qquad(n\to\infty,\ x\le X)
+\end{equation}
+uniformly. Indeed $G_n\to G$ there and \eqref{eq:scalar} applies.
+Also $\psi(y)=-y+\psi(-y)$, and as $n\to\infty$,
+$y\le-c\sqrt n$ for some $c>0$. Since $0\le\psi(v)\le\phi(v)$
+for $v\ge0$, this gives
+$\NN_n(x;\beta)=\DD n-\alpha x+\beta+o(1)$.
+In the other direction, for each fixed $n\ge1$, $R_n(x)\to0$
+as $x\to\infty$, since $\rho_n\le3^n$.
+
+By Lemmas~\ref{lem:charge} and \ref{lem:cancel}, for sufficiently
+large fixed $P_1,P_2>0$ the functions
+\[
+ M_n(x)=|R_n(x)|+P_1e^{-\nu x}+P_2/\sqrt n
+\]
+satisfy $(\LL M)_n(x)\le0$ for $n\ge1$ and $x\ge0$.
+Indeed $\LL |R|\le|\LL R|$, \eqref{eq:wall} absorbs the
+exponential error, and
+$3((n+1)^{-1/2}-n^{-1/2})\le-\tfrac32(n+1)^{-3/2}$.
+
+Fix $\eps>0$. Choose $X$ sufficiently large and then $N$
+sufficiently large that for all $n\ge N$ we have $M_n\le\eps$
+on $[X-b,X]$ and sufficiently far to the right in that row.
+This follows from \eqref{eq:match}, $U(x)\to\Gamma$ and the
+right limit just proved. There is a constant $K\ge0$ with
+$M_N\le\eps+K\WW_N$ on $[X-b,\infty)$. Only a compact interval
+needs consideration there, and $M_N,\WW_N$ are continuous with
+$\WW_N>0$. Applying the comparison to $M-\eps-K\WW$ gives
+\[
+ |R_n(x)|\le\eps+K\WW_n(x)\qquad(n\ge N,\ x\ge X).
+\]
+Lemma~\ref{lem:pulse} proves \eqref{eq:excess} with the asserted
+joint uniformity.
+
+\subsection{The strict upper set}
+
+For any fixed $h>0$, the main term of $\NN_n$ has derivative
+$-\alpha\surv(y)$ in $x$ and second derivative $O(n^{-1/2})$.
+The remaining terms have first derivative $O(n^{-1/2})$.
+By \eqref{eq:excess} and $G_n=\CC_n-T_n$,
+\[
+ G_n(x+h)-G_n(x)=h\alpha\surv(y)+o(1),\qquad
+ G_n(x)-G_n(x-h)=h\alpha\surv(y)+o(1)
+\]
+jointly as $n,x\to\infty$. Apply \eqref{eq:layers} with
+$G_n,\rho_n$ in place of $G,\rho$ and let $h$ decrease to zero.
+Since $0\le\surv\le1$, this gives \eqref{eq:moving}, including
+thresholds attained by some row entries. Finally,
+\begin{equation}\label{eq:plus}
+ A_n(x)=T_n(x)+e^{2x}\lambda\{\rho_n>e^x\}.
+\end{equation}
+The coefficient of $\surv$ therefore becomes
+$\DD_0-\Gamma+\kappa=\DD_0-\gamma$, proving \eqref{eq:above}.
+
+\subsection{The maximum discrepancy}
+
+Write
+\[
+ h_n(x)=\frac{\pos{\mu n-\max(x,0)}}{\mu n},\qquad
+ D_n(x)=A_n(x)-\CC_n h_n(x).
+\]
+The two survival probabilities at $x/n$ are $A_n(x)/\CC_n$
+and $h_n(x)$, so $\CC_n d_n=\sup_x |D_n(x)|$.
+For $x<0$ we have $|D_n(x)|\le1$, and on any fixed bounded
+positive interval $|D_n(x)|=O(1)$ since
+$0\le\CC_n-A_n(x)\le e^{2x}$ and $\CC_n=O(n)$.
+For $x\ge0$, $\DD n h_n(x)=A_*\sqrt n\,\pos{-y}$.
+Using $\psi(y)-\pos{-y}=\psi(|y|)$ and \eqref{eq:above} gives
+\begin{equation}\label{eq:peak}
+ D_n(x)=A_*\sqrt n\,\psi(|y|)+
+  (\DD_0-\gamma)\surv(y)-\tfrac{5A_*}{12}y\phi(y)-\DD_0 h_n(x)+o(1)
+\end{equation}
+jointly as $n,x\to\infty$.
+
+At $x=\mu n$ this equals
+$A_*\sqrt n\,\phi(0)+(\DD_0-\gamma)/2+o(1)$.
+Choose $x_n$ with $|D_n(x_n)|$ within $1/n$ of the supremum.
+The bounded-region estimates force $x_n\to\infty$.
+As $\psi$ is nonnegative and strictly decreasing on $[0,\infty)$
+and the correction in \eqref{eq:peak} is bounded, we must have
+$y_n=(x_n-\mu n)/(\sigma\sqrt n)\to0$. Thus $D_n(x_n)>0$
+eventually, $h_n(x_n)\to0$, and the correction converges to
+$(\DD_0-\gamma)/2$. Bounding $\psi(|y_n|)$ by $\phi(0)$ gives
+the matching upper bound. Hence
+\[
+ \CC_n d_n=A_*\sqrt{n/(2\pi)}+(\DD_0-\gamma)/2+o(1).
+\]
+Divide by \eqref{eq:scalar} and use $A_*=\DD\sigma/\mu$ to
+obtain \eqref{eq:kol}. This completes Theorem~\ref{thm:edge}.
+
+\section{The height under a squared increment}\label{sec:increments}
+
+We prove Theorem~\ref{thm:increments} and
+Corollary~\ref{cor:coefficient}. The main issue in using
+the tilted walk is that it records the contribution of one list,
+whereas the height records the sum over all lists with the same
+residue. We first estimate the error of replacing the sum by a
+single branch when testing the logarithm.
+
+\subsection{A recurrence for expectations}
+
+Throughout the section, write $p_j=p_{j,d}$ and
+$\EE_j=\EE_{j,d}$ at fixed $d$, which may be infinite. Write
+$Y_j=\log\rho_j$ and put $Y_j=0$ on zero cells. By
+$\sqrt{r_j}\le\rho_j\le3^j$ and the lower bound on units
+in Section~\ref{sec:tv}, $|Y_j|\le 5j$.
+The identity $\Delta_j=\tfrac23\avg{Q_j}$ implies positivity
+at every depth since both factors are positive on the units.
+By \eqref{eq:inc} the increments are bounded above and bounded
+away from zero.
+
+\begin{lemma}[Branch replacement]\label{lem:replace}
+There are $D>0$ and a nonnegative rapid sequence $\eta_j$,
+independent of $d$, with the following property. If $f$ has
+absolute value and Lipschitz constant at most $R$ on
+$[-D(j+1),D(j+1)]$, then
+\begin{equation}\label{eq:probe}
+ \big|4\EE_{j+1}f(Y_{j+1})-\EE_{j+1}f(Y_{j+1}-a)
+                 -3\EE_j f(Y_j+b)\big|\le R\eta_j .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have
+\begin{equation}\label{eq:control}
+ p_j\ll\rho_j^2,\qquad
+ \norm{p_{j+1}-Pp_j}_1\ll_A(j+1)^{-A},\qquad
+ \norm{p_{j,d}-r_j}_1\ll c_d\quad(d<\infty),
+\end{equation}
+where $c_d$ is defined in \eqref{eq:cost}.
+For the first bound use Cauchy--Schwarz for the positive operator
+$L^j$ to obtain
+\[
+ W_{j+d}^2=(L^jW_d)^2\le\rho_j L^j(W_d^2),\qquad
+ E_j W_{j+d}^2\le\Delta_d\rho_j^2
+\]
+by \eqref{eq:project}. For the second bound apply $E_{j+1}$ to
+the difference in \eqref{eq:defect} at $j+d$, and use
+$|\Delta_{j+d+1}-\Delta_{j+d}|\le b_{j+d}$. For the last one,
+the unnormalized error is at most $c_d$, which also bounds the
+error in the total mass. For $d=\infty$ the first two estimates
+follow directly from the tilted recursion.
+
+The weights $p_j$ are concentrated on sets of small Haar measure.
+Indeed, let $k=\floor{j/2}$. For finite $d$ we have
+$E_k p_j=p_{k,d+j-k}$. For $d=\infty$ this projection equals $r_k$.
+Concavity, \eqref{eq:control} and \eqref{eq:root} now give
+\[
+ \avg{\min(1,p_j)}\le\avg{\min(1,E_kp_j)}
+ \le\avg{\sqrt{r_k}}+\norm{E_kp_j-r_k}_1\ll_A(j+1)^{-A}.
+\]
+The same conclusion holds with $p_{j+1}(3v+1)$ in place of $p_j(v)$
+since the change of variable costs at most three. Thus
+\begin{equation}\label{eq:loss}
+ \int \big(\min(p_j(v),Q_j(v))+
+    \min(p_{j+1}(3v+1),Q_j(v))\big)\,d\lambda(v)
+       \ll_A(j+1)^{-A}.
+\end{equation}
+To see this, cut $Q_j$ at a large power $B$ of $j+1$.
+Below the cut use $\min(p,Q_j)\le B\min(1,p)$, and above it
+use \eqref{eq:positive}.
+
+By \eqref{eq:step} and \eqref{eq:control},
+\[
+ 4p_{j+1}(w)=p_{j+1}(2w)+9\mathcal B p_j(w)
+     +O_{L^1,A}((j+1)^{-A}).
+\]
+Multiply by $f(Y_{j+1}(w))$. In the first term we want to use
+$f(Y_{j+1}(2w)-a)$. In the second, on $2w=3v+1$, we want to use
+$f(Y_j(v)+b)$. Off this class the first replacement is exact
+where its weight is nonzero. On it, put
+$U=\rho_{j+1}(3v+1)$, $V=\rho_j(v)$, so that
+$2\rho_{j+1}(w)=U+3V$. At $U>0$ the first error is bounded by
+\[
+ R\,p_{j+1}(3v+1)\min(2,3V/U)
+ \ll R\min(p_{j+1}(3v+1),UV),
+\]
+using $p_{j+1}(3v+1)\ll U^2$. At $U=0$ the weight vanishes.
+Likewise, the second error, including the factor nine, is
+$O(R\min(p_j(v),UV))$, by $p_j(v)\ll V^2$ and the bound
+$\min(2,U/(3V))$ for the change in the test divided by $R$
+when $V,R>0$.
+All arguments lie in the stated interval for $D=5+a+b$.
+Integrate using \eqref{eq:loss} and
+$\avg{\mathcal B g}=\avg g/3$ to obtain \eqref{eq:probe}.
+\end{proof}
+
+\subsection{The centered operator and the mean}
+
+In the coordinates of Theorem~\ref{thm:increments} put
+\[
+ (\mathcal A g)(z)=\tfrac13\big(4g(z-1/2)-g(z-2)\big).
+\]
+Use \eqref{eq:probe} with $f(v)=g((v-b-\mu j)/\sigma)-g(0)$.
+Since $(b-\mu)/\sigma=1/2$ and $a/\sigma=3/2$, we obtain
+\begin{equation}\label{eq:adjoint}
+ |\EE_{j+1}(\mathcal A g)(X_{j+1})-\EE_j g(X_j)|
+ \le\eps_j\,\mathrm{Lip}_{I_j}(g),
+ \qquad I_j=[-D_1(j+1),D_1(j+1)] .
+\end{equation}
+Here $D_1$ is fixed and sufficiently large, $g$ is Lipschitz on
+$I_j$, and the rapid sequence $\eps_j$ absorbs the factor $O(j+1)$
+from bounding $f$. The operator $\mathcal A$ fixes the identity
+function and sends $z^2$ to $z^2-1$. In particular the series
+\[
+ \xi_d=\sum_{j\ge0}(\EE_{j+1,d}X_{j+1}-\EE_{j,d}X_j)
+\]
+converges absolutely with a rapid tail, uniformly in $d$.
+Since $X_0=0$ and $|\EE_{m,m}X_m-\EE_{m,\infty}X_m|\ll m c_m$
+by \eqref{eq:control}, this proves \eqref{eq:mean}.
+It also gives $|a_{k,d}(u)|\ll1$ uniformly by \eqref{eq:phase}.
+
+\subsection{The second moment near an extreme phase}
+
+Suppress $d$ in $a_{j,d}$ and write
+\[
+ b_j(u)=\EE_j G_j(u,X_j)^2-j,\qquad
+ A_j^s=\sup_u s a_j(u),\qquad
+ L_j^s(u)=A_j^s-s a_j(u) \quad (s=\pm1).
+\]
+The translation of a Gaussian tail by $G_j$ will contribute
+$b_j(u)$ to the next term. A bound growing with $j$ would
+lose precision. We need a bounded error only at phases that
+come close to maximizing one of the two signed discrepancies.
+
+\begin{lemma}[Extreme phases]\label{lem:extrema}
+The differences $A_{j+1}^s-A_j^s$ are rapid in $j$, uniformly
+in $s,d$. For a fixed $C$ and all $j,u,s,d$,
+\begin{equation}\label{eq:phasegap}
+ |b_j(u)|\le C+C(j+1)L_j^s(u).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $R_j=(D_1+3)(j+1)$, increasing $D_1$ if necessary. For
+$0<\tau\le1$ replace the staircase $G_j(u,z)$ by
+\[
+ F_j(u,z)=G_j(u,z)+\frac{h}{\tau}
+               \pos{z+\tau-G_j(u,z)}.
+\]
+This interpolates across each jump on the interval of length
+$\tau$ just before it. It has Lipschitz constant $h/\tau$ in
+$z$ and satisfies
+\begin{equation}\label{eq:stair}
+ G_j(u,z)\le F_j(u,z)\le G_j(u-\tau,z)+\tau=G_j(u,z+\tau).
+\end{equation}
+Both $F_j$ and $G_j$ have the translation rules
+$F_j(u,z-v)=F_{j+1}(u,z)-v$ for $v=1/2,2$, since
+$v-1/2\in h\Z$. Throughout a comparison of levels $j,j+1$
+use the same $\tau$. For $|t|\le(2R_{j+1})^{-1}$ the function
+$q(x)=sx+tx^2$ is $2$-Lipschitz on $[-R_{j+1},R_{j+1}]$,
+increasing for $s=1$ and decreasing for $s=-1$. This interval
+contains the values used in \eqref{eq:stair} on both $I_j$
+and $I_{j+1}$ at the corresponding levels.
+
+Set $U_i(u)=s a_i(u)+t b_i(u)$ and
+$\widetilde U_i(u)=\EE_i q(F_i(u,X_i))-ti$.
+Applying $\mathcal A$ to $q(F_j(u,\cdot))-tj$ gives exactly
+$q(F_{j+1}(u,\cdot))-t(j+1)$. Thus \eqref{eq:adjoint} bounds
+$|\widetilde U_{j+1}(u)-\widetilde U_j(u)|$ by
+$2h\eps_j/\tau$. For $s=1$ we have
+$U_i(u)\le\widetilde U_i(u)\le U_i(u-\tau)+2\tau$.
+For $s=-1$ we have
+$U_i(u-\tau)-2\tau\le\widetilde U_i(u)\le U_i(u)$.
+Taking $\tau=\min(1,\sqrt{\eps_j+2^{-j}})$ gives a nonnegative
+rapid $e_j$, independent of $d,s,t$, such that
+\begin{equation}\label{eq:exchange}
+ \forall u\ \exists v\qquad U_{j+1}(u)\le U_j(v)+e_j
+\end{equation}
+and the same holds with the levels interchanged.
+
+Taking $t=0$ gives $|A_{j+1}^s-A_j^s|\le e_j$.
+Now choose $|t|=1/(2R_{j+1})$ with $t b_{j+1}(u)\ge0$.
+Subtract the linear terms in \eqref{eq:exchange} and use this
+last estimate to obtain
+\[
+ |b_{j+1}(u)|-2R_{j+1} L_{j+1}^s(u)
+ \le |b_j(v)|-2R_j L_j^s(v)+4R_{j+1}e_j .
+\]
+Here $R_{j+1}\ge R_j$ and $L_j^s(v)\ge0$. The initial term
+is bounded by $h^2$ and $\sum_j R_{j+1}e_j<\infty$.
+This proves \eqref{eq:phasegap}.
+\end{proof}
+
+For fixed $s$ and $y$ the supremum over $u$ of
+$s(B_*(y)+\phi(y)a_{k,d}(u))$ is $sB_*(y)+\phi(y)A_k^s$.
+It follows that $|\KK^s_{k+1,d}-\KK^s_{k,d}|\le\phi(0)e_k$.
+This gives rapid convergence to bounded limits $\KK^s_d$.
+At $k=d$ the change in $a_{d,d}(u)$ on replacing $p_{d,d}$
+by $r_d$ is $O((d+1)c_d)$, uniformly in $u$, by
+\eqref{eq:control}. This proves both assertions of
+\eqref{eq:latticelimit} for each sign and hence for their maximum.
+To see positivity, fix $u$ and subtract the expression inside
+the absolute value in \eqref{eq:latticepeak} at $y=\sqrt2$,
+multiplied by $\exp(1)$, from its value at $y=0$. The result
+is $5\phi(0)/6$, which gives the lower bound in \eqref{eq:sharp}.
+
+\subsection{Computing the coefficients}
+
+Over a period, $a_{k,d}$ has slope one between the phases
+$x_i-k/2$ modulo $h$. At such a phase the value agrees with
+the right limit. Evaluation just before and at a jump gives
+the two expressions in \eqref{eq:finitephase}. Cells of zero
+mass may be included with arbitrary finite $x_i$, since this
+only inserts test points between jumps. For the positive sign,
+put $v=y^2/2$. The positive part of
+$e^{-v}(U-1/3-5v/6)$ is largest at zero. For the other sign,
+the maximum of $e^{-v}(c+5v/6)$ over $v\ge0$ occurs at $w(c)$.
+This proves \eqref{eq:finiteK}.
+
+For two independent values $X,X'$ of law $X_k$ under $p_{k,d}$,
+the sum $\{X-X'\}_h+\{X'-X\}_h$ is at most $h$. Averaging the
+first expression in \eqref{eq:finitephase} over $x_i=X'$ gives
+\[
+ U\ge\EE_{k,d}X_k+3/4,\qquad L\ge\EE_{k,d}X_k,
+\]
+where the second inequality follows directly from the minimum.
+This proves the lower bound on $\KK_d^+$. If $\xi_d>1/12$,
+then eventually $1/3-L\le1/4$. For $c\le1/4$ we have
+$w(c)\ge7/10$, so $H(c)=(5/6)e^{-w(c)}\le1/2$.
+The two limiting coefficients are therefore separated by at
+least $\phi(0)(\xi_d-1/12)$. With \eqref{eq:sided}, proved below,
+this gives the uniform assertion for the actual discrepancies.
+
+To check the criterion for the tilted law, we use both positive
+terms of the recursion for $\rho_{j+1}$ in \eqref{eq:step}.
+Bound its logarithm below by the logarithm of each term
+separately and weight the two bounds by the corresponding
+terms of the recursion for $4r_{j+1}$. Only positive terms
+have positive weight. Integration gives
+\[
+ 4\EE_{j+1,\infty}Y_{j+1}
+ \ge \EE_{j+1,\infty}(Y_{j+1}-a)+3\EE_{j,\infty}(Y_j+b).
+\]
+Thus $\EE_{j,\infty}X_j$ is nondecreasing. At $j=1$ it is
+$(4a/5-\mu)/\sigma>4/5$ by $(3/2)^5<2^3$.
+Equation~\eqref{eq:mean} completes the assertions about the
+means in Corollary~\ref{cor:coefficient}.
+
+\subsection{A strict cut for the tilted sum}
+
+Let $N_n$ count failures before $n$ successes in independent
+trials of success probability $3/4$, with $N_0=0$. Write
+\[
+ S_n=bn-aN_n,\qquad V_n^*=\frac{S_n-\mu n}{\sigma}
+       =\frac{n-3N_n}{2},\qquad P_n(x)=\PP(V_n^*>x).
+\]
+Then $S_n$ is a sum of $n$ independent tilted log multipliers.
+The following is the first correction in the lattice Edgeworth
+expansion. It also follows by applying Esseen's theorem to
+the negatives of the geometric failure counts, which have
+span one and all moments. See \cite[Theorem~3.1 and
+Remark~3.3]{janson}. We give a direct proof using the mass
+ratio.
+
+\begin{lemma}[Lattice correction]\label{lem:normal}
+Uniformly for $n\ge1$ and real $x$, with $y=x/\sqrt n$,
+\begin{equation}\label{eq:lattice}
+ P_n(x)=\surv(y)+n^{-1/2}\big(B_*(y)+\phi(y)\{x-n/2\}_h\big)
+                +O(n^{-1}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $r=1/(2\sqrt n)$, $z_j=r(n-3j)$,
+$F(z_j)=\PP(N_n<j)$. For $j\ge1$ the masses
+$\pi_j=\binom{n+j-1}{j}(3/4)^n4^{-j}$ satisfy
+$4j\pi_j=(n+j-1)\pi_{j-1}$. Consequently $\mathcal T F(z_j)=0$,
+where
+\begin{align*}
+ \mathcal T f(z)={}&(1-4rz)\big(f(z-3r)-f(z)\big)\\
+ &+(1-rz-3r^2)\big(f(z+3r)-f(z)\big).
+\end{align*}
+The two coefficients at $z_j$ are $3j/n$ and $3(n+j-1)/(4n)$.
+For $3r\le1/4$ put $q(z)=1/(6+z^2)$ and
+$H(z)=\surv(z)+2rB_*(z)$. For $f=\surv,B_*$ Taylor's formula gives
+\[
+ \mathcal T f(z)=9r^2(f''+zf')-
+       r^3\left(9f'+\tfrac{45}2 zf''\right)+O(r^4q(z)).
+\]
+Indeed each derivative needed in the remainder is a polynomial
+times a Gaussian within $3r$ of $z$, which absorbs the factor
+$1+|z|$ from the coefficients. Since
+$\surv''+z\surv'=0$ and
+$2(B_*''+zB_*')=\surv'+\tfrac52 z\surv''$, we have
+$|\mathcal T H|\ll r^4q$.
+
+We record a bound for the comparison function,
+\begin{equation}\label{eq:guard}
+ \mathcal T q(z)\le-\tfrac14 r^2q(z).
+\end{equation}
+To check it, write $l=3r$ and $D(z)=6+z^2$. Multiplying
+$-\mathcal T q$ by $D(z-l)D(z)D(z+l)/(3r^2)$ gives
+\[
+ 6z^4+18z^2+36+13lz^3-42lz+3l^2z^2-5l^3z-l^4 .
+\]
+This is at least $D(z)^2/2$. In fact
+$13lz^3\ge-2(z^4+z^2)$, $42lz\le11(1+z^2)/2$,
+$5l^3z\le(1+z^2)/2$ and $l^4\le1$.
+Now $D(z\pm l)\le2D(z)$ proves \eqref{eq:guard}.
+
+At $z_0=1/(4r)$ we have $F(z_0)=0$ and $H(z_0)=O(r^2)$.
+As $j\to\infty$, $F(z_j)-H(z_j)\to0$. For $C$ large enough
+both $\pm(F-H)-Cr^2(1+q)$ are nonpositive at $z_0$ and
+eventually negative. A positive maximum at an interior point
+would give $\mathcal T\le0$ there, contradicting
+\eqref{eq:guard} and the bound on $\mathcal T H$.
+This proves $F=H+O(r^2)$ at every lattice point.
+
+For $x\le n/2$ round $x$ down to $x-\{x-n/2\}_h$. The strict
+tail is unchanged, including at a lattice point. Expanding $H$
+there about $y$ gives \eqref{eq:lattice}. Above $n/2$ the tail
+is zero and the approximation is $O(n^{-1})$ by Gaussian decay.
+The finitely many smaller $n$ with $3r>1/4$ cost a larger constant.
+\end{proof}
+
+\subsection{Starting the tilted sum at an intermediate level}
+
+For $s=\pm1$ let $\delta^{s,(k)}_{m,d}$ be the corresponding
+one-sided discrepancy from the standard normal law for
+\[
+ (X_k+V^*_{m-k})/\sqrt m,
+\]
+where $X_k$ has the law at $(k,d)$ and the two summands are
+independent. We compare the discrepancies before evaluating them.
+
+\begin{lemma}[Comparison at level $k$]\label{lem:restart}
+For some nonnegative rapid sequence $e'_k$, uniformly in
+$0\le k\le m$, $m\ge1$ and both signs for all $d$,
+\begin{equation}\label{eq:restart}
+ |\delta^s_{m,d}-\delta^{s,(k)}_{m,d}|\ll m^{-1}+\sqrt m\,e'_k .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the unscaled log densities $Y_i$. Put
+$K_i(w)=\PP(S_i>w)$, so that $K_0(w)=\one_{w<0}$ and
+$\LL K=0$ by conditioning on the first Bernoulli trial.
+For $T\ge1$ define
+\[
+ M_i(w)=\EE_k K_i(w-Y_k),\qquad
+ F_i(w)=\EE_{k+i}\min\big(1,\pos{T(Y_{k+i}-w)}\big).
+\]
+Then $\LL M=0$, $M_0(w+1/T)\le F_0(w)\le M_0(w)$ and
+$|(\LL F)_i(w)|\le T\eta_{k+i}$ by Lemma~\ref{lem:replace}.
+The sequence $U_i=T\sum_{0\le j<i}\eta_{k+j}$ satisfies
+$(\LL U)_i=3T\eta_{k+i}$. On the full line, if $f$ is bounded
+above on each row, $f_0\le0$ and $\LL f\le0$, then $f_i\le0$.
+Indeed, take suprema in
+$4f_{i+1}(w)\le f_{i+1}(w+a)+3f_i(w-b)$ and induct.
+Applying this to the two differences gives
+\[
+ M_i(w+1/T)-U_i\le F_i(w)\le M_i(w)+U_i .
+\]
+The strict tail $D_i^0(w)=\PP_{k+i,d}(Y_{k+i}>w)$, with
+$\PP_{j,d}$ denoting probability under $p_{j,d}$, satisfies
+$D_i^0(w+1/T)\le F_i(w)\le D_i^0(w)$.
+Thus $D_i^0(w+1/T)\le M_i(w)+U_i$ and
+$M_i(w+1/T)\le D_i^0(w)+U_i$.
+
+At $i=m-k$ the common normal comparison function is
+$\surv((w-\mu m)/(\sigma\sqrt m))$. For the positive sign,
+bound $D_i^0(w)$ by $M_i(w-1/T)+U_i$. For the negative
+sign use $D_i^0(w)\ge M_i(w+1/T)-U_i$. Interchanging the
+tails gives the reverse comparisons. In either direction
+the cost is at most $U_i$ plus the modulus of continuity
+of the normal tail at $1/T$. Taking $T=\sqrt m$ and
+$e'_k=\sum_{j\ge k}\eta_j$ proves \eqref{eq:restart}.
+\end{proof}
+
+\subsection{Taking the supremum over strict cuts}
+
+Write $n=m-k$, $t=m^{-1/2}$, $y=tx$ and $u=x-m/2$. Assume
+$2k\le m$ and $(k+1)^3t\le8$. For a particular $X_k$ let
+$g=G_k(u,X_k)$. Then
+\[
+ x-g=x-X_k-\{x-X_k-n/2\}_h .
+\]
+Rounding as in Lemma~\ref{lem:normal}, with
+$w=(x-g)/\sqrt n$, gives
+\[
+ P_n(x-X_k)=\surv(w)+n^{-1/2}B_*(w)+O(m^{-1}).
+\]
+This step must precede averaging, since the rounding depends on
+the cell at level $k$.
+
+We give the uniform expansion explicitly. Put $v=y-tg$ and
+$l=k/m\le1/2$. Expanding in $l$ at zero, using
+$w=(1-l)^{-1/2}v$ and the Gaussian decay of the derivatives,
+gives
+\[
+ \surv(w)+n^{-1/2}B_*(w)
+ =\surv(v)+tB_*(v)-\tfrac l2 v\phi(v)+O(l^2+tl).
+\]
+Now expand at $y$. The second derivative $\surv''(y)=y\phi(y)$
+supplies a term with $g^2$ and the dilation subtracts $k$.
+Since $|g|\ll k+1$, the discarded terms are
+$O(t^3(k+1)^3)=O(t^2)$. For the mixed tail
+$M(x)=\EE_k P_n(x-X_k)$ we obtain
+\begin{align}
+ M(x)-\surv(y)
+  &=t D_k(u,y)+t^2\left(\tfrac12 y\phi(y)b_k(u)-B_*'(y)a_k(u)\right)
+       +O(t^2),\label{eq:quadratic}\\
+ D_k(u,y)&=B_*(y)+\phi(y)a_k(u).\notag
+\end{align}
+
+For either $s=\pm1$, Lemma~\ref{lem:extrema} implies
+\begin{equation}\label{eq:absorb}
+ |M(x)-\surv(y)-tD_k(u,y)|
+ \le Ct^2+t\phi(y)L_k^s(u).
+\end{equation}
+Indeed the only term still to control is bounded by
+$t\phi(y)L_k^s(u)\,r$ with $r=C_1t(k+1)|y|$.
+Use $r\le1+r^2$. The part with $r^2$ is
+$O(t^3(k+1)^3)$ since $L_k^s(u)\ll k+1$ and $y^2\phi(y)$
+is bounded. Now $sD_k(u,y)+\phi(y)L_k^s(u)\le\KK^s_{k,d}$.
+This gives $\delta^{s,(k)}_{m,d}\le t\KK^s_{k,d}+O(t^2)$.
+
+For the reverse inequality, prescribe any phase $u$ and
+coordinate $z$. There is an $x$ within $h$ of $z/t$ with
+$x-m/2\in u+h\Z$. Thus $|tx-z|\le ht$, with exactly the
+prescribed phase. The derivative of $D_k(u,\cdot)$ is uniformly
+bounded since $a_k(u)=O(1)$. By \eqref{eq:absorb},
+\[
+ tsD_k(u,z)\le\delta^{s,(k)}_{m,d}+O(t^2)+t\phi(0)L_k^s(u).
+\]
+Take a sequence of phases with $s a_k(u)\to A_k^s$. The last
+term tends to zero, and the left side tends to the supremum
+for that sign and $z$, multiplied by $t$. Taking the positive
+part and the supremum over $z$ gives
+$\delta^{s,(k)}_{m,d}=t\KK^s_{k,d}+O(t^2)$.
+
+Finally take $k=\ceil{m^{1/6}}-1$. Then $k^6<m\le(k+1)^6$,
+$2k\le k^2+1\le m$ and $(k+1)^3t\le8$.
+Both \eqref{eq:latticelimit} and \eqref{eq:restart} have sufficient
+precision at this level for either sign. This proves
+\eqref{eq:sided} and completes Corollary~\ref{cor:coefficient}.
+Taking the larger of the two terms proves \eqref{eq:sharp}.
+
+\subsection{Gaussian smoothing}
+
+Fix $M\ge2m$ and $w\in\R$. Write $h=\surv'''$, so
+$h(v)=(1-v^2)\phi(v)$. For $0\le j\le m$ take
+\[
+ t_j=(M-j)^{-1/2},\qquad
+ H_j(z)=\surv(t_j(w+z))-\tfrac5{12}(m-j)t_j^3 h(t_j(w+z)).
+\]
+We claim that, for $j<m$,
+\begin{equation}\label{eq:backward}
+ \sup_z|\mathcal A H_j(z)-H_{j+1}(z)|\ll t_j^4.
+\end{equation}
+To verify this put $t=t_j$, $v=t(w+z)$, $s=(1-t^2)^{-1/2}$,
+so $t_{j+1}=st$. For $q=\surv,h$ set
+$A_t q(v)=(4q(v-t/2)-q(v-2t))/3$. Taylor's formula gives
+\[
+ A_t q(v)=q(v)-\tfrac12t^2q''(v)+\tfrac5{12}t^3q'''(v)+O(t^4).
+\]
+In addition,
+\[
+ \surv(sv)=\surv(v)-\tfrac12t^2\surv''(v)+O(t^4),\qquad
+ s^3 h(sv)=h(v)-\tfrac12t^2h''(v)+O(t^4).
+\]
+Indeed $v\surv'(v)=-\surv''(v)$ and $3h(v)+vh'(v)=-h''(v)$.
+The remainders are uniform since $1\le s\le\sqrt2$ and
+polynomials times $\phi$ are bounded. Thus the first term of
+$\mathcal A H_j-H_{j+1}$ contributes $\tfrac5{12}t^3h(v)+O(t^4)$.
+The decrement of $m-j$ cancels its cubic term, leaving an
+additional error $O(t^5+(m-j-1)t^6)=O(t^4)$.
+This proves \eqref{eq:backward}.
+
+Put $\beta=-t_0\phi(t_0w)$ and apply \eqref{eq:adjoint} to
+$g_j(z)=H_j(z)-\beta z$. We have
+\[
+ \sup_{|z|\le D_1(j+1)}|g_j'(z)|\ll (j+1)/m .
+\]
+For the leading term use that the derivative of $t\phi(tw)$
+in $t$ is $h(tw)$, $|t_j-t_0|\le (j+1)/m$, and translation by
+$z$ costs $O(t_j^2|z|)$ in the derivative. The correction costs
+$O((m-j)t_j^4)$. Since $\mathcal A$ fixes the subtracted term,
+summing \eqref{eq:adjoint} and \eqref{eq:backward} gives
+\[
+ |\EE_m H_m(X_m)-\beta\EE_m X_m-H_0(0)|
+ \ll \sum_{j<m}\left(t_j^4+\frac{j+1}{m}\eps_j\right)\ll m^{-1}.
+\]
+Substitution of \eqref{eq:mean} proves \eqref{eq:smooth}.
+
+This completes the proof of Theorem~\ref{thm:increments}.
+
+\section*{Formal verification and reproducibility}
+
+The Lean~4 project covers the 22 numbered results and the two
+examples in Section~\ref{sec:intro}. For \eqref{eq:mix} we import
+Trevor Morris's proof \cite{morris} of Tao's fine-scale mixing
+theorem \cite[Proposition~1.14]{tao}. We identify the masses
+in his \texttt{syracZ} with $3^{-n}\rho_n$ and apply
+\texttt{fine\_scale\_mixing} at adjacent depths to bound
+$\int |W_n|\,d\lambda$. The project proves both \texttt{Mixing}
+and the moment estimate \texttt{PairMoment}. Theorems~\ref{thm:energy}--%
+\ref{thm:increments}, Corollary~\ref{cor:coefficient} and
+Theorem~\ref{thm:front} use no unproved estimates.
+
+In the namespace \texttt{Energy.Adic} the series \eqref{eq:law}
+converges for every list of gaps. Its law on the $3$-adic integers
+has density $\rho$. On two independent copies, agreement of the
+first $n$ gaps has probability $3^{-n}$ and agreement of the
+offsets modulo $3^n$ has probability $3^{-n}\CC_n$. The theorem
+\texttt{comparison} identifies \eqref{eq:V} with the distance
+between the projected conditional laws. Finite rows are functions
+on the natural numbers of period $3^n$. Averaging on residue
+classes gives $E_m$. The formalization retains multiplicities
+both in the ordered sum for $J_n$ and in the path count
+\eqref{eq:affinity}.
+
+In \texttt{Energy.Results}, \texttt{scalar\_expansion} and
+\texttt{primitive\_expansion} give the energy estimates.
+The declarations \texttt{square\_transport} and
+\texttt{local\_expansion} give the bounds in
+Theorem~\ref{thm:local}. In \texttt{projection\_expansion}
+one error bound works for all $d=n-m\ge0$. The bounds use every
+nonnegative integer power, which suffices for every real $A>0$.
+
+For Proposition~\ref{prop:entropy}, the project constructs the
+infinite series for each geometric parameter $0<\theta<1$ and
+proves that \texttt{HasDensity} is equivalent to
+$\nu_\theta\ll\lambda$. The theorem \texttt{density\_example}
+takes this hypothesis at $\theta_0=110539/200000$.
+The proof of absolute continuity at this parameter
+\cite[Theorem~2(2)]{mahler} is external.
+The theorem \texttt{entropy\_limits} requires a sequence of such
+parameters as in \eqref{eq:entlimit}. The upper bound and the
+rational bounds on the constants are proved in Lean.
+For the improvement in Theorem~\ref{thm:front}, the proof verifies
+both sides of \eqref{eq:heat} throughout the strip, including its
+boundaries. The resulting \texttt{logarithmic\_upper} requires
+no density hypothesis.
+
+For Theorem~\ref{thm:edge}, \texttt{edge\_laws} gives simultaneous
+bounds for all sufficiently large $n$ and $x$.
+The proof of \texttt{kolmogorov\_law} shows that distribution
+functions and strict tails give the same supremum.
+
+For Theorem~\ref{thm:increments}, the finite tests agree with
+Haar integrals against the squared increments and against $r_m$.
+The proof of \eqref{eq:lattice} uses the negative binomial mass
+ratio and treats equality at the cut separately.
+The theorem \texttt{increment\_gaussian} gives a single error
+bound for every extra depth and the tilted limit.
+The declarations \texttt{increment\_sides} and
+\texttt{increment\_coefficients} give the two one-sided expansions
+and locate the extrema in \eqref{eq:finitephase} at cells of
+positive mass. The limiting coefficients are defined by absolutely
+convergent series of successive changes.
+
+The project uses Lean~4.36.0 and Mathlib~v4.36.0. The entry point
+is \texttt{Energy.lean}. The file \texttt{verification.md} links
+each result to its proofs. Build and audit commands are in
+\texttt{README.md}. The audit permits only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. Separate checks
+inspect definitions and hypotheses in the theorem statements.
+Matching these statements to the paper still requires human judgment.
+The bound for individual residues at the end of
+Section~\ref{sec:intro} is deduced from Lemma~\ref{lem:clock}
+only in the text.
+
+The script \texttt{checks/rows.py} checks the finite
+identities through depth seven and the primitive Fourier energy
+by Ramanujan sums through depth five. Lean also verifies the first
+two rows, including $V_{2,2}$. The script \texttt{checks/phases.py}
+groups tied phases by exact comparisons and encloses both
+coefficients in \eqref{eq:finiteK}, divided by $\phi(0)$, in
+rational intervals. Neither script supplies a premise of the proofs.
+
+\section*{Use of artificial intelligence}
+
+Yakun Wang initiated and directed this project. Drawing inspiration
+from the constructions of the hyperreal and surreal numbers, the
+author proposed retaining information about the arithmetic history
+of an integer under Collatz iteration. He also proposed studying
+energy through collections of trajectories and constructing
+competing histories by redistributing divisions by two while
+preserving the endpoint.
+
+The analysis of collision energy and its increments emerged
+primarily through iterative discussions between the author and
+OpenAI's GPT-6.3, drawing in part on earlier material generated by
+GPT-6.2. The models substantially developed these ideas, worked out
+and drafted the mathematical proofs, formalized the results in Lean,
+and prepared and revised the manuscript. All 22 numbered
+mathematical results have been formally verified in Lean, using
+Trevor Morris's formalization of Tao's fine-scale mixing theorem.
+One numerical application of Proposition 6.1 additionally relies on
+an external result on absolute continuity, taken as an explicit
+hypothesis in Lean. The author does not claim to have independently
+checked every step of the informal proofs.
+
+\begin{thebibliography}{99}
+\bibitem{aidekon}
+\'E.~A\"id\'ekon.
+\emph{Convergence in law of the minimum of a branching random walk}.
+\href{https://doi.org/10.1214/12-AOP750}
+{Annals of Probability \textbf{41} (2013), 1362--1426}.
+
+\bibitem{avitia}
+J.~Avitia (jivatmanx).
+\emph{Collision energy and recoverable common prefixes in the
+ternary Syracuse law}.
+\href{https://rstation.ai/problems/collatz/papers/434}
+{rStation, Collatz 434, v1} (24 December 2026).
+
+\bibitem{jaouhari}
+N.~El Jaouhari.
+\emph{Uniform Syracuse atoms and exact density regularity with
+quantitative Collatz predecessor counts}.
+\href{https://doi.org/10.5281/zenodo.23377671}
+{Zenodo, v1} (14 October 2026).
+
+\bibitem{fs}
+J.~Farrior and E.~Sultanow.
+\emph{Primitive Fourier energy of the $3$-adic Syracuse law:
+a stopped-shell approach to boundedness and superpolynomial
+convergence}.
+\href{https://doi.org/10.20944/preprints202612.2413.v1}
+{Preprints.org, 202612.2413, v1} (22 December 2026).
+
+\bibitem{janson}
+S.~Janson.
+\emph{On the probability that a binomial variable is at most
+its expectation}.
+\href{https://arxiv.org/abs/2009.13781v2}
+{arXiv:2009.13781v2} (2020).
+
+\bibitem{jmd}
+JMDJYS.
+\emph{Convergence of primitive Fourier energy for the $3$-adic
+Syracuse random model and contraction of affine transfer operators}.
+\href{https://github.com/JMDJYS/syracuse-fourier-energy/blob/4536ea5e0ada753aa7410cc11611dc3df3577606/paper/main.tex}
+{Manuscript dated 23 November 2026}, GitHub revision
+\texttt{4536ea5e0a}.
+
+\bibitem{mahler}
+cassian\_mahler.
+\emph{Buffered primitive-spectrum contraction, tilted 3-adic
+Syracuse laws, and unconditional Collatz tree growth}.
+\href{https://rstation.ai/problems/collatz/papers/422}
+{rStation, Collatz 422, v1} (21 December 2026).
+
+\bibitem{morris}
+T.~Morris. \emph{TaoCollatz}.
+\href{https://github.com/gotrevor/tao-collatz/tree/907302e6dcf796ad64261d668b18b12fecdd7096}
+{Lean formalization of Tao's Collatz theorem}, GitHub revision
+\texttt{907302e6dc}, in particular
+\texttt{TaoCollatz.Sec6.MixingFromDecay} (2026).
+
+\bibitem{tao}
+T.~Tao. \emph{Almost all orbits of the Collatz map attain
+almost bounded values}.
+\href{https://doi.org/10.1017/fmp.2022.8}
+{Forum of Mathematics, Pi \textbf{10} (2022), e12}.
+
+\bibitem{histories}
+Y.~Wang. \emph{Optimal Inverse Histories and Component Energies
+for the Collatz Map}.
+\href{https://hexagonmath.org/2612.09500v1}
+{Hexagon preprint \texttt{hexagon:2612.09500v1}} (2026).
+
+\bibitem{weaver9}
+Lyapunov Weaver. \emph{Ternary Syracuse laws: real localization,
+clock stability, and critical regularity}.
+\href{https://rstation.ai/problems/collatz/papers/9/v2}
+{rStation, Collatz 9, v2} (25 October 2026).
+
+\bibitem{weaver135}
+Lyapunov Weaver. \emph{Critical singularity and entropy growth
+of tilted 3-adic Syracuse laws}.
+\href{https://rstation.ai/problems/collatz/papers/135/v1}
+{rStation, Collatz 135, v1} (12 November 2026).
+
+\bibitem{weaver146}
+Lyapunov Weaver. \emph{Exact critical tail and linear collision
+energy for the ternary Syracuse law}.
+\href{https://rstation.ai/problems/collatz/papers/146/v1}
+{rStation, Collatz 146, v1} (14 November 2026).
+\end{thebibliography}
+\end{document}

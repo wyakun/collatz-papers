@@ -1,0 +1,5 @@
+22 numbered results, 406 linked declarations, 38 main results, 160 declarations selected for #print.
+3078 visible declarations in 110 article modules.
+2246 visible declarations in 33 TaoCollatz modules.
+Expanded 38 result types. Axioms used: Classical.choice, Quot.sound, propext.
+121 interface checks. 1927 paired type and axiom reports including 4 upstream names.

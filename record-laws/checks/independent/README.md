@@ -1,6 +1,6 @@
 # Independent arithmetic checks
 
-[Hexagon v1](https://hexagonmath.org/2612.10504v1) · [Paper (PDF)](../../paper/main.pdf) · [Article guide](../../README.md) · [All six papers](../../../README.md)
+[Hexagon v1](https://hexagonmath.org/2612.10504v1) · [Paper (PDF)](../../paper/main.pdf) · [Article guide](../../README.md) · [All papers](../../../README.md)
 
 The scripts use the files under `checks` and `paper` in this project. Use Python 3.10 or later, a 64-bit little-endian machine and a C++17 compiler with assertions enabled.
 
